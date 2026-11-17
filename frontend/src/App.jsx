@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { ShieldAlert, Store, ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar';
 import BuyerZone from './components/BuyerZone';
@@ -18,9 +18,14 @@ import { AuraIntroOverlay } from './components/ui';
 import FloatingSideBanners from './components/FloatingSideBanners';
 
 export default function App() {
-  // Luxury Editorial Intro state: kích hoạt khi mới vào web hoặc khi quay lại trang chủ
-  const [showIntro, setShowIntro] = useState(true);
-  const prevViewRef = useRef(null);
+  // Luxury Editorial Intro state: CHỈ xuất hiện đúng 1 lần duy nhất khi vừa mới vào web
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem('aura_intro_shown');
+    } catch (e) {
+      return false;
+    }
+  });
 
   // Current user state (mặc định ban đầu là null khi chưa đăng nhập)
   const [currentUser, setCurrentUser] = useState(() => {
@@ -78,14 +83,6 @@ export default function App() {
     closeModal,
     goBack
   } = useBrowserHistorySync();
-
-  // Kích hoạt Intro khi quay lại trang chủ từ các view khác
-  useEffect(() => {
-    if (prevViewRef.current && prevViewRef.current !== 'home' && activeView === 'home') {
-      setShowIntro(true);
-    }
-    prevViewRef.current = activeView;
-  }, [activeView]);
 
   // Top Bar Announcement / Quick Link Modals
   const [activeTopBarModal, setActiveTopBarModal] = useState(null);
@@ -157,10 +154,15 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--canvas)' }}>
-      {/* 0. Luxury Editorial Brand Intro Overlay (khi mới vào web hoặc quay lại trang chủ) */}
+      {/* 0. Luxury Editorial Brand Intro Overlay (chỉ xuất hiện đúng 1 lần duy nhất trong phiên) */}
       <AuraIntroOverlay
         isOpen={showIntro}
-        onComplete={() => setShowIntro(false)}
+        onComplete={() => {
+          setShowIntro(false);
+          try {
+            sessionStorage.setItem('aura_intro_shown', 'true');
+          } catch (e) {}
+        }}
       />
 
       {/* 1. Global Toast Container */}
@@ -413,6 +415,7 @@ export default function App() {
       <SupportChat
         skinProfile={skinProfile}
         user={currentUser}
+        hideFloatingTrigger={activeView === 'seller' || activeView === 'admin'}
         onSelectProduct={(product) => {
           setSelectedProduct(product);
           setActiveView('product-detail');
@@ -437,6 +440,37 @@ export default function App() {
               message: 'Vui lòng đăng ký hoặc đăng nhập tài khoản Người Bán (Shop) để quản lý gian hàng.'
             });
           }
+        }}
+        onOpenTryOn={(product) => openModal('try-on', { product })}
+        onAddToast={addToast}
+        onAddToCart={(product) => {
+          if (!product) return;
+          const sku = product.variants?.[0]?.skuCode || `${product.id}-default`;
+          const price = product.price || product.variants?.[0]?.price || 295000;
+          setCart((prev) => {
+            const existing = prev.find((item) => item.productId === product.id && item.variantSku === sku);
+            if (existing) {
+              return prev.map((item) => item === existing ? { ...item, quantity: item.quantity + 1 } : item);
+            }
+            return [
+              ...prev,
+              {
+                productId: product.id,
+                variantSku: sku,
+                shopId: product.shopId || 'shop-001',
+                name: product.name,
+                brand: product.brand || 'Official Mall',
+                price: price,
+                image: product.image || product.images?.[0],
+                quantity: 1,
+                selected: true
+              }
+            ];
+          });
+          addToast({
+            type: 'success',
+            message: `Đã thêm "${product.name}" vào giỏ hàng thành công!`
+          });
         }}
       />
     </div>
