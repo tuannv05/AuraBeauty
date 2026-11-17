@@ -399,9 +399,9 @@ export default function Navbar({
         className="top-bar-wrapper"
         style={{
           background: '#0f172a',
-          color: '#e2e8f0',
-          height: '34px',
-          fontSize: '12px',
+          color: '#f1f5f9',
+          height: '36px',
+          fontSize: '12.5px',
           borderBottom: '1px solid #1e293b'
         }}
       >
@@ -421,7 +421,7 @@ export default function Navbar({
         <div className="top-bar-left" style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
           <div
             onClick={() => onOpenTopBarModal && onOpenTopBarModal('hotline')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}
             title="Bấm để mở Trung tâm hỗ trợ 24/7"
           >
             <PhoneCall size={13} style={{ color: '#ec4899' }} />
@@ -429,9 +429,9 @@ export default function Navbar({
           </div>
           <div
             onClick={onNavigateTracking}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', color: '#cbd5e1' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}
             onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#cbd5e1')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#f1f5f9')}
           >
             <PackageCheck size={13} />
             <span>Tra cứu đơn hàng</span>
@@ -440,7 +440,7 @@ export default function Navbar({
             <>
               <div
                 onClick={() => onNavigateSeller && onNavigateSeller('overview')}
-                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#60a5fa', fontWeight: 700, background: 'rgba(96, 165, 250, 0.15)', padding: '2px 8px', borderRadius: '4px' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#93c5fd', fontWeight: 650, fontSize: '12.5px', background: 'rgba(96, 165, 250, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
                 title="Chuyển đến Kênh Người Bán"
               >
                 <Store size={12} />
@@ -448,7 +448,7 @@ export default function Navbar({
               </div>
               <div
                 onClick={() => onNavigateSeller && onNavigateSeller('wholesale')}
-                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#f43f5e', fontWeight: 700, background: 'rgba(244, 63, 94, 0.15)', padding: '2px 8px', borderRadius: '4px' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#fda4af', fontWeight: 650, fontSize: '12.5px', background: 'rgba(244, 63, 94, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
                 title="Chuyển đến Kênh Bán Sỉ & Pipeline Lumelle"
               >
                 <Building2 size={12} />
@@ -459,7 +459,7 @@ export default function Navbar({
           {user?.role === 'ADMIN' && (
             <div
               onClick={onNavigateAdmin}
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#f59e0b', fontWeight: 700, background: 'rgba(245, 158, 11, 0.15)', padding: '2px 8px', borderRadius: '4px' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#fde68a', fontWeight: 650, fontSize: '12.5px', background: 'rgba(245, 158, 11, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
               title="Chuyển đến Kênh Quản Trị Hệ Thống"
             >
               <ShieldCheck size={12} />
@@ -481,7 +481,8 @@ export default function Navbar({
             flex: 1,
             textAlign: 'center',
             cursor: 'pointer',
-            fontWeight: 600,
+            fontSize: '12.5px',
+            fontWeight: 650,
             color: '#fbcfe8',
             letterSpacing: '0.02em',
             display: 'flex',
@@ -494,12 +495,12 @@ export default function Navbar({
         </div>
 
         {/* Right: Hệ thống cửa hàng & Đa tiền tệ / Đa ngôn ngữ Quốc tế */}
-        <div className="top-bar-right" style={{ display: 'flex', alignItems: 'center', gap: '14px', color: '#cbd5e1' }}>
+        <div className="top-bar-right" style={{ display: 'flex', alignItems: 'center', gap: '14px', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}>
           
 
           <div
             onClick={() => onOpenTopBarModal && onOpenTopBarModal('showrooms')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}
             title="Xem danh sách Showroom & Flagship Store"
             onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
             onMouseLeave={(e) => (e.currentTarget.style.color = '#cbd5e1')}
@@ -518,7 +519,7 @@ export default function Navbar({
                 background: 'transparent',
                 color: '#fbcfe8',
                 border: 'none',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 750,
                 cursor: 'pointer',
                 outline: 'none'
@@ -539,7 +540,7 @@ export default function Navbar({
                 background: 'transparent',
                 color: '#ffffff',
                 border: 'none',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 650,
                 cursor: 'pointer',
                 outline: 'none'
@@ -688,7 +689,7 @@ export default function Navbar({
                 whiteSpace: 'nowrap'
               }}
             >
-              <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>Gợi ý:</span>
+              <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>Gợi ý:</span>
               {['Kem chống nắng kiềm dầu', 'Serum B5 phục hồi', 'BHA 2%', 'Son dưỡng màu', 'Niacinamide'].map((tag, idx) => (
                 <button
                   key={idx}
@@ -696,14 +697,15 @@ export default function Navbar({
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: '#64748b',
-                    fontSize: '11px',
+                    color: '#334155',
+                    fontSize: '12.5px',
+                    fontWeight: 500,
                     padding: '0 2px',
                     cursor: 'pointer',
                     textDecoration: 'underline'
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ec4899')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#64748b')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#0f172a')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#334155')}
                 >
                   {tag}
                 </button>
@@ -731,12 +733,12 @@ export default function Navbar({
                     {recentSearches.length > 0 && (
                       <div style={{ marginBottom: '14px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                          <span style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 750, color: '#475569', textTransform: 'uppercase' }}>
                             Lịch sử tìm kiếm
                           </span>
                           <button
                             onClick={handleClearRecents}
-                            style={{ background: 'none', border: 'none', fontSize: '11px', color: '#ec4899', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', fontSize: '12px', fontWeight: 600, color: '#e11d48', cursor: 'pointer' }}
                           >
                             Xóa hết
                           </button>
@@ -779,7 +781,7 @@ export default function Navbar({
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                         <Flame size={14} style={{ color: '#f43f5e' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 750, color: '#475569', textTransform: 'uppercase' }}>
                           Từ khóa xu hướng làm đẹp
                         </span>
                       </div>
@@ -809,7 +811,7 @@ export default function Navbar({
                   <div>
                     {matchedProducts.length > 0 ? (
                       <div>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '8px', display: 'block' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 750, color: '#475569', textTransform: 'uppercase', marginBottom: '8px', display: 'block' }}>
                           Gợi ý sản phẩm phù hợp
                         </span>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '10px' }}>
@@ -839,8 +841,8 @@ export default function Navbar({
                                   {p.name}
                                 </p>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                  {p.brand && <span style={{ fontSize: '11px', color: '#64748b' }}>{p.brand}</span>}
-                                  <span style={{ fontSize: '12px', color: '#ec4899', fontWeight: 700 }}>
+                                  {p.brand && <span style={{ fontSize: '12.5px', color: '#334155', fontWeight: 500 }}>{p.brand}</span>}
+                                  <span style={{ fontSize: '12.5px', color: '#e11d48', fontWeight: 700 }}>
                                     {((p.variants?.[0]?.price ?? p.price) || 0).toLocaleString('vi-VN')} đ
                                   </span>
                                 </div>
@@ -853,8 +855,8 @@ export default function Navbar({
                           style={{
                             width: '100%',
                             textAlign: 'center',
-                            fontSize: '12px',
-                            color: '#ec4899',
+                            fontSize: '12.5px',
+                            color: '#e11d48',
                             fontWeight: 600,
                             padding: '8px',
                             borderTop: '1px solid #f1f5f9',
@@ -894,14 +896,15 @@ export default function Navbar({
                     right: '2px',
                     background: '#f43f5e',
                     color: '#ffffff',
-                    fontSize: '10px',
-                    fontWeight: 700,
+                    fontSize: '11.5px',
+                    fontWeight: 800,
                     borderRadius: '50%',
-                    width: '17px',
-                    height: '17px',
+                    minWidth: '18px',
+                    height: '18px',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center'
+                    justifyContent: 'center',
+                    padding: '0 4px'
                   }}
                 >
                   {wishlistCount}
@@ -937,7 +940,7 @@ export default function Navbar({
                     <User size={18} style={{ color: '#ec4899' }} />
                   </div>
                   <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
-                    <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 500 }}>Tài khoản</span>
+                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600 }}>Tài khoản</span>
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{user.name || user.fullName || user.email}</span>
                   </div>
                 </button>
@@ -970,7 +973,7 @@ export default function Navbar({
                     <User size={18} style={{ color: '#ec4899' }} />
                   </div>
                   <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
-                    <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 500 }}>Tài khoản</span>
+                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600 }}>Tài khoản</span>
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899' }}>Đăng nhập / Đăng ký</span>
                   </div>
                 </button>
@@ -993,15 +996,15 @@ export default function Navbar({
                 >
                   <div style={{ padding: '8px 10px', borderBottom: '1px solid #f1f5f9' }}>
                     <p style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{user?.name || 'Khách Vãng Lai'}</p>
-                    <p style={{ fontSize: '11px', color: '#94a3b8' }}>{user?.email || 'Chưa đăng nhập'}</p>
+                    <p style={{ fontSize: '12px', color: '#64748b' }}>{user?.email || 'Chưa đăng nhập'}</p>
                     <div style={{ marginTop: '6px' }}>
                       <span
                         style={{
                           background: user?.role === 'ADMIN' ? '#fef3c7' : user?.role === 'SELLER' ? '#eff6ff' : '#fdf2f8',
-                          color: user?.role === 'ADMIN' ? '#b45309' : user?.role === 'SELLER' ? '#1d4ed8' : '#be185d',
-                          fontSize: '10px',
+                          color: user?.role === 'ADMIN' ? '#92400e' : user?.role === 'SELLER' ? '#1d4ed8' : '#be185d',
+                          fontSize: '11.5px',
                           fontWeight: 700,
-                          padding: '2px 8px',
+                          padding: '3px 10px',
                           borderRadius: '9999px',
                           display: 'inline-block'
                         }}
@@ -1135,12 +1138,17 @@ export default function Navbar({
                 <span
                   style={{
                     background: '#ffffff',
-                    color: '#ec4899',
-                    fontSize: '11px',
+                    color: '#e11d48',
+                    fontSize: '11.5px',
                     fontWeight: 800,
                     borderRadius: '9999px',
-                    padding: '2px 7px',
-                    marginLeft: '2px'
+                    minWidth: '18px',
+                    height: '18px',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '0 6px',
+                    marginLeft: '4px'
                   }}
                 >
                   {cartCount > 99 ? '99+' : cartCount}
@@ -1293,7 +1301,7 @@ export default function Navbar({
             >
               <Zap size={15} style={{ fill: '#e11d48' }} />
               <span>FLASH SALE</span>
-              <span style={{ background: '#ffe4e6', color: '#e11d48', fontSize: '10px', padding: '1px 5px', borderRadius: '4px', fontWeight: 800 }}>-50%</span>
+              <span style={{ background: '#ffe4e6', color: '#e11d48', fontSize: '11.5px', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>-50%</span>
             </button>
 
             {/* 5. Bán chạy (Best Sellers) */}
@@ -1367,7 +1375,7 @@ export default function Navbar({
           </div>
 
           {/* Right link: Cam kết hàng chính hãng */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#16a34a', fontWeight: 650 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#15803d', fontWeight: 650 }}>
             <ShieldCheck size={16} />
             <span>100% Chính Hãng & Đã Duyệt CBMP</span>
           </div>
@@ -1432,7 +1440,7 @@ export default function Navbar({
                         <span>{cat.icon}</span> {cat.name}
                       </span>
                       {cat.badge && (
-                        <span style={{ fontSize: '10px', background: '#ffe4e6', color: '#e11d48', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
+                        <span style={{ fontSize: '11.5px', background: '#ffe4e6', color: '#e11d48', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                           {cat.badge}
                         </span>
                       )}
@@ -1506,7 +1514,7 @@ export default function Navbar({
                     <h5 style={{ fontSize: '14px', fontWeight: 750, color: '#0f172a', marginBottom: '6px' }}>
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.title}
                     </h5>
-                    <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.45 }}>
+                    <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.desc}
                     </p>
                   </div>
@@ -1575,7 +1583,7 @@ export default function Navbar({
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = 'transparent'; }}
                     >
                       <p style={{ fontSize: '13px', fontWeight: 650, color: '#0f172a' }}>{st.title}</p>
-                      <p style={{ fontSize: '11px', color: '#64748b' }}>{st.desc}</p>
+                      <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{st.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1596,7 +1604,7 @@ export default function Navbar({
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = 'transparent'; }}
                     >
                       <p style={{ fontSize: '13px', fontWeight: 650, color: '#0f172a' }}>{sc.title}</p>
-                      <p style={{ fontSize: '11px', color: '#64748b' }}>{sc.desc}</p>
+                      <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{sc.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -1617,12 +1625,12 @@ export default function Navbar({
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.background = '#fafafa'; }}
                     >
                       <strong style={{ fontSize: '12px', color: '#ec4899', display: 'block' }}>{ing.name}</strong>
-                      <span style={{ fontSize: '11px', color: '#64748b' }}>{ing.desc}</span>
+                      <span style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{ing.desc}</span>
                     </div>
                   ))}
                 </div>
                 <div style={{ marginTop: '14px', background: '#eff6ff', padding: '10px 14px', borderRadius: '8px', border: '1px solid #dbeafe' }}>
-                  <p style={{ fontSize: '11px', color: '#1e40af', lineHeight: 1.4 }}>
+                  <p style={{ fontSize: '12.5px', color: '#1e40af', lineHeight: 1.45 }}>
                     💡 <strong>Cần tư vấn hoạt chất?</strong> Hãy dùng trợ lý AI INCI ở góc dưới màn hình để kiểm tra độ an toàn và thành phần gây bít tắc chân lông!
                   </p>
                 </div>
@@ -1667,7 +1675,7 @@ export default function Navbar({
                       borderRadius: '4px',
                       width: '26px',
                       height: '26px',
-                      fontSize: '11px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       color: '#475569',
                       cursor: 'pointer'
@@ -1705,9 +1713,9 @@ export default function Navbar({
                     >
                       <div>
                         <strong style={{ fontSize: '13px', color: '#0f172a' }}>{b.name}</strong>
-                        <p style={{ fontSize: '11px', color: '#94a3b8' }}>Xuất xứ: {b.country}</p>
+                        <p style={{ fontSize: '12px', color: '#475569' }}>Xuất xứ: {b.country}</p>
                       </div>
-                      <span style={{ fontSize: '10px', background: '#f1f5f9', color: '#475569', padding: '2px 6px', borderRadius: '4px', fontWeight: 600 }}>
+                      <span style={{ fontSize: '11.5px', background: '#f1f5f9', color: '#334155', padding: '2px 8px', borderRadius: '4px', fontWeight: 650 }}>
                         {b.badge}
                       </span>
                     </div>
@@ -1724,7 +1732,7 @@ export default function Navbar({
                     style={{ padding: '10px 14px', background: '#f8fafc', borderRadius: '8px', cursor: 'pointer' }}
                   >
                     <h5 style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899', marginBottom: '4px' }}>{c.title}</h5>
-                    <p style={{ fontSize: '11px', color: '#64748b' }}>{c.desc}</p>
+                    <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{c.desc}</p>
                   </div>
                 ))}
               </div>
@@ -1948,7 +1956,7 @@ export default function Navbar({
                         style={{ display: 'flex', justifyContent: 'space-between', width: '100%', textAlign: 'left', padding: '8px 0', border: 'none', background: 'none', fontSize: '13px', fontWeight: 600, color: '#0f172a' }}
                       >
                         <span>{b.name}</span>
-                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>{b.country}</span>
+                        <span style={{ fontSize: '12px', color: '#64748b' }}>{b.country}</span>
                       </button>
                     ))}
                   </div>
@@ -2062,7 +2070,7 @@ export default function Navbar({
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            font-size: 10px;
+            font-size: 11.5px;
             color: #64748b;
             background: none;
             border: none;
