@@ -265,7 +265,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
               <AuraBrandLogo variant="compact" size={36} onClick={onNavigateHome} />
               <div>
                 <h3 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: '#0f172a' }}>Admin Console</h3>
-                <span style={{ fontSize: '11px', color: '#f59e0b', fontWeight: 700 }}>● Ban Quản Trị Sàn</span>
+                <span style={{ fontSize: '12.5px', color: '#d97706', fontWeight: 700 }}>● Ban Quản Trị Sàn</span>
               </div>
             </div>
             {onNavigateHome && (
@@ -279,8 +279,8 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                   background: '#f8fafc',
                   border: '1px solid #cbd5e1',
                   borderRadius: '6px',
-                  padding: '5px 8px',
-                  fontSize: '11px',
+                  padding: '6px 10px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   color: '#0f172a',
                   cursor: 'pointer'
@@ -345,7 +345,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                 <span>{item.label}</span>
               </div>
               {item.badge !== undefined && item.badge > 0 && (
-                <span style={{ position: 'relative', zIndex: 1, fontSize: '11px', background: '#ef4444', color: '#fff', padding: '1px 7px', borderRadius: '9999px', fontWeight: 800 }}>
+                <span style={{ position: 'relative', zIndex: 1, fontSize: '12px', background: '#ef4444', color: '#fff', padding: '2px 8px', borderRadius: '9999px', fontWeight: 800 }}>
                   {item.badge}
                 </span>
               )}
@@ -403,16 +403,16 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <h4 style={{ fontSize: '15px', fontWeight: 800, margin: 0, color: '#0f172a' }}>{s.name}</h4>
                         {s.isOfficialMall && (
-                          <span style={{ background: '#ec4899', color: '#fff', fontSize: '10.5px', fontWeight: 800, padding: '2px 7px', borderRadius: '9999px', display: 'flex', alignItems: 'center', gap: '3px' }}>
-                            <ShieldCheck size={12} /> OFFICIAL MALL
+                          <span style={{ background: '#ec4899', color: '#fff', fontSize: '12px', fontWeight: 800, padding: '2.5px 8px', borderRadius: '9999px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                            <ShieldCheck size={13} /> OFFICIAL MALL
                           </span>
                         )}
                         <span style={{
                           background: s.status === 'APPROVED' ? '#ecfdf5' : s.status === 'PENDING' ? '#fef3c7' : '#fee2e2',
                           color: s.status === 'APPROVED' ? '#059669' : s.status === 'PENDING' ? '#d97706' : '#dc2626',
-                          fontSize: '11px',
-                          fontWeight: 750,
-                          padding: '2px 7px',
+                          fontSize: '12.5px',
+                          fontWeight: 700,
+                          padding: '3px 8px',
                           borderRadius: '6px'
                         }}>
                           {s.status}
@@ -423,7 +423,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                         <span>Mã số thuế: <strong>{s.taxCode}</strong></span>
                         <span>Giấy công bố: <strong>{s.cosmeticLicense}</strong></span>
                       </div>
-                      <div style={{ fontSize: '11.5px', color: s.violationCount > 0 ? '#ef4444' : '#10b981', marginTop: '4px', fontWeight: 650 }}>
+                      <div style={{ fontSize: '12px', color: s.violationCount > 0 ? '#dc2626' : '#059669', marginTop: '4px', fontWeight: 650 }}>
                         {s.violationCount > 0 ? `⚠️ Có ${s.violationCount} báo cáo vi phạm hàng giả/hết date` : '✓ Điểm tín nhiệm an toàn: 100/100'}
                       </div>
                     </div>
@@ -493,11 +493,11 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                         </div>
                       </div>
                       <span style={{
-                        background: p.safetyStatus === 'PASS' ? '#10b981' : '#ef4444',
+                        background: p.safetyStatus === 'PASS' ? '#059669' : '#dc2626',
                         color: '#fff',
-                        fontSize: '11px',
+                        fontSize: '12px',
                         fontWeight: 800,
-                        padding: '3px 9px',
+                        padding: '4px 10px',
                         borderRadius: '9999px'
                       }}>
                         {p.safetyStatus === 'PASS' ? '✓ AN TOÀN ĐẠT CHUẨN' : '🚨 CẢNH BÁO CHẤT CẤM / KEM TRỘN'}
@@ -539,8 +539,8 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                 {standardIngredients.map(ing => (
                   <div key={ing.name} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px' }}>
                     <div style={{ fontSize: '13px', fontWeight: 750, color: '#0f172a' }}>{ing.name}</div>
-                    <div style={{ fontSize: '11px', color: '#ec4899', fontWeight: 700, margin: '2px 0' }}>Nồng độ tối đa an toàn: {ing.maxSafeDose}</div>
-                    <p style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>{ing.function}</p>
+                    <div style={{ fontSize: '12.5px', color: '#be185d', fontWeight: 700, margin: '3px 0' }}>Nồng độ tối đa an toàn: {ing.maxSafeDose}</div>
+                    <p style={{ fontSize: '12px', color: '#475569', margin: 0 }}>{ing.function}</p>
                   </div>
                 ))}
               </div>
@@ -573,10 +573,10 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                     <tr key={u.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                       <td style={{ padding: '12px' }}>
                         <div style={{ fontWeight: 700, color: '#0f172a' }}>{u.name}</div>
-                        <div style={{ fontSize: '11px', color: '#64748b' }}>{u.email}</div>
+                        <div style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>{u.email}</div>
                       </td>
                       <td style={{ padding: '12px' }}>
-                        <code style={{ fontSize: '11px', background: '#e2e8f0', padding: '2px 6px', borderRadius: '4px' }}>{u.role}</code>
+                        <code style={{ fontSize: '12.5px', fontWeight: 600, background: '#e2e8f0', color: '#0f172a', padding: '3px 8px', borderRadius: '4px' }}>{u.role}</code>
                       </td>
                       <td style={{ padding: '12px', fontWeight: 650, color: '#334155' }}>{u.rank}</td>
                       <td style={{ padding: '12px', fontWeight: 700, color: '#ec4899' }}>{u.spent}</td>
@@ -584,9 +584,9 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                         <span style={{
                           background: u.status === 'ACTIVE' ? '#ecfdf5' : '#fee2e2',
                           color: u.status === 'ACTIVE' ? '#059669' : '#dc2626',
-                          fontSize: '11px',
-                          fontWeight: 750,
-                          padding: '2px 8px',
+                          fontSize: '12.5px',
+                          fontWeight: 600,
+                          padding: '3px 10px',
                           borderRadius: '9999px'
                         }}>
                           {u.status}
@@ -595,7 +595,16 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                       <td style={{ padding: '12px', textAlign: 'center' }}>
                         <button
                           onClick={() => alert(`Đã cập nhật trạng thái người dùng: ${u.email}`)}
-                          style={{ background: '#f1f5f9', border: 'none', padding: '5px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 650, cursor: 'pointer' }}
+                          style={{
+                            background: u.status === 'ACTIVE' ? '#fff1f2' : '#f0fdf4',
+                            border: u.status === 'ACTIVE' ? '1px solid #fecdd3' : '1px solid #bbf7d0',
+                            color: u.status === 'ACTIVE' ? '#be123c' : '#15803d',
+                            padding: '6px 12px',
+                            borderRadius: '6px',
+                            fontSize: '12.5px',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
                         >
                           {u.status === 'ACTIVE' ? 'Khóa' : 'Mở'}
                         </button>
@@ -631,7 +640,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                   <div key={v.code} style={{ border: '1.5px dashed #f472b6', borderRadius: '12px', padding: '16px', background: '#fdf2f8' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '12px', fontWeight: 800, color: '#be185d' }}>{v.code}</span>
-                      <span style={{ fontSize: '11px', background: '#0f172a', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>{v.type}</span>
+                      <span style={{ fontSize: '12px', background: '#0f172a', color: '#fff', padding: '3px 8px', borderRadius: '4px', fontWeight: 700 }}>{v.type}</span>
                     </div>
                     <h4 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: '6px 0 2px 0' }}>{v.title}</h4>
                     <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>Áp dụng chung cho tất cả các đơn từ {v.minSpend.toLocaleString('vi-VN')}₫</p>
@@ -655,10 +664,10 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                     </div>
                     <span style={{
                       background: f.status === 'ACTIVE' ? '#ecfdf5' : f.status === 'UPCOMING' ? '#eff6ff' : '#f1f5f9',
-                      color: f.status === 'ACTIVE' ? '#059669' : f.status === 'UPCOMING' ? '#2563eb' : '#64748b',
-                      fontSize: '11px',
+                      color: f.status === 'ACTIVE' ? '#059669' : f.status === 'UPCOMING' ? '#1d4ed8' : '#475569',
+                      fontSize: '12px',
                       fontWeight: 750,
-                      padding: '3px 8px',
+                      padding: '3px 9px',
                       borderRadius: '9999px'
                     }}>
                       {f.status}
@@ -688,7 +697,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                   <div key={d.disputeId} style={{ border: '1.5px solid #fed7aa', borderRadius: '12px', padding: '16px', background: '#fffbeb' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ fontSize: '13px', fontWeight: 800, color: '#9a3412' }}>{d.disputeId} (Đơn {d.orderId})</span>
-                      <span style={{ fontSize: '11px', background: '#ea580c', color: '#fff', padding: '2px 8px', borderRadius: '9999px', fontWeight: 750 }}>
+                      <span style={{ fontSize: '12px', background: '#c2410c', color: '#fff', padding: '3px 9px', borderRadius: '9999px', fontWeight: 700 }}>
                         {d.status}
                       </span>
                     </div>
@@ -822,19 +831,19 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
                 <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '12px' }}>
-                  <span style={{ fontSize: '12px', color: '#64748b' }}>GMV Quý 4/2026</span>
+                  <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 500 }}>GMV Quý 4/2026</span>
                   <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: '4px 0' }}>1.480.000.000₫</div>
-                  <span style={{ fontSize: '11px', color: '#10b981' }}>↑ Đạt 112% chỉ tiêu đề ra</span>
+                  <span style={{ fontSize: '12.5px', color: '#059669', fontWeight: 600 }}>↑ Đạt 112% chỉ tiêu đề ra</span>
                 </div>
                 <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '12px' }}>
-                  <span style={{ fontSize: '12px', color: '#64748b' }}>Tổng số người mua mới</span>
+                  <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 500 }}>Tổng số người mua mới</span>
                   <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: '4px 0' }}>+12.450</div>
-                  <span style={{ fontSize: '11px', color: '#10b981' }}>↑ Tăng 22% nhờ AI Da Liễu</span>
+                  <span style={{ fontSize: '12.5px', color: '#059669', fontWeight: 600 }}>↑ Tăng 22% nhờ AI Da Liễu</span>
                 </div>
                 <div style={{ background: '#f8fafc', padding: '18px', borderRadius: '12px' }}>
-                  <span style={{ fontSize: '12px', color: '#64748b' }}>Tổng thương hiệu chính hãng</span>
+                  <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 500 }}>Tổng thương hiệu chính hãng</span>
                   <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: '4px 0' }}>48 Official Malls</div>
-                  <span style={{ fontSize: '11px', color: '#3b82f6' }}>Tỷ lệ duyệt đạt 94%</span>
+                  <span style={{ fontSize: '12.5px', color: '#2563eb', fontWeight: 600 }}>Tỷ lệ duyệt đạt 94%</span>
                 </div>
               </div>
             </div>
@@ -883,7 +892,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                     Phân tích mẫu hành vi Device Fingerprinting, tần suất gửi đơn và địa chỉ IP để ngăn chặn trục lợi Voucher toàn sàn &amp; Brushing Review.
                   </p>
                 </div>
-                <span style={{ background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0', padding: '4px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: 800 }}>
+                <span style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '5px 14px', borderRadius: '20px', fontSize: '12.5px', fontWeight: 700 }}>
                   ● SHIELD ACTIVE 24/7
                 </span>
               </div>
@@ -894,7 +903,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '11px', fontWeight: 800, background: '#e11d48', color: '#fff', padding: '2px 8px', borderRadius: '6px' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 800, background: '#e11d48', color: '#fff', padding: '3px 9px', borderRadius: '6px' }}>
                             {f.id}
                           </span>
                           <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#9f1239', margin: 0 }}>
@@ -907,12 +916,12 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                       </div>
 
                       <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '11px', color: '#64748b' }}>Điểm rủi ro:</span>
+                        <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 700 }}>Điểm rủi ro:</span>
                         <div style={{ fontSize: '20px', fontWeight: 900, color: '#e11d48' }}>{f.riskScore}/100</div>
                       </div>
                     </div>
 
-                    <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px dashed #fecdd3', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px' }}>
+                    <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px dashed #fecdd3', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12.5px' }}>
                       <span style={{ color: '#059669', fontWeight: 700 }}>
                         🛡️ Biện pháp xử lý: {f.actionTaken}
                       </span>
@@ -946,7 +955,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                 <button
                   type="button"
                   onClick={() => alert('Cụm dịch vụ đang chạy ổn định. P95 latency: 18ms')}
-                  style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '6px 14px', borderRadius: '8px', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                  style={{ background: '#f8fafc', border: '1px solid #cbd5e1', padding: '6px 14px', borderRadius: '8px', fontSize: '12.5px', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
                   <RefreshCw size={13} /> Làm Mới Metrics
                 </button>
@@ -957,7 +966,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                   <div key={svc.service} style={{ border: '1px solid #e2e8f0', borderRadius: '14px', padding: '16px', background: '#f8fafc' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                       <span style={{ fontSize: '13px', fontWeight: 750, color: '#0f172a' }}>{svc.service}</span>
-                      <span style={{ background: '#ecfdf5', color: '#059669', padding: '2px 8px', borderRadius: '999px', fontSize: '10.5px', fontWeight: 800 }}>
+                      <span style={{ background: '#ecfdf5', color: '#059669', padding: '3px 9px', borderRadius: '999px', fontSize: '12px', fontWeight: 800 }}>
                         ● {svc.status}
                       </span>
                     </div>
@@ -967,7 +976,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
                       <span>Độ trễ: <strong style={{ color: '#059669' }}>{svc.latency}</strong></span>
                     </div>
 
-                    <div style={{ fontSize: '11px', color: '#3b82f6', fontWeight: 650, marginTop: '8px', paddingTop: '6px', borderTop: '1px solid #e2e8f0' }}>
+                    <div style={{ fontSize: '12px', color: '#1d4ed8', fontWeight: 700, marginTop: '8px', paddingTop: '6px', borderTop: '1px solid #e2e8f0' }}>
                       Throughput: {svc.rps}
                     </div>
                   </div>
