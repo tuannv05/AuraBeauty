@@ -21,7 +21,7 @@ import { MOCK_PRODUCTS } from '../api';
  * - Kéo dài chiều cao với 5 sản phẩm hot + 1 tiện ích đặc quyền + 1 trust footer mỗi bên
  * - Mở rộng kích thước ngang tối đa theo lề (240px - 300px)
  * - Tự động giới hạn max-height theo viewport (calc(100vh - 195px)) chống tràn màn hình
- * - Chống che khuất tuyệt đối: luôn nằm ngoài container 1200px
+ * - Chống che khuất tuyệt đối: luôn nằm ngoài container 1320px
  * - Tự động thu gọn thành Tab nam châm siêu mỏng khi màn hình nhỏ (< 1480px)
  */
 export default function FloatingSideBanners({
@@ -37,12 +37,12 @@ export default function FloatingSideBanners({
     return null;
   }
 
-  const [isLeftExpanded, setIsLeftExpanded] = useState(true);
-  const [isRightExpanded, setIsRightExpanded] = useState(true);
+  const initialWindowWidth = typeof window !== 'undefined' ? window.innerWidth : 1920;
+  const initialIsWide = (initialWindowWidth - 1320) / 2 >= 220;
+  const [isLeftExpanded, setIsLeftExpanded] = useState(initialIsWide);
+  const [isRightExpanded, setIsRightExpanded] = useState(initialIsWide);
   const [currentTop, setCurrentTop] = useState(202);
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 1440
-  );
+  const [windowWidth, setWindowWidth] = useState(initialWindowWidth);
   const leftBannerRef = React.useRef(null);
   const rightBannerRef = React.useRef(null);
 
@@ -50,9 +50,9 @@ export default function FloatingSideBanners({
     const handleResize = () => {
       const w = window.innerWidth;
       setWindowWidth(w);
-      const sideMargin = (w - 1200) / 2;
-      // Nếu lề bên ngoài < 180px thì tự động thu gọn để bảo vệ 100% không che khuất sản phẩm
-      if (sideMargin < 170) {
+      const sideSpace = (w - 1320) / 2;
+      // Nếu lề bên ngoài < 220px thì tự động thu gọn để bảo vệ 100% không che khuất sản phẩm
+      if (sideSpace < 220) {
         setIsRightExpanded(false);
         setIsLeftExpanded(false);
       } else {
@@ -137,8 +137,8 @@ export default function FloatingSideBanners({
   };
 
   // Tính toán độ rộng mở rộng dựa theo không gian lề thực tế của màn hình
-  const sideSpace = (windowWidth - 1200) / 2;
-  const isWideScreen = sideSpace >= 170;
+  const sideSpace = (windowWidth - 1320) / 2;
+  const isWideScreen = sideSpace >= 220;
   // Mở rộng banner chiếm trọn không gian 2 bên sườn (tối đa 336px)
   const bannerWidth = Math.min(336, Math.max(220, Math.floor(sideSpace - 28)));
 
@@ -152,8 +152,8 @@ export default function FloatingSideBanners({
         style={{
           position: 'fixed',
           top: `${currentTop}px`,
-          right: isWideScreen ? 'calc(50% + 614px)' : 'auto',
-          left: !isWideScreen ? '12px' : 'auto',
+          right: isWideScreen ? 'calc(50% + 672px)' : 'auto',
+          left: !isWideScreen ? '0px' : 'auto',
           zIndex: 85,
           pointerEvents: currentTop < -720 ? 'none' : 'auto',
           opacity: currentTop < -720 ? 0 : 1,
@@ -807,8 +807,8 @@ export default function FloatingSideBanners({
         style={{
           position: 'fixed',
           top: `${currentTop}px`,
-          left: isWideScreen ? 'calc(50% + 614px)' : 'auto',
-          right: !isWideScreen ? '12px' : 'auto',
+          left: isWideScreen ? 'calc(50% + 672px)' : 'auto',
+          right: !isWideScreen ? '0px' : 'auto',
           zIndex: 85,
           pointerEvents: currentTop < -720 ? 'none' : 'auto',
           opacity: currentTop < -720 ? 0 : 1,
