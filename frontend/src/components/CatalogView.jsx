@@ -597,8 +597,17 @@ export default function CatalogView({
       <div style={{ display: 'flex', gap: '28px' }}>
         {/* 3.2 Desktop Sidebar Filters (Width: 260px) */}
         <aside
-          style={{ width: '260px', flexShrink: 0 }}
-          className="desktop-filter-sidebar"
+          style={{
+            width: '260px',
+            flexShrink: 0,
+            position: 'sticky',
+            top: '84px',
+            alignSelf: 'flex-start',
+            maxHeight: 'calc(100vh - 100px)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain'
+          }}
+          className="desktop-filter-sidebar custom-scrollbar"
         >
           <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline-soft)', borderRadius: 'var(--radius-md)', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
