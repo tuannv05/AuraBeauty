@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles, Clock, ArrowRight, ShieldCheck, Truck, RefreshCw, Headphones,
   Star, Heart, ShoppingBag, Eye, ChevronLeft, ChevronRight, Check,
-  Camera, Calendar, Crown, Flame, Tag, Zap
+  Camera, Calendar, Crown, Flame, Tag, Zap, X
 } from 'lucide-react';
 import {
   MOCK_PRODUCTS, MOCK_COMBOS, MOCK_BLOG_POSTS, MOCK_CUSTOMER_FEED
@@ -138,7 +138,7 @@ export default function HomeView({
           position: 'relative',
           borderRadius: 'var(--radius-lg)',
           overflow: 'hidden',
-          marginBottom: '32px',
+          marginBottom: '36px',
           boxShadow: 'var(--shadow-md)'
         }}
       >
@@ -224,21 +224,21 @@ export default function HomeView({
                       <span style={{ fontSize: '18px', fontWeight: 800, color: '#FFABB9' }}>
                         <NumberTicker value={154} suffix="+" />
                       </span>
-                      <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)' }}>Sản phẩm chính hãng</span>
+                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Sản phẩm chính hãng</span>
                     </div>
                     <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span style={{ fontSize: '18px', fontWeight: 800, color: '#38bdf8' }}>
                         <NumberTicker value={100} suffix="%" />
                       </span>
-                      <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)' }}>Kiểm định CBMP Bộ Y Tế</span>
+                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Kiểm định CBMP Bộ Y Tế</span>
                     </div>
                     <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span style={{ fontSize: '18px', fontWeight: 800, color: '#34d399' }}>
                         <NumberTicker value={200} suffix="%" />
                       </span>
-                      <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)' }}>Cam kết hoàn tiền</span>
+                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Cam kết hoàn tiền</span>
                     </div>
                   </div>
                 </div>
@@ -410,7 +410,7 @@ export default function HomeView({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.2)', color: '#f472b6', padding: '3px 12px', borderRadius: '14px', fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.2)', color: '#f472b6', padding: '3px 12px', borderRadius: '14px', fontSize: '12.5px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
                 <Sparkles size={13} /> Aura Beauty-Tech™ Innovation Suite
               </div>
               <h3 style={{ fontSize: '20px', fontWeight: 850, margin: 0, color: '#ffffff' }}>
@@ -472,7 +472,7 @@ export default function HomeView({
                     e.stopPropagation();
                     if (onOpenTryOn) onOpenTryOn();
                   }}
-                  style={{ fontSize: '11.5px', fontWeight: 750, color: '#f472b6', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
+                  style={{ fontSize: '12.5px', fontWeight: 750, color: '#f472b6', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
                 >
                   Thử màu son ngay →
                 </span>
@@ -513,7 +513,7 @@ export default function HomeView({
                 <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                   Chụp ảnh phân tích 5 chỉ số biểu bì da liễu: bã nhờn, mụn ẩn, thâm sạm và màng lipid.
                 </p>
-                <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#34d399', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#34d399', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   Quét & chấm điểm da →
                 </span>
               </div>
@@ -553,7 +553,7 @@ export default function HomeView({
                 <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                   Lập lịch bôi thoa Sáng/Tối chuẩn y khoa, phát hiện xung đột cấm kỵ giữa BHA & Retinol.
                 </p>
-                <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#60a5fa', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#60a5fa', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   Xem chu trình bôi thoa →
                 </span>
               </div>
@@ -593,7 +593,7 @@ export default function HomeView({
                 <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                   Hệ thống 4 hạng hội viên chuẩn Sephora, tích lũy điểm đổi voucher và quà sinh nhật độc quyền.
                 </p>
-                <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#fde047', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#fde047', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   Khám phá đặc quyền VIP →
                 </span>
               </div>
@@ -601,7 +601,7 @@ export default function HomeView({
           </StaggerContainer>
         </div>
       </section>
-      <section style={{ marginBottom: '48px' }}>
+      <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
           <div>
             <h3 style={{ fontSize: '20px', fontWeight: 700 }}>Danh Mục Nổi Bật</h3>
@@ -651,7 +651,7 @@ export default function HomeView({
               </div>
               <div>
                 <h4 style={{ fontSize: '13px', fontWeight: 650, lineHeight: 1.3 }}>{cat.name}</h4>
-                <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{cat.count}</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>{cat.count}</span>
               </div>
             </div>
           ))}
@@ -665,7 +665,7 @@ export default function HomeView({
           border: '1px solid var(--hairline)',
           borderRadius: 'var(--radius-lg)',
           padding: '28px',
-          marginBottom: '48px'
+          marginBottom: '40px'
         }}
       >
         <div
@@ -747,7 +747,7 @@ export default function HomeView({
                 </div>
 
                 <div style={{ padding: '16px' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>
                     {prod.brand}
                   </p>
                   <h4
@@ -778,7 +778,7 @@ export default function HomeView({
 
                   {/* Progress bar */}
                   <div style={{ marginBottom: '12px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)', marginBottom: '4px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '4px' }}>
                       <span>Đã bán {prod.flashSaleSold}/{prod.flashSaleTotal}</span>
                       <span>{soldPercent}%</span>
                     </div>
@@ -804,7 +804,7 @@ export default function HomeView({
     </section>
 
       {/* VÙNG E: SẢN PHẨM THEO TAB */}
-      <section style={{ marginBottom: '48px' }}>
+      <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '22px' }}>
           <div>
             <h3 style={{ fontSize: '22px', fontWeight: 750 }}>Bộ Sưu Tập Tuyển Chọn</h3>
@@ -937,7 +937,7 @@ export default function HomeView({
                           border: 'none',
                           cursor: 'pointer',
                           fontWeight: 700,
-                          fontSize: '10.5px',
+                          fontSize: '12px',
                           padding: '3px 8px',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -977,22 +977,37 @@ export default function HomeView({
                     <button
                       onClick={() => onOpenQuickView(prod)}
                       className="btn-pill-soft"
-                      style={{ flex: 1, padding: '8px', fontSize: '11px', background: 'rgba(255,255,255,0.95)' }}
+                      style={{
+                        flex: 1,
+                        padding: '9px 12px',
+                        fontSize: '13.5px',
+                        fontWeight: 650,
+                        background: '#ffffff',
+                        color: '#0f172a',
+                        border: '1.5px solid #cbd5e1'
+                      }}
                     >
-                      <Eye size={13} /> Xem nhanh
+                      <Eye size={14} /> Xem nhanh
                     </button>
                     <button
                       onClick={() => onAddToCart(prod, prod.variants[0])}
                       className="btn-pill-primary"
-                      style={{ flex: 1, padding: '8px', fontSize: '11px' }}
+                      style={{
+                        flex: 1,
+                        padding: '9px 12px',
+                        fontSize: '13.5px',
+                        fontWeight: 650,
+                        background: '#0f172a',
+                        color: '#ffffff'
+                      }}
                     >
-                      <ShoppingBag size={13} /> Thêm giỏ
+                      <ShoppingBag size={14} /> Thêm giỏ
                     </button>
                   </div>
                 </div>
 
                 <div style={{ padding: '16px' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '4px' }}>
                     {prod.brand}
                   </p>
                   <h4
@@ -1018,8 +1033,8 @@ export default function HomeView({
                       <Star size={12} fill="#f59e0b" />
                     </div>
                     <span style={{ fontSize: '12px', fontWeight: 600 }}>{prod.rating || 4.9}</span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>({prod.reviewCount || 100})</span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-muted)', marginLeft: 'auto' }}>
+                    <span style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>({prod.reviewCount || 100})</span>
+                    <span style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginLeft: 'auto' }}>
                       Đã bán {prod.soldCount > 1000 ? `${(prod.soldCount / 1000).toFixed(1)}k` : prod.soldCount}
                     </span>
                   </div>
@@ -1054,7 +1069,7 @@ export default function HomeView({
       </section>
 
       {/* VÙNG F: MARQUEE THƯƠNG HIỆU */}
-      <section style={{ marginBottom: '48px', padding: '24px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)' }}>
+      <section style={{ marginBottom: '40px', padding: '24px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)' }}>
         <p style={{ textAlign: 'center', fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '20px' }}>
           Đối Tác Phân Phối Mỹ Phẩm Chính Hãng Được Uỷ Quyền
         </p>
@@ -1094,7 +1109,7 @@ export default function HomeView({
           color: '#ffffff',
           borderRadius: 'var(--radius-lg)',
           padding: '40px',
-          marginBottom: '48px',
+          marginBottom: '40px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -1138,7 +1153,7 @@ export default function HomeView({
       </section>
 
       {/* VÙNG H: BỘ SƯU TẬP / COMBO ROUTINE */}
-      <section style={{ marginBottom: '48px' }}>
+      <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div>
             <h3 style={{ fontSize: '22px', fontWeight: 750 }}>Combo Routine Toàn Diện</h3>
@@ -1168,7 +1183,7 @@ export default function HomeView({
                 <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '14px', lineHeight: 1.4 }}>{combo.description}</p>
 
                 <div style={{ marginBottom: '16px' }}>
-                  <p style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>Gồm các sản phẩm:</p>
+                  <p style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>Gồm các sản phẩm:</p>
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '12px', color: 'var(--ink)' }}>
                     {combo.products.map((p, idx) => (
                       <li key={idx} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1204,7 +1219,7 @@ export default function HomeView({
       </section>
 
       {/* VÙNG I: BÀI VIẾT LÀM ĐẸP & CHIA SẺ CHUYÊN GIA */}
-      <section style={{ marginBottom: '48px' }}>
+      <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div>
             <h3 style={{ fontSize: '22px', fontWeight: 750 }}>Cẩm Nang Skincare Khoa Học</h3>
@@ -1222,7 +1237,7 @@ export default function HomeView({
                 <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ padding: '18px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
                   <span className="badge-pill badge-neutral">{post.category}</span>
                   <span>{post.date} · {post.readTime}</span>
                 </div>
@@ -1239,7 +1254,7 @@ export default function HomeView({
       </section>
 
       {/* VÙNG J: ĐÁNH GIÁ THỰC TẾ & FEED ẢNH KHÁCH HÀNG */}
-      <section style={{ marginBottom: '48px' }}>
+      <section style={{ marginBottom: '40px' }}>
         <div style={{ textAlign: 'center', maxWidth: '580px', margin: '0 auto 24px' }}>
           <h3 style={{ fontSize: '22px', fontWeight: 750, marginBottom: '6px' }}>Góc Trải Nghiệm Khách Hàng</h3>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
@@ -1259,7 +1274,7 @@ export default function HomeView({
                 <img src={rev.avatar} alt="" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
                 <div>
                   <h4 style={{ fontSize: '13px', fontWeight: 650 }}>{rev.author}</h4>
-                  <span className="badge-pill badge-blue" style={{ fontSize: '10px', padding: '1px 6px' }}>{rev.skinType}</span>
+                  <span className="badge-pill badge-blue" style={{ fontSize: '12px', padding: '2px 8px' }}>{rev.skinType}</span>
                 </div>
                 <div style={{ marginLeft: 'auto', display: 'flex', color: '#f59e0b' }}>
                   {[...Array(rev.rating)].map((_, i) => <Star key={i} size={13} fill="#f59e0b" />)}
@@ -1287,7 +1302,7 @@ export default function HomeView({
                 <img src={activeFeedItem.avatar} alt="" style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover' }} />
                 <div>
                   <h4 style={{ fontSize: '14px', fontWeight: 700 }}>{activeFeedItem.author}</h4>
-                  <span className="badge-pill badge-blue" style={{ fontSize: '11px' }}>{activeFeedItem.skinType}</span>
+                  <span className="badge-pill badge-blue" style={{ fontSize: '12px', padding: '2px 8px' }}>{activeFeedItem.skinType}</span>
                 </div>
               </div>
               <button onClick={() => setActiveFeedItem(null)} style={{ color: 'var(--text-muted)' }}><X size={20} /></button>
@@ -1303,7 +1318,7 @@ export default function HomeView({
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--canvas-soft)', padding: '12px 16px', borderRadius: 'var(--radius-sm)' }}>
               <div>
-                <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Sản phẩm được sử dụng:</p>
+                <p style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>Sản phẩm được sử dụng:</p>
                 <p style={{ fontSize: '13px', fontWeight: 650 }}>{activeFeedItem.productName}</p>
               </div>
               <button onClick={() => { setActiveFeedItem(null); onNavigateCatalog(); }} className="btn-pill-primary" style={{ fontSize: '12px', padding: '6px 16px' }}>
