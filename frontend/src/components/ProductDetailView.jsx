@@ -264,8 +264,8 @@ export default function ProductDetailView({
             <span style={{ fontSize: '13px', fontWeight: 750, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               {product.brand}
             </span>
-            <span className="badge-pill badge-green" style={{ fontSize: '11px' }}>
-              <ShieldCheck size={14} /> 100% Chính Hãng Được Kiểm Định
+            <span className="badge-pill badge-green" style={{ fontSize: '12.5px', fontWeight: 650 }}>
+              <ShieldCheck size={15} /> 100% Chính Hãng Được Kiểm Định
             </span>
           </div>
 
@@ -284,7 +284,7 @@ export default function ProductDetailView({
           >
             <div>
               <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#0f172a' }}>{product.brand} Official Store</div>
-              <div style={{ fontSize: '11px', color: '#10b981', fontWeight: 650 }}>✓ Gian hàng chính hãng • Tích xanh Official Mall</div>
+              <div style={{ fontSize: '12.5px', color: '#047857', fontWeight: 700 }}>✓ Gian hàng chính hãng • Tích xanh Official Mall</div>
             </div>
             {onNavigateBrandStore && (
               <button
@@ -356,7 +356,7 @@ export default function ProductDetailView({
                 </span>
               )}
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Đã bao gồm thuế giá trị gia tăng (VAT)</p>
+            <p style={{ fontSize: '13px', color: '#475569' }}>Đã bao gồm thuế giá trị gia tăng (VAT)</p>
           </div>
 
           {/* Short Key Benefits Bullets */}
@@ -499,13 +499,13 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '200px',
-                          height: '48px',
-                          borderRadius: '3px',
+                          height: '50px',
+                          borderRadius: '4px',
                           border: '1px solid #FFABB9',
                           background: 'rgba(255, 171, 185, 0.15)',
                           color: '#e05370',
-                          fontSize: '14px',
-                          fontWeight: 600,
+                          fontSize: '15px',
+                          fontWeight: 650,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -513,7 +513,7 @@ export default function ProductDetailView({
                           cursor: 'pointer'
                         }}
                       >
-                        <Bell size={17} /> Nhận thông báo khi có hàng
+                        <Bell size={18} /> Nhận thông báo khi có hàng
                       </button>
                       <button
                         type="button"
@@ -521,13 +521,13 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '180px',
-                          height: '48px',
-                          borderRadius: '3px',
+                          height: '50px',
+                          borderRadius: '4px',
                           border: 'none',
                           background: '#f3f4f6',
                           color: '#9ca3af',
-                          fontSize: '14px',
-                          fontWeight: 600,
+                          fontSize: '15px',
+                          fontWeight: 650,
                           cursor: 'not-allowed'
                         }}
                       >
@@ -542,13 +542,13 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '190px',
-                          height: '48px',
-                          borderRadius: '3px',
+                          height: '50px',
+                          borderRadius: '4px',
                           border: '1px solid #FFABB9',
                           background: 'rgba(255, 171, 185, 0.15)',
                           color: '#e05370',
-                          fontSize: '14px',
-                          fontWeight: 600,
+                          fontSize: '15px',
+                          fontWeight: 700,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -559,7 +559,7 @@ export default function ProductDetailView({
                         onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 171, 185, 0.28)')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 171, 185, 0.15)')}
                       >
-                        <ShoppingBag size={18} /> Thêm Vào Giỏ Hàng
+                        <ShoppingBag size={19} /> Thêm Vào Giỏ Hàng
                       </button>
                       <button
                         type="button"
@@ -567,12 +567,12 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '220px',
-                          height: '48px',
-                          borderRadius: '3px',
+                          height: '50px',
+                          borderRadius: '4px',
                           border: 'none',
                           background: '#FFABB9',
                           color: '#ffffff',
-                          fontSize: '14px',
+                          fontSize: '15px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
@@ -632,7 +632,7 @@ export default function ProductDetailView({
               <select
                 value={selectedProvince}
                 onChange={(e) => setSelectedProvince(e.target.value)}
-                style={{ width: 'auto', padding: '3px 8px', fontSize: '11px', borderRadius: 'var(--radius-full)' }}
+                style={{ width: 'auto', padding: '6px 12px', fontSize: '12.5px', borderRadius: 'var(--radius-full)' }}
               >
                 <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
                 <option value="Hà Nội">Hà Nội</option>
@@ -889,10 +889,10 @@ export default function ProductDetailView({
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <span style={{ fontSize: '14px', fontWeight: 650 }}>{rev.author}</span>
-                      <span className="badge-pill badge-green" style={{ fontSize: '10px', padding: '1px 6px' }}>
-                        <CheckCircle2 size={10} /> Đã mua hàng
+                      <span className="badge-pill badge-green" style={{ fontSize: '12px', fontWeight: 650, padding: '3px 8px' }}>
+                        <CheckCircle2 size={12} /> Đã mua hàng
                       </span>
-                      <span className="badge-pill badge-blue" style={{ fontSize: '10px', padding: '1px 6px' }}>{rev.skin}</span>
+                      <span className="badge-pill badge-blue" style={{ fontSize: '12px', fontWeight: 650, padding: '3px 8px' }}>{rev.skin}</span>
                     </div>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{rev.date}</span>
                   </div>
