@@ -220,7 +220,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
           <div className="h-5 w-px bg-slate-300 hidden sm:block" />
 
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-sm">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-sm">
               Kênh Người Bán
             </span>
 
@@ -286,7 +286,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                     </span>
                   )}
                 </div>
-                <div className="text-[10px] text-slate-400">Đổi gian hàng ▾</div>
+                <div className="text-xs text-slate-400">Đổi gian hàng ▾</div>
               </div>
             </div>
 
@@ -299,7 +299,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                   exit={{ opacity: 0, y: 8 }}
                   className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 text-xs"
                 >
-                  <div className="px-3 py-2 font-bold text-slate-400 text-[10px] border-b border-slate-100">
+                  <div className="px-3 py-2 font-bold text-slate-400 text-xs border-b border-slate-100">
                     CHỌN GIAN HÀNG THỬ NGHIỆM SPLIT ORDER:
                   </div>
                   {DEMO_SHOPS.map((shop) => (
@@ -321,7 +321,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                         <img src={shop.logo} alt="" className="w-6 h-6 rounded-full object-cover" />
                         <div>
                           <div>{shop.name}</div>
-                          <span className="text-[10px] text-slate-400">{shop.brand}</span>
+                          <span className="text-xs text-slate-400">{shop.brand}</span>
                         </div>
                       </div>
                       {currentShop.id === shop.id && <span className="text-pink-600">✓</span>}
@@ -389,18 +389,44 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                             onClick={() => setActiveRouteKey(sub.id)}
                             className={`w-full px-3 py-2 rounded-lg text-xs font-medium text-left flex items-center justify-between transition ${
                               isActive
-                                ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold shadow-sm'
+                                ? 'text-white font-bold shadow-sm'
                                 : sub.highlight
                                 ? 'text-pink-700 font-bold bg-pink-50/60 hover:bg-pink-100/60'
                                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                             }`}
+                            style={
+                              isActive
+                                ? {
+                                    background: 'linear-gradient(135deg, #e11d48 0%, #db2777 100%)',
+                                    color: '#ffffff',
+                                    fontWeight: 700,
+                                    boxShadow: '0 2px 8px rgba(225, 29, 72, 0.28)'
+                                  }
+                                : sub.highlight
+                                ? {
+                                    backgroundColor: '#fdf2f8',
+                                    color: '#be185d',
+                                    fontWeight: 700
+                                  }
+                                : {}
+                            }
                           >
-                            <span className="truncate">{sub.label}</span>
+                            <span
+                              className="truncate flex-1"
+                              style={{
+                                color: isActive ? '#ffffff' : undefined,
+                                fontWeight: isActive ? 700 : undefined
+                              }}
+                            >
+                              {sub.label}
+                            </span>
                             {badgeCount > 0 && (
                               <span
-                                className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                                  isActive ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700'
-                                }`}
+                                className="px-1.5 py-0.5 rounded-full text-xs font-extrabold ml-1.5 shrink-0"
+                                style={{
+                                  backgroundColor: isActive ? 'rgba(255,255,255,0.25)' : '#ffe4e6',
+                                  color: isActive ? '#ffffff' : '#be123c'
+                                }}
                               >
                                 {badgeCount}
                               </span>
@@ -510,15 +536,21 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
       {/* =====================================================================
           3. RIGHT FLOATING DOCK (THANH CÔNG CỤ NỔI BÊN PHẢI)
           ===================================================================== */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3 pointer-events-auto">
         {/* 1. Trợ lý AI Người Bán */}
         <button
-          onClick={() => setShowAiModal(true)}
-          className="w-12 h-12 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center relative group"
+          onClick={() => {
+            window.dispatchEvent(new CustomEvent('aura:open-ai-advisor'));
+          }}
+          className="w-12 h-12 rounded-2xl text-white shadow-lg hover:scale-105 active:scale-95 transition flex items-center justify-center relative group"
+          style={{
+            background: 'linear-gradient(135deg, #e11d48 0%, #db2777 100%)',
+            boxShadow: '0 4px 14px rgba(225, 29, 72, 0.35)'
+          }}
           title="Trợ lý AI Người Bán"
         >
           <Bot size={22} />
-          <span className="absolute right-14 bg-slate-900 text-white text-[11px] font-bold px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none shadow-md">
+          <span className="absolute right-14 bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none shadow-md">
             Trợ lý AI Người Bán
           </span>
         </button>
@@ -526,23 +558,35 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
         {/* 2. Chuông Thông Báo */}
         <button
           onClick={() => setShowNotifications(!showNotifications)}
-          className="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-700 shadow-md hover:bg-slate-50 active:scale-95 transition flex items-center justify-center relative"
+          className="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-700 shadow-md hover:bg-slate-50 active:scale-95 transition flex items-center justify-center relative group"
+          style={{
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)'
+          }}
           title="Thông Báo Mới"
         >
           <Bell size={20} />
-          <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">
-            3
+          <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center">
+            {badgeCounters.ordersPending + badgeCounters.ordersRefund + 1}
+          </span>
+          <span className="absolute right-14 bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none shadow-md">
+            Thông Báo Shop ({badgeCounters.ordersPending + badgeCounters.ordersRefund + 1})
           </span>
         </button>
 
         {/* 3. Khung Aura Chat Thu Gọn */}
         <button
           onClick={() => setShowQuickChat(!showQuickChat)}
-          className="w-12 h-12 rounded-2xl bg-slate-900 text-white shadow-lg hover:bg-slate-800 active:scale-95 transition flex items-center justify-center relative"
+          className="w-12 h-12 rounded-2xl bg-slate-900 text-white shadow-lg hover:bg-slate-800 active:scale-95 transition flex items-center justify-center relative group"
+          style={{
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.35)'
+          }}
           title="Khung Chat Người Bán Aura"
         >
           <MessageSquare size={20} />
           <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white" />
+          <span className="absolute right-14 bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none shadow-md">
+            Chat Nhanh Người Bán
+          </span>
         </button>
       </div>
 
@@ -579,14 +623,14 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                     <div key={i} className="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white transition flex items-center justify-between">
                       <div>
                         <strong className="text-slate-800">{rep.title}</strong>
-                        <p className="text-[11px] text-slate-500 mt-0.5">{rep.desc}</p>
+                        <p className="text-xs text-slate-500 mt-0.5">{rep.desc}</p>
                       </div>
                       <button
                         onClick={() => {
                           onAddToast?.({ type: 'success', message: `Đang tải xuống: ${rep.title}` });
                           setShowExportDrawer(false);
                         }}
-                        className="px-3 py-1.5 text-[11px] font-bold text-pink-600 bg-pink-50 hover:bg-pink-100 rounded-lg whitespace-nowrap ml-2"
+                        className="px-3.5 py-1.5 text-xs font-bold text-pink-600 bg-pink-50 hover:bg-pink-100 rounded-lg whitespace-nowrap ml-2 border border-pink-200"
                       >
                         Tải Về
                       </button>
@@ -614,7 +658,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             exit={{ opacity: 0, y: 10 }}
             className="fixed top-16 right-20 z-50 w-80 bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 text-xs"
           >
-            <div className="font-bold text-slate-400 text-[10px] pb-2 border-b border-slate-100">
+            <div className="font-bold text-slate-400 text-xs pb-2 border-b border-slate-100">
               TIỆN ÍCH HỆ SINH THÁI AURA MALL:
             </div>
             <div className="grid grid-cols-2 gap-2 mt-3">
@@ -632,8 +676,8 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                   }}
                   className="p-2.5 rounded-xl border border-slate-200 hover:border-pink-300 hover:bg-pink-50/50 cursor-pointer transition text-left"
                 >
-                  <strong className="text-slate-800 text-[11px]">{app.label}</strong>
-                  <div className="text-[10px] text-slate-400">{app.desc}</div>
+                  <strong className="text-slate-800 text-xs">{app.label}</strong>
+                  <div className="text-xs text-slate-400">{app.desc}</div>
                 </div>
               ))}
             </div>
@@ -669,11 +713,11 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                   <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                     <div>
                       <strong className="text-slate-900">{l.title}</strong>
-                      <div className="text-[10px] text-slate-400">Thời lượng: {l.duration}</div>
+                      <div className="text-xs text-slate-400">Thời lượng: {l.duration}</div>
                     </div>
                     <button
                       onClick={() => onAddToast?.({ type: 'info', message: 'Mở bài giảng Học viện Người bán...' })}
-                      className="px-3 py-1 font-bold text-pink-600 bg-pink-50 rounded-lg hover:bg-pink-100"
+                      className="px-3.5 py-1.5 text-xs font-bold text-pink-600 bg-pink-50 rounded-lg hover:bg-pink-100 border border-pink-200"
                     >
                       Học ngay
                     </button>
@@ -685,6 +729,61 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
         )}
       </AnimatePresence>
 
+      {/* Popover: Thông Báo Người Bán */}
+      <AnimatePresence>
+        {showNotifications && (
+          <motion.div
+            initial={{ opacity: 0, y: 15, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 15, scale: 0.95 }}
+            className="fixed bottom-6 right-20 z-50 w-84 max-w-[90vw] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-xs"
+          >
+            <div className="p-3 bg-slate-900 text-white flex items-center justify-between">
+              <span className="font-bold text-xs flex items-center gap-1.5">
+                <Bell size={15} className="text-pink-400" /> Thông Báo Shop ({badgeCounters.ordersPending + badgeCounters.ordersRefund + 1})
+              </span>
+              <button onClick={() => setShowNotifications(false)} className="text-slate-400 hover:text-white">
+                <X size={16} />
+              </button>
+            </div>
+            <div className="p-2 space-y-1.5 max-h-72 overflow-y-auto">
+              <div
+                onClick={() => { setActiveRouteKey('orders/pending'); setShowNotifications(false); }}
+                className="p-2.5 rounded-xl hover:bg-pink-50/60 cursor-pointer transition border border-slate-100"
+              >
+                <div className="flex items-center justify-between font-bold text-slate-800">
+                  <span className="text-pink-600">Đơn hàng mới</span>
+                  <span className="text-xs text-slate-400">Vừa xong</span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">Có {badgeCounters.ordersPending} đơn hàng con Split Order đang chờ duyệt đóng gói.</p>
+              </div>
+
+              <div
+                onClick={() => { setActiveRouteKey('orders/returns'); setShowNotifications(false); }}
+                className="p-2.5 rounded-xl hover:bg-amber-50/60 cursor-pointer transition border border-slate-100"
+              >
+                <div className="flex items-center justify-between font-bold text-slate-800">
+                  <span className="text-amber-600">Yêu cầu trả hàng</span>
+                  <span className="text-xs text-slate-400">10p trước</span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">Có {badgeCounters.ordersRefund} khiếu nại trả hàng cần xử lý bảo chứng Escrow.</p>
+              </div>
+
+              <div
+                onClick={() => { setActiveRouteKey('products/all'); setShowNotifications(false); }}
+                className="p-2.5 rounded-xl hover:bg-emerald-50/60 cursor-pointer transition border border-slate-100"
+              >
+                <div className="flex items-center justify-between font-bold text-slate-800">
+                  <span className="text-emerald-600">Cảnh báo tồn kho FEFO</span>
+                  <span className="text-xs text-slate-400">1h trước</span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">Lô Serum Green Tea sắp chạm ngưỡng cận date, khuyến nghị tạo Flash Sale.</p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Floating Chat Drawer */}
       <AnimatePresence>
         {showQuickChat && (
@@ -692,7 +791,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-24 right-6 z-50 w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col h-[480px]"
+            className="fixed bottom-6 right-20 z-50 w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col h-[480px]"
           >
             <div className="p-3.5 bg-slate-900 text-white flex items-center justify-between">
               <span className="font-bold text-xs flex items-center gap-1.5">

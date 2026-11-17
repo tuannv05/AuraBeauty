@@ -157,7 +157,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
               >
                 {tab.label}
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] ${
+                  className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
                     isActive
                       ? 'bg-white/20 text-white'
                       : tab.alert
@@ -276,7 +276,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                           />
                         </td>
                         <td className="p-3">
-                          <div className="text-[11px] font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                          <div className="text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
                             <span className="font-mono text-pink-600">{order.subOrderId}</span>
                             <span className="text-slate-400 font-normal">| {order.buyerName}</span>
                           </div>
@@ -290,7 +290,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                                 />
                                 <div>
                                   <div className="font-semibold text-slate-900 line-clamp-1">{item.productName}</div>
-                                  <div className="text-[11px] text-slate-500 flex items-center gap-2">
+                                  <div className="text-xs text-slate-500 flex items-center gap-2">
                                     <span>Phân loại: {item.variantTitle}</span>
                                     <span>x{item.quantity}</span>
                                     {item.batchNo && (
@@ -308,51 +308,51 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                           <div className="font-extrabold text-slate-900 text-sm">
                             {order.totalAmount.toLocaleString('vi-VN')}₫
                           </div>
-                          <div className="text-[10px] text-slate-500 mt-0.5">
+                          <div className="text-xs text-slate-500 mt-0.5">
                             Thực nhận 90%: <strong className="text-emerald-600">{order.sellerAmount?.toLocaleString('vi-VN')}₫</strong>
                           </div>
-                          <div className="text-[10px] text-slate-400">Phí sàn 10%: {order.commissionAmount?.toLocaleString('vi-VN')}₫</div>
+                          <div className="text-xs text-slate-400">Phí sàn 10%: {order.commissionAmount?.toLocaleString('vi-VN')}₫</div>
                         </td>
                         <td className="p-3">
                           {order.status === 'PENDING_CONFIRMATION' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                               <Clock size={12} /> Chờ xác nhận
                             </span>
                           )}
                           {order.status === 'PROCESSING' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900 border border-blue-300">
                               <Package size={12} /> Chờ lấy hàng
                             </span>
                           )}
                           {order.status === 'SHIPPING' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-900 border border-purple-300">
                               <Truck size={12} /> Đang giao hàng
                             </span>
                           )}
                           {order.status === 'DELIVERED' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
                               <CheckCircle2 size={12} /> Đã giao hàng
                             </span>
                           )}
                           {order.status === 'RETURN_REQUESTED' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300">
                               <AlertCircle size={12} /> Yêu cầu hoàn tiền
                             </span>
                           )}
                           {order.status === 'REFUNDED' && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200 text-slate-800">
+                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-900 border border-slate-300">
                               Đã hoàn tiền
                             </span>
                           )}
-                          <div className="text-[10px] text-slate-400 mt-1">Hạn SLA: {order.slaDeadline}</div>
+                          <div className="text-xs text-slate-500 mt-1">Hạn SLA: {order.slaDeadline}</div>
                         </td>
                         <td className="p-3">
                           <div className="font-semibold text-slate-800">{order.carrier}</div>
                           {order.trackingCode && (
-                            <div className="font-mono text-[11px] text-pink-600 font-bold">{order.trackingCode}</div>
+                            <div className="font-mono text-xs text-pink-600 font-bold">{order.trackingCode}</div>
                           )}
                           {order.shippingMethod === 'EXPRESS_2H' && (
-                            <span className="inline-block mt-0.5 text-[10px] bg-rose-50 text-rose-700 font-bold px-1.5 py-0.5 rounded">
+                            <span className="inline-block mt-0.5 text-xs bg-rose-50 text-rose-700 font-bold px-2 py-0.5 rounded border border-rose-200">
                               ⚡ Hỏa tốc 2H
                             </span>
                           )}
@@ -380,13 +380,13 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                             <div className="flex flex-col gap-1">
                               <button
                                 onClick={() => handleAcceptReturn(order.subOrderId)}
-                                className="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 hover:bg-emerald-200 rounded-lg"
+                                className="px-3 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 rounded-lg transition"
                               >
                                 ✓ Đồng ý hoàn
                               </button>
                               <button
                                 onClick={() => setSelectedDisputeOrder(order)}
-                                className="px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-lg"
+                                className="px-3 py-1.5 text-xs font-bold text-rose-800 bg-rose-100 hover:bg-rose-200 border border-rose-300 rounded-lg transition"
                               >
                                 Khiếu nại lên Sàn
                               </button>
@@ -394,7 +394,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                           )}
                           <button
                             onClick={() => onAddToast?.({ type: 'info', message: `Chi tiết vận đơn: ${order.subOrderId}` })}
-                            className="text-[11px] text-slate-500 hover:text-slate-900 font-semibold block text-right mt-1"
+                            className="text-xs text-slate-600 hover:text-slate-900 font-bold block text-right mt-1.5 transition underline decoration-slate-300 underline-offset-2"
                           >
                             Xem chi tiết
                           </button>
@@ -451,17 +451,17 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                       </div>
                       <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-200 text-xs">
                         <div>
-                          <span className="text-slate-400 block text-[10px]">NGƯỜI GỬI:</span>
+                          <span className="text-slate-500 block text-xs font-bold">NGƯỜI GỬI:</span>
                           <strong className="text-slate-800">{o.shopName}</strong>
-                          <div className="text-[11px] text-slate-500">Kho KCN Tân Bình, TP.HCM</div>
+                          <div className="text-xs text-slate-500">Kho KCN Tân Bình, TP.HCM</div>
                         </div>
                         <div>
-                          <span className="text-slate-400 block text-[10px]">NGƯỜI NHẬN:</span>
+                          <span className="text-slate-500 block text-xs font-bold">NGƯỜI NHẬN:</span>
                           <strong className="text-slate-800">{o.buyerName}</strong> ({o.buyerPhone})
-                          <div className="text-[11px] text-slate-500 line-clamp-1">{o.shippingAddress}</div>
+                          <div className="text-xs text-slate-500 line-clamp-1">{o.shippingAddress}</div>
                         </div>
                       </div>
-                      <div className="mt-2 text-[11px] text-slate-600 bg-white p-2 rounded border border-slate-200 flex justify-between">
+                      <div className="mt-2 text-xs text-slate-700 bg-white p-2 rounded border border-slate-200 flex justify-between">
                         <span>Hàng: {o.items.map((i) => i.productName).join(', ')}</span>
                         <strong className="text-slate-900">{o.totalAmount.toLocaleString('vi-VN')}₫ (Đã thanh toán)</strong>
                       </div>
@@ -574,7 +574,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
           <button
             onClick={() => handleTriggerMassShip(pendingOrders.map((o) => o.subOrderId))}
             disabled={pendingOrders.length === 0}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-2 disabled:opacity-50"
+            className="px-5 py-2.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-2 disabled:opacity-50"
           >
             <Printer size={16} /> Giao Tất Cả {pendingOrders.length} Đơn Chờ
           </button>
@@ -584,17 +584,17 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
           <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200">
             <span className="text-xs text-emerald-700 font-semibold">Tồn kho nguyên tử CAS</span>
             <div className="text-xl font-bold text-emerald-900 mt-1">100% Khả Dụng</div>
-            <p className="text-[11px] text-emerald-600 mt-0.5">Không xảy ra xung đột giữ hàng âm</p>
+            <p className="text-xs text-emerald-600 mt-0.5">Không xảy ra xung đột giữ hàng âm</p>
           </div>
           <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200">
             <span className="text-xs text-blue-700 font-semibold">Lô hàng ưu tiên (FEFO)</span>
             <div className="text-xl font-bold text-blue-900 mt-1">LOT-202409 / 10</div>
-            <p className="text-[11px] text-blue-600 mt-0.5">Hạn dùng xa 2027, date đạt chuẩn Mall</p>
+            <p className="text-xs text-blue-600 mt-0.5">Hạn dùng xa 2027, date đạt chuẩn Mall</p>
           </div>
           <div className="p-4 bg-purple-50 rounded-2xl border border-purple-200">
             <span className="text-xs text-purple-700 font-semibold">ĐVVC Liên kết API</span>
             <div className="text-xl font-bold text-purple-900 mt-1">GHTK, SPX, GHN</div>
-            <p className="text-[11px] text-purple-600 mt-0.5">Tự động đẩy mã vận đơn thời gian thực</p>
+            <p className="text-xs text-purple-600 mt-0.5">Tự động đẩy mã vận đơn thời gian thực</p>
           </div>
         </div>
 
@@ -614,7 +614,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                     <div className="text-xs font-semibold text-slate-800 mt-0.5">
                       {o.buyerName} • {o.items.map((i) => `${i.productName} (${i.variantTitle})`).join(', ')}
                     </div>
-                    <div className="text-[11px] text-slate-500">ĐVVC: {o.carrier} • Hạn gửi: {o.slaDeadline}</div>
+                    <div className="text-xs text-slate-500">ĐVVC: {o.carrier} • Hạn gửi: {o.slaDeadline}</div>
                   </div>
                   <button
                     onClick={() => handleTriggerMassShip([o.subOrderId])}
@@ -664,9 +664,9 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                 <div>
                   <div className="font-mono text-xs font-bold text-pink-600">{o.trackingCode}</div>
                   <div className="text-xs text-slate-800 font-semibold">{o.carrier} • Đơn {o.subOrderId}</div>
-                  <div className="text-[11px] text-slate-500">Khách: {o.buyerName} • {o.shippingAddress}</div>
+                  <div className="text-xs text-slate-500">Khách: {o.buyerName} • {o.shippingAddress}</div>
                 </div>
-                <span className="px-2.5 py-1 text-[11px] font-bold text-purple-700 bg-purple-50 rounded-full">
+                <span className="px-3 py-1 text-xs font-bold text-purple-800 bg-purple-50 border border-purple-200 rounded-full">
                   Đã dán nhãn AWB
                 </span>
               </div>
@@ -776,7 +776,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
               <div key={ch.id} className="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-slate-900">{ch.name}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">{ch.desc}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{ch.desc}</div>
                 </div>
                 <input
                   type="checkbox"
@@ -796,12 +796,12 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                 <div className="flex items-center justify-between">
                   <strong className="text-xs text-slate-900">{wh.name}</strong>
                   {wh.isDefault && (
-                    <span className="px-2 py-0.5 text-[10px] font-bold bg-pink-100 text-pink-700 rounded-full">
+                    <span className="px-2.5 py-0.5 text-xs font-bold bg-pink-100 text-pink-700 border border-pink-200 rounded-full">
                       Kho mặc định
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">{wh.address}</p>
+                <p className="text-xs text-slate-500 mt-1">{wh.address}</p>
               </div>
             ))}
             <button
