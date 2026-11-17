@@ -422,7 +422,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'kem-u-toc',
     name: 'Kem ủ tóc & Mặt nạ ủ nhiệt Keratin',
     parent: 'Chăm sóc tóc & Da đầu',
-    keywords: ['kem ủ tóc', 'hair mask', 'ủ tóc', 'fino', 'tsubaki', 'phục hồi tóc'],
+    keywords: ['kem ủ tóc', 'hair mask', 'ủ tóc', 'mặt nạ tóc', 'kem ủ / mặt nạ tóc', 'fino', 'tsubaki', 'phục hồi tóc'],
     banner: {
       title: 'Mặt Nạ Ủ Tóc Phục Hồi Chuyên Sâu Tsubaki & Fino Nhật Bản',
       desc: 'Công nghệ thẩm thấu CMC độc quyền đưa dưỡng chất sữa ong chúa và protein ngọc trai thấm sâu vào từng lõi tóc.',
@@ -3527,7 +3527,8 @@ export const CURATED_NICHE_PRODUCTS = [
     name: 'Mặt Nạ Tóc Shiseido Fino Premium Touch Phục Hồi Chuyên Sâu 230g',
     brand: 'Shiseido',
     category: 'Chăm sóc tóc & Da đầu',
-    subCategory: 'Kem ủ tóc & Mặt nạ ủ nhiệt',
+    subCategory: 'Kem ủ tóc & Mặt nạ tóc',
+    categoryPath: ['haircare', 'hair_treatment', 'hair_mask'],
     images: ['/products/niche-hair-003.jpg'],
     registrationNumber: '154092/22/CBMP-QLD',
     rating: 4.9,
@@ -4338,6 +4339,7 @@ export function resolveClientCategoryPath(p) {
   if (cat === 'serum' || name.includes('serum') || name.includes('tinh chất')) return ['SKINCARE', 'SERUM', 'REPAIR_SERUM'];
   if (cat === 'cream' || name.includes('kem dưỡng')) return ['SKINCARE', 'MOISTURIZER', 'REPAIR_CREAM'];
   if (cat === 'sunscreen' || name.includes('chống nắng')) return ['SKINCARE', 'SUNSCREEN', 'FACIAL_SUNSCREEN'];
+  if (name.includes('mặt nạ') || name.includes('mask') || cat.includes('mặt nạ') || sub.includes('mặt nạ')) return ['SKINCARE', 'FACIAL_CARE', 'MASK'];
   return ['SKINCARE', 'GENERAL_SKINCARE', 'DAILY_CARE'];
 }
 
@@ -4381,6 +4383,94 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
       return i.inciName || i.name || '';
     };
 
+    // Cách ly phân hệ chéo hai chiều (Bidirectional Cross-Category Guardrails)
+    const targetParent = (meta && meta.parent ? meta.parent.toLowerCase() : '') || catClean;
+    const isSkincareTarget = targetParent.includes('da mặt') || targetParent.includes('skincare');
+    const isHairTarget = targetParent.includes('tóc') || targetParent.includes('da đầu') || targetParent.includes('hair');
+    const isBodyTarget = targetParent.includes('cơ thể') || targetParent.includes('body');
+    const isMakeupTarget = targetParent.includes('trang điểm') || targetParent.includes('makeup');
+
+    // Chặn sản phẩm chéo phân hệ:
+    if (isSkincareTarget) {
+      const isHairProduct =
+        pPaths.some((cp) => cp.includes('hair')) ||
+        pCat.includes('tóc') ||
+        pCat.includes('da đầu') ||
+        pSubCat.includes('tóc') ||
+        pSubCat.includes('gội') ||
+        pSubCat.includes('xả') ||
+        pSubCat.includes('ủ tóc');
+      const isMakeupProduct =
+        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
+        pCat.includes('trang điểm') ||
+        pCat.includes('son') ||
+        pCat.includes('nền') ||
+        ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat);
+      const isBodyProduct =
+        pPaths.some((cp) => cp.includes('body')) ||
+        pCat.includes('cơ thể') ||
+        pSubCat.includes('body');
+
+      if (isHairProduct || isMakeupProduct || isBodyProduct) {
+        return false;
+      }
+    }
+
+    if (isHairTarget) {
+      const isSkincareProduct =
+        pPaths.some((cp) => cp.includes('skincare')) ||
+        pCat.includes('mặt') ||
+        pCat === 'skincare';
+      const isMakeupProduct =
+        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
+        pCat.includes('trang điểm') ||
+        pCat === 'lipstick';
+      if (isSkincareProduct || isMakeupProduct) {
+        return false;
+      }
+    }
+
+    if (isBodyTarget) {
+      const isSkincareProduct =
+        pPaths.some((cp) => cp.includes('skincare')) ||
+        pCat.includes('mặt') ||
+        pCat === 'skincare';
+      const isMakeupProduct =
+        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
+        pCat.includes('trang điểm') ||
+        pCat === 'lipstick';
+      if (isSkincareProduct || isMakeupProduct) {
+        return false;
+      }
+    }
+
+    if (isMakeupTarget) {
+      const isHairProduct =
+        pPaths.some((cp) => cp.includes('hair')) ||
+        pCat.includes('tóc') ||
+        pCat.includes('da đầu');
+      const isBodyProduct =
+        pPaths.some((cp) => cp.includes('body')) ||
+        pCat.includes('cơ thể');
+      if (isHairProduct || isBodyProduct) {
+        return false;
+      }
+    }
+
+    // Cách ly subcategory nghiêm ngặt (Strict Subcategory Isolation):
+    // Ngăn chặn chèn chéo các dòng sản phẩm khác khi đang lọc subcategory cụ thể
+    if ((meta && meta.slug === 'mat-na') || qClean === 'mặt nạ') {
+      const isMask =
+        pPaths.some((cp) => cp.includes('mask')) ||
+        pSubCat.includes('mặt nạ') ||
+        pSubCat.includes('mask') ||
+        pName.includes('mặt nạ') ||
+        pName.includes('mask');
+      if (!isMask) {
+        return false;
+      }
+    }
+
     // Khớp categoryPath trực tiếp (Null-Safe)
     if (catClean && pPaths.some((cp) => cp === catClean || cp.includes(catClean))) {
       return true;
@@ -4402,7 +4492,7 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
         );
       });
       if (matchKeyword) {
-        // Cách ly phân hệ chéo: Chăm sóc cơ thể / Tóc không bị lẫn mặt / môi
+        // Cách ly phân hệ chéo bổ sung
         if (meta.parent && meta.parent.toLowerCase().includes('cơ thể')) {
           if (pPaths.includes('skincare') || pPaths.includes('lip') || pCat.includes('mặt') || pCat === 'Lipstick' || pCat === 'Skincare') {
             return false;
@@ -4410,6 +4500,20 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
         }
         if (meta.parent && (meta.parent.toLowerCase().includes('tóc') || meta.parent.toLowerCase().includes('da đầu'))) {
           if (pPaths.includes('skincare') || pPaths.includes('lip')) {
+            return false;
+          }
+        }
+        if (meta.parent && (meta.parent.toLowerCase().includes('da mặt') || meta.parent.toLowerCase().includes('skincare'))) {
+          if (
+            pPaths.some((cp) => cp.includes('hair')) ||
+            pCat.includes('tóc') ||
+            pCat.includes('da đầu') ||
+            pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
+            pCat.includes('trang điểm') ||
+            pCat.includes('son') ||
+            pCat.includes('nền') ||
+            ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat)
+          ) {
             return false;
           }
         }
@@ -4445,8 +4549,15 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
     'phụ kiện làm đẹp': ['tool', 'device', 'dụng cụ', 'phụ kiện', 'máy', 'beauty_tools', 'curler', 'sponge', 'bấm mi', 'mút tán']
   };
 
-  if (results.length < 6) {
-    const parentKey = meta ? meta.parent.toLowerCase() : (catClean || 'chăm sóc da mặt');
+  // NGUYÊN TẮC CÁCH LY PHÂN HỆ & BẢO VỆ SUBCATEGORY THUẦN KHIẾT:
+  // 1. Khi query hoặc filter ứng với một subcategory cụ thể (meta tồn tại hoặc qClean cụ thể):
+  //    Tuyệt đối KHÔNG chèn sản phẩm ngoài subcategory (ví dụ: không trộn kem dưỡng/sữa rửa mặt vào "Mặt nạ").
+  // 2. Nếu đã tìm thấy kết quả phù hợp (results.length > 0), giữ nguyên kết quả, KHÔNG đệm chéo.
+  // 3. Loại bỏ hoàn toàn generalFiller đệm sản phẩm bừa bãi qua các ngành hàng!
+  const hasSpecificSubcategory = Boolean(meta || (qClean && qClean !== 'tất cả'));
+
+  if (!hasSpecificSubcategory && results.length < 6) {
+    const parentKey = catClean || 'chăm sóc da mặt';
     const relatedTokens = PARENT_CATEGORY_MAP[parentKey] || [parentKey];
 
     const filler = merged.filter((p) => {
@@ -4464,17 +4575,40 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
       if (parentKey.includes('nước hoa')) {
         return pPaths.includes('perfume') || (pCat.includes('nước hoa') && !pName.includes('nước hoa hồng') && !pName.includes('toner'));
       }
+      // Chăm sóc da mặt không lọt tóc / trang điểm / cơ thể
+      if (parentKey.includes('da mặt') || parentKey.includes('skincare')) {
+        if (
+          pPaths.some((cp) => cp.includes('hair')) ||
+          pCat.includes('tóc') ||
+          pCat.includes('da đầu') ||
+          pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
+          pCat.includes('trang điểm') ||
+          pCat.includes('son') ||
+          pCat.includes('nền') ||
+          ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat) ||
+          pPaths.some((cp) => cp.includes('body')) ||
+          pCat.includes('cơ thể')
+        ) {
+          return false;
+        }
+      }
+      // Chăm sóc tóc không lọt da mặt / môi
+      if (parentKey.includes('tóc') || parentKey.includes('da đầu')) {
+        if (pPaths.some((cp) => cp.includes('skincare')) || pPaths.some((cp) => cp.includes('lip')) || pCat.includes('mặt') || pCat === 'lipstick' || pCat === 'skincare') {
+          return false;
+        }
+      }
+      // Chăm sóc cơ thể không lọt da mặt / môi
+      if (parentKey.includes('cơ thể')) {
+        if (pPaths.some((cp) => cp.includes('skincare')) || pPaths.some((cp) => cp.includes('lip')) || pCat.includes('mặt') || pCat === 'lipstick' || pCat === 'skincare') {
+          return false;
+        }
+      }
 
-      return relatedTokens.some((tok) => pCat.includes(tok) || pSubCat.includes(tok) || pName.includes(tok) || pPaths.some(cp => cp.includes(tok)));
+      return relatedTokens.some((tok) => pCat.includes(tok) || pSubCat.includes(tok) || pName.includes(tok) || pPaths.some((cp) => cp.includes(tok)));
     });
 
     results = [...results, ...filler];
-  }
-
-  // Nếu vẫn dưới 6 sản phẩm (trường hợp cực hiếm), tự động đệm các sản phẩm nổi bật nhất
-  if (results.length < 6) {
-    const generalFiller = merged.filter((p) => !results.some((r) => r.id === p.id)).slice(0, 6 - results.length);
-    results = [...results, ...generalFiller];
   }
 
   return results.slice(0, 24);

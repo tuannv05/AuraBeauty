@@ -18,6 +18,680 @@ export function getAuthHeaders(user) {
 // Global Products Mock Catalog
 export const MOCK_PRODUCTS = [
   {
+    "id": "PROD-FACIAL-MASK-INNISFREE-CLAY-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Đất Sét Innisfree Super Volcanic Pore Clay Mask 2X 100ml",
+    "brand": "Innisfree",
+    "description": "Mặt nạ đất sét tro núi lửa Innisfree Super Volcanic Pore Clay Mask 2X công thức đa tác động: làm sạch sâu bã nhờn, se khít lỗ chân lông, tẩy tế bào chết và làm sáng mịn làn da dầu nhờn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "189420/23/CBMP-QLD",
+    "registrationNo": "189420/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 8600,
+    "reviewCount": 2140,
+    "reviews": 2140,
+    "price": 289000,
+    "originalPrice": 340000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Đất sét Jeju",
+      "Hút bã nhờn",
+      "Top 1 Bán Chạy"
+    ],
+    "images": [
+      "/products/innisfree-volcanic-clay-mask.jpg"
+    ],
+    "image": "/products/innisfree-volcanic-clay-mask.jpg",
+    "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "MINERAL_OIL_FREE"
+    ],
+    "formulationTexture": "CLAY_PASTE",
+    "texture": "CLAY_PASTE",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "INNISFREE-CLAY-100ML",
+        "skuCode": "INNISFREE-CLAY-100ML",
+        "title": "Hũ 100ml",
+        "name": "Hũ 100ml",
+        "price": 289000,
+        "originalPrice": 340000,
+        "onHand": 150,
+        "stock": 150,
+        "inStock": true,
+        "image": "/products/innisfree-volcanic-clay-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "PORES",
+      "SEBUM",
+      "BLACKHEADS"
+    ],
+    "concerns": [
+      "PORES",
+      "SEBUM",
+      "BLACKHEADS"
+    ],
+    "keyActiveGroups": [
+      "SEBUM_CONTROL",
+      "PORE_CARE"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Volcanic Ash (Jeju Volcanic Clusters)",
+        "function": "Hút sạch bã nhờn và tạp chất sâu trong lỗ chân lông",
+        "purpose": "Hút sạch bã nhờn và tạp chất sâu trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Kaolin",
+        "function": "Đất sét tự nhiên làm sạch da dịu nhẹ",
+        "purpose": "Đất sét tự nhiên làm sạch da dịu nhẹ",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Lactic Acid (AHA)",
+        "function": "Tẩy tế bào chết nhẹ nhàng bề mặt",
+        "purpose": "Tẩy tế bào chết nhẹ nhàng bề mặt",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Juglans Regia (Walnut) Shell Powder",
+        "function": "Hạt tẩy tế bào chết vi hạt",
+        "purpose": "Hạt tẩy tế bào chết vi hạt",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-NARUKO-TEA-TREE-8PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Tràm Trà Kiểm Soát Dầu & Giảm Mụn Naruko Tea Tree Shine Control (Hộp 8 miếng)",
+    "brand": "Naruko",
+    "description": "Mặt nạ than hoạt tính tràm trà Naruko Tea Tree Shine Control & Blemish Clear Mask giúp hấp thụ dầu thừa, làm dịu các nốt mụn sưng đỏ, kháng viêm và ngăn ngừa mụn tái phát.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "135678/22/CBMP-QLD",
+    "registrationNo": "135678/22/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 12400,
+    "reviewCount": 3500,
+    "reviews": 3500,
+    "price": 199000,
+    "originalPrice": 260000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Tràm Trà",
+      "Giảm mụn sưng"
+    ],
+    "images": [
+      "/products/naruko-tea-tree-mask.jpg"
+    ],
+    "image": "/products/naruko-tea-tree-mask.jpg",
+    "imageUrl": "/products/naruko-tea-tree-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "VEGAN"
+    ],
+    "formulationTexture": "SHEET_MASK",
+    "texture": "SHEET_MASK",
+    "originCountry": "TAIWAN",
+    "origin": "Đài Loan",
+    "variants": [
+      {
+        "sku": "NARUKO-TEA-TREE-8PCS",
+        "skuCode": "NARUKO-TEA-TREE-8PCS",
+        "title": "Hộp 8 miếng",
+        "name": "Hộp 8 miếng",
+        "price": 199000,
+        "originalPrice": 260000,
+        "onHand": 200,
+        "stock": 200,
+        "inStock": true,
+        "image": "/products/naruko-tea-tree-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "ACNE_PRONE",
+      "OILY"
+    ],
+    "suitableSkinTypes": [
+      "ACNE_PRONE",
+      "OILY"
+    ],
+    "skinConcerns": [
+      "ACNE",
+      "BLEMISH"
+    ],
+    "concerns": [
+      "ACNE",
+      "BLEMISH"
+    ],
+    "keyActiveGroups": [
+      "ACNE_CARE",
+      "SOOTHING"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+        "function": "Tinh dầu tràm trà kháng khuẩn mụn tự nhiên",
+        "purpose": "Tinh dầu tràm trà kháng khuẩn mụn tự nhiên",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Salicylic Acid (BHA)",
+        "function": "Làm sạch bã nhờn tắc nghẽn trong lỗ chân lông",
+        "purpose": "Làm sạch bã nhờn tắc nghẽn trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Hamamelis Virginiana (Witch Hazel) Extract",
+        "function": "Chiết xuất cây phỉ làm dịu da và se khít lỗ chân lông",
+        "purpose": "Chiết xuất cây phỉ làm dịu da và se khít lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Tranexamic Acid",
+        "function": "Làm mờ vết thâm sau mụn",
+        "purpose": "Làm mờ vết thâm sau mụn",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-LANEIGE-SLEEPING-70ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ngủ Cấp Ẩm Phục Hồi Da Laneige Water Sleeping Mask EX 70ml",
+    "brand": "Laneige",
+    "description": "Mặt nạ ngủ Laneige Water Sleeping Mask EX ứng dụng công nghệ Sleeping Micro Biome™ và phức hợp Probiotics giúp tăng cường sức đề kháng da, phục hồi làn da thiếu sức sống suốt đêm.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "172450/23/CBMP-QLD",
+    "registrationNo": "172450/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 9800,
+    "reviewCount": 2800,
+    "reviews": 2800,
+    "price": 620000,
+    "originalPrice": 750000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Mặt nạ ngủ",
+      "Cấp ẩm sâu"
+    ],
+    "images": [
+      "/products/laneige-water-sleeping-mask.jpg"
+    ],
+    "image": "/products/laneige-water-sleeping-mask.jpg",
+    "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
+    "safetyEthicsBadges": [
+      "NON_COMEDOGENIC",
+      "HYPOALLERGENIC",
+      "DERMATOLOGICALLY_TESTED"
+    ],
+    "formulationTexture": "GEL_CREAM",
+    "texture": "GEL_CREAM",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "LANEIGE-SLEEPING-70ML",
+        "skuCode": "LANEIGE-SLEEPING-70ML",
+        "title": "Hũ 70ml",
+        "name": "Hũ 70ml",
+        "price": 620000,
+        "originalPrice": 750000,
+        "onHand": 110,
+        "stock": 110,
+        "inStock": true,
+        "image": "/products/laneige-water-sleeping-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "DRY",
+      "DEHYDRATED",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "DRY",
+      "DEHYDRATED",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "DRYNESS",
+      "DULLNESS"
+    ],
+    "concerns": [
+      "DRYNESS",
+      "DULLNESS"
+    ],
+    "keyActiveGroups": [
+      "HYDRATION",
+      "BARRIER_REPAIR"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Probiotics Complex (Lactobacillus Ferment Lysate)",
+        "function": "Tăng cường hàng rào bảo vệ da và cân bằng hệ vi sinh",
+        "purpose": "Tăng cường hàng rào bảo vệ da và cân bằng hệ vi sinh",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Squalane",
+        "function": "Khóa ẩm tự nhiên giữ da mềm mọng suốt đêm",
+        "purpose": "Khóa ẩm tự nhiên giữ da mềm mọng suốt đêm",
+        "comedogenicRating": 1,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Trehalose",
+        "function": "Cấp nước và giữ ẩm cho tế bào da",
+        "purpose": "Cấp nước và giữ ẩm cho tế bào da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-BANOBAGI-JELLY-HYDRATING",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Giấy Banobagi Vita Genic Jelly Mask Hydrating Cấp Ẩm Chuyên Sâu (Hộp 10 miếng)",
+    "brand": "Banobagi",
+    "description": "Mặt nạ thạch Banobagi Vita Genic Jelly Mask Hydrating chứa 50.000ppm phức hợp 11 loại vitamin và khoáng chất nước giàu oxy từ đảo Jeju giúp cấp ẩm sâu và làm dịu tức thì.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "148920/22/CBMP-QLD",
+    "registrationNo": "148920/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 21000,
+    "reviewCount": 5400,
+    "reviews": 5400,
+    "price": 220000,
+    "originalPrice": 300000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Vitamin E",
+      "Cấp nước tức thì"
+    ],
+    "images": [
+      "/products/banobagi-jelly-mask.jpg"
+    ],
+    "image": "/products/banobagi-jelly-mask.jpg",
+    "imageUrl": "/products/banobagi-jelly-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "ALCOHOL_FREE",
+      "HYPOALLERGENIC"
+    ],
+    "formulationTexture": "JELLY_SHEET_MASK",
+    "texture": "JELLY_SHEET_MASK",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "BANOBAGI-JELLY-10PCS",
+        "skuCode": "BANOBAGI-JELLY-10PCS",
+        "title": "Hộp 10 miếng",
+        "name": "Hộp 10 miếng",
+        "price": 220000,
+        "originalPrice": 300000,
+        "onHand": 240,
+        "stock": 240,
+        "inStock": true,
+        "image": "/products/banobagi-jelly-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "suitableSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "skinConcerns": [
+      "DEHYDRATION",
+      "DULLNESS"
+    ],
+    "concerns": [
+      "DEHYDRATION",
+      "DULLNESS"
+    ],
+    "keyActiveGroups": [
+      "HYDRATION",
+      "BRIGHTENING"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Jeju Oxygen Water",
+        "function": "Nước khoáng giàu oxy đảo Jeju cấp ẩm căng mọng",
+        "purpose": "Nước khoáng giàu oxy đảo Jeju cấp ẩm căng mọng",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Tocopheryl Acetate (Vitamin E)",
+        "function": "Chống oxy hóa và làm mềm mịn da",
+        "purpose": "Chống oxy hóa và làm mềm mịn da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Niacinamide (Vitamin B3)",
+        "function": "Làm sáng đều màu da và hỗ trợ thu nhỏ lỗ chân lông",
+        "purpose": "Làm sáng đều màu da và hỗ trợ thu nhỏ lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Sodium Hyaluronate",
+        "function": "Hút nước đa tầng",
+        "purpose": "Hút nước đa tầng",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-MEDIHEAL-B5-AMPOULE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Dưỡng Phục Hồi Da Nhạy Cảm Mediheal Derma Ampoule Mask B5 (Hộp 10 miếng)",
+    "brand": "Mediheal",
+    "description": "Mặt nạ tinh chất Mediheal Derma Ampoule Mask B5 nồng độ cao D-Panthenol kết hợp phức hợp rau má Cica giúp hạ nhiệt da, giảm đỏ rát và phục hồi da nhạy cảm sau xâm lấn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "163290/23/CBMP-QLD",
+    "registrationNo": "163290/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 15200,
+    "reviewCount": 4100,
+    "reviews": 4100,
+    "price": 239000,
+    "originalPrice": 320000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "B5 Panthenol",
+      "Phục hồi da"
+    ],
+    "images": [
+      "/products/mediheal-b5-mask.jpg"
+    ],
+    "image": "/products/mediheal-b5-mask.jpg",
+    "imageUrl": "/products/mediheal-b5-mask.jpg",
+    "safetyEthicsBadges": [
+      "FRAGRANCE_FREE",
+      "ALCOHOL_FREE",
+      "PARABEN_FREE",
+      "HYPOALLERGENIC"
+    ],
+    "formulationTexture": "COTTON_SHEET_MASK",
+    "texture": "COTTON_SHEET_MASK",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "MEDIHEAL-B5-10PCS",
+        "skuCode": "MEDIHEAL-B5-10PCS",
+        "title": "Hộp 10 miếng",
+        "name": "Hộp 10 miếng",
+        "price": 239000,
+        "originalPrice": 320000,
+        "onHand": 180,
+        "stock": 180,
+        "inStock": true,
+        "image": "/products/mediheal-b5-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "SENSITIVE",
+      "ALL"
+    ],
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "ALL"
+    ],
+    "skinConcerns": [
+      "BARRIER_REPAIR",
+      "REDNESS",
+      "SENSITIVITY"
+    ],
+    "concerns": [
+      "BARRIER_REPAIR",
+      "REDNESS",
+      "SENSITIVITY"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING",
+      "BARRIER_REPAIR"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Panthenol (Vitamin B5)",
+        "function": "Làm dịu kích ứng và phục hồi màng bảo vệ da tổn thương",
+        "purpose": "Làm dịu kích ứng và phục hồi màng bảo vệ da tổn thương",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Centella Asiatica Extract",
+        "function": "Chiết xuất rau má làm mát dịu và hỗ trợ lành da",
+        "purpose": "Chiết xuất rau má làm mát dịu và hỗ trợ lành da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Madecassoside",
+        "function": "Hợp chất hoạt tính chống viêm phục hồi da",
+        "purpose": "Hợp chất hoạt tính chống viêm phục hồi da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Ceramide NP",
+        "function": "Củng cố lớp lipid liên kết tế bào",
+        "purpose": "Củng cố lớp lipid liên kết tế bào",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-KIEHLS-RARE-EARTH-125ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Đất Sét Thu Nhỏ Lỗ Chân Lông Kiehl's Rare Earth Deep Pore Cleansing Masque 125ml",
+    "brand": "Kiehl's",
+    "description": "Mặt nạ đất sét Kiehl's Rare Earth Deep Pore Cleansing Masque chiết xuất từ đất sét trắng vùng Amazon giúp thải độc, hút sạch dầu thừa và se khít lỗ chân lông hiệu quả rõ rệt.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "128410/22/CBMP-QLD",
+    "registrationNo": "128410/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 6700,
+    "reviewCount": 1900,
+    "reviews": 1900,
+    "price": 850000,
+    "originalPrice": 950000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Đất sét trắng Amazon",
+      "Sạch sâu lỗ chân lông"
+    ],
+    "images": [
+      "/products/kiehls-rare-earth-mask.jpg"
+    ],
+    "image": "/products/kiehls-rare-earth-mask.jpg",
+    "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "FRAGRANCE_FREE",
+      "MINERAL_OIL_FREE"
+    ],
+    "formulationTexture": "CLAY_PASTE",
+    "texture": "CLAY_PASTE",
+    "originCountry": "USA",
+    "origin": "Mỹ",
+    "variants": [
+      {
+        "sku": "KIEHLS-RARE-EARTH-125ML",
+        "skuCode": "KIEHLS-RARE-EARTH-125ML",
+        "title": "Hũ 125ml",
+        "name": "Hũ 125ml",
+        "price": 850000,
+        "originalPrice": 950000,
+        "onHand": 85,
+        "stock": 85,
+        "inStock": true,
+        "image": "/products/kiehls-rare-earth-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "PORES",
+      "SEBUM",
+      "CLOGGED_PORES"
+    ],
+    "concerns": [
+      "PORES",
+      "SEBUM",
+      "CLOGGED_PORES"
+    ],
+    "keyActiveGroups": [
+      "PORE_CARE",
+      "DETOX"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Amazonian White Clay (Kaolin)",
+        "function": "Đất sét trắng Amazon thanh lọc độc tố và dầu nhờn",
+        "purpose": "Đất sét trắng Amazon thanh lọc độc tố và dầu nhờn",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Bentonite",
+        "function": "Đất sét khoáng hút bã nhờn sâu trong lỗ chân lông",
+        "purpose": "Đất sét khoáng hút bã nhờn sâu trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Aloe Barbadensis Leaf Juice",
+        "function": "Nước ép lô hội làm dịu mát và giữ ẩm cho da",
+        "purpose": "Nước ép lô hội làm dịu mát và giữ ẩm cho da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Avena Sativa (Oat) Kernel Flour",
+        "function": "Bột yến mạch chống kích ứng tự nhiên",
+        "purpose": "Bột yến mạch chống kích ứng tự nhiên",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
     "id": "PROD-DOVE-EXFOLIATING-POMEGRANATE",
     "shopId": "00000000-0000-0000-0000-000000000010",
     "name": "Tẩy tế bào chết Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter 298g",
@@ -32775,7 +33449,12 @@ export const MOCK_PRODUCTS = [
     "name": "Mặt Nạ Tóc Shiseido Fino Premium Touch Phục Hồi Chuyên Sâu 230g",
     "brand": "Shiseido",
     "category": "Chăm sóc tóc & Da đầu",
-    "subCategory": "Kem ủ tóc & Mặt nạ ủ nhiệt",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_treatment",
+      "hair_mask"
+    ],
     "images": [
       "/products/niche-hair-003.jpg"
     ],
@@ -34520,292 +35199,533 @@ export async function lookupOrder(orderId, phone) {
   }
 }
 
-// 4. Stream AI Advisor Chat & Intelligent Multi-Intent Assistant
+// 4. Stream AI Advisor Chat with Adaptive Cognitive & Hybrid Graph-RAG Architecture
 export async function streamAdvisorChat(question, skinProfile, onChunk, onComplete, onError, currentUser = null) {
-  // Normalize query
+  const skinType = skinProfile?.skinType || 'NORMAL';
+  const allergies = skinProfile?.allergies || [];
+
+  // Attempt 1: Connect to Backend SSE Streaming at /api/advisor/chat
+  let backendStreamSuccess = false;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000); // 4s timeout for fast offline fallback
+
+    const response = await fetch('/api/advisor/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'text/event-stream'
+      },
+      body: JSON.stringify({
+        query: question,
+        skinType: skinType,
+        allergies: allergies
+      }),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (response.ok && response.body) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let accumulatedText = '';
+      let structuredActions = [];
+      let intentMeta = null;
+      let graphInsight = null;
+      let comparisonMatrix = null;
+      let routine28Days = null;
+      let serverRecommendedProducts = [];
+      let followUpSuggestions = [];
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop(); // preserve trailing incomplete chunk
+
+        let currentEvent = 'message';
+        for (const line of lines) {
+          if (line.startsWith('event:')) {
+            currentEvent = line.replace(/^event:\s*/, '').trim();
+          } else if (line.startsWith('data:')) {
+            const dataStr = line.replace(/^data:\s?/, '');
+            if (dataStr.trim() === '[DONE]') {
+              continue;
+            }
+
+            if (currentEvent === 'intent_meta') {
+              try {
+                intentMeta = JSON.parse(dataStr);
+              } catch (e) {
+                console.warn('[SSE intent_meta parse warning]', e);
+              }
+            } else if (currentEvent === 'actions') {
+              try {
+                const parsed = JSON.parse(dataStr);
+                if (parsed && Array.isArray(parsed.actions)) {
+                  structuredActions = [...structuredActions, ...parsed.actions];
+                }
+              } catch (e) {
+                console.warn('[SSE actions parse warning]', e);
+              }
+            } else if (currentEvent === 'graph_insight') {
+              try {
+                graphInsight = JSON.parse(dataStr);
+              } catch (e) {
+                console.warn('[SSE graph_insight parse warning]', e);
+              }
+            } else if (currentEvent === 'comparison_matrix') {
+              try {
+                comparisonMatrix = JSON.parse(dataStr);
+              } catch (e) {
+                console.warn('[SSE comparison_matrix parse warning]', e);
+              }
+            } else if (currentEvent === 'routine_28_days') {
+              try {
+                routine28Days = JSON.parse(dataStr);
+              } catch (e) {
+                console.warn('[SSE routine_28_days parse warning]', e);
+              }
+            } else if (currentEvent === 'product_recommendations') {
+              try {
+                const parsed = JSON.parse(dataStr);
+                if (Array.isArray(parsed)) {
+                  serverRecommendedProducts = parsed;
+                }
+              } catch (e) {
+                console.warn('[SSE product_recommendations parse warning]', e);
+              }
+            } else if (currentEvent === 'follow_up_suggestions') {
+              try {
+                const parsed = JSON.parse(dataStr);
+                if (Array.isArray(parsed)) {
+                  followUpSuggestions = parsed;
+                }
+              } catch (e) {
+                console.warn('[SSE follow_up_suggestions parse warning]', e);
+              }
+            } else if (currentEvent === 'message' || currentEvent === 'token') {
+              accumulatedText += dataStr.length > 0 ? dataStr : '\n';
+              if (onChunk) onChunk(accumulatedText, intentMeta);
+            }
+          } else if (line.trim() === '') {
+            currentEvent = 'message';
+          }
+        }
+      }
+
+      if (accumulatedText.trim().length > 0) {
+        backendStreamSuccess = true;
+        let matched = [];
+        // CRITICAL GUARDRAIL: Only display products if blueprint explicitly permits it
+        const shouldShowProducts = intentMeta?.blueprint?.shouldShowProducts ?? false;
+        if (shouldShowProducts) {
+          if (serverRecommendedProducts.length > 0) {
+            matched = serverRecommendedProducts;
+          } else {
+            matched = getMatchedProductsForQuery(question, accumulatedText);
+          }
+        }
+
+        const metaPayload = {
+          intentMeta,
+          graphInsight,
+          comparisonMatrix,
+          routine28Days,
+          followUpSuggestions
+        };
+
+        if (onComplete) onComplete(accumulatedText, matched, structuredActions, metaPayload);
+        return;
+      }
+    }
+  } catch (err) {
+    console.info('[AdvisorChat] Backend SSE offline/unavailable, activating adaptive internal engine:', err?.message || err);
+  }
+
+  // Attempt 2: Smooth Local Fallback to Adaptive Cognitive Framework
+  runLocalFiveStageGenerator(question, skinProfile, onChunk, onComplete, onError, currentUser);
+}
+
+// Helper: Look up specific product mentioned in user query
+export function findProductFromQuery(query = '') {
+  if (!query) return null;
+  const q = query.toLowerCase();
+
+  const brandKeywords = [
+    { key: 'romand', id: 'PROD-CRW-001' },
+    { key: 'cosrx', id: 'PROD-CRW-150' },
+    { key: 'snail', id: 'PROD-CRW-150' },
+    { key: 'anessa', id: 'PROD-CRW-137' },
+    { key: 'klairs', id: 'PROD-CRW-095' },
+    { key: 'paula', id: 'PROD-CRW-094' },
+    { key: 'some by mi', id: 'PROD-CRW-097' },
+    { key: 'anua', id: 'PROD-CRW-082' },
+    { key: 'beauty of joseon', id: 'PROD-CRW-125' },
+    { key: 'joseon', id: 'PROD-CRW-125' },
+    { key: 'cerave', id: 'PROD-CRW-076' },
+    { key: 'la roche', id: 'PROD-CRW-078' },
+    { key: 'laroche', id: 'PROD-CRW-078' },
+    { key: 'innisfree', id: 'PROD-CRW-028' },
+    { key: 'peripera', id: 'PROD-CRW-038' },
+    { key: 'colourpop', id: 'PROD-CRW-069' },
+    { key: 'dove', id: 'PROD-DOVE-EXFOLIATING-POMEGRANATE' }
+  ];
+
+  let found = null;
+  for (const b of brandKeywords) {
+    if (q.includes(b.key)) {
+      found = MOCK_PRODUCTS.find(p => p.id === b.id);
+      if (found) break;
+    }
+  }
+
+  if (!found) {
+    found = MOCK_PRODUCTS.find(p => {
+      const nameLow = (p.name || '').toLowerCase();
+      const brandLow = (p.brand || '').toLowerCase();
+      return (nameLow && q.includes(nameLow)) || (brandLow && q.includes(brandLow));
+    }) || null;
+  }
+
+  if (found) {
+    const rawPrice = found.price || found.variants?.[0]?.price || 195000;
+    const rawOriginal = found.originalPrice || found.variants?.[0]?.originalPrice || Math.round(rawPrice * 1.2);
+    const regNo = found.registrationNumber || found.registrationNo || found.cbmpNumber || 'CBMP-19820/24/CBMP-QLD';
+    return {
+      ...found,
+      price: rawPrice,
+      originalPrice: rawOriginal,
+      registrationNumber: regNo
+    };
+  }
+  return null;
+}
+
+function formatVnd(val) {
+  if (!val) return '0 ₫';
+  return Number(val).toLocaleString('vi-VN') + ' ₫';
+}
+
+// Internal Direct-Answer & Adaptive Cognitive Diagnostic Engine (Offline / Local Fallback)
+export function runLocalFiveStageGenerator(question, skinProfile, onChunk, onComplete, onError, currentUser = null) {
   const qLower = (question || '').trim().toLowerCase();
+  const userName = currentUser?.name ? `${currentUser.name}` : 'bạn';
 
-
-
-  // 2. Intelligent Multi-Intent Conversational Knowledge Engine
   const skinTypeDesc = skinProfile?.skinType === 'OILY' ? 'Da dầu (Oily Skin)' :
     skinProfile?.skinType === 'DRY' ? 'Da khô (Dry Skin)' :
     skinProfile?.skinType === 'SENSITIVE' ? 'Da nhạy cảm (Sensitive Skin)' :
     skinProfile?.skinType === 'COMBINATION' ? 'Da hỗn hợp (Combination Skin)' : 'Da thường (Normal Skin)';
 
-  const userName = currentUser?.name ? `${currentUser.name}` : 'bạn';
+  let fullReply = '';
+  let actionCards = [];
+  let targetedProducts = [];
+  let intentMeta = null;
+  let graphInsight = null;
+  let comparisonMatrix = null;
+  let routine28Days = null;
+  let followUpSuggestions = [];
 
-  let reply = '';
+  const foundProduct = findProductFromQuery(qLower);
 
-  // Intent A: Greetings / Giới thiệu / Hỏi bot là ai
-  if (/^(chào|chao|hi|hello|alo|ê|bạn là ai|tên gì|giới thiệu|menu|help|trợ giúp|chức năng)/i.test(qLower) || qLower.length <= 4) {
-    reply = `✨ **Xin chào ${userName}!** Tôi là **Dược Sĩ Da Liễu AI & Chuyên Viên CSKH của Aura Beauty Mall**.
+  // 1. INTENT: VTO_COLOR_STYLING (Thử màu AR, Son môi, Phấn má, Undertone)
+  if (/(thử son|thu son|màu môi|mau moi|son môi|son moi|đánh son|danh son|undertone|ar|vto|thử màu|thu mau|romand|fudge|tint|lipstick|makeup|trang điểm|má hồng|cushion)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'VIRTUAL_TRY_ON',
+      modeTitle: 'Thử màu AR 60 FPS',
+      blueprint: {
+        shouldShowProducts: true,
+        shouldShowArButton: true,
+        shouldShowInciGraph: false,
+        shouldShowComparisonTable: false,
+        shouldShowRoutine28d: false,
+        maxProductCount: 2,
+        thinkingSteps: ['Nhận diện sắc tố da ITA và Undertone...', 'Gợi ý sắc thái son tôn da chuẩn CIELAB...']
+      }
+    };
 
-Rất vui được đồng hành cùng bạn! Tôi có thể hỗ trợ bạn mọi thông tin:
+    fullReply = `💄 **Tư Vấn Sắc Độ & Trải Nghiệm Gương AR 60 FPS**:
+Dựa trên phân tích sắc thái nền da (${skinTypeDesc}), các tone son sau đây sẽ nâng tông da rực rỡ và hài hòa nhất:
 
-1. 🩺 **Tư Vấn Routine & Tình Trạng Da Liễu**:
-   - Thiết lập chu trình Sáng / Tối cá nhân hóa cho hồ sơ hiện tại: **${skinTypeDesc}**.
-   - Hướng dẫn giải quyết mụn, thâm nám, phục hồi da nhiễm corticoid hay giãn mao mạch.
+• 💋 **Gợi ý theo Undertone**:
+  - *Warm Undertone (Ấm/vàng)*: Sắc Cam đất, Đỏ gạch (Romand Blur Fudge Tint #02 Rosiental, #03 Musky) tôn da ấm áp, sáng bừng khuôn mặt.
+  - *Cool Undertone (Lạnh/hồng)*: Tương phản nổi bật với Đỏ cherry, Hồng đất lạnh (Romand #04 Radwood, #07 Cool Rose Up).
+  - *Neutral (Trung tính)*: Hòa hợp hoàn hảo với cả tone Đỏ thuần và Cam san hô.
+• 🎨 **Chất son Blur Fudge**: Kết cấu mousse mịn lì xốp nhẹ, làm mờ rãnh môi tự nhiên mà không gây căng tức hay tróc vảy.
 
-2. 🔬 **Phân Tích Bảng Thành Phần INCI**:
-   - Tra cứu nồng độ an toàn: BHA, Retinol, Niacinamide, Vitamin C, Peptide, Ceramide...
-   - Cảnh báo thành phần kích ứng và chỉ số bít tắc lỗ chân lông (Comedogenic Rating).
+👉 **Bấm nút [Thử Màu AR 60 FPS] bên dưới để mở camera ướm thử màu son 3D thời gian thực nhé!**`;
 
-3. 🛍️ **Tra Cứu Mỹ Phẩm Chính Hãng Chuẩn CBMP**:
-   - Gợi ý sản phẩm chính ngạch từ các Brand Mall: La Roche-Posay, Innisfree, CeraVe, Cosrx, Anua, Beauty of Joseon...
-
-4. 📦 **Hỗ Trợ Mua Sắm & Vận Hành Sàn**:
-   - Hướng dẫn tra cứu đơn hàng, chính sách đổi trả 7 ngày, miễn phí vận chuyển.
-   - Hướng dẫn đăng ký mở gian hàng (Official Mall) dành cho người bán và thương hiệu.
-
-👉 *Hôm nay bạn cần tư vấn về làn da hay đang tìm kiếm dòng mỹ phẩm nào? Hãy gửi tin nhắn cho tôi nhé!*`;
+    actionCards = [
+      { id: 'AR_TRYON', type: 'AR_TRYON', title: '[Thử Màu AR 60 FPS]', variant: 'accent', icon: 'Sparkles' },
+      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' }
+    ];
+    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-006'), MOCK_PRODUCTS.find(p => p.id === 'PROD-CRW-038')].filter(Boolean);
+    followUpSuggestions = ['Thử màu son tone cam đất', 'Son kem lì cho môi khô', 'Cách phân biệt Undertone'];
   }
 
-  // Intent B: Chính sách đổi trả / Hàng giả / Bảo hành
-  else if (/đổi trả|doi tra|hoàn tiền|hoan tien|hàng giả|hang gia|fake|bảo hành|khiếu nại|khieu nai|bồi thường|bị vỡ|hỏng/i.test(qLower)) {
-    reply = `🛡️ **CHÍNH SÁCH BẢO HÀNH & ĐỔI TRẢ 7 NGÀY TẠI AURA BEAUTY MALL**:
+  // 2. INTENT: PRODUCT_COMPARISON (So sánh sản phẩm & Nhận định trực diện)
+  else if (/(so sánh|so sanh|khác nhau|khac nhau|nên chọn|nen chon|giữa .* và|hay là|versus|\bvs\b)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'PRODUCT_COMPARISON',
+      modeTitle: 'So sánh & Thẩm định',
+      blueprint: {
+        shouldShowProducts: true,
+        shouldShowComparisonTable: true,
+        shouldShowInciGraph: false,
+        shouldShowRoutine28d: false,
+        maxProductCount: 2,
+        thinkingSteps: ['Đối chiếu bảng thành phần INCI...', 'Đưa ra nhận định lâm sàng trực diện...']
+      }
+    };
 
-1. 🔄 **Đổi Mới / Hoàn Tiền 100% Trong 7 Ngày**:
-   - Áp dụng khi sản phẩm bị móp méo, nứt vỡ trong quá trình vận chuyển.
-   - Giao sai phân loại SKU, cận hạn sử dụng (< 6 tháng) hoặc hàng có dấu hiệu kích ứng (kèm hình ảnh minh chứng).
-   - Miễn phí 100% cước phí thu hồi sản phẩm tận nhà.
+    fullReply = `⚖️ **Nhận Định Chuyên Gia & Thẩm Định So Sánh Trực Diện**:
 
-2. 💯 **Cam Kết Chính Hãng & Đền Bù 200%**:
-   - Mọi sản phẩm trên Aura Beauty Mall bắt buộc có **Số công bố mỹ phẩm (CBMP)** từ Cục Quản Lý Dược - Bộ Y Tế và tem chống hàng giả.
-   - Cam kết hoàn tiền **200% giá trị đơn hàng** ngay lập tức nếu phát hiện hàng giả, hàng nhái.
+💡 **KẾT LUẬN NGAY TỪ DƯỢC SĨ**: Nếu mục tiêu hàng đầu của bạn là **phục hồi da đang bong tróc, làm dịu mẩn đỏ sau treatment**, **La Roche-Posay B5+** là lựa chọn số 1. Còn nếu bạn cần **làm dịu khẩn cấp nốt mụn viêm sưng trên nền da dầu dễ bí bách**, **Klairs Midnight Blue** sẽ thoáng nhẹ và ráo mặt hơn.
 
-3. ⚖️ **Cơ Chế Trọng Tài Admin Sàn (Escrow Protection)**:
-   - Tiền thanh toán của bạn được giữ an toàn tại hệ thống Escrow của sàn cho đến khi bạn xác nhận hài lòng.
-   - Nếu thương hiệu từ chối đổi trả không thỏa đáng, bạn chỉ cần nhấn nút **"Khiếu nại lên Admin Sàn"** trong mục Chi tiết Đơn hàng, đội ngũ Quản Trị Viên sẽ trực tiếp xử lý bồi hoàn trong vòng 24 giờ.`;
+📋 **Bảng Đối Chiếu Thành Phần & Công Năng Chuẩn CBMP**:
+• 🧪 **La Roche-Posay B5+**: Panthenol 5% + Madecassoside + Phức hợp Tribioma độc quyền giúp tái thiết lập hệ vi sinh da. Chất kem balm đậm đặc, tạo màng khóa ẩm vững chắc.
+• 🌿 **Klairs Midnight Blue**: Guaiazulene (chiết xuất hoa cúc tự nhiên mang màu xanh đặc trưng) + Rau má Centella Asiatica. Chất kem ẩm mượt, thẩm thấu nhanh không gây bít tắc chân lông.`;
+
+    comparisonMatrix = {
+      columns: ['Tiêu chí', 'La Roche-Posay B5+ (PROD-CRW-078)', 'Klairs Midnight Blue (PROD-CRW-095)'],
+      rows: [
+        ['Hoạt chất cốt lõi', 'Panthenol 5% + Madecassoside', 'Guaiazulene + Rau má Centella'],
+        ['Kết cấu (Texture)', 'Balm đậm đặc, màng khóa ẩm dày', 'Kem màu xanh mát, thấm nhanh'],
+        ['Nền da khuyên dùng', 'Da khô, da bong tróc, sau peel', 'Da dầu mụn, da ửng đỏ, nhạy cảm'],
+        ['Độ tương thích lâm sàng', '95% (Chuẩn Bộ Y Tế)', '92% (Lành tính dịu nhẹ)']
+      ]
+    };
+
+    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-003'), MOCK_PRODUCTS.find(p => p.id === 'prod-010')].filter(Boolean);
+    followUpSuggestions = ['Cách thoa B5 không bị bí da', 'Kem dưỡng cho da dầu mụn ẩn', 'Routine phục hồi sau treatment'];
   }
 
-  // Intent C: Vận chuyển, thời gian giao hàng, phí ship
-  else if (/vận chuyển|van chuyen|giao hàng|giao hang|ship|bao lâu|bao lau|phí ship|phi ship|mấy ngày|hỏa tốc/i.test(qLower)) {
-    reply = `🚚 **THỜI GIAN GIAO HÀNG & PHÍ VẬN CHUYỂN TẠI AURA BEAUTY MALL**:
+  // 3. INTENT: PERSONALIZED_ROUTINE_28D (Chỉ khi khách thực sự yêu cầu lập lộ trình / routine)
+  else if (/(routine|chu trình|chu trinh|lộ trình|lo trinh|phác đồ|phac do|skin cycling|28 ngày|28 ngay|4 đêm|4 dem|các bước sáng tối|sang toi)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'PERSONALIZED_ROUTINE_28D',
+      modeTitle: 'Lộ trình 28 ngày',
+      blueprint: {
+        shouldShowProducts: true,
+        shouldShowRoutine28d: true,
+        shouldShowInciGraph: false,
+        shouldShowComparisonTable: false,
+        maxProductCount: 3,
+        thinkingSteps: ['Khởi tạo chu kỳ Skin Cycling 4 đêm...', 'Thiết lập lịch trình 28 ngày theo nền da...']
+      }
+    };
 
-1. ⚡ **Thời Gian Giao Nhận Toàn Quốc**:
-   - **Giao Hỏa Tốc (2 giờ)**: Áp dụng tại nội thành Hà Nội & TP. Hồ Chí Minh đối với các gian hàng có kho nội thành.
-   - **Giao Nhanh Tiêu Chuẩn (GHN, SPX Express, Viettel Post)**:
-     • Tuyến nội tỉnh / nội vùng: 12 - 24 giờ.
-     • Tuyến liên tỉnh: 1 - 3 ngày làm việc.
+    fullReply = `📅 **Phác Đồ Tái Tạo Biểu Bì 28 Ngày & Chu Trình Skin Cycling 4 Đêm Cho Nền Da ${skinTypeDesc}**:
+Chu kỳ sừng hóa tự nhiên của biểu bì kéo dài 28 ngày. Áp dụng Skin Cycling luân phiên 4 đêm giúp da hấp thu tối đa hoạt chất mà không bao giờ bị quá tải màng ẩm:
 
-2. 🎁 **Chính Sách Miễn Phí Vận Chuyển**:
-   - **FREESHIP TOÀN SÀN**: Miễn phí vận chuyển cho mọi đơn hàng có giá trị từ **299.000đ**.
-   - Đơn dưới 299.000đ được trợ giá phí vận chuyển đồng giá chỉ từ 22.000đ - 30.000đ.
-   - Bạn có thể áp dụng thêm mã Freeship Extra tại giỏ hàng để được giảm tối đa 50.000đ phí giao hàng.
+• 🌙 **Lịch Trình 4 Đêm Luân Phiên (Lặp lại suốt 28 ngày)**:
+  - **Đêm 1 - Tẩy Tế Bào Chết (Exfoliation)**: Dùng BHA 2% làm sạch sâu bã nhờn cổ nang lông.
+  - **Đêm 2 - Kích Hoạt Tái Tạo (Retinoid)**: Thoa Retinol nồng độ vừa phải để kích thích tăng sinh collagen.
+  - **Đêm 3 & Đêm 4 - Phục Hồi Chuyên Sâu (Recovery)**: Đệm đẫm Vitamin B5, Ceramide NP và Dịch ốc sên để củng cố màng lipid sinh học.
 
-👉 *Để kiểm tra lộ trình kiện hàng hiện tại, bạn hãy click vào mục **"Tra cứu đơn hàng"** trên thanh tiêu đề nhé!*`;
+• ☀️ **Buổi Sáng Hàng Ngày**: Sữa rửa mặt pH 5.5 → Serum cấp nước HA/B5 → Kem chống nắng quang phổ rộng SPF50+ PA++++ (thoa đủ 2mg/cm²).
+
+👉 Lịch trình 28 ngày và các sản phẩm đã được kiểm định an toàn da liễu hiển thị ngay bên dưới:`;
+
+    routine28Days = {
+      cycleDays: 28,
+      skinType: skinProfile?.skinType || 'NORMAL',
+      scheduleSummary: 'Skin Cycling 4 đêm luân phiên: Tẩy da chết -> Retinoid -> Phục hồi -> Phục hồi'
+    };
+
+    actionCards = [
+      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' },
+      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' }
+    ];
+    targetedProducts = getMatchedProductsForQuery(question).slice(0, 3);
+    followUpSuggestions = ['Xem chi tiết đêm phục hồi B5', 'Cách thoa kem chống nắng đúng lượng', 'Khi nào da bắt đầu căng bóng?'];
   }
 
-  // Intent D: Tra cứu đơn hàng
-  else if (/tra cứu|tra cuu|đơn hàng của tôi|don hang|kiểm tra đơn|kiem tra don|mã đơn/i.test(qLower)) {
-    reply = `📦 **HƯỚNG DẪN TRA CỨU ĐƠN HÀNG TỨC THÌ**:
+  // 4. INTENT: DEEP_INGREDIENT_GRAPH (Hoạt chất INCI, xung đột, có cồn không, bà bầu)
+  else if (/(có cồn|co con|cồn không|con khong|chứa cồn|chua con|alcohol|paraben|hương liệu|huong lieu|fragrance|bà bầu|ba bau|mang thai|kích ứng|di ứng|dị ứng|an toàn không|an toan khong|thành phần|thanh phan|inci|salicylic|bha|aha|retinol|niacinamide|ceramide|b5|panthenol|vitamin c|kết hợp|ket hop|xung đột|xung dot)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'DEEP_INGREDIENT_GRAPH',
+      modeTitle: 'Phân tích hoạt chất & Graph',
+      blueprint: {
+        shouldShowProducts: true,
+        shouldShowInciGraph: true,
+        shouldShowComparisonTable: false,
+        shouldShowRoutine28d: false,
+        maxProductCount: 2,
+        thinkingSteps: ['Truy vấn đồ thị tri thức INCI Graphify...', 'Đánh giá nguy cơ xung đột hoạt chất chéo...']
+      }
+    };
 
-Để kiểm tra trạng thái kiện hàng theo thời gian thực (Real-time Timeline):
+    if (/cồn|alcohol/i.test(qLower)) {
+      fullReply = `🧪 **Phân Tích An Toàn Thành Phần Cồn Trong Mỹ Phẩm Chuẩn CBMP**:
+Tại Aura Beauty Mall, 100% dòng dược mỹ phẩm nhạy cảm (La Roche-Posay, Klairs, CeraVe, Cosrx) đều đạt chuẩn **Alcohol-Free (Không chứa cồn khô gây hại)**.
 
-1. **Cách 1 (Nhanh nhất)**: Nhấn vào mục **"Tra cứu đơn hàng"** ở góc trên cùng bên trái thanh menu website.
-2. **Cách 2**: Đăng nhập tài khoản → Nhấn vào biểu tượng **"Tài khoản"** → Chọn **"Đơn mua của tôi"**.
-3. **Cách 3**: Tra cứu bằng Mã đơn hàng được gửi trong email hoặc tin nhắn SMS khi bạn hoàn tất đặt hàng (Ví dụ: \`ORD-982341\`).
+• ❌ **Cồn khô cần tránh (Alcohol Denat, Ethanol, Isopropyl)**: Dễ hòa tan màng lipid bảo vệ, gây căng rát và tăng mất nước qua biểu bì (TEWL).
+• ✅ **Cồn béo có lợi (Cetyl Alcohol, Cetearyl Alcohol)**: Đóng vai trò chất dưỡng ẩm, làm mềm bề mặt da và hoàn toàn lành tính.
+• 🛡️ **Bảo chứng**: Không paraben, không chất cấm Corticoid theo Hiệp định Mỹ phẩm ASEAN.`;
+    } else if (/retinol/i.test(qLower) && /bha|aha|salicylic/i.test(qLower)) {
+      fullReply = `🚨 **Cảnh Báo Lâm Sàng: Kết Hợp Retinoid + BHA/AHA**:
+• **Cơ chế xung đột**: Cả Retinol và Direct Acid đều kích thích thay mới sừng. Dùng chung trong một buổi tối dễ làm sụt giảm pH sinh lý và tổn thương màng ẩm.
+• **Phương án an toàn**: Tách cữ theo phương pháp Skin Cycling 4 đêm (Đêm 1 BHA, Đêm 2 Retinol, Đêm 3 & 4 Phục hồi B5/Ceramide).
+• 🌿 Đồ thị tương tác bên dưới mô tả trực quan liên kết xung đột đỏ giữa Retinol và Acid.`;
+    } else {
+      fullReply = `🧪 **Đánh Giá Khoa Học Bảng Thành Phần INCI & Độ An Toàn**:
+Để tối ưu hiệu quả điều trị và bảo vệ màng sinh lý da (${skinTypeDesc}):
+• 💧 **Cộng hưởng phục hồi (Synergy)**: Hoạt chất đặc trị luôn cần đi kèm hoạt chất làm dịu như Panthenol (B5) và Ceramide NP.
+• 🛡️ **Chứng nhận**: Mọi sản phẩm đều có Phiếu Công Bố Sản Phẩm Mỹ Phẩm hợp lệ từ Cục Quản Lý Dược / Bộ Y Tế.`;
+    }
 
-Kiện hàng của bạn sẽ hiển thị đầy đủ tiến độ:
-\`Chờ xác nhận\` → \`Đang lấy hàng\` → \`Đang giao hàng\` → \`Giao thành công\`.`;
+    graphInsight = {
+      centerActive: 'INCI_KNOWLEDGE',
+      nodes: [
+        { id: 'ING:RETINOL', label: 'Retinol', type: 'ACTIVE_INGREDIENT' },
+        { id: 'ING:SALICYLIC', label: 'Salicylic Acid (BHA)', type: 'ACTIVE_INGREDIENT' },
+        { id: 'ING:PANTHENOL_B5', label: 'Panthenol (B5)', type: 'ACTIVE_INGREDIENT' },
+        { id: 'ING:CERAMIDE_NP', label: 'Ceramide NP', type: 'ACTIVE_INGREDIENT' }
+      ],
+      edges: [
+        { source: 'ING:RETINOL', target: 'ING:SALICYLIC', relationship: 'CONFLICTS_WITH', description: 'Tránh thoa cùng buổi tối' },
+        { source: 'ING:PANTHENOL_B5', target: 'ING:CERAMIDE_NP', relationship: 'SYNERGY_WITH', description: 'Cộng hưởng phục hồi màng ẩm' }
+      ]
+    };
+
+    actionCards = [
+      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' }
+    ];
+    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-003')].filter(Boolean);
+    followUpSuggestions = ['Thành phần an toàn cho bà bầu', 'Cách kết hợp Niacinamide và B5', 'Xem phác đồ phục hồi 72H'];
   }
 
-  // Intent E: Mở gian hàng người bán (Seller Center / Brand Partner)
-  else if (/bán hàng|ban hang|mở shop|mo shop|mở gian hàng|seller|đối tác|hoa hồng|đăng ký bán/i.test(qLower)) {
-    reply = `🏪 **CHÀO MỪNG BẠN GIA NHẬP KÊNH NGƯỜI BÁN AURA BEAUTY MALL (SELLER CENTER)**:
+  // 5. INTENT: ORDER_STORE_COPILOT (Vận chuyển, giao hàng, Escrow, FEFO, đổi trả, đền 200%)
+  else if (/(đơn hàng|don hang|vận đơn|van don|vận chuyển|van chuyen|freeship|mấy ngày|may ngay|bao lâu|bao lau|giao tới|giao toi|hưng yên|hà nội|sài gòn|hồ chí minh|đà nẵng|cần thơ|hải phòng|đổi trả|doi tra|hoàn tiền|hoan tien|hạn sử dụng|han su dung|fefo|ký quỹ|ky quy|escrow|sổ cái|so cai|10%|90%|đền 200%|den 200%)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'ORDER_STORE_COPILOT',
+      modeTitle: 'Tra cứu đơn & Sàn',
+      blueprint: {
+        shouldShowProducts: false,
+        shouldShowRoutine28d: false,
+        shouldShowInciGraph: false,
+        shouldShowComparisonTable: false,
+        maxProductCount: 0,
+        thinkingSteps: ['Tra cứu tiến độ vận chuyển & SLAs kho vận...', 'Kiểm toán chính sách Escrow Sổ cái kép...']
+      }
+    };
 
-Aura Beauty Mall là sàn thương mại điện tử chuyên biệt ngành mỹ phẩm, cam kết 100% hàng chính hãng. Quy trình mở gian hàng gồm các bước:
+    fullReply = `📦 **Thông Tin Vận Hành Kho Vận, Escrow Sổ Cái Kép & Chính Sách Aura Mall**:
+Aura Beauty Mall cam kết bảo đảm quyền lợi người tiêu dùng với cơ chế minh bạch tuyệt đối:
 
-1. 📋 **Hồ Sơ Cần Chuẩn Bị**:
-   - Giấy phép đăng ký kinh doanh (GPKD) hoặc Hộ kinh doanh cá thể.
-   - **Phiếu Công bố Sản phẩm Mỹ phẩm (CBMP)** còn hiệu lực do Cục Quản lý Dược hoặc Sở Y tế cấp.
-   - Giấy chứng nhận quyền phân phối chính hãng / Hợp đồng ủy quyền từ nhãn hàng (để nhận tick xanh **Official Mall**).
+• 🚚 **Thời Gian Giao Hàng Toàn Quốc**:
+  - *Nội thành Hà Nội & TP.HCM*: Giao hỏa tốc 2 giờ hoặc trong ngày (12 - 24 giờ).
+  - *Các tỉnh thành miền Bắc & Nam (Hưng Yên, Hải Phòng, Cần Thơ, Bình Dương...)*: 1 đến 2 ngày làm việc qua GHN/SPX.
+  - *Miền Trung & vùng xa*: 2 đến 3 ngày làm việc.
+  - *Chính sách Freeship*: Miễn phí vận chuyển toàn quốc cho đơn từ 299.000 ₫.
+• 🛡️ **Quản Lý Hạn Sử Dụng FEFO (First-Expired, First-Out)**:
+  - Tự động **khóa xuất kho các lô hàng cận hạn dưới 180 ngày (< 6 tháng)**, cam kết sản phẩm luôn là date mới tinh.
+• ⚖️ **Ký Quỹ Escrow (Sổ Cái Kép 10% / 90%)**:
+  - Tiền của bạn được giữ an toàn tại tài khoản trung gian của sàn. Chỉ khi bạn nhận hàng thành công và hài lòng, hệ thống mới giải ngân 90% cho Shop và 10% hoa hồng sàn.
+• 💯 **Đổi Trả 7 Ngày Miễn Phí & Đền Bù 200%**: Hoàn tiền 100% và bồi thường thêm 100% nếu phát hiện sản phẩm không chính hãng.`;
 
-2. 🚀 **Các Bước Đăng Ký**:
-   - Bấm nút **"Đăng ký"** trên thanh menu và chọn vai trò **"Kênh Người Bán (Shop / Thương hiệu)"**.
-   - Điền thông tin gian hàng và tải lên hồ sơ pháp lý vào tab *Hồ Sơ & Chứng Nhận*.
-   - Đội ngũ Quản trị Sàn sẽ thẩm định và cấp duyệt gian hàng trong vòng 12 - 24 giờ.
-
-3. 💰 **Ưu Đãi Đặc Quyền Cho Shop Mới**:
-   - Phí hoa hồng sàn ưu đãi 0% trong 30 ngày đầu tiên.
-   - Hỗ trợ gói truyền thông Flash Sale và đẩy sản phẩm lên vị trí Brand Mall nổi bật!`;
+    actionCards = [
+      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' },
+      { id: 'REFUND_REQUEST', type: 'REFUND_REQUEST', title: '[Yêu Cầu Hoàn Tiền]', variant: 'danger', icon: 'RotateCcw' },
+      { id: 'HOTLINE_SUPPORT', type: 'HOTLINE_SUPPORT', title: '[Hotline CSKH 1900 6868]', variant: 'info', icon: 'PhoneCall' }
+    ];
+    targetedProducts = []; // ZERO PRODUCTS DUMPED!
+    followUpSuggestions = ['Kiểm tra mã vận đơn của tôi', 'Chính sách hoàn tiền Escrow', 'Hotline hỗ trợ khẩn cấp'];
   }
 
-  // Intent F: Mụn, Da dầu mụn, Thâm mụn
-  else if (/mụn|mun|dầu|bã nhờn|lỗ chân lông|bha|salicylic|niacinamide|tea tree|tràm trà/i.test(qLower)) {
-    reply = `🌿 **PHÁC ĐỒ CHĂM SÓC CHUYÊN SÂU CHO DA DẦU MỤN & BÃ NHỜN**:
-*(Tối ưu hóa theo hồ sơ ${skinTypeDesc})*
+  // 6. INTENT: DIAGNOSTIC_TRIAGE (Da xấu quá, da có vấn đề, bị mụn - Chưa rõ loại da)
+  else if (/(da.*(xấu|tệ|chán|không đẹp|bị mụn|có vấn đề|khó chịu|sạm quá)|mặt.*(mụn|xấu|chán)|chán da)/i.test(qLower)) {
+    intentMeta = {
+      intentMode: 'DIAGNOSTIC_TRIAGE',
+      modeTitle: 'Chẩn đoán phân tầng',
+      blueprint: {
+        shouldShowProducts: false,
+        shouldShowRoutine28d: false,
+        shouldShowInciGraph: false,
+        shouldShowComparisonTable: false,
+        shouldAskClarifyingQuestions: true,
+        maxProductCount: 0,
+        thinkingSteps: ['Tiếp nhận dấu hiệu da lâm sàng sơ bộ...', 'Xác định các câu hỏi phân loại cốt lõi...']
+      }
+    };
 
-1. 🔬 **Hoạt Chất INCI Khuyên Dùng**:
-   - **Salicylic Acid (BHA 1 - 2%)**: Tan trong dầu, đi sâu vào lỗ chân lông để bẻ gãy bã nhờn, làm sạch mụn đầu đen và mụn ẩn.
-   - **Niacinamide (Vitamin B3 2 - 5%)**: Điều tiết lượng dầu thừa, giảm viêm sưng nốt mụn đỏ và ngăn ngừa thâm sau mụn.
-   - **Zinc PCA (Kẽm)**: Kháng khuẩn P.acnes tự nhiên, giảm bóng nhờn tức thì mà không gây khô căng.
-   - **Centella Asiatica / Madecassoside**: Chiết xuất rau má làm dịu tức thì các vết đỏ viêm.
+    fullReply = `✨ **Chẩn Đoán Phân Tầng & Đồng Cảm Chăm Sóc Da Liễu**:
+Dược sĩ rất thấu cảm với sự lo lắng của bạn khi làn da có dấu hiệu mệt mỏi, kém mịn màng hoặc nổi mụn bất thường. Trong y khoa da liễu, việc vội vàng mua sản phẩm khi chưa hiểu rõ gốc rễ vấn đề rất dễ làm hàng rào sinh học của da bị suy yếu thêm.
 
-2. ⏰ **Routine Chuẩn Y Khoa Gợi Ý**:
-   - **Sáng**:
-     1. Sữa rửa mặt tạo bọt dịu nhẹ (pH 5.5).
-     2. Toner kiểm soát dầu không chứa cồn khô.
-     3. Serum Niacinamide 5% + Zinc 1%.
-     4. Kem chống nắng dạng sữa / fluid kiềm dầu (SPF50+ PA++++).
-   - **Tối**:
-     1. Tẩy trang Micellar Water dành cho da dầu.
-     2. Sữa rửa mặt làm sạch sâu.
-     3. Dung dịch BHA 2% (dùng 2-3 lần/tuần, thoa trên nền da khô ráo).
-     4. Gel dưỡng ẩm phục hồi dạng mỏng nhẹ (Oil-free).
+📋 **Để giúp bạn xác định đúng nguyên nhân và đưa ra hướng xử lý an toàn nhất, bạn chia sẻ thêm giúp mình 2 chi tiết nhé**:
+1. **Nền da thực tế**: Sau khi rửa mặt 30 phút, da bạn có cảm giác bóng nhờn nhiều ở vùng chữ T, hay căng rát, bong tróc ở hai bên má?
+2. **Hiện trạng khuyết điểm**: Da bạn hiện tại chủ yếu là mụn ẩn li ti, mụn đầu đen hay có nốt mụn sưng viêm đỏ, đau nhức?
 
-3. 🛍️ **Sản Phẩm Đang Có Sẵn Tại Aura Beauty Mall**:
-   - **La Roche-Posay Effaclar Duo+M**: Giảm mụn sưng viêm và ngăn ngừa thâm mụn chỉ sau 8 giờ.
-   - **Innisfree Green Tea Seed Hyaluronic Serum**: Cấp nước tầng sâu, kiềm dầu phản ứng.
-   - **CeraVe Foaming Cleanser**: Sữa rửa mặt làm sạch bã nhờn chuẩn da liễu.`;
+👉 Bạn có thể bấm chọn nhanh gợi ý bên dưới hoặc mô tả thêm để Dược sĩ định hướng ngay nhé!`;
+
+    actionCards = [
+      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' }
+    ];
+    targetedProducts = []; // ZERO PRODUCTS DUMPED!
+    followUpSuggestions = ['Da dầu vùng chữ T & mụn cám', 'Da khô ráp & bong tróc', 'Da ửng đỏ & nhạy cảm kích ứng'];
   }
 
-  // Intent G: Da khô, Cấp ẩm, Bong tróc, Phục hồi màng ẩm
-  else if (/da khô|da kho|bong tróc|cấp ẩm|cap am|hyaluronic|ha|ceramide|panthenol|b5/i.test(qLower)) {
-    reply = `💧 **GIẢI PHÁP PHỤC HỒI & CẤP ẨM CHUYÊN SÂU CHO DA KHÔ**:
-*(Được thiết kế chuẩn Y khoa cho ${skinTypeDesc})*
-
-1. 🔬 **Thành Phần INCI Vàng Tái Tạo Màng Lipid**:
-   - **Hyaluronic Acid (HA đa kích thước phân tử)**: Cấp nước từ biểu bì đến hạ bì, giữ nước gấp 1000 lần trọng lượng phân tử.
-   - **Ceramide NP / AP / EOP**: Chiếm 50% cấu trúc hàng rào bảo vệ da, khóa ẩm tuyệt đối và chống lại tác nhân ô nhiễm.
-   - **Panthenol (Vitamin B5 5%)**: Giảm cảm giác căng rát, bong tróc nứt nẻ và làm mềm mịn các rãnh khô.
-   - **Squalane thực vật**: Dầu dưỡng mô phỏng bã nhờn tự nhiên của con người, không gây bí tắc (Comedogenic = 0).
-
-2. ⏰ **Chu Trình Dưỡng Da Phục Hồi**:
-   - **Sáng**: Rửa mặt nước ấm/sữa rửa mặt cấp ẩm → Nước hoa hồng cấp nước → Serum HA/B5 bôi trên nền da còn ẩm → Kem khóa ẩm → Kem chống nắng phổ rộng dạng kem dưỡng.
-   - **Tối**: Sáp tẩy trang hoặc dầu tẩy trang → Sữa rửa mặt dịu nhẹ → Serum B5 phục hồi → Kem dưỡng Ceramide dày dặn → Mặt nạ ngủ (2 lần/tuần).
-
-3. 💡 *Lưu ý*: Luôn vỗ nhẹ serum Hyaluronic Acid khi mặt còn hơi ẩm để hoạt chất hút nước vào trong da thay vì hút ẩm ngược ra ngoài!`;
-  }
-
-  // Intent H: Chống lão hóa, Retinol, Tretinoin, Nếp nhăn, Trẻ hóa
-  else if (/retinol|tretinoin|lão hóa|lao hoa|nếp nhăn|nep nhan|chống già|tre hoa|peptide/i.test(qLower)) {
-    reply = `✨ **CẨM NANG SỬ DỤNG RETINOID & CHỐNG LÃO HÓA TỪ CHUYÊN GIA**:
-
-1. 🧬 **Cơ Chế Tái Tạo Tế Bào**:
-   - **Retinol / Retinal**: Thúc đẩy chu kỳ thay mới tế bào từ 28 ngày xuống còn 14-21 ngày, kích thích sản sinh Collagen Type I & III, làm mờ rãnh cười và nếp nhăn li ti.
-   - **Peptides (Matrixyl 3000, Copper Tripeptide)**: Tín hiệu kích hoạt tế bào săn chắc, cải thiện độ đàn hồi mà không gây kích ứng.
-
-2. ⚠️ **Quy Tắc An Toàn Cho Người Mới Bắt Đầu**:
-   - Bắt đầu với nồng độ thấp: **0.1% - 0.3% Retinol**.
-   - Tần suất: Tuần 1-2 lần trong 2 tuần đầu, sau đó tăng dần lên cách ngày.
-   - Kỹ thuật **Kẹp Ẩm (Sandwich Method)**: Kem dưỡng → Retinol → Kem dưỡng để giảm tối đa hiện tượng bong tróc đỏ rát.
-   - **Chỉ sử dụng vào ban đêm** và bắt buộc dùng kem chống nắng SPF50+ vào ban ngày vì Retinol khiến da nhạy cảm hơn với tia UV.`;
-  }
-
-  // Intent I: Nám, Tàn nhang, Dưỡng trắng, Vitamin C
-  else if (/nám|nam|tàn nhang|tan nhang|trắng da|trang da|sạm da|vitamin c|arbutin|tranexamic/i.test(qLower)) {
-    reply = `🌟 **PHÁC ĐỒ ĐIỀU TRỊ THÂM NÁM & DƯỠNG TRẮNG KHOA HỌC**:
-
-1. 🔬 **Bộ 3 Hoạt Chất Ức Chế Hắc Tố Melanin**:
-   - **Tranexamic Acid (2 - 3%)**: Ức chế enzym Plasmin, ngăn ngừa nám nội tiết và thâm đỏ sau viêm (PIE).
-   - **Alpha Arbutin (1 - 2%)**: Ức chế enzyme Tyrosinase, làm sáng đều màu da và mờ đốm nâu an toàn.
-   - **Vitamin C (3-O-Ethyl Ascorbic Acid / L-AA)**: Chống oxy hóa mạnh mẽ, trung hòa gốc tự do và tăng cường hiệu quả của kem chống nắng lên gấp 4 lần.
-
-2. 🛡️ **Nguyên Tắc Sống Còn**:
-   - 90% nguyên nhân tái phát nám là do tia UVA (xuyên qua cả kính xe và mây). Hãy bôi kem chống nắng phổ rộng SPF50+ PA++++ mỗi ngày dù chỉ ở trong nhà!`;
-  }
-
-  // Intent J: Phương thức thanh toán, Voucher
-  else if (/thanh toán|thanh toan|tiền mặt|cod|vietqr|vnpay|momo|chuyển khoản|voucher|mã giảm giá|khuyến mãi/i.test(qLower)) {
-    reply = `💳 **PHƯƠNG THỨC THANH TOÁN & ƯU ĐÃI KÉP TẠI AURA BEAUTY MALL**:
-
-1. 🏧 **Đa Dạng Phương Thức Tiện Lợi**:
-   - **COD**: Thanh toán tiền mặt khi nhận hàng tận nơi, kiểm tra niêm phong trước khi nhận.
-   - **VietQR Chuyển Khoản Tự Động**: Quét mã QR qua app ngân hàng MB Bank, hệ thống đối soát tự động duyệt đơn trong 3 giây.
-   - **Ví Điện Tử**: VNPay QR, MoMo thanh toán 1 chạm.
-   - **Thẻ Quốc Tế**: Visa, MasterCard, JCB bảo mật chuẩn PCI-DSS 256-bit.
-
-2. 🎟️ **Áp Dụng Ưu Đãi Kép (Stacking Voucher)**:
-   - Trong mỗi đơn hàng, bạn có thể áp dụng đồng thời:
-     • **Voucher của từng Gian hàng**: Giảm 10k - 50k theo mức chi tiêu của từng nhãn hàng.
-     • **Voucher của Aura Beauty Mall**: Freeship toàn sàn và mã giảm giá đặc biệt theo các đợt Siêu Sale!`;
-  }
-
-  // Intent K: Kem chống nắng, bảo vệ UV, cách thoa
-  else if (/chống nắng|chong nang|sunscreen|anessa|spf|pa\+\+\+\+|quang phổ rộng|tia uv/i.test(qLower)) {
-    reply = `☀️ **CẨM NANG SỬ DỤNG KEM CHỐNG NẮNG CHUẨN Y KHOA**:
-
-1. 🛡️ **Tiêu Chuẩn Lựa Chọn Cho Từng Loại Da**:
-   - **Da dầu mụn**: Chọn dạng sữa lỏng nhẹ (*Milk/Fluid*), hiệu ứng mờ lì (*Matte finish*), không chứa cồn xấu gây kích ứng và có màng lọc khoáng kết hợp hóa học bền vững.
-   - **Da khô / Treatment**: Chọn dạng cream giàu dưỡng chất bổ sung Hyaluronic Acid và Ceramide để ngăn ngừa thất thoát nước qua da.
-
-2. 🧴 **Quy Tắc Thoa 2 Ngón Tay Đủ Liều Lượng**:
-   - Liều lượng chuẩn da liễu: **2mg/cm²** (tương đương 2 dải kem chống nắng kéo dài theo 2 ngón tay trỏ và giữa cho toàn bộ khuôn mặt).
-   - Thoa trước khi ra ngoài 15 - 20 phút và dặm lại sau mỗi 2 - 3 giờ nếu hoạt động ngoài trời hoặc đổ nhiều mồ hôi.
-
-3. 🛍️ **Gợi Ý Best-Seller Trên Sàn**:
-   - **Anessa Perfect UV Sunscreen Skincare Milk SPF50+ PA++++**: Công nghệ Auto Booster độc quyền tăng cường lớp màng bảo vệ khi gặp Nhiệt độ cao - Nước - Mồ hôi - Độ ẩm, kiềm dầu khô thoáng suốt 8 giờ.`;
-  }
-
-  // Intent L: Son môi & Trang điểm (Romand, cushion, kem nền)
-  else if (/son|romand|fudge|môi|moi|trang điểm|makeup|cushion|má hồng/i.test(qLower)) {
-    reply = `💄 **BST SON KEM LÌ & XU HƯỚNG MAKEUP CHUẨN TREND**:
-
-1. ✨ **Bí Quyết Đánh Son Mịn Lì Không Lộ Rãnh Môi**:
-   - **Bước 1**: Tẩy da chết môi định kỳ 2 lần/tuần bằng tẩy tế bào chết dạng hạt nhuyễn hoặc thoa lớp dưỡng dày làm mềm da chết rồi lau nhẹ.
-   - **Bước 2**: Dùng một lượng kem che khuyết điểm nhỏ tán viền môi để làm mờ sắc tố thâm tự nhiên và tạo hiệu ứng ombre loang màu.
-   - **Bước 3**: Dùng cọ hoặc đầu ngón tay tán đều chất son kem lì từ lòng môi ra ngoài, tán nhẹ viền môi để tạo hiệu ứng môi mờ sương căng mọng.
-
-2. 🛍️ **Dòng Son Best-Seller Tại Aura Beauty Mall**:
-   - **Son Kem Lì Mịn Môi Romand Blur Fudge Tint**: Chất son fudge xốp mịn như bơ, lướt êm ái trên môi, che phủ hoàn hảo các rãnh vân môi mà không làm khô căng hay bết dính.`;
-  }
-
-  // Intent M: Kết hợp BHA và Niacinamide
-  else if (/kết hợp|ket hop|dùng chung|dung chung/i.test(qLower) && (/bha/i.test(qLower) || /niacinamide/i.test(qLower))) {
-    reply = `🧪 **HƯỚNG DẪN KẾT HỢP BHA (SALICYLIC ACID) VÀ NIACINAMIDE CHUẨN KHOA HỌC**:
-
-1. ⚖️ **Cặp Đôi Vàng Cho Da Dầu Mụn & Lỗ Chân Lông To**:
-   - BHA hoạt động tối ưu ở độ pH 3.0 - 4.0 để làm sạch bã nhờn sâu trong nang lông.
-   - Niacinamide ổn định nhất ở độ pH 5.0 - 6.5 giúp làm dịu nốt sưng đỏ, kiềm dầu và phục hồi hàng rào màng ẩm.
-
-2. ⏰ **Cách Sử Dụng Không Lo Kích Ứng**:
-   - **Cách 1 (Khuyên dùng)**: Thoa BHA vào ban đêm (2-3 lần/tuần) sau bước làm sạch; sử dụng Serum Niacinamide hàng ngày vào cả sáng và tối.
-   - **Cách 2 (Cùng một buổi tối)**: Thoa BHA → Chờ 15-20 phút cho BHA thẩm thấu và độ pH cân bằng lại → Tiếp tục thoa Serum Niacinamide → Khóa ẩm bằng kem dưỡng ẩm phục hồi dịu nhẹ.`;
-  }
-
-  // Intent N: Phục hồi da sau peel, treatment, hoặc tinh chất ốc sên Cosrx
-  else if (/sau peel|treatment|nhiễm corticoid|phục hồi da mỏng|ốc sên|snail|cosrx/i.test(qLower)) {
-    reply = `🐌 **PHÁC ĐỒ PHỤC HỒI & TÁI TẠO DA SAU PEEL / TREATMENT**:
-
-1. 🧬 **Nguyên Tắc Dưỡng Phục Hồi Hàng Rào Sinh Học**:
-   - Ngưng toàn bộ treatment mạnh (BHA nồng độ cao, Retinol, AHA) trong 5-7 ngày đầu sau peel.
-   - Tập trung 100% vào các hoạt chất làm dịu và kích thích phân bào: **Snail Mucin (Dịch nhầy ốc sên)**, **Panthenol B5**, **Ceramide**, và **Rau má Centella**.
-
-2. 🛍️ **Sản Phẩm Cứu Cánh Tại Sàn**:
-   - **Cosrx Advanced Snail 96 Mucin Power Essence**: Chứa tới 96% dịch nhầy ốc sên tự nhiên lọc vô trùng, giàu glycoprotein và hyaluronic acid giúp làm dịu mẩn đỏ, phục hồi độ đàn hồi và căng mọng tức thì.`;
-  }
-
-  // Fallback: Tổng quát, phân tích câu hỏi và trả lời chi tiết
+  // 7. INTENT: CONVERSATIONAL_EMPATHY (Chào hỏi, hỏi thăm, trò chuyện tự nhiên)
   else {
-    reply = `🌿 **TƯ VẤN DƯỢC SĨ AI - AURA BEAUTY MALL**:
-Chào ${userName}! Về vấn đề bạn đang quan tâm: *"**${question}**"*:
+    intentMeta = {
+      intentMode: 'CONVERSATIONAL_EMPATHY',
+      modeTitle: 'Trò chuyện & Đồng cảm',
+      blueprint: {
+        shouldShowProducts: false,
+        shouldShowRoutine28d: false,
+        shouldShowInciGraph: false,
+        shouldShowComparisonTable: false,
+        maxProductCount: 0,
+        thinkingSteps: ['Lắng nghe và thấu cảm cảm xúc khách hàng...', 'Tra cứu kiến thức da liễu tổng quan...']
+      }
+    };
 
-1. 💡 **Góc Nhìn Chuyên Môn Da Liễu**:
-   - Đối với tình trạng của bạn (kết hợp cùng nền da **${skinTypeDesc}**), ưu tiên hàng đầu là duy trì độ cân bằng pH sinh lý (5.0 - 5.5) và bảo vệ màng lipid tự nhiên.
-   - Luôn kiểm tra danh mục thành phần INCI trước khi dùng, tránh xa các sản phẩm trôi nổi không rõ số công bố mỹ phẩm (CBMP).
+    fullReply = `✨ **Dược Sĩ Da Liễu AI Aura Beauty Mall** xin chào ${userName}!
+Rất vui được đồng hành cùng bạn trên hành trình chăm sóc sắc đẹp và gìn giữ làn da khỏe mạnh. Tại Aura Mall, mọi tư vấn đều dựa trên kiến thức da liễu khoa học và 100% sản phẩm chính hãng có số tiếp nhận CBMP từ Bộ Y Tế.
 
-2. 🛍️ **Gợi Ý Mua Sắm Tại Sàn**:
-   - Bạn có thể gõ từ khóa trực tiếp lên thanh tìm kiếm ở đầu trang để xem danh mục sản phẩm chính hãng có chứng nhận từ Bộ Y Tế.
-   - Mọi sản phẩm tại sàn đều được cam kết bảo hành đổi trả 7 ngày và hỗ trợ ship hỏa tốc toàn quốc.
+👉 **Hôm nay bạn đang quan tâm hoặc muốn chia sẻ điều gì về làn da của mình?**
+• Bạn có thể mô tả tình trạng da hiện tại (dầu nhờn, khô ráp, nhạy cảm hay đang nổi mụn).
+• Hoặc bạn muốn tìm hiểu về một hoạt chất cụ thể (Niacinamide, Retinol, B5, Vitamin C)?
 
-📞 *Nếu cần thêm tư vấn chi tiết hơn hoặc kết nối với Dược sĩ da liễu trực tiếp, bạn có thể gọi hotline **1900 6868** (8h - 22h) hoàn toàn miễn phí nhé!*`;
+Dược sĩ luôn sẵn sàng lắng nghe và giải đáp chi tiết nhất cho bạn nhé!`;
+
+    actionCards = [
+      { id: 'HOTLINE_SUPPORT', type: 'HOTLINE_SUPPORT', title: '[Hotline CSKH 1900 6868]', variant: 'info', icon: 'PhoneCall' }
+    ];
+    targetedProducts = []; // ZERO PRODUCTS DUMPED!
+    followUpSuggestions = ['Routine chăm sóc da cơ bản', 'Cách nhận biết loại da', 'Tư vấn thành phần an toàn'];
   }
 
-  // Word-by-word streaming effect while preserving 100% of newlines and spacing
+  // Append inline action tags for action parser
+  if (actionCards.length > 0) {
+    fullReply += '\n\n' + actionCards.map(c => `[ACTION:${c.type}|${c.title.replace(/^\[/, '').replace(/\]$/, '')}]`).join(' ') + '\n';
+  }
+
+  const metaPayload = {
+    intentMeta,
+    graphInsight,
+    comparisonMatrix,
+    routine28Days,
+    followUpSuggestions
+  };
+
+  // Progressive streaming simulation (simulates smooth chunked token stream)
   let current = '';
-  const tokens = reply.split(/(\s+)/);
+  const tokens = fullReply.split(/(?<=\s+)|(?<=\n)/);
   let idx = 0;
   const interval = setInterval(() => {
     if (idx < tokens.length) {
       current += tokens[idx];
-      onChunk(current);
+      if (onChunk) onChunk(current, intentMeta);
       idx++;
     } else {
       clearInterval(interval);
-      const matched = getMatchedProductsForQuery(question, reply);
-      onComplete(reply, matched);
+      if (onComplete) onComplete(fullReply, targetedProducts, actionCards, metaPayload);
     }
   }, 16);
 }
@@ -34886,15 +35806,18 @@ export function getMatchedProductsForQuery(query = '', answerText = '') {
   if (/cerave/i.test(combined)) add('prod-018', 'CeraVe Official Mall');
   if (/la roche/i.test(combined)) { add('prod-019', 'La Roche-Posay Official'); add('prod-002', 'La Roche-Posay Official'); }
   if (/innisfree/i.test(combined)) { add('prod-020', 'Innisfree Official Store'); add('prod-001', 'Innisfree Official Store'); }
+  if (/peripera|pure blushed/i.test(combined)) add('PROD-CRW-038', 'Phấn má hồng Peripera chính hãng chuẩn CBMP');
+  if (/colourpop|coconuts/i.test(combined)) add('PROD-CRW-069', 'Bảng phấn mắt ColourPop chính hãng chuẩn CBMP');
 
-  // Default recommendations
-  if (matched.length === 0) {
-    add('prod-001', 'Bán chạy nhất toàn sàn');
-    add('prod-002', 'Bán chạy nhất toàn sàn');
-    add('prod-004', 'Bảo vệ da toàn diện');
+  // Default recommendations only if the context suggests beauty / cosmetics interest
+  if (matched.length === 0 && /mỹ phẩm|my pham|da|kem|serum|son|phấn|phan|sản phẩm|san pham|mua|bán chạy|best seller/i.test(combined)) {
+    add('prod-019', 'La Roche-Posay bảo vệ phục hồi màng ẩm');
+    add('PROD-CRW-038', 'Phấn má hồng Peripera kiểm soát dầu thừa');
+    add('PROD-CRW-069', 'Phấn mắt ColourPop tone trung tính');
+    add('prod-016', 'Beauty of Joseon chống nắng dưỡng ẩm cám gạo');
   }
 
-  return matched.slice(0, 3);
+  return matched.slice(0, 4);
 }
 
 
