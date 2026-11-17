@@ -849,6 +849,8 @@ export default function CatalogView({
                   <motion.div
                     key={prod.id}
                     className="squircle-card"
+                    onClick={() => onSelectProduct(prod)}
+                    style={{ cursor: 'pointer' }}
                     whileHover={{ y: -5, scale: 1.01 }}
                     transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                   >
@@ -902,7 +904,10 @@ export default function CatalogView({
 
                       {/* Wishlist Heart */}
                       <button
-                        onClick={() => onToggleWishlist(prod.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleWishlist(prod.id);
+                        }}
                         style={{
                           position: 'absolute',
                           top: '10px',
@@ -925,14 +930,20 @@ export default function CatalogView({
                       {/* Desktop Hover Quick Actions */}
                       <div className="product-card-hover-actions">
                         <button
-                          onClick={() => onOpenQuickView(prod)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenQuickView(prod);
+                          }}
                           className="btn-pill-soft"
                           style={{ flex: 1, padding: '8px', fontSize: '11px', background: 'rgba(255,255,255,0.95)' }}
                         >
                           <Eye size={13} /> Xem nhanh
                         </button>
                         <button
-                          onClick={() => onAddToCart(prod, prod.variants?.[0])}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onAddToCart(prod, prod.variants?.[0]);
+                          }}
                           className="btn-pill-primary"
                           style={{ flex: 1, padding: '8px', fontSize: '11px' }}
                         >

@@ -729,9 +729,11 @@ export default function HomeView({
               <StaggerItem key={prod.id}>
                 <div
                   className="squircle-card"
+                  onClick={() => onSelectProduct(prod)}
                   style={{
                     background: '#ffffff',
-                    opacity: isSoldOut ? 0.6 : 1
+                    opacity: isSoldOut ? 0.6 : 1,
+                    cursor: 'pointer'
                   }}
                 >
                 <div className="product-card-img-wrap" onClick={() => onSelectProduct(prod)} style={{ cursor: 'pointer' }}>
@@ -788,7 +790,10 @@ export default function HomeView({
                   </div>
 
                   <button
-                    onClick={() => onAddToCart(prod, prod.variants[0])}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onAddToCart(prod, prod.variants[0]);
+                    }}
                     disabled={isSoldOut}
                     className="btn-pill-primary"
                     style={{ width: '100%', padding: '8px', fontSize: '12px' }}
@@ -891,6 +896,7 @@ export default function HomeView({
                 <motion.div
                   key={prod.id}
                   className="squircle-card"
+                  onClick={() => onSelectProduct(prod)}
                   whileHover={{ y: -5, scale: 1.01 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                   style={{
@@ -900,7 +906,8 @@ export default function HomeView({
                     border: '1px solid #e2e8f0',
                     overflow: 'hidden',
                     display: 'flex',
-                    flexDirection: 'column'
+                    flexDirection: 'column',
+                    cursor: 'pointer'
                   }}
                 >
                 <div className="product-card-img-wrap" onClick={() => onSelectProduct(prod)} style={{ cursor: 'pointer' }}>
@@ -952,7 +959,10 @@ export default function HomeView({
 
                   {/* Wishlist Heart */}
                   <button
-                    onClick={() => onToggleWishlist(prod.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleWishlist(prod.id);
+                    }}
                     style={{
                       position: 'absolute',
                       top: '10px',
@@ -975,7 +985,10 @@ export default function HomeView({
                   {/* Hover Quick Actions */}
                   <div className="product-card-hover-actions">
                     <button
-                      onClick={() => onOpenQuickView(prod)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenQuickView(prod);
+                      }}
                       className="btn-pill-soft"
                       style={{
                         flex: 1,
@@ -990,7 +1003,10 @@ export default function HomeView({
                       <Eye size={14} /> Xem nhanh
                     </button>
                     <button
-                      onClick={() => onAddToCart(prod, prod.variants[0])}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onAddToCart(prod, prod.variants[0]);
+                      }}
                       className="btn-pill-primary"
                       style={{
                         flex: 1,
