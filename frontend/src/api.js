@@ -41561,84 +41561,203 @@ export function getMatchedProductsForQuery(query = '', answerText = '') {
 // AUTHENTICATION & USER MANAGEMENT API
 // ==========================================
 
-export async function apiLogin(email, password) {
+export const DEFAULT_SYSTEM_ACCOUNTS = [
+  {
+    id: 'buyer-001',
+    email: 'buyer@cosmetics.com',
+    phone: '0901234567',
+    password: 'buyer123456',
+    altPasswords: ['123456', 'buyer123'],
+    name: 'Nguyễn Văn Mua',
+    fullName: 'Nguyễn Văn Mua',
+    role: 'BUYER',
+    roles: ['ROLE_BUYER'],
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'
+  },
+  {
+    id: 'seller-001',
+    shopId: 'shop-001',
+    shopName: 'Innisfree Vietnam Official Mall',
+    email: 'seller@cosmetics.com',
+    phone: '0907654321',
+    password: 'seller123456',
+    altPasswords: ['123456', 'seller123'],
+    name: 'Trần Thị Bán (Innisfree VN)',
+    fullName: 'Trần Thị Bán (Innisfree VN)',
+    role: 'SELLER',
+    roles: ['ROLE_SELLER', 'ROLE_BUYER'],
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80'
+  },
+  {
+    id: 'admin-001',
+    email: 'admin@cosmetics.com',
+    phone: '0909999999',
+    password: 'admin123456',
+    altPasswords: ['123456', 'admin123'],
+    name: 'Quản Trị Viên Sàn Aura',
+    fullName: 'Quản Trị Viên Sàn Aura',
+    role: 'ADMIN',
+    roles: ['ROLE_ADMIN', 'ROLE_BUYER'],
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80'
+  }
+];
+
+export function getRegisteredAccounts() {
+  try {
+    const raw = typeof window !== 'undefined' ? localStorage.getItem('aura_registered_accounts') : null;
+    const custom = raw ? JSON.parse(raw) : [];
+    return [...DEFAULT_SYSTEM_ACCOUNTS, ...custom];
+  } catch (e) {
+    return DEFAULT_SYSTEM_ACCOUNTS;
+  }
+}
+
+export function saveRegisteredAccount(newAccount) {
+  try {
+    if (typeof window === 'undefined') return;
+    const raw = localStorage.getItem('aura_registered_accounts');
+    const existing = raw ? JSON.parse(raw) : [];
+    const filtered = existing.filter(a => a.email.toLowerCase() !== newAccount.email.toLowerCase());
+    localStorage.setItem('aura_registered_accounts', JSON.stringify([...filtered, newAccount]));
+  } catch (e) {
+    console.error('Failed to persist registered account', e);
+  }
+}
+
+export async function apiLogin(identifier, password) {
+  const cleanId = (identifier || '').trim();
+  const cleanPwd = (password || '').trim();
+
+  if (!cleanId) {
+    throw new Error('Vui lòng nhập Email hoặc Số điện thoại.');
+  }
+  if (!cleanPwd) {
+    throw new Error('Vui lòng nhập Mật khẩu.');
+  }
+
+  // 1. Try real backend REST call
   try {
     const res = await fetch(`${API_BASE}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password })
+      body: JSON.stringify({ email: cleanId, password: cleanPwd })
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.message || data.detail || 'Email hoặc mật khẩu không chính xác');
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.data) {
+        return {
+          ...data.data,
+          role: data.data.role || (data.data.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : data.data.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER')
+        };
+      }
     }
-    return data.data;
   } catch (err) {
-    // If backend is not reached or demo fallback
-    if (err.message && !err.message.includes('fetch')) {
-      throw err;
-    }
-    // Demo fallback for presentation reliability
-    const normalized = email.trim().toLowerCase();
-    if (normalized.includes('admin')) {
-      return {
-        id: 'admin-001',
-        email: 'admin@cosmetics.com',
-        fullName: 'Quản Trị Viên Sàn',
-        roles: ['ROLE_ADMIN', 'ROLE_BUYER'],
-        accessToken: 'mock-admin-token-' + Date.now(),
-        refreshToken: 'mock-refresh-token'
-      };
-    }
-    if (normalized.includes('seller')) {
-      return {
-        id: 'seller-001',
-        email: 'seller@cosmetics.com',
-        fullName: 'Trần Thị Bán (Innisfree VN)',
-        shopId: 'shop-001',
-        roles: ['ROLE_SELLER', 'ROLE_BUYER'],
-        accessToken: 'mock-seller-token-' + Date.now(),
-        refreshToken: 'mock-refresh-token'
-      };
-    }
-    return {
-      id: 'buyer-' + Math.floor(1000 + Math.random() * 9000),
-      email: email,
-      fullName: normalized.split('@')[0] || 'Khách Mua',
-      roles: ['ROLE_BUYER'],
-      accessToken: 'mock-buyer-token-' + Date.now(),
-      refreshToken: 'mock-refresh-token'
-    };
+    // Backend offline / network fallback to authentic account verification
   }
+
+  // 2. Strict Credential Verification against registered accounts registry
+  const accounts = getRegisteredAccounts();
+  const found = accounts.find(
+    (a) => a.email.toLowerCase() === cleanId.toLowerCase() || (a.phone && a.phone === cleanId)
+  );
+
+  if (!found) {
+    throw new Error('Tài khoản không tồn tại trên hệ thống. Vui lòng kiểm tra lại hoặc Đăng ký tài khoản mới.');
+  }
+
+  const isPasswordValid =
+    found.password === cleanPwd ||
+    (Array.isArray(found.altPasswords) && found.altPasswords.includes(cleanPwd));
+
+  if (!isPasswordValid) {
+    throw new Error('Mật khẩu không chính xác. Vui lòng kiểm tra lại.');
+  }
+
+  const resolvedRole = found.role || (found.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : found.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER');
+
+  return {
+    id: found.id,
+    email: found.email,
+    phone: found.phone || '',
+    name: found.fullName || found.name,
+    fullName: found.fullName || found.name,
+    role: resolvedRole,
+    roles: found.roles || [`ROLE_${resolvedRole}`],
+    shopId: found.shopId || null,
+    shopName: found.shopName || null,
+    avatar: found.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+    accessToken: 'aura-jwt-' + Date.now(),
+    refreshToken: 'aura-refresh-' + Date.now()
+  };
 }
 
 export async function apiRegister(payload) {
+  const cleanEmail = (payload.email || '').trim().toLowerCase();
+  const cleanPhone = (payload.phone || '').trim();
+  const cleanFullName = (payload.fullName || '').trim();
+  const cleanPwd = payload.password || '';
+
+  if (!cleanFullName) {
+    throw new Error('Vui lòng nhập Họ và tên.');
+  }
+  if (!cleanEmail || !cleanEmail.includes('@')) {
+    throw new Error('Vui lòng nhập Email hợp lệ.');
+  }
+  if (cleanPwd.length < 8) {
+    throw new Error('Mật khẩu phải có tối thiểu 8 ký tự.');
+  }
+
+  // Check unique email
+  const accounts = getRegisteredAccounts();
+  if (accounts.some(a => a.email.toLowerCase() === cleanEmail)) {
+    throw new Error('Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác.');
+  }
+
+  // Try backend registration
   try {
     const res = await fetch(`${API_BASE}/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.message || data.detail || 'Đăng ký không thành công');
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.data) {
+        saveRegisteredAccount({ ...data.data, password: cleanPwd });
+        return data.data;
+      }
     }
-    return data.data;
   } catch (err) {
-    if (err.message && !err.message.includes('fetch')) {
-      throw err;
-    }
-    // Fallback simulation
-    const isSeller = payload.role === 'SELLER';
-    return {
-      id: (isSeller ? 'seller-' : 'buyer-') + Math.floor(1000 + Math.random() * 9000),
-      email: payload.email,
-      fullName: payload.fullName,
-      roles: isSeller ? ['ROLE_SELLER', 'ROLE_BUYER'] : ['ROLE_BUYER'],
-      accessToken: 'mock-token-' + Date.now(),
-      refreshToken: 'mock-refresh-token'
-    };
+    // Backend offline / fallback persistence
   }
+
+  const isSeller = payload.role === 'SELLER';
+  const newAccount = {
+    id: (isSeller ? 'seller-' : 'buyer-') + Date.now(),
+    email: cleanEmail,
+    phone: cleanPhone,
+    password: cleanPwd,
+    name: cleanFullName,
+    fullName: cleanFullName,
+    role: isSeller ? 'SELLER' : 'BUYER',
+    roles: isSeller ? ['ROLE_SELLER', 'ROLE_BUYER'] : ['ROLE_BUYER'],
+    shopId: isSeller ? `shop-${Date.now()}` : null,
+    shopName: isSeller ? (payload.shopName?.trim() || `${cleanFullName} Official Mall`) : null,
+    taxCode: payload.taxCode?.trim() || null,
+    shopAddress: payload.shopAddress?.trim() || null,
+    avatar: isSeller
+      ? 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80'
+      : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+    createdAt: new Date().toISOString()
+  };
+
+  saveRegisteredAccount(newAccount);
+
+  return {
+    ...newAccount,
+    accessToken: 'aura-jwt-' + Date.now(),
+    refreshToken: 'aura-refresh-' + Date.now()
+  };
 }
 
 export async function apiUpdateProfile(user, { fullName, phone }) {

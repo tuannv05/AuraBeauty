@@ -17,6 +17,7 @@ export default function ProductDetailView({
   isWishlisted = false,
   onAddToCompare,
   onSelectProduct,
+  onOpenTryOn,
   onAddToast,
   onNavigateHome,
   onNavigateBrandStore,
@@ -385,7 +386,11 @@ export default function ProductDetailView({
               onSelectVariant={handleVariantSelect}
               onOpenTryOn={(v) => {
                 if (v) setSelectedVariant(v);
-                setIsTryOnOpen(true);
+                if (onOpenTryOn) {
+                  onOpenTryOn(v);
+                } else {
+                  setIsTryOnOpen(true);
+                }
               }}
             />
           </div>

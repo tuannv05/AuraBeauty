@@ -335,6 +335,7 @@ export default function SupportChat({
   onAddToast,
   onOpenRefund,
   onAddToCart,
+  onOpenAuthModal,
   hideFloatingTrigger = false
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -403,6 +404,16 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
   }, [messages, isStreaming]);
 
   const handleOpenChat = () => {
+    if (!user) {
+      if (onOpenAuthModal) onOpenAuthModal();
+      if (onAddToast) {
+        onAddToast({
+          type: 'warning',
+          message: 'Vui lòng đăng nhập tài khoản Aura để trò chuyện và chẩn đoán da cùng Dược Sĩ Da Liễu AI.'
+        });
+      }
+      return;
+    }
     setIsOpen(true);
     setUnreadCount(0);
     setShowPreview(false);

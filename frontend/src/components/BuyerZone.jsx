@@ -93,8 +93,22 @@ export default function BuyerZone({
   const [createdOrder, setCreatedOrder] = useState(null);
   const [trackingLookupTarget, setTrackingLookupTarget] = useState({ orderId: '', phone: '' });
 
-  // Add to cart helper (Accurate SKU & Variant Resolution)
+  // Add to cart helper (Accurate SKU & Variant Resolution & Guest Guardrail)
   const handleAddToCart = (product, variant = {}, qty = 1) => {
+    if (!user) {
+      if (openModal) {
+        openModal('auth', {
+          pendingIntent: { type: 'addToCart', product, variant, qty },
+          contextMessage: `Vui lòng đăng nhập để thêm "${product?.name || 'mỹ phẩm'}" vào giỏ hàng và tiến hành thanh toán.`
+        });
+      }
+      onAddToast({
+        type: 'warning',
+        message: `Vui lòng đăng nhập tài khoản Aura để thêm "${product?.name || 'sản phẩm'}" vào giỏ hàng.`
+      });
+      return;
+    }
+
     const targetSku =
       variant.skuCode ||
       variant.sku ||
@@ -171,6 +185,19 @@ export default function BuyerZone({
   };
 
   const handleBuyNow = (product, variant = {}, qty = 1) => {
+    if (!user) {
+      if (openModal) {
+        openModal('auth', {
+          pendingIntent: { type: 'buyNow', product, variant, qty },
+          contextMessage: `Vui lòng đăng nhập để tiến hành mua ngay sản phẩm "${product?.name || 'mỹ phẩm'}".`
+        });
+      }
+      onAddToast({
+        type: 'warning',
+        message: `Vui lòng đăng nhập để tiến hành mua ngay sản phẩm "${product?.name || 'mỹ phẩm'}".`
+      });
+      return;
+    }
     handleAddToCart(product, variant, qty);
     const targetSku =
       variant.skuCode ||
@@ -224,6 +251,15 @@ export default function BuyerZone({
   };
 
   const handleToggleWishlist = (productId) => {
+    if (!user) {
+      if (openModal) {
+        openModal('auth', {
+          contextMessage: 'Vui lòng đăng nhập để lưu sản phẩm vào danh sách yêu thích của bạn.'
+        });
+      }
+      onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để lưu sản phẩm vào danh sách yêu thích.' });
+      return;
+    }
     if (wishlistIds.includes(productId)) {
       setWishlistIds(wishlistIds.filter((id) => id !== productId));
       onAddToast({ type: 'info', message: 'Đã xóa sản phẩm khỏi danh sách yêu thích.' });
@@ -265,14 +301,6 @@ export default function BuyerZone({
       {/* VIEW: HOME */}
       {activeView === 'home' && (
         <HomeView
-          onOpenTryOn={(p) => {
-            if (openModal) {
-              openModal('try-on', { product: p });
-            } else {
-              if (p) setSelectedProduct(p);
-              setIsTryOnOpen(true);
-            }
-          }}
           onSelectProduct={(p) => {
             if (navigateTo) {
               navigateTo({ view: 'product-detail', productId: p.id, product: p });
@@ -330,20 +358,57 @@ export default function BuyerZone({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
+          onOpenTryOn={(p) => {
+            if (!user) {
+              if (openModal) {
+                openModal('auth', {
+                  pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: p } },
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                });
+              }
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              return;
+            }
+            if (openModal) openModal('try-on', { product: p });
+            else {
+              if (p) setSelectedProduct(p);
+              setIsTryOnOpen(true);
+            }
+          }}
           onOpenQuiz={() => {
+            if (!user) {
+              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để làm Bài Trắc Nghiệm Chẩn Đoán Da Liễu chuyên sâu.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để làm bài trắc nghiệm da liễu.' });
+              return;
+            }
             if (openModal) openModal('quiz');
             else setIsQuizOpen(true);
           }}
           skinType={skinProfile?.skinType || 'COMBINATION'}
           onOpenSkinScanner={() => {
+            if (!user) {
+              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để sử dụng Máy Quét Da AI Face Scanner chuẩn y khoa.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để sử dụng Máy Quét Da AI.' });
+              return;
+            }
             if (openModal) openModal('skin-scanner');
             else setIsSkinScannerOpen(true);
           }}
           onOpenBeautyPass={() => {
+            if (!user) {
+              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để xem Thẻ Hội Viên VIP Aura Beauty Pass.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem Thẻ Hội Viên Beauty Pass.' });
+              return;
+            }
             if (openModal) openModal('beauty-pass');
             else setIsBeautyPassOpen(true);
           }}
           onNavigateRoutine={() => {
+            if (!user) {
+              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để theo dõi Lịch Trình Routine 28 Ngày cá nhân hóa.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem lịch trình Routine 28 ngày.' });
+              return;
+            }
             if (navigateTo) {
               navigateTo({ view: 'routine' });
             } else {
@@ -359,6 +424,16 @@ export default function BuyerZone({
       {activeView === 'catalog' && (
         <CatalogView
           onOpenTryOn={(p) => {
+            if (!user) {
+              if (openModal) {
+                openModal('auth', {
+                  pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: p } },
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                });
+              }
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              return;
+            }
             if (openModal) openModal('try-on', { product: p });
             else {
               if (p) setSelectedProduct(p);
@@ -413,6 +488,20 @@ export default function BuyerZone({
           onToggleWishlist={handleToggleWishlist}
           isWishlisted={wishlistIds.includes(selectedProduct.id)}
           onAddToCompare={handleAddToCompare}
+          onOpenTryOn={(v) => {
+            if (!user) {
+              if (openModal) {
+                openModal('auth', {
+                  pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: selectedProduct } },
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                });
+              }
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              return;
+            }
+            if (openModal) openModal('try-on', { product: selectedProduct });
+            else setIsTryOnOpen(true);
+          }}
           onSelectProduct={(p) => {
             if (navigateTo) {
               navigateTo({ view: 'product-detail', productId: p.id, product: p });

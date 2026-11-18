@@ -87,20 +87,25 @@ export default function App() {
   // Top Bar Announcement / Quick Link Modals
   const [activeTopBarModal, setActiveTopBarModal] = useState(null);
 
-  // Global Cart & Wishlist
-  const [cart, setCart] = useState([
-    {
-      productId: 'prod-001',
-      variantSku: 'INNI-GT-80ML',
-      shopId: 'shop-001',
-      productName: 'Innisfree Green Tea Seed Hyaluronic Serum',
-      variantTitle: 'Chai 80ml (Chuẩn)',
-      price: 620000,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&auto=format&fit=crop&q=80'
-    }
-  ]);
-  const [wishlistIds, setWishlistIds] = useState(['prod-002', 'prod-006']);
+  // Intent Resumption & Context Message for Auth Guardrails
+  const [pendingIntent, setPendingIntent] = useState(null);
+  const [authContextMessage, setAuthContextMessage] = useState(null);
+
+  // Global Cart & Wishlist (Persistent per session)
+  const [cart, setCart] = useState(() => {
+    try {
+      const stored = localStorage.getItem('aura_cart');
+      if (stored) return JSON.parse(stored);
+    } catch (e) {}
+    return [];
+  });
+  const [wishlistIds, setWishlistIds] = useState(() => {
+    try {
+      const stored = localStorage.getItem('aura_wishlist');
+      if (stored) return JSON.parse(stored);
+    } catch (e) {}
+    return [];
+  });
 
   // Global Toasts
   const [toasts, setToasts] = useState([]);
@@ -117,6 +122,20 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
+  // Sync Cart to LocalStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('aura_cart', JSON.stringify(cart));
+    } catch (e) {}
+  }, [cart]);
+
+  // Sync Wishlist to LocalStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('aura_wishlist', JSON.stringify(wishlistIds));
+    } catch (e) {}
+  }, [wishlistIds]);
+
   // Skin Profile
   const [skinProfile, setSkinProfile] = useState({
     skinType: 'COMBINATION',
@@ -124,31 +143,127 @@ export default function App() {
     allergies: ['Cồn khô (Alcohol Denat)', 'Hương liệu nồng']
   });
 
+  // View-Level Role & Auth Guardrails
+  useEffect(() => {
+    if (!currentUser) {
+      if (activeView === 'checkout' || activeView === 'cart' || activeView === 'routine') {
+        navigateTo({ view: 'home' });
+        setAuthContextMessage('Vui lòng đăng nhập để tiếp tục quá trình đặt hàng và quản lý tài khoản.');
+        openModal('auth');
+        addToast({
+          type: 'warning',
+          message: 'Vui lòng đăng nhập để tiếp tục mua sắm và thanh toán đơn hàng.'
+        });
+      } else if (activeView === 'seller' || activeView === 'admin') {
+        navigateTo({ view: 'home' });
+        setAuthContextMessage('Khu vực quản trị yêu cầu quyền truy cập. Vui lòng đăng nhập tài khoản phù hợp.');
+        openModal('auth');
+        addToast({
+          type: 'warning',
+          message: 'Khu vực quản trị yêu cầu xác thực tài khoản. Vui lòng đăng nhập.'
+        });
+      }
+    } else {
+      if (activeView === 'admin' && currentUser.role !== 'ADMIN') {
+        navigateTo({ view: 'home' });
+        addToast({
+          type: 'warning',
+          message: 'Tài khoản của bạn không có quyền truy cập Kênh Quản Trị Sàn (ADMIN).'
+        });
+      } else if (activeView === 'seller' && currentUser.role !== 'SELLER' && currentUser.role !== 'ADMIN') {
+        navigateTo({ view: 'home' });
+        addToast({
+          type: 'warning',
+          message: 'Tài khoản của bạn chưa đăng ký làm Người Bán. Vui lòng mở gian hàng tại Aura Mall.'
+        });
+      }
+    }
+  }, [activeView, currentUser]);
+
   const handleLoginSuccess = (userObj) => {
     setCurrentUser(userObj);
-    localStorage.setItem('aura_current_user', JSON.stringify(userObj));
+    try {
+      localStorage.setItem('aura_current_user', JSON.stringify(userObj));
+    } catch (e) {}
+
     const roleName = userObj.role === 'ADMIN' ? 'Quản Trị Viên' : userObj.role === 'SELLER' ? 'Người Bán (Shop)' : 'Khách Mua';
-    if (userObj.role === 'ADMIN') {
-      navigateTo({ view: 'admin', adminTab: 'merchants' });
-    } else if (userObj.role === 'SELLER') {
-      navigateTo({ view: 'seller', sellerTab: 'overview' });
+
+    // Intent Resumption: Tự động hoàn tất tác vụ khách vãng lai đã click trước khi bị chặn
+    if (pendingIntent) {
+      const intent = pendingIntent;
+      setPendingIntent(null);
+      setAuthContextMessage(null);
+      setTimeout(() => {
+        if (intent.type === 'addToCart' && intent.product) {
+          const { product, variant = {}, qty = 1 } = intent;
+          const targetSku = variant.skuCode || variant.sku || product.variants?.[0]?.skuCode || `${product.id}-STD`;
+          const targetTitle = variant.title || variant.name || variant.attributes?.Shade || variant.attributes?.volume || 'Tiêu chuẩn';
+          const targetPrice = variant.price !== undefined ? variant.price : (product.variants?.[0]?.price ?? product.price ?? 0);
+          const targetImage = variant.image || product.images?.[0] || product.image || '/products/PROD-CRW-001.jpg';
+
+          setCart((prev) => {
+            const ex = prev.find(i => i.variantSku === targetSku);
+            return ex
+              ? prev.map(i => i.variantSku === targetSku ? { ...i, quantity: i.quantity + qty } : i)
+              : [...prev, {
+                  productId: product.id,
+                  variantSku: targetSku,
+                  skuCode: targetSku,
+                  shopId: product.shopId || 'shop-001',
+                  productName: product.name,
+                  variantTitle: targetTitle,
+                  price: targetPrice,
+                  quantity: qty,
+                  image: targetImage
+                }];
+          });
+          addToast({
+            type: 'success',
+            message: `🎉 Đã tự động thêm ${qty}x "${product.name}" vào giỏ hàng của bạn!`
+          });
+        } else if (intent.type === 'buyNow' && intent.product) {
+          navigateTo({ view: 'product-detail', productId: intent.product.id, product: intent.product });
+        } else if (intent.type === 'openModal' && intent.modalName) {
+          openModal(intent.modalName, intent.meta);
+        } else if (intent.type === 'openAiChat') {
+          const chatBtn = document.querySelector('[aria-label="Mở Trợ Lý AI"]');
+          if (chatBtn) chatBtn.click();
+        } else if (intent.type === 'navigate' && intent.view) {
+          navigateTo({ view: intent.view });
+        }
+      }, 350);
     } else {
-      navigateTo({ view: 'home' });
+      if (userObj.role === 'ADMIN') {
+        navigateTo({ view: 'admin', adminTab: 'merchants' });
+      } else if (userObj.role === 'SELLER') {
+        navigateTo({ view: 'seller', sellerTab: 'overview' });
+      } else {
+        navigateTo({ view: 'home' });
+      }
     }
+
     addToast({
       type: 'success',
-      message: `Đăng nhập thành công! Giao diện đã chuyển sang quyền ${roleName}.`
+      message: `Đăng nhập thành công! Chào mừng ${userObj.fullName || userObj.name || 'bạn'} (${roleName}).`
     });
   };
 
   const handleLogout = () => {
     setCurrentUser(null);
-    localStorage.removeItem('aura_current_user');
-    localStorage.removeItem('cosmepoly_current_user');
+    setCart([]);
+    setWishlistIds([]);
+    setPendingIntent(null);
+    setAuthContextMessage(null);
+    try {
+      localStorage.removeItem('aura_current_user');
+      localStorage.removeItem('cosmepoly_current_user');
+      localStorage.removeItem('aura_cart');
+      localStorage.removeItem('aura_wishlist');
+    } catch (e) {}
     navigateTo({ view: 'home' });
     addToast({
       type: 'info',
-      message: 'Đã đăng xuất tài khoản. Bạn đang xem giao diện Khách Mua.'
+      message: 'Đã đăng xuất tài khoản an toàn. Chuyển về chế độ Khách Mua.'
     });
   };
 
@@ -171,43 +286,110 @@ export default function App() {
       {/* 1.1 Auth Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
-        onClose={closeModal}
+        onClose={() => {
+          setAuthContextMessage(null);
+          closeModal();
+        }}
         onLoginSuccess={handleLoginSuccess}
+        contextMessage={authContextMessage}
       />
 
       {/* 2. Global Navbar (shown in all views except distraction-free checkout) */}
       {activeView !== 'checkout' && (
         <Navbar
           activeRole={activeRole}
-          setActiveRole={(newRole) => {
-            if (USER_ROLES[newRole]) {
-              handleLoginSuccess(USER_ROLES[newRole]);
-            }
-          }}
+          setActiveRole={() => {}}
           cartCount={cart.reduce((s, i) => s + i.quantity, 0)}
           wishlistCount={wishlistIds.length}
-          onOpenCart={() => openModal('cart')}
-          onOpenSkinProfile={() => {
-            const popup = document.querySelector('.modal-backdrop');
-            if (!popup) {
-              addToast({ type: 'info', message: 'Hồ sơ da liễu: ' + skinProfile.skinType });
+          onOpenCart={() => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'openModal', modalName: 'cart' });
+              setAuthContextMessage('Vui lòng đăng nhập để xem Giỏ Hàng Mua Sắm của bạn.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem giỏ hàng.' });
+              return;
             }
+            openModal('cart');
           }}
-          onOpenAuthModal={() => openModal('auth')}
+          onOpenSkinProfile={() => {
+            if (!currentUser) {
+              setAuthContextMessage('Vui lòng đăng nhập để lưu và theo dõi hồ sơ da liễu cá nhân.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem hồ sơ da liễu.' });
+              return;
+            }
+            addToast({ type: 'info', message: 'Hồ sơ da liễu: ' + skinProfile.skinType });
+          }}
+          onOpenAuthModal={() => {
+            setAuthContextMessage(null);
+            openModal('auth');
+          }}
           onLogout={handleLogout}
           onNavigateHome={() => navigateTo({ view: 'home', category: '', search: '' })}
           onNavigateCatalog={() => navigateTo({ view: 'catalog', category: '', search: '' })}
           onNavigateCategory={(cat) => navigateTo({ view: 'catalog', category: cat, search: '' })}
-          onNavigateTracking={() => navigateTo({ view: 'order-tracking' })}
+          onNavigateTracking={() => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'navigate', view: 'order-tracking' });
+              setAuthContextMessage('Vui lòng đăng nhập để tra cứu tiến độ đơn hàng và lịch sử giao nhận.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để theo dõi đơn hàng.' });
+              return;
+            }
+            navigateTo({ view: 'order-tracking' });
+          }}
           onNavigateCombos={() => navigateTo({ view: 'combos' })}
-          onNavigateProfile={() => navigateTo({ view: 'profile' })}
+          onNavigateProfile={() => {
+            if (!currentUser) {
+              setAuthContextMessage('Vui lòng đăng nhập để xem và quản lý thông tin tài khoản.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem thông tin cá nhân.' });
+              return;
+            }
+            navigateTo({ view: 'profile' });
+          }}
           onSelectProduct={(p) => navigateTo({ view: 'product-detail', productId: p.id, product: p })}
-          onOpenTryOn={(p) => openModal('try-on', { product: p })}
+          onOpenTryOn={(p) => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'openModal', modalName: 'try-on', meta: { product: p } });
+              setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              return;
+            }
+            openModal('try-on', { product: p });
+          }}
           onSearchSubmit={(query) => navigateTo({ view: 'catalog', search: query, category: '' })}
           onOpenTopBarModal={(k) => setActiveTopBarModal(k)}
           onNavigateFlashSale={() => navigateTo({ view: 'flash-sale' })}
-          onNavigateAdmin={() => navigateTo({ view: 'admin', adminTab: 'merchants' })}
-          onNavigateSeller={(tab) => navigateTo({ view: 'seller', sellerTab: typeof tab === 'string' ? tab : 'overview' })}
+          onNavigateAdmin={() => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'navigate', view: 'admin' });
+              setAuthContextMessage('Vui lòng đăng nhập tài khoản Quản Trị Viên Sàn để vào Kênh Admin.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập tài khoản Quản trị.' });
+              return;
+            }
+            if (currentUser.role !== 'ADMIN') {
+              addToast({ type: 'warning', message: 'Chỉ Quản Trị Viên Sàn (ADMIN) mới có quyền truy cập.' });
+              return;
+            }
+            navigateTo({ view: 'admin', adminTab: 'merchants' });
+          }}
+          onNavigateSeller={(tab) => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'navigate', view: 'seller' });
+              setAuthContextMessage('Vui lòng đăng nhập tài khoản Người Bán (Shop) để truy cập Kênh Quản Trị Gian Hàng.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập tài khoản Người Bán để vào Kênh Shop.' });
+              return;
+            }
+            if (currentUser.role !== 'SELLER' && currentUser.role !== 'ADMIN') {
+              addToast({ type: 'warning', message: 'Tài khoản của bạn chưa đăng ký làm Người Bán. Vui lòng mở gian hàng tại Aura Mall.' });
+              return;
+            }
+            navigateTo({ view: 'seller', sellerTab: typeof tab === 'string' ? tab : 'overview' });
+          }}
           user={currentUser}
         />
       )}
@@ -316,11 +498,14 @@ export default function App() {
                     Đăng Nhập Kênh Người Bán
                   </button>
                   <button
-                    onClick={() => handleLoginSuccess(USER_ROLES.SELLER)}
+                    onClick={() => {
+                      setAuthContextMessage('Vui lòng đăng ký hoặc đăng nhập tài khoản Người Bán để truy cập Kênh Bán Sỉ Lumelle.');
+                      openModal('auth');
+                    }}
                     className="btn-pill-primary"
                     style={{ fontSize: '13px', padding: '10px 22px', background: 'linear-gradient(135deg, #ec4899, #f43f5e)', color: '#fff', border: 'none' }}
                   >
-                    🚀 Xem Kênh Bán Sỉ & Pipeline Lumelle (Demo 1-Click)
+                    🚀 Đăng Ký Trở Thành Nhà Phân Phối Sỉ Lumelle
                   </button>
                 </div>
               </div>
@@ -388,9 +573,8 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onOpenSellerRegistration={() => {
-            if (USER_ROLES['SELLER']) {
-              handleLoginSuccess(USER_ROLES['SELLER']);
-            }
+            setAuthContextMessage('Đăng ký mở gian hàng đối tác kinh doanh mỹ phẩm chính hãng tại Aura Mall.');
+            openModal('auth');
           }}
         />
       )}
@@ -405,7 +589,13 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenAiChat={() => {
-          // Open AI chat window
+          if (!currentUser) {
+            setPendingIntent({ type: 'openAiChat' });
+            setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện và chẩn đoán da cùng Trợ Lý AI.');
+            openModal('auth');
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để sử dụng Trợ Lý AI Da Liễu.' });
+            return;
+          }
           const chatBtn = document.querySelector('[aria-label="Mở Trợ Lý AI"]');
           if (chatBtn) chatBtn.click();
         }}
@@ -422,6 +612,13 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onNavigateOrderTracking={() => {
+          if (!currentUser) {
+            setPendingIntent({ type: 'navigate', view: 'order-tracking' });
+            setAuthContextMessage('Vui lòng đăng nhập để theo dõi đơn hàng và lịch sử giao nhận.');
+            openModal('auth');
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để theo dõi đơn hàng.' });
+            return;
+          }
           setActiveView('order-tracking');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
@@ -431,19 +628,48 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onNavigateSeller={() => {
-          if (currentUser?.role === 'SELLER') {
-            setActiveView('home');
+          if (!currentUser) {
+            setPendingIntent({ type: 'navigate', view: 'seller' });
+            setAuthContextMessage('Vui lòng đăng nhập tài khoản Người Bán (Shop) để quản lý gian hàng.');
+            openModal('auth');
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập tài khoản Người Bán để vào Kênh Shop.' });
+            return;
+          }
+          if (currentUser.role === 'SELLER' || currentUser.role === 'ADMIN') {
+            setActiveView('seller');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            setIsAuthModalOpen(true);
+            setAuthContextMessage('Vui lòng đăng ký tài khoản Người Bán để mở gian hàng.');
+            openModal('auth');
             addToast({
               type: 'info',
-              message: 'Vui lòng đăng ký hoặc đăng nhập tài khoản Người Bán (Shop) để quản lý gian hàng.'
+              message: 'Tài khoản của bạn chưa mở gian hàng. Vui lòng đăng ký Người Bán.'
             });
           }
         }}
-        onOpenTryOn={(product) => openModal('try-on', { product })}
+        onOpenAuthModal={() => {
+          setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện cùng Dược Sĩ Da Liễu AI.');
+          openModal('auth');
+        }}
+        onOpenTryOn={(product) => {
+          if (!currentUser) {
+            setPendingIntent({ type: 'openModal', modalName: 'try-on', meta: { product } });
+            setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.');
+            openModal('auth');
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để thử son AR 60 FPS.' });
+            return;
+          }
+          openModal('try-on', { product });
+        }}
         onAddToast={addToast}
         onAddToCart={(product) => {
+          if (!currentUser) {
+            setPendingIntent({ type: 'addToCart', product, qty: 1 });
+            setAuthContextMessage(`Vui lòng đăng nhập để thêm "${product?.name || 'mỹ phẩm'}" vào giỏ hàng.`);
+            openModal('auth');
+            addToast({ type: 'warning', message: `Vui lòng đăng nhập để thêm "${product?.name || 'sản phẩm'}" vào giỏ hàng.` });
+            return;
+          }
           if (!product) return;
           const sku = product.variants?.[0]?.skuCode || `${product.id}-default`;
           const price = product.price || product.variants?.[0]?.price || 295000;

@@ -5,8 +5,16 @@ import {
 } from 'lucide-react';
 import { USER_ROLES, apiLogin, apiRegister } from '../api';
 
-export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
-  const [activeTab, setActiveTab] = useState('login'); // 'login' | 'register'
+export default function AuthModal({
+  isOpen,
+  onClose,
+  onLoginSuccess,
+  contextMessage = null,
+  initialTab = 'login'
+}) {
+  const [activeTab, setActiveTab] = useState(initialTab || 'login'); // 'login' | 'register'
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState('');
   
   // Login State
   const [email, setEmail] = useState('');
@@ -106,9 +114,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
       const payload = {
         fullName: fullName.trim(),
         email: regEmail.trim(),
+        phone: phone ? phone.trim() : '',
         password: regPassword,
         role: registerRole,
-        shopName: registerRole === 'SELLER' ? shopName.trim() : null
+        shopName: registerRole === 'SELLER' ? shopName.trim() : null,
+        taxCode: registerRole === 'SELLER' ? taxCode.trim() : null,
+        shopAddress: registerRole === 'SELLER' ? shopAddress.trim() : null
       };
 
       const result = await apiRegister(payload);
@@ -129,11 +140,18 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
     }
   };
 
-  const handleQuickDemoLogin = (roleKey) => {
+  const handleForgotPassword = (e) => {
+    e.preventDefault();
+    if (!forgotEmail || !forgotEmail.includes('@')) {
+      setErrorMsg('Vui lòng nhập địa chỉ email hợp lệ.');
+      return;
+    }
     setErrorMsg('');
-    const demoUser = USER_ROLES[roleKey];
-    onLoginSuccess(demoUser);
-    onClose();
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      setSuccessMsg(`Mã xác thực khôi phục mật khẩu đã được gửi tới ${forgotEmail}! Vui lòng kiểm tra email.`);
+    }, 600);
   };
 
   return (
@@ -250,6 +268,28 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
 
         {/* Modal Body */}
         <div style={{ padding: '24px', overflowY: 'auto', flex: 1 }}>
+          {/* Context Message (Guest Guardrail Prompt) */}
+          {contextMessage && (
+            <div
+              style={{
+                background: 'linear-gradient(135deg, #fdf2f8 0%, #fff1f2 100%)',
+                border: '1px solid #fbcfe8',
+                color: '#9d174d',
+                padding: '10px 14px',
+                borderRadius: '10px',
+                marginBottom: '16px',
+                fontSize: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontWeight: 650
+              }}
+            >
+              <Sparkles size={16} style={{ color: '#ec4899', flexShrink: 0 }} />
+              <span>{contextMessage}</span>
+            </div>
+          )}
+
           {/* Error Message */}
           {errorMsg && (
             <div
@@ -292,14 +332,75 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
             </div>
           )}
 
-          {activeTab === 'login' ? (
+          {isForgotPassword ? (
+            /* =========================================================================
+               TAB QUÊN MẬT KHẨU
+               ========================================================================= */
+            <form onSubmit={handleForgotPassword} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div>
+                <p style={{ fontSize: '13px', color: '#475569', margin: '0 0 12px 0', lineHeight: 1.5 }}>
+                  Nhập địa chỉ email đăng ký tài khoản của bạn. Aura Mall sẽ gửi mã xác thực để bạn đặt lại mật khẩu mới an toàn.
+                </p>
+                <label style={{ fontSize: '12px', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '6px' }}>
+                  Địa chỉ Email
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #e2e8f0', borderRadius: '10px', padding: '0 12px', background: '#f8fafc' }}>
+                  <Mail size={16} style={{ color: '#94a3b8', marginRight: '10px' }} />
+                  <input
+                    type="email"
+                    required
+                    placeholder="email@example.com"
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    style={{ border: 'none', outline: 'none', padding: '11px 0', fontSize: '13px', width: '100%', background: 'transparent' }}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                style={{
+                  background: isLoading ? '#94a3b8' : 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '13px',
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  cursor: isLoading ? 'not-allowed' : 'pointer',
+                  boxShadow: '0 4px 12px rgba(236, 72, 153, 0.3)',
+                  transition: 'all 0.2s'
+                }}
+              >
+                {isLoading ? 'Đang gửi mã...' : 'Gửi Mã Xác Thực Khôi Phục'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setIsForgotPassword(false); setErrorMsg(''); setSuccessMsg(''); }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#64748b',
+                  fontSize: '13px',
+                  fontWeight: 650,
+                  cursor: 'pointer',
+                  padding: '6px 0',
+                  textAlign: 'center'
+                }}
+              >
+                ← Quay lại Đăng Nhập
+              </button>
+            </form>
+          ) : activeTab === 'login' ? (
             /* =========================================================================
                TAB ĐĂNG NHẬP
                ========================================================================= */
             <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
                 <label style={{ fontSize: '12px', fontWeight: 700, color: '#334155', display: 'block', marginBottom: '6px' }}>
-                  Email đăng nhập
+                  Email hoặc Số điện thoại
                 </label>
                 <div
                   style={{
@@ -314,9 +415,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 >
                   <Mail size={16} style={{ color: '#94a3b8', marginRight: '10px' }} />
                   <input
-                    type="email"
+                    type="text"
                     required
-                    placeholder="VD: buyer@cosmetics.com hoặc email của bạn"
+                    placeholder="VD: buyer@cosmetics.com hoặc số điện thoại"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     style={{
@@ -338,14 +439,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                   </label>
                   <button
                     type="button"
-                    onClick={() => alert('Vui lòng liên hệ Admin qua hotline 1900 6868 hoặc đăng nhập nhanh bằng tài khoản mẫu bên dưới để kiểm tra.')}
+                    onClick={() => { setIsForgotPassword(true); setErrorMsg(''); setSuccessMsg(''); }}
                     style={{
                       background: 'none',
                       border: 'none',
                       padding: 0,
                       fontSize: '11px',
                       color: '#ec4899',
-                      fontWeight: 600,
+                      fontWeight: 650,
                       cursor: 'pointer'
                     }}
                   >
@@ -425,80 +526,26 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
                 {isLoading ? 'Đang xác thực...' : 'Đăng Nhập'}
               </button>
 
-              {/* Phím tắt đăng nhập nhanh phục vụ Demo/Đánh giá hệ thống */}
-              <div style={{ borderTop: '1px dashed #e2e8f0', paddingTop: '16px', marginTop: '4px' }}>
-                <p style={{ fontSize: '11px', color: '#64748b', fontWeight: 650, marginBottom: '10px', textAlign: 'center' }}>
-                  ⚡ Hoặc đăng nhập nhanh bằng tài khoản thử nghiệm:
-                </p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickDemoLogin('BUYER')}
-                    style={{
-                      background: '#eff6ff',
-                      color: '#1d4ed8',
-                      border: '1px solid #bfdbfe',
-                      borderRadius: '8px',
-                      padding: '10px 4px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '4px',
-                      transition: 'background 0.2s'
-                    }}
-                  >
-                    <ShoppingBag size={16} />
-                    <span>Khách Mua</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickDemoLogin('SELLER')}
-                    style={{
-                      background: '#fdf2f8',
-                      color: '#be185d',
-                      border: '1px solid #fbcfe8',
-                      borderRadius: '8px',
-                      padding: '10px 4px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '4px',
-                      transition: 'background 0.2s'
-                    }}
-                  >
-                    <Store size={16} />
-                    <span>Người Bán</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickDemoLogin('ADMIN')}
-                    style={{
-                      background: '#fef3c7',
-                      color: '#b45309',
-                      border: '1px solid #fde68a',
-                      borderRadius: '8px',
-                      padding: '10px 4px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      cursor: 'pointer',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '4px',
-                      transition: 'background 0.2s'
-                    }}
-                  >
-                    <Shield size={16} />
-                    <span>Quản Trị</span>
-                  </button>
+              {/* Gợi ý thông tin tài khoản mẫu kiểm thử hệ thống (Mật khẩu: 123456) */}
+              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '14px', marginTop: '6px' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px 14px' }}>
+                  <p style={{ fontSize: '11px', fontWeight: 700, color: '#334155', margin: '0 0 6px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>💡</span> Tài khoản mẫu hệ thống (Mật khẩu chung: <code style={{ color: '#ec4899', background: '#fdf2f8', padding: '1px 5px', borderRadius: '4px' }}>123456</code>):
+                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span>🛍️ Khách Mua: <strong style={{ color: '#1d4ed8' }}>buyer@cosmetics.com</strong></span>
+                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Mua sắm, AI, AR)</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span>🏪 Chủ Shop: <strong style={{ color: '#be185d' }}>seller@cosmetics.com</strong></span>
+                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Kênh Người Bán)</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span>🛡️ Quản Trị: <strong style={{ color: '#b45309' }}>admin@cosmetics.com</strong></span>
+                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Kênh Admin)</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </form>
