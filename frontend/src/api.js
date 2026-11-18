@@ -44,9 +44,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-dior-jadore.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-dior-jadore-angle.jpg",
+      "/products/perfume-dior-jadore-detail.jpg",
+      "/products/perfume-dior-jadore-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -91,9 +91,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-ysl-libre.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-ysl-libre-detail.jpg",
+      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg",
+      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-2.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -138,9 +138,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-gucci-bloom.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-gucci-bloom-angle.jpg",
+      "/products/perfume-gucci-bloom-detail.jpg",
+      "/products/perfume-gucci-bloom-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -185,9 +185,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-narciso-for-her.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-narciso-for-her-angle.jpg",
+      "/products/perfume-narciso-for-her-detail.jpg",
+      "/products/perfume-narciso-for-her-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -232,9 +232,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-lancome-la-vie.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-lancome-la-vie-angle.jpg",
+      "/products/perfume-lancome-la-vie-detail.jpg",
+      "/products/perfume-lancome-la-vie-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -279,9 +279,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-miss-dior-blooming.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-miss-dior-blooming-angle.jpg",
+      "/products/perfume-miss-dior-blooming-detail.jpg",
+      "/products/perfume-miss-dior-blooming-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -326,9 +326,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-chanel-chance.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-chanel-chance-angle.jpg",
+      "/products/perfume-chanel-chance-detail.jpg",
+      "/products/perfume-chanel-chance-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -373,9 +373,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-jomalone-pear.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-jomalone-pear-angle.jpg",
+      "/products/perfume-jomalone-pear-detail.jpg",
+      "/products/perfume-jomalone-pear-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -421,9 +421,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-bleu-de-chanel.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-bleu-de-chanel-angle.jpg",
+      "/products/perfume-bleu-de-chanel-detail.jpg",
+      "/products/perfume-bleu-de-chanel-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -468,9 +468,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/perfume-dior-sauvage.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-dior-sauvage-angle.jpg",
+      "/products/perfume-dior-sauvage-detail.jpg",
+      "/products/perfume-dior-sauvage-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -514,10 +514,9 @@ export const MOCK_PRODUCTS = [
       "Thần Tình Yêu Eros"
     ],
     "images": [
-      "/products/perfume-versace-eros.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-versace-eros-detail.jpg",
+      "/products/perfume-versace-eros-texture.jpg",
+      "/products/perfume-versace-eros-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -561,10 +560,9 @@ export const MOCK_PRODUCTS = [
       "Giò Trắng Kinh Điển"
     ],
     "images": [
-      "/products/perfume-armani-gio.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-armani-gio-detail.jpg",
+      "/products/perfume-armani-gio-texture.jpg",
+      "/products/perfume-armani-gio-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -608,10 +606,9 @@ export const MOCK_PRODUCTS = [
       "Xa Xỉ Đẳng Cấp"
     ],
     "images": [
-      "/products/perfume-tomford-oudwood.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-tomford-oudwood-detail.jpg",
+      "/products/perfume-tomford-oudwood-texture.jpg",
+      "/products/perfume-tomford-oudwood-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -655,10 +652,9 @@ export const MOCK_PRODUCTS = [
       "Mùi Hương Biểu Tượng"
     ],
     "images": [
-      "/products/perfume-lelabo-santal33.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-lelabo-santal33-detail.jpg",
+      "/products/perfume-lelabo-santal33-texture.jpg",
+      "/products/perfume-lelabo-santal33-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -702,10 +698,9 @@ export const MOCK_PRODUCTS = [
       "Ambroxan Tinh Khiết"
     ],
     "images": [
-      "/products/perfume-lelabo-another13.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-lelabo-another13-detail.jpg",
+      "/products/perfume-lelabo-another13-texture.jpg",
+      "/products/perfume-lelabo-another13-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -749,10 +744,9 @@ export const MOCK_PRODUCTS = [
       "Không Gian Quán Jazz"
     ],
     "images": [
-      "/products/perfume-replica-jazzclub.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-replica-jazzclub-detail.jpg",
+      "/products/perfume-replica-jazzclub-texture.jpg",
+      "/products/perfume-replica-jazzclub-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -796,10 +790,9 @@ export const MOCK_PRODUCTS = [
       "Thanh Tịnh Thiền Định"
     ],
     "images": [
-      "/products/perfume-diptyque-tamdao.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/perfume-diptyque-tamdao-detail.jpg",
+      "/products/perfume-diptyque-tamdao-texture.jpg",
+      "/products/perfume-diptyque-tamdao-angle.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -847,10 +840,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Bán Chạy"
     ],
     "images": [
-      "/products/innisfree-volcanic-clay-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/innisfree-volcanic-clay-mask-detail.jpg",
+      "/products/innisfree-volcanic-clay-mask-texture.jpg",
+      "/products/innisfree-volcanic-clay-mask-angle.jpg"
     ],
     "image": "/products/innisfree-volcanic-clay-mask.jpg",
     "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
@@ -964,10 +956,9 @@ export const MOCK_PRODUCTS = [
       "Giảm mụn sưng"
     ],
     "images": [
-      "/products/naruko-tea-tree-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/naruko-tea-tree-mask-detail.jpg",
+      "/products/naruko-tea-tree-mask-texture.jpg",
+      "/products/naruko-tea-tree-mask-angle.jpg"
     ],
     "image": "/products/naruko-tea-tree-mask.jpg",
     "imageUrl": "/products/naruko-tea-tree-mask.jpg",
@@ -1079,10 +1070,9 @@ export const MOCK_PRODUCTS = [
       "Cấp ẩm sâu"
     ],
     "images": [
-      "/products/laneige-water-sleeping-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/laneige-water-sleeping-mask-detail.jpg",
+      "/products/laneige-water-sleeping-mask-texture.jpg",
+      "/products/laneige-water-sleeping-mask-angle.jpg"
     ],
     "image": "/products/laneige-water-sleeping-mask.jpg",
     "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
@@ -1188,10 +1178,9 @@ export const MOCK_PRODUCTS = [
       "Cấp nước tức thì"
     ],
     "images": [
-      "/products/banobagi-jelly-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/banobagi-jelly-mask-detail.jpg",
+      "/products/banobagi-jelly-mask-texture.jpg",
+      "/products/banobagi-jelly-mask-angle.jpg"
     ],
     "image": "/products/banobagi-jelly-mask.jpg",
     "imageUrl": "/products/banobagi-jelly-mask.jpg",
@@ -1303,10 +1292,9 @@ export const MOCK_PRODUCTS = [
       "Phục hồi da"
     ],
     "images": [
-      "/products/mediheal-b5-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/mediheal-b5-mask-detail.jpg",
+      "/products/mediheal-b5-mask-texture.jpg",
+      "/products/mediheal-b5-mask-angle.jpg"
     ],
     "image": "/products/mediheal-b5-mask.jpg",
     "imageUrl": "/products/mediheal-b5-mask.jpg",
@@ -1421,10 +1409,9 @@ export const MOCK_PRODUCTS = [
       "Sạch sâu lỗ chân lông"
     ],
     "images": [
-      "/products/kiehls-rare-earth-mask.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/kiehls-rare-earth-mask-detail.jpg",
+      "/products/kiehls-rare-earth-mask-texture.jpg",
+      "/products/kiehls-rare-earth-mask-angle.jpg"
     ],
     "image": "/products/kiehls-rare-earth-mask.jpg",
     "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
@@ -1532,10 +1519,10 @@ export const MOCK_PRODUCTS = [
       "Voucher Xtra"
     ],
     "images": [
+      "/products/dove-pomegranate-main.jpg",
       "/products/dove-pomegranate-side-view.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -1652,8 +1639,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/PROD-WAKEMAKE-BLURRING.jpg",
       "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-lipstick-swatch.jpg"
     ],
     "variants": [
       {
@@ -1926,8 +1912,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/PROD-LIPONLIP.jpg",
       "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-lipstick-swatch.jpg"
     ],
     "variants": [
       {
@@ -2208,9 +2193,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-001-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-001-detail.jpg",
+      "/products/PROD-CRW-001-swatch.jpg",
+      "/products/PROD-CRW-001-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -2498,9 +2483,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-002-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-002-detail.jpg",
+      "/products/PROD-CRW-002-swatch.jpg",
+      "/products/PROD-CRW-002-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -2788,9 +2773,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-003-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-003-detail.jpg",
+      "/products/PROD-CRW-003-swatch.jpg",
+      "/products/PROD-CRW-003-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -3055,9 +3040,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-004-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-004-detail.jpg",
+      "/products/PROD-CRW-004-swatch.jpg",
+      "/products/PROD-CRW-004-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -3306,9 +3291,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-005-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-005-detail.jpg",
+      "/products/PROD-CRW-005-swatch.jpg",
+      "/products/PROD-CRW-005-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -3558,9 +3543,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-006-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-006-detail.jpg",
+      "/products/PROD-CRW-006-swatch.jpg",
+      "/products/PROD-CRW-006-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -3810,9 +3795,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-007-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-007-detail.jpg",
+      "/products/PROD-CRW-007-swatch.jpg",
+      "/products/PROD-CRW-007-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -4061,9 +4046,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-008-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-008-detail.jpg",
+      "/products/PROD-CRW-008-swatch.jpg",
+      "/products/PROD-CRW-008-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -4304,9 +4289,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-009-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-009-detail.jpg",
+      "/products/PROD-CRW-009-swatch.jpg",
+      "/products/PROD-CRW-009-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -4540,9 +4525,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-010-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-010-detail.jpg",
+      "/products/PROD-CRW-010-swatch.jpg",
+      "/products/PROD-CRW-010-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -4776,9 +4761,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-011-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-011-detail.jpg",
+      "/products/PROD-CRW-011-swatch.jpg",
+      "/products/PROD-CRW-011-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -5019,9 +5004,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-012-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-012-detail.jpg",
+      "/products/PROD-CRW-012-swatch.jpg",
+      "/products/PROD-CRW-012-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -5262,9 +5247,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-013-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-013-detail.jpg",
+      "/products/PROD-CRW-013-swatch.jpg",
+      "/products/PROD-CRW-013-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -5498,9 +5483,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-014-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-014-detail.jpg",
+      "/products/PROD-CRW-014-swatch.jpg",
+      "/products/PROD-CRW-014-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -5734,9 +5719,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-015-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-015-detail.jpg",
+      "/products/PROD-CRW-015-swatch.jpg",
+      "/products/PROD-CRW-015-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -5954,9 +5939,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-016-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-016-detail.jpg",
+      "/products/PROD-CRW-016-swatch.jpg",
+      "/products/PROD-CRW-016-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -6158,9 +6143,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-017-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-017-detail.jpg",
+      "/products/PROD-CRW-017-swatch.jpg",
+      "/products/PROD-CRW-017-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -6377,9 +6362,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-018-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-018-detail.jpg",
+      "/products/PROD-CRW-018-swatch.jpg",
+      "/products/PROD-CRW-018-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -6605,9 +6590,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-019-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-019-detail.jpg",
+      "/products/PROD-CRW-019-swatch.jpg",
+      "/products/PROD-CRW-019-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -6841,9 +6826,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-020-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-020-detail.jpg",
+      "/products/PROD-CRW-020-swatch.jpg",
+      "/products/PROD-CRW-020-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -7084,9 +7069,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-021-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-021-detail.jpg",
+      "/products/PROD-CRW-021-swatch.jpg",
+      "/products/PROD-CRW-021-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -7319,9 +7304,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-022-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-022-detail.jpg",
+      "/products/PROD-CRW-022-swatch.jpg",
+      "/products/PROD-CRW-022-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -7554,9 +7539,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-023-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-023-detail.jpg",
+      "/products/PROD-CRW-023-swatch.jpg",
+      "/products/PROD-CRW-023-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -7782,9 +7767,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-024-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-024-detail.jpg",
+      "/products/PROD-CRW-024-swatch.jpg",
+      "/products/PROD-CRW-024-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8010,9 +7995,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-025-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-025-detail.jpg",
+      "/products/PROD-CRW-025-swatch.jpg",
+      "/products/PROD-CRW-025-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8238,9 +8223,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-026-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-026-detail.jpg",
+      "/products/PROD-CRW-026-swatch.jpg",
+      "/products/PROD-CRW-026-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8465,9 +8450,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-027-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-027-detail.jpg",
+      "/products/PROD-CRW-027-swatch.jpg",
+      "/products/PROD-CRW-027-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8693,9 +8678,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-028-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-028-detail.jpg",
+      "/products/PROD-CRW-028-swatch.jpg",
+      "/products/PROD-CRW-028-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8912,9 +8897,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-029-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-029-detail.jpg",
+      "/products/PROD-CRW-029-swatch.jpg",
+      "/products/PROD-CRW-029-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9140,9 +9125,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-030-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-030-detail.jpg",
+      "/products/PROD-CRW-030-swatch.jpg",
+      "/products/PROD-CRW-030-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9369,9 +9354,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-031-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-031-detail.jpg",
+      "/products/PROD-CRW-031-swatch.jpg",
+      "/products/PROD-CRW-031-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9603,9 +9588,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-032-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-032-detail.jpg",
+      "/products/PROD-CRW-032-swatch.jpg",
+      "/products/PROD-CRW-032-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9829,9 +9814,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-033-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-033-detail.jpg",
+      "/products/PROD-CRW-033-swatch.jpg",
+      "/products/PROD-CRW-033-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10047,9 +10032,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-034-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-034-detail.jpg",
+      "/products/PROD-CRW-034-swatch.jpg",
+      "/products/PROD-CRW-034-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10265,9 +10250,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-035-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-035-detail.jpg",
+      "/products/PROD-CRW-035-swatch.jpg",
+      "/products/PROD-CRW-035-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10483,9 +10468,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-036-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-036-detail.jpg",
+      "/products/PROD-CRW-036-swatch.jpg",
+      "/products/PROD-CRW-036-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10701,9 +10686,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-037-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-037-detail.jpg",
+      "/products/PROD-CRW-037-swatch.jpg",
+      "/products/PROD-CRW-037-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10919,9 +10904,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-038-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-038-detail.jpg",
+      "/products/PROD-CRW-038-swatch.jpg",
+      "/products/PROD-CRW-038-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -11129,9 +11114,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-039-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-039-detail.jpg",
+      "/products/PROD-CRW-039-swatch.jpg",
+      "/products/PROD-CRW-039-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -11339,9 +11324,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-040-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-040-detail.jpg",
+      "/products/PROD-CRW-040-swatch.jpg",
+      "/products/PROD-CRW-040-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -11549,9 +11534,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-041-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-041-detail.jpg",
+      "/products/PROD-CRW-041-swatch.jpg",
+      "/products/PROD-CRW-041-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -11759,9 +11744,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-042-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-042-detail.jpg",
+      "/products/PROD-CRW-042-swatch.jpg",
+      "/products/PROD-CRW-042-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -11977,9 +11962,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-043-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-043-detail.jpg",
+      "/products/PROD-CRW-043-swatch.jpg",
+      "/products/PROD-CRW-043-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -12195,9 +12180,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-044-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-044-detail.jpg",
+      "/products/PROD-CRW-044-swatch.jpg",
+      "/products/PROD-CRW-044-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -12405,9 +12390,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-045-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-045-detail.jpg",
+      "/products/PROD-CRW-045-swatch.jpg",
+      "/products/PROD-CRW-045-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -12623,9 +12608,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-046-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-046-detail.jpg",
+      "/products/PROD-CRW-046-swatch.jpg",
+      "/products/PROD-CRW-046-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -12857,9 +12842,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-047-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-047-detail.jpg",
+      "/products/PROD-CRW-047-swatch.jpg",
+      "/products/PROD-CRW-047-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -13099,9 +13084,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-048-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-048-detail.jpg",
+      "/products/PROD-CRW-048-swatch.jpg",
+      "/products/PROD-CRW-048-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -13332,9 +13317,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-049-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-049-detail.jpg",
+      "/products/PROD-CRW-049-swatch.jpg",
+      "/products/PROD-CRW-049-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -13558,9 +13543,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-050-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-050-detail.jpg",
+      "/products/PROD-CRW-050-swatch.jpg",
+      "/products/PROD-CRW-050-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -13791,9 +13776,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-051-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-051-detail.jpg",
+      "/products/PROD-CRW-051-swatch.jpg",
+      "/products/PROD-CRW-051-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -14017,9 +14002,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-052-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-052-detail.jpg",
+      "/products/PROD-CRW-052-swatch.jpg",
+      "/products/PROD-CRW-052-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -14235,9 +14220,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-053-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-053-detail.jpg",
+      "/products/PROD-CRW-053-swatch.jpg",
+      "/products/PROD-CRW-053-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -14469,9 +14454,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-054-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-054-detail.jpg",
+      "/products/PROD-CRW-054-swatch.jpg",
+      "/products/PROD-CRW-054-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -14702,9 +14687,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-055-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-055-detail.jpg",
+      "/products/PROD-CRW-055-swatch.jpg",
+      "/products/PROD-CRW-055-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -14920,9 +14905,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-056-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-056-detail.jpg",
+      "/products/PROD-CRW-056-swatch.jpg",
+      "/products/PROD-CRW-056-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -15138,9 +15123,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-057-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-057-detail.jpg",
+      "/products/PROD-CRW-057-swatch.jpg",
+      "/products/PROD-CRW-057-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -15356,9 +15341,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-058-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-058-detail.jpg",
+      "/products/PROD-CRW-058-swatch.jpg",
+      "/products/PROD-CRW-058-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -15582,9 +15567,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-059-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-059-detail.jpg",
+      "/products/PROD-CRW-059-swatch.jpg",
+      "/products/PROD-CRW-059-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -15807,9 +15792,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-060-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-060-detail.jpg",
+      "/products/PROD-CRW-060-swatch.jpg",
+      "/products/PROD-CRW-060-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -16033,9 +16018,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-061-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-061-detail.jpg",
+      "/products/PROD-CRW-061-swatch.jpg",
+      "/products/PROD-CRW-061-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -16259,9 +16244,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-062-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-062-detail.jpg",
+      "/products/PROD-CRW-062-swatch.jpg",
+      "/products/PROD-CRW-062-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -16477,9 +16462,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-063-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-063-detail.jpg",
+      "/products/PROD-CRW-063-swatch.jpg",
+      "/products/PROD-CRW-063-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -16695,9 +16680,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-064-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-064-detail.jpg",
+      "/products/PROD-CRW-064-swatch.jpg",
+      "/products/PROD-CRW-064-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -16913,9 +16898,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-065-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-065-detail.jpg",
+      "/products/PROD-CRW-065-swatch.jpg",
+      "/products/PROD-CRW-065-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -17139,9 +17124,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-066-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-066-detail.jpg",
+      "/products/PROD-CRW-066-swatch.jpg",
+      "/products/PROD-CRW-066-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -17365,9 +17350,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-067-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-067-detail.jpg",
+      "/products/PROD-CRW-067-swatch.jpg",
+      "/products/PROD-CRW-067-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -17583,9 +17568,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-068-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-068-detail.jpg",
+      "/products/PROD-CRW-068-swatch.jpg",
+      "/products/PROD-CRW-068-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -17801,9 +17786,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-069-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-069-detail.jpg",
+      "/products/PROD-CRW-069-swatch.jpg",
+      "/products/PROD-CRW-069-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -18019,9 +18004,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-070-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-070-detail.jpg",
+      "/products/PROD-CRW-070-swatch.jpg",
+      "/products/PROD-CRW-070-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -18237,9 +18222,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-071-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-071-detail.jpg",
+      "/products/PROD-CRW-071-swatch.jpg",
+      "/products/PROD-CRW-071-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -18455,9 +18440,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-072-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-072-detail.jpg",
+      "/products/PROD-CRW-072-swatch.jpg",
+      "/products/PROD-CRW-072-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -18665,9 +18650,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-073-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-073-detail.jpg",
+      "/products/PROD-CRW-073-swatch.jpg",
+      "/products/PROD-CRW-073-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -18875,9 +18860,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-074-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-074-detail.jpg",
+      "/products/PROD-CRW-074-swatch.jpg",
+      "/products/PROD-CRW-074-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -19093,9 +19078,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-075-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-075-detail.jpg",
+      "/products/PROD-CRW-075-swatch.jpg",
+      "/products/PROD-CRW-075-texture.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -19300,9 +19285,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-076-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-076-detail.jpg",
+      "/products/PROD-CRW-076-swatch.jpg",
+      "/products/PROD-CRW-076-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -19494,9 +19479,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-077-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-077-detail.jpg",
+      "/products/PROD-CRW-077-swatch.jpg",
+      "/products/PROD-CRW-077-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -19671,9 +19656,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-078-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-078-detail.jpg",
+      "/products/PROD-CRW-078-swatch.jpg",
+      "/products/PROD-CRW-078-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -19832,9 +19817,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-079-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-079-detail.jpg",
+      "/products/PROD-CRW-079-swatch.jpg",
+      "/products/PROD-CRW-079-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -19985,9 +19970,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-080-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-080-detail.jpg",
+      "/products/PROD-CRW-080-swatch.jpg",
+      "/products/PROD-CRW-080-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20140,9 +20125,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-081-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-081-detail.jpg",
+      "/products/PROD-CRW-081-swatch.jpg",
+      "/products/PROD-CRW-081-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20302,9 +20287,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-082-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-082-detail.jpg",
+      "/products/PROD-CRW-082-swatch.jpg",
+      "/products/PROD-CRW-082-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20466,9 +20451,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-083-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-083-detail.jpg",
+      "/products/PROD-CRW-083-swatch.jpg",
+      "/products/PROD-CRW-083-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20631,9 +20616,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-084-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-084-detail.jpg",
+      "/products/PROD-CRW-084-swatch.jpg",
+      "/products/PROD-CRW-084-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20793,9 +20778,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-085-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-085-detail.jpg",
+      "/products/PROD-CRW-085-swatch.jpg",
+      "/products/PROD-CRW-085-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -20946,9 +20931,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-086-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-086-detail.jpg",
+      "/products/PROD-CRW-086-swatch.jpg",
+      "/products/PROD-CRW-086-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21098,9 +21083,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-087-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-087-detail.jpg",
+      "/products/PROD-CRW-087-swatch.jpg",
+      "/products/PROD-CRW-087-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21252,9 +21237,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-088-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-088-detail.jpg",
+      "/products/PROD-CRW-088-swatch.jpg",
+      "/products/PROD-CRW-088-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21408,9 +21393,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-089-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-089-detail.jpg",
+      "/products/PROD-CRW-089-swatch.jpg",
+      "/products/PROD-CRW-089-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21562,9 +21547,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-090-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-090-detail.jpg",
+      "/products/PROD-CRW-090-swatch.jpg",
+      "/products/PROD-CRW-090-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21714,9 +21699,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-091-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-091-detail.jpg",
+      "/products/PROD-CRW-091-swatch.jpg",
+      "/products/PROD-CRW-091-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -21865,9 +21850,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-092-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-092-detail.jpg",
+      "/products/PROD-CRW-092-swatch.jpg",
+      "/products/PROD-CRW-092-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22011,9 +21996,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-093-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-093-detail.jpg",
+      "/products/PROD-CRW-093-swatch.jpg",
+      "/products/PROD-CRW-093-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22156,9 +22141,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-094-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-094-detail.jpg",
+      "/products/PROD-CRW-094-swatch.jpg",
+      "/products/PROD-CRW-094-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22314,9 +22299,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-095-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-095-detail.jpg",
+      "/products/PROD-CRW-095-swatch.jpg",
+      "/products/PROD-CRW-095-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22459,9 +22444,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-096-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-096-detail.jpg",
+      "/products/PROD-CRW-096-swatch.jpg",
+      "/products/PROD-CRW-096-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22601,9 +22586,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-097-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-097-detail.jpg",
+      "/products/PROD-CRW-097-swatch.jpg",
+      "/products/PROD-CRW-097-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22753,9 +22738,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-098-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-098-detail.jpg",
+      "/products/PROD-CRW-098-swatch.jpg",
+      "/products/PROD-CRW-098-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -22907,9 +22892,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-099-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-099-detail.jpg",
+      "/products/PROD-CRW-099-swatch.jpg",
+      "/products/PROD-CRW-099-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23063,9 +23048,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-100-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-100-detail.jpg",
+      "/products/PROD-CRW-100-swatch.jpg",
+      "/products/PROD-CRW-100-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23208,9 +23193,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-101-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-101-detail.jpg",
+      "/products/PROD-CRW-101-swatch.jpg",
+      "/products/PROD-CRW-101-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23353,9 +23338,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-102-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-102-detail.jpg",
+      "/products/PROD-CRW-102-swatch.jpg",
+      "/products/PROD-CRW-102-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23512,9 +23497,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-103-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-103-detail.jpg",
+      "/products/PROD-CRW-103-swatch.jpg",
+      "/products/PROD-CRW-103-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23669,9 +23654,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-104-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-104-detail.jpg",
+      "/products/PROD-CRW-104-swatch.jpg",
+      "/products/PROD-CRW-104-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23821,9 +23806,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-105-main.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-105-detail.jpg",
+      "/products/PROD-CRW-105-swatch.jpg",
+      "/products/PROD-CRW-105-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23956,9 +23941,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-106-main.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-106-detail.jpg",
+      "/products/PROD-CRW-106-swatch.jpg",
+      "/products/PROD-CRW-106-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24096,9 +24081,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-107-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-107-detail.jpg",
+      "/products/PROD-CRW-107-swatch.jpg",
+      "/products/PROD-CRW-107-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24249,9 +24234,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-108-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-108-detail.jpg",
+      "/products/PROD-CRW-108-swatch.jpg",
+      "/products/PROD-CRW-108-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24406,9 +24391,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-109-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-109-detail.jpg",
+      "/products/PROD-CRW-109-swatch.jpg",
+      "/products/PROD-CRW-109-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24551,9 +24536,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-110-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-110-detail.jpg",
+      "/products/PROD-CRW-110-swatch.jpg",
+      "/products/PROD-CRW-110-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24703,9 +24688,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-111-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-111-detail.jpg",
+      "/products/PROD-CRW-111-swatch.jpg",
+      "/products/PROD-CRW-111-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -24858,9 +24843,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-112-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-112-detail.jpg",
+      "/products/PROD-CRW-112-swatch.jpg",
+      "/products/PROD-CRW-112-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25008,9 +24993,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-113-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-113-detail.jpg",
+      "/products/PROD-CRW-113-swatch.jpg",
+      "/products/PROD-CRW-113-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25163,9 +25148,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-114-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-114-detail.jpg",
+      "/products/PROD-CRW-114-swatch.jpg",
+      "/products/PROD-CRW-114-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25314,9 +25299,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-115-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-115-detail.jpg",
+      "/products/PROD-CRW-115-swatch.jpg",
+      "/products/PROD-CRW-115-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25475,9 +25460,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-116-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-116-detail.jpg",
+      "/products/PROD-CRW-116-swatch.jpg",
+      "/products/PROD-CRW-116-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25637,9 +25622,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-117-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-117-detail.jpg",
+      "/products/PROD-CRW-117-swatch.jpg",
+      "/products/PROD-CRW-117-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25790,9 +25775,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-118-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-118-detail.jpg",
+      "/products/PROD-CRW-118-swatch.jpg",
+      "/products/PROD-CRW-118-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -25936,9 +25921,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-119-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-119-detail.jpg",
+      "/products/PROD-CRW-119-swatch.jpg",
+      "/products/PROD-CRW-119-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26081,9 +26066,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-120-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-120-detail.jpg",
+      "/products/PROD-CRW-120-swatch.jpg",
+      "/products/PROD-CRW-120-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26234,9 +26219,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-121-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-121-detail.jpg",
+      "/products/PROD-CRW-121-swatch.jpg",
+      "/products/PROD-CRW-121-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26385,9 +26370,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-122-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-122-detail.jpg",
+      "/products/PROD-CRW-122-swatch.jpg",
+      "/products/PROD-CRW-122-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26547,9 +26532,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-123-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-123-detail.jpg",
+      "/products/PROD-CRW-123-swatch.jpg",
+      "/products/PROD-CRW-123-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26711,9 +26696,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-124-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-124-detail.jpg",
+      "/products/PROD-CRW-124-swatch.jpg",
+      "/products/PROD-CRW-124-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -26865,9 +26850,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-125-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-125-detail.jpg",
+      "/products/PROD-CRW-125-swatch.jpg",
+      "/products/PROD-CRW-125-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27027,9 +27012,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-126-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-126-detail.jpg",
+      "/products/PROD-CRW-126-swatch.jpg",
+      "/products/PROD-CRW-126-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27191,9 +27176,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-127-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-127-detail.jpg",
+      "/products/PROD-CRW-127-swatch.jpg",
+      "/products/PROD-CRW-127-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27346,9 +27331,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-128-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-128-detail.jpg",
+      "/products/PROD-CRW-128-swatch.jpg",
+      "/products/PROD-CRW-128-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27493,9 +27478,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-129-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-129-detail.jpg",
+      "/products/PROD-CRW-129-swatch.jpg",
+      "/products/PROD-CRW-129-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27637,9 +27622,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-130-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-130-detail.jpg",
+      "/products/PROD-CRW-130-swatch.jpg",
+      "/products/PROD-CRW-130-texture.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27784,9 +27769,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-131-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-131-detail.jpg",
+      "/products/PROD-CRW-131-swatch.jpg",
+      "/products/PROD-CRW-131-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
     "image": "/products/PROD-CRW-131-main.jpg",
@@ -27936,9 +27921,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-132-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-132-detail.jpg",
+      "/products/PROD-CRW-132-swatch.jpg",
+      "/products/PROD-CRW-132-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
     "image": "/products/PROD-CRW-132-main.jpg",
@@ -28078,9 +28063,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-133-main.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-133-detail.jpg",
+      "/products/PROD-CRW-133-swatch.jpg",
+      "/products/PROD-CRW-133-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
     "image": "/products/PROD-CRW-133-main.jpg",
@@ -28195,9 +28180,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-134-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-134-detail.jpg",
+      "/products/PROD-CRW-134-swatch.jpg",
+      "/products/PROD-CRW-134-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
     "image": "/products/PROD-CRW-134-main.jpg",
@@ -28337,9 +28322,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-135-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-135-detail.jpg",
+      "/products/PROD-CRW-135-swatch.jpg",
+      "/products/PROD-CRW-135-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
     "image": "/products/PROD-CRW-135-main.jpg",
@@ -28475,9 +28460,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-136-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-136-detail.jpg",
+      "/products/PROD-CRW-136-swatch.jpg",
+      "/products/PROD-CRW-136-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
     "image": "/products/PROD-CRW-136-main.jpg",
@@ -28620,9 +28605,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-137-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-137-detail.jpg",
+      "/products/PROD-CRW-137-swatch.jpg",
+      "/products/PROD-CRW-137-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
     "image": "/products/PROD-CRW-137-main.jpg",
@@ -28825,9 +28810,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-138-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-138-detail.jpg",
+      "/products/PROD-CRW-138-swatch.jpg",
+      "/products/PROD-CRW-138-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
     "image": "/products/PROD-CRW-138-main.jpg",
@@ -29050,9 +29035,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-139-main.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-139-detail.jpg",
+      "/products/PROD-CRW-139-swatch.jpg",
+      "/products/PROD-CRW-139-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
     "image": "/products/PROD-CRW-139-main.jpg",
@@ -29213,9 +29198,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-140-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-140-detail.jpg",
+      "/products/PROD-CRW-140-swatch.jpg",
+      "/products/PROD-CRW-140-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
     "image": "/products/PROD-CRW-140-main.jpg",
@@ -29350,9 +29335,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-141-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-141-detail.jpg",
+      "/products/PROD-CRW-141-swatch.jpg",
+      "/products/PROD-CRW-141-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
     "image": "/products/PROD-CRW-141-main.jpg",
@@ -29502,9 +29487,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-142-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-142-detail.jpg",
+      "/products/PROD-CRW-142-swatch.jpg",
+      "/products/PROD-CRW-142-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
     "image": "/products/PROD-CRW-142-main.jpg",
@@ -29661,9 +29646,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-143-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-143-detail.jpg",
+      "/products/PROD-CRW-143-swatch.jpg",
+      "/products/PROD-CRW-143-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
     "image": "/products/PROD-CRW-143-main.jpg",
@@ -29805,9 +29790,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-144-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-144-detail.jpg",
+      "/products/PROD-CRW-144-swatch.jpg",
+      "/products/PROD-CRW-144-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
     "image": "/products/PROD-CRW-144-main.jpg",
@@ -29940,9 +29925,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-145-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-145-detail.jpg",
+      "/products/PROD-CRW-145-swatch.jpg",
+      "/products/PROD-CRW-145-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
     "image": "/products/PROD-CRW-145-main.jpg",
@@ -30090,9 +30075,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-146-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-146-detail.jpg",
+      "/products/PROD-CRW-146-swatch.jpg",
+      "/products/PROD-CRW-146-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
     "image": "/products/PROD-CRW-146-main.jpg",
@@ -30234,9 +30219,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-147-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-147-detail.jpg",
+      "/products/PROD-CRW-147-swatch.jpg",
+      "/products/PROD-CRW-147-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
     "image": "/products/PROD-CRW-147-main.jpg",
@@ -30367,9 +30352,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-148-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-148-detail.jpg",
+      "/products/PROD-CRW-148-swatch.jpg",
+      "/products/PROD-CRW-148-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
     "image": "/products/PROD-CRW-148-main.jpg",
@@ -30506,9 +30491,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-149-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-149-detail.jpg",
+      "/products/PROD-CRW-149-swatch.jpg",
+      "/products/PROD-CRW-149-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
     "image": "/products/PROD-CRW-149-main.jpg",
@@ -30649,9 +30634,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-150-main.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-150-detail.jpg",
+      "/products/PROD-CRW-150-swatch.jpg",
+      "/products/PROD-CRW-150-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
     "image": "/products/PROD-CRW-150-main.jpg",
@@ -30792,9 +30777,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-151-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-151-detail.jpg",
+      "/products/PROD-CRW-151-swatch.jpg",
+      "/products/PROD-CRW-151-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
     "image": "/products/PROD-CRW-151-main.jpg",
@@ -30927,9 +30912,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-152-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-152-detail.jpg",
+      "/products/PROD-CRW-152-swatch.jpg",
+      "/products/PROD-CRW-152-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
     "image": "/products/PROD-CRW-152-main.jpg",
@@ -31062,9 +31047,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-153-main.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-153-detail.jpg",
+      "/products/PROD-CRW-153-swatch.jpg",
+      "/products/PROD-CRW-153-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
     "image": "/products/PROD-CRW-153-main.jpg",
@@ -31202,9 +31187,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-CRW-154-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-CRW-154-detail.jpg",
+      "/products/PROD-CRW-154-swatch.jpg",
+      "/products/PROD-CRW-154-texture.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
     "image": "/products/PROD-CRW-154-main.jpg",
@@ -31303,8 +31288,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31353,8 +31337,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31402,8 +31385,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31452,8 +31434,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31498,8 +31479,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31544,8 +31524,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31594,8 +31573,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31644,8 +31622,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31694,8 +31671,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31744,8 +31720,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31794,8 +31769,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-foundation-swatch.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31847,8 +31821,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-foundation-swatch.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31898,8 +31871,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-foundation-swatch.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31948,8 +31920,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-foundation-swatch.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31998,8 +31969,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-foundation-swatch.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32048,8 +32018,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32093,8 +32062,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32138,8 +32106,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32183,8 +32150,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32228,8 +32194,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32273,8 +32238,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32318,8 +32282,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32363,8 +32326,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32408,8 +32370,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32453,8 +32414,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32498,8 +32458,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32554,8 +32513,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32599,8 +32557,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-gel.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32644,8 +32601,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg",
       "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-serum-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32696,8 +32652,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg",
       "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-serum-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32741,8 +32696,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32786,8 +32740,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32831,8 +32784,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg",
       "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32876,8 +32828,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32921,8 +32872,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32964,10 +32914,10 @@ export const MOCK_PRODUCTS = [
       "Bóng Mượt Như Salon"
     ],
     "images": [
+      "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-1.jpg",
       "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-2.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33009,10 +32959,10 @@ export const MOCK_PRODUCTS = [
       "Mượt Tóc Nhẹ Tênh"
     ],
     "images": [
+      "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-1.jpg",
       "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-2.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33056,8 +33006,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33099,10 +33048,10 @@ export const MOCK_PRODUCTS = [
       "Chuẩn Salon Tresemme"
     ],
     "images": [
+      "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--1.jpg",
       "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--2.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33144,10 +33093,10 @@ export const MOCK_PRODUCTS = [
       "Giảm Chẻ Ngọn"
     ],
     "images": [
+      "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-1.jpg",
       "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-2.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33189,10 +33138,10 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương 12H+"
     ],
     "images": [
+      "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--1.jpg",
       "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--3.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33234,10 +33183,10 @@ export const MOCK_PRODUCTS = [
       "Ấm Áp Quyến Rũ"
     ],
     "images": [
+      "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-1.jpg",
       "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-3.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33279,10 +33228,10 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương Vượt Trội"
     ],
     "images": [
+      "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-1.jpg",
       "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-2.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33324,10 +33273,10 @@ export const MOCK_PRODUCTS = [
       "Tỏa Hương Xa"
     ],
     "images": [
+      "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-1.jpg",
       "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-2.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33371,8 +33320,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33416,8 +33364,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33462,8 +33409,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33508,8 +33454,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33554,8 +33499,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33600,8 +33544,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33646,8 +33589,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33700,8 +33642,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -33750,8 +33691,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ACNE_PRONE"
@@ -33798,8 +33738,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33846,8 +33785,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33891,8 +33829,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -33944,8 +33881,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -33993,8 +33929,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -34042,8 +33977,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg",
       "/products/macro-serum-angle.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -34092,8 +34026,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-powder-pan.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -34128,10 +34061,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
     "images": [
-      "/products/dove-pomegranate-cream-texture.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-001-detail.jpg",
+      "/products/niche-body-001-texture.jpg",
+      "/products/niche-body-001-angle.jpg"
     ],
     "registrationNumber": "002145/22/CBMP-HCM",
     "rating": 4.9,
@@ -34197,10 +34129,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-002.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-002-detail.jpg",
+      "/products/niche-body-002-texture.jpg",
+      "/products/niche-body-002-angle.jpg"
     ],
     "registrationNumber": "003912/23/CBMP-QLD",
     "rating": 4.8,
@@ -34254,10 +34185,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem triệt lông dịu nhẹ",
     "images": [
-      "/products/niche-body-003.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-003-detail.jpg",
+      "/products/niche-body-003-texture.jpg",
+      "/products/niche-body-003-angle.jpg"
     ],
     "registrationNumber": "110293/21/CBMP-QLD",
     "rating": 4.7,
@@ -34309,10 +34239,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay & gót chân",
     "images": [
-      "/products/niche-body-004.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-004-detail.jpg",
+      "/products/niche-body-004-texture.jpg",
+      "/products/niche-body-004-angle.jpg"
     ],
     "registrationNumber": "19820/22/CBMP-QLD",
     "rating": 4.9,
@@ -34373,10 +34302,9 @@ export const MOCK_PRODUCTS = [
       "hair_fall"
     ],
     "images": [
-      "/products/cocoon-pomelo-shampoo.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/cocoon-pomelo-shampoo-detail.jpg",
+      "/products/cocoon-pomelo-shampoo-texture.jpg",
+      "/products/cocoon-pomelo-shampoo-angle.jpg"
     ],
     "registrationNumber": "165432/22/CBMP-QLD",
     "rating": 4.9,
@@ -34446,10 +34374,9 @@ export const MOCK_PRODUCTS = [
       "damaged_hair"
     ],
     "images": [
-      "/products/tsubaki-repair-shampoo.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/tsubaki-repair-shampoo-detail.jpg",
+      "/products/tsubaki-repair-shampoo-texture.jpg",
+      "/products/tsubaki-repair-shampoo-angle.jpg"
     ],
     "registrationNumber": "198765/22/CBMP-QLD",
     "rating": 4.9,
@@ -34516,10 +34443,9 @@ export const MOCK_PRODUCTS = [
       "salon_smooth"
     ],
     "images": [
-      "/products/tresemme-keratin.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/tresemme-keratin-detail.jpg",
+      "/products/tresemme-keratin-texture.jpg",
+      "/products/tresemme-keratin-angle.jpg"
     ],
     "registrationNumber": "142389/21/CBMP-QLD",
     "rating": 4.8,
@@ -34585,10 +34511,9 @@ export const MOCK_PRODUCTS = [
       "anti_dandruff"
     ],
     "images": [
-      "/products/selsun-shampoo.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/selsun-shampoo-detail.jpg",
+      "/products/selsun-shampoo-texture.jpg",
+      "/products/selsun-shampoo-angle.jpg"
     ],
     "registrationNumber": "112233/20/CBMP-QLD",
     "rating": 4.9,
@@ -34648,10 +34573,9 @@ export const MOCK_PRODUCTS = [
       "repair"
     ],
     "images": [
-      "/products/loreal-elseve-shampoo.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/loreal-elseve-shampoo-detail.jpg",
+      "/products/loreal-elseve-shampoo-texture.jpg",
+      "/products/loreal-elseve-shampoo-angle.jpg"
     ],
     "registrationNumber": "178901/22/CBMP-QLD",
     "rating": 4.8,
@@ -34707,8 +34631,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-hair-001.webp",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "registrationNumber": "189201/22/CBMP-QLD",
     "rating": 4.8,
@@ -34761,8 +34684,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-hair-002.png",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-hair-oil-drop.jpg"
     ],
     "registrationNumber": "109823/21/CBMP-QLD",
     "rating": 5,
@@ -34820,10 +34742,9 @@ export const MOCK_PRODUCTS = [
       "hair_mask"
     ],
     "images": [
-      "/products/niche-hair-003.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-hair-003-detail.jpg",
+      "/products/niche-hair-003-texture.jpg",
+      "/products/niche-hair-003-angle.jpg"
     ],
     "registrationNumber": "154092/22/CBMP-QLD",
     "rating": 4.9,
@@ -34875,8 +34796,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-frag-001.webp",
       "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-perfume-mist.jpg"
     ],
     "registrationNumber": "198200/23/CBMP-QLD",
     "rating": 5,
@@ -34927,10 +34847,9 @@ export const MOCK_PRODUCTS = [
     "category": "Nước hoa",
     "subCategory": "Xịt thơm toàn thân (Body Mist)",
     "images": [
-      "/products/BBW-GINGHAM-236ML.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-frag-002-detail.jpg",
+      "/products/niche-frag-002-texture.jpg",
+      "/products/niche-frag-002-angle.jpg"
     ],
     "registrationNumber": "142301/22/CBMP-QLD",
     "rating": 4.8,
@@ -34980,10 +34899,9 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Nước uống / Viên uống Collagen",
     "images": [
-      "/products/niche-supp-001.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-supp-001-detail.jpg",
+      "/products/niche-supp-001-texture.jpg",
+      "/products/niche-supp-001-angle.jpg"
     ],
     "registrationNumber": "4892/2020/ĐKSP-ATTP",
     "rating": 4.9,
@@ -35035,10 +34953,9 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Viên uống trắng da",
     "images": [
-      "/products/niche-supp-002.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-supp-002-detail.jpg",
+      "/products/niche-supp-002-texture.jpg",
+      "/products/niche-supp-002-angle.jpg"
     ],
     "registrationNumber": "7821/2021/ĐKSP-ATTP",
     "rating": 4.9,
@@ -35092,8 +35009,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-tool-001.webp",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cleanser-water.jpg"
     ],
     "registrationNumber": "TCCS-0912/20",
     "rating": 5,
@@ -35149,8 +35065,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-tool-002.png",
       "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-lipstick-swatch.jpg"
     ],
     "registrationNumber": "TCCS-LUNA4-2023",
     "rating": 4.9,
@@ -35212,10 +35127,9 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
     "images": [
-      "/products/niche-tool-003.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-tool-003-detail.jpg",
+      "/products/niche-tool-003-texture.jpg",
+      "/products/niche-tool-003-angle.jpg"
     ],
     "registrationNumber": "TCCS-YAMAN-2023",
     "rating": 5,
@@ -35267,10 +35181,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Kem che khuyết điểm (Concealer)",
     "images": [
-      "/products/dove-pomegranate-back-label.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-makeup-001-detail.jpg",
+      "/products/niche-makeup-001-texture.jpg",
+      "/products/niche-makeup-001-angle.jpg"
     ],
     "registrationNumber": "CBMP-19342/22/CBMP-QLD",
     "rating": 4.8,
@@ -35338,10 +35251,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
     "images": [
-      "/products/niche-makeup-002.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-makeup-002-detail.jpg",
+      "/products/niche-makeup-002-texture.jpg",
+      "/products/niche-makeup-002-angle.jpg"
     ],
     "registrationNumber": "CBMP-18230/21/CBMP-QLD",
     "rating": 4.9,
@@ -35403,8 +35315,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-makeup-003.webp",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "registrationNumber": "CBMP-14221/20/CBMP-QLD",
     "rating": 4.9,
@@ -35469,10 +35380,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Mascara làm dài và cong mi",
     "images": [
-      "/products/niche-makeup-004.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-makeup-004-detail.jpg",
+      "/products/niche-makeup-004-texture.jpg",
+      "/products/niche-makeup-004-angle.jpg"
     ],
     "registrationNumber": "CBMP-19945/22/CBMP-QLD",
     "rating": 4.8,
@@ -35531,8 +35441,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/niche-makeup-005.webp",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-gel.jpg"
     ],
     "registrationNumber": "CBMP-17552/21/CBMP-QLD",
     "rating": 4.7,
@@ -35597,10 +35506,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm dưỡng ẩm & Lưu hương",
     "images": [
-      "/products/niche-body-005.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-005-detail.jpg",
+      "/products/niche-body-005-texture.jpg",
+      "/products/niche-body-005-angle.jpg"
     ],
     "registrationNumber": "CBMP-15431/21/CBMP-QLD",
     "rating": 4.8,
@@ -35654,10 +35562,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-006.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-006-detail.jpg",
+      "/products/niche-body-006-texture.jpg",
+      "/products/niche-body-006-angle.jpg"
     ],
     "registrationNumber": "CBMP-16540/22/CBMP-QLD",
     "rating": 4.9,
@@ -35717,10 +35624,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-007.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-007-detail.jpg",
+      "/products/niche-body-007-texture.jpg",
+      "/products/niche-body-007-angle.jpg"
     ],
     "registrationNumber": "CBMP-19842/23/CBMP-QLD",
     "rating": 4.8,
@@ -35788,10 +35694,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-008.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-008-detail.jpg",
+      "/products/niche-body-008-texture.jpg",
+      "/products/niche-body-008-angle.jpg"
     ],
     "registrationNumber": "CBMP-22341/22/CBMP-QLD",
     "rating": 4.9,
@@ -35853,10 +35758,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-009.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-009-detail.jpg",
+      "/products/niche-body-009-texture.jpg",
+      "/products/niche-body-009-angle.jpg"
     ],
     "registrationNumber": "CBMP-18239/22/CBMP-QLD",
     "rating": 4.9,
@@ -35925,10 +35829,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-010.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-010-detail.jpg",
+      "/products/niche-body-010-texture.jpg",
+      "/products/niche-body-010-angle.jpg"
     ],
     "registrationNumber": "CBMP-14920/21/CBMP-QLD",
     "rating": 4.9,
@@ -36001,8 +35904,7 @@ export const MOCK_PRODUCTS = [
     "images": [
       "/products/dove-pomegranate-top-lid.jpg",
       "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/macro-cream-swirl.jpg"
     ],
     "registrationNumber": "CBMP-19834/23/CBMP-QLD",
     "rating": 4.9,
@@ -36118,10 +36020,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-012.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-012-detail.jpg",
+      "/products/niche-body-012-texture.jpg",
+      "/products/niche-body-012-angle.jpg"
     ],
     "registrationNumber": "CBMP-10492/21/CBMP-QLD",
     "rating": 4.8,
@@ -36181,10 +36082,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-013.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-013-detail.jpg",
+      "/products/niche-body-013-texture.jpg",
+      "/products/niche-body-013-angle.jpg"
     ],
     "registrationNumber": "CBMP-12849/21/CBMP-QLD",
     "rating": 4.9,
@@ -36245,10 +36145,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Triệt lông",
     "images": [
-      "/products/niche-body-014.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-014-detail.jpg",
+      "/products/niche-body-014-texture.jpg",
+      "/products/niche-body-014-angle.jpg"
     ],
     "registrationNumber": "CBMP-09432/20/CBMP-QLD",
     "rating": 4.7,
@@ -36300,10 +36199,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay / chân",
     "images": [
-      "/products/niche-body-015.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/niche-body-015-detail.jpg",
+      "/products/niche-body-015-texture.jpg",
+      "/products/niche-body-015-angle.jpg"
     ],
     "registrationNumber": "CBMP-14238/22/CBMP-QLD",
     "rating": 4.9,
@@ -36375,10 +36273,10 @@ export const MOCK_PRODUCTS = [
       "Ý Dĩ Tự Nhiên"
     ],
     "images": [
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-detail.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-texture.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-angle.jpg"
     ],
     "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
     "variants": [
@@ -36431,10 +36329,10 @@ export const MOCK_PRODUCTS = [
       "Yến Mạch Mỹ"
     ],
     "images": [
-      "/products/dove-pomegranate-barcode.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-detail.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-texture.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-angle.jpg"
     ],
     "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
     "variants": [
@@ -36487,10 +36385,10 @@ export const MOCK_PRODUCTS = [
       "Quế Hồi Nga"
     ],
     "images": [
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-detail.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-texture.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-angle.jpg"
     ],
     "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
     "variants": [
@@ -36544,9 +36442,9 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-detail.jpg",
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-texture.jpg",
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-angle.jpg"
     ],
     "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
     "variants": [
@@ -36599,10 +36497,10 @@ export const MOCK_PRODUCTS = [
       "Thái Lan"
     ],
     "images": [
-      "/products/dove-pomegranate-model.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-detail.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-texture.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-angle.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
     "variants": [
@@ -36655,10 +36553,10 @@ export const MOCK_PRODUCTS = [
       "Săn Chắc Da"
     ],
     "images": [
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-detail.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-texture.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-angle.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
     "variants": [
@@ -36711,10 +36609,10 @@ export const MOCK_PRODUCTS = [
       "Kháng Viêm"
     ],
     "images": [
-      "/products/dove-pomegranate-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-detail.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-texture.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-angle.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
     "variants": [
@@ -36767,10 +36665,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Hatomugi"
     ],
     "images": [
-      "/products/macro-back-label.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-perfume-cap.jpg"
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-texture.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-angle.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
     "variants": [
@@ -36823,10 +36721,10 @@ export const MOCK_PRODUCTS = [
       "SPF30 Chống Nắng"
     ],
     "images": [
-      "/products/macro-cleanser-pump.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-texture.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-angle.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
     "variants": [
@@ -36879,10 +36777,10 @@ export const MOCK_PRODUCTS = [
       "Bật Tông 14 Ngày"
     ],
     "images": [
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-texture.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-angle.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
     "variants": [
@@ -36935,10 +36833,10 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nam Giới"
     ],
     "images": [
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-detail.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-texture.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-angle.jpg"
     ],
     "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
     "variants": [
@@ -36991,10 +36889,10 @@ export const MOCK_PRODUCTS = [
       "Dịu Nhẹ"
     ],
     "images": [
-      "/products/macro-serum-apply.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-detail.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-texture.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-angle.jpg"
     ],
     "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
     "variants": [
@@ -37047,10 +36945,10 @@ export const MOCK_PRODUCTS = [
       "Khô Thoáng"
     ],
     "images": [
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-detail.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-texture.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-angle.jpg"
     ],
     "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
     "variants": [
@@ -37103,10 +37001,10 @@ export const MOCK_PRODUCTS = [
       "Hương Nước Hoa"
     ],
     "images": [
-      "/products/macro-perfume-cap.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-texture.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-angle.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
     "variants": [
@@ -37159,10 +37057,10 @@ export const MOCK_PRODUCTS = [
       "Cúc La Mã"
     ],
     "images": [
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-texture.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-angle.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
     "variants": [
@@ -37215,10 +37113,10 @@ export const MOCK_PRODUCTS = [
       "Cấp Ẩm Sâu"
     ],
     "images": [
-      "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-2.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-texture.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-angle.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
     "variants": [
@@ -37271,10 +37169,10 @@ export const MOCK_PRODUCTS = [
       "Không Đau Rát"
     ],
     "images": [
-      "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-3.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-texture.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
     "variants": [
@@ -37327,10 +37225,10 @@ export const MOCK_PRODUCTS = [
       "Trà Xanh Dịu Nhẹ"
     ],
     "images": [
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-texture.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
     "variants": [
@@ -37383,10 +37281,10 @@ export const MOCK_PRODUCTS = [
       "Nhanh Chóng"
     ],
     "images": [
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-texture.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
     "variants": [
@@ -37439,10 +37337,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Cosme"
     ],
     "images": [
-      "/products/macro-lipstick-gloss.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-detail.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-texture.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-angle.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
     "variants": [
@@ -37495,10 +37393,10 @@ export const MOCK_PRODUCTS = [
       "Cà Phê Đắk Lắk"
     ],
     "images": [
-      "/products/COCOON-COFFEE-200ML.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-detail.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-texture.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-angle.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
     "variants": [
@@ -37551,10 +37449,10 @@ export const MOCK_PRODUCTS = [
       "91% Nước"
     ],
     "images": [
-      "/products/macro-lipstick-matte.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-detail.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-texture.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-angle.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
     "variants": [
@@ -37607,10 +37505,10 @@ export const MOCK_PRODUCTS = [
       "High-End"
     ],
     "images": [
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-detail.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-texture.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-angle.jpg"
     ],
     "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
     "variants": [
@@ -37663,10 +37561,10 @@ export const MOCK_PRODUCTS = [
       "Kiềm Dầu 8H"
     ],
     "images": [
-      "/products/macro-lipstick-swatch.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-detail.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-texture.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-angle.jpg"
     ],
     "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
     "variants": [
@@ -37719,10 +37617,10 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-gel.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-detail.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-texture.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-angle.jpg"
     ],
     "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
     "variants": [
@@ -37775,10 +37673,10 @@ export const MOCK_PRODUCTS = [
       "Không Bí Da"
     ],
     "images": [
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-texture.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
     "variants": [
@@ -37831,10 +37729,10 @@ export const MOCK_PRODUCTS = [
       "SPF28 Chống Nắng"
     ],
     "images": [
-      "/products/THESAEM-TIP-01.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-texture.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
     "variants": [
@@ -37887,10 +37785,10 @@ export const MOCK_PRODUCTS = [
       "Xóa Quầng Thâm"
     ],
     "images": [
-      "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-2.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-texture.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
     "variants": [
@@ -37943,10 +37841,10 @@ export const MOCK_PRODUCTS = [
       "Chuẩn Makeup Artist"
     ],
     "images": [
-      "/products/macro-perfume-spray.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-foundation-swatch.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-texture.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
     "variants": [
@@ -37999,10 +37897,10 @@ export const MOCK_PRODUCTS = [
       "Khoáng Jeju"
     ],
     "images": [
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-texture.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
     "variants": [
@@ -38055,10 +37953,10 @@ export const MOCK_PRODUCTS = [
       "Giữ Nền 16H"
     ],
     "images": [
-      "/products/packshot-default.webp",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-texture.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
     "variants": [
@@ -38111,10 +38009,10 @@ export const MOCK_PRODUCTS = [
       "Mịn Lì Khô Thoáng"
     ],
     "images": [
-      "/products/PROD-CRW-001-detail.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-texture.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
     "variants": [
@@ -38167,10 +38065,10 @@ export const MOCK_PRODUCTS = [
       "Chống Nước 24H"
     ],
     "images": [
-      "/products/PROD-CRW-001-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-detail.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-texture.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
     "variants": [
@@ -38223,10 +38121,10 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-detail.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-texture.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
     "variants": [
@@ -38279,10 +38177,10 @@ export const MOCK_PRODUCTS = [
       "Kháng Nước"
     ],
     "images": [
-      "/products/PROD-CRW-001-texture.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-detail.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-texture.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-angle.jpg"
     ],
     "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
     "variants": [
@@ -38335,10 +38233,10 @@ export const MOCK_PRODUCTS = [
       "Anh Quốc"
     ],
     "images": [
-      "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-texture.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
     "variants": [
@@ -38391,10 +38289,10 @@ export const MOCK_PRODUCTS = [
       "Giá Tốt"
     ],
     "images": [
-      "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-texture.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
     "variants": [
@@ -38447,10 +38345,10 @@ export const MOCK_PRODUCTS = [
       "Yến Mạch Hữu Cơ"
     ],
     "images": [
-      "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-texture.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
     "variants": [
@@ -38503,10 +38401,10 @@ export const MOCK_PRODUCTS = [
       "Tinh Dầu Argan"
     ],
     "images": [
-      "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-texture.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
     "variants": [
@@ -38559,10 +38457,10 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--3.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-detail.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-texture.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
     "variants": [
@@ -38615,10 +38513,10 @@ export const MOCK_PRODUCTS = [
       "Vào Nếp 72H"
     ],
     "images": [
-      "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-3.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-texture.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
     "variants": [
@@ -38671,10 +38569,10 @@ export const MOCK_PRODUCTS = [
       "Giảm Rụng Tóc"
     ],
     "images": [
-      "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-2.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-texture.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
     "variants": [
@@ -38727,10 +38625,10 @@ export const MOCK_PRODUCTS = [
       "Bóng Mượt Đỉnh Cao"
     ],
     "images": [
-      "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-3.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-texture.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
     "variants": [
@@ -38783,10 +38681,10 @@ export const MOCK_PRODUCTS = [
       "Chống Nhiệt 230°C"
     ],
     "images": [
-      "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-texture.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
     "variants": [
@@ -38839,10 +38737,10 @@ export const MOCK_PRODUCTS = [
       "7 Loại Tinh Dầu"
     ],
     "images": [
-      "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-3.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-texture.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
     "variants": [
@@ -38895,10 +38793,10 @@ export const MOCK_PRODUCTS = [
       "Không Bết Tóc"
     ],
     "images": [
-      "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-texture.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
     "variants": [
@@ -38951,10 +38849,10 @@ export const MOCK_PRODUCTS = [
       "Đẳng Cấp Salon"
     ],
     "images": [
-      "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-texture.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-angle.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
     "variants": [
@@ -39007,10 +38905,10 @@ export const MOCK_PRODUCTS = [
       "Hương Hoa Cam Ý"
     ],
     "images": [
-      "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-3.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-detail.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-texture.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-angle.jpg"
     ],
     "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
     "variants": [
@@ -39063,10 +38961,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Victoria Secret"
     ],
     "images": [
-      "/products/bare-vanilla.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-texture.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-angle.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
     "variants": [
@@ -39119,10 +39017,10 @@ export const MOCK_PRODUCTS = [
       "Mỹ Chính Hãng"
     ],
     "images": [
-      "/products/pure-seduction.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-texture.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-angle.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
     "variants": [
@@ -39175,10 +39073,10 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương Lâu"
     ],
     "images": [
-      "/products/into-the-night.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-texture.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-angle.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
     "variants": [
@@ -39231,10 +39129,10 @@ export const MOCK_PRODUCTS = [
       "Bán Chạy Nhất BBW"
     ],
     "images": [
-      "/products/japanese-cherry-blossom.png",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-texture.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-angle.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
     "variants": [
@@ -39287,10 +39185,10 @@ export const MOCK_PRODUCTS = [
       "Căng Mịn Da"
     ],
     "images": [
-      "/products/PROD-CRW-002-detail.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-texture.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
     "variants": [
@@ -39343,10 +39241,10 @@ export const MOCK_PRODUCTS = [
       "Bật Tông Da"
     ],
     "images": [
-      "/products/PROD-CRW-002-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-texture.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
     "variants": [
@@ -39399,10 +39297,10 @@ export const MOCK_PRODUCTS = [
       "Vị Trái Cây Thơm"
     ],
     "images": [
-      "/products/PROD-CRW-002-texture.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-texture.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
     "variants": [
@@ -39455,10 +39353,10 @@ export const MOCK_PRODUCTS = [
       "Mờ Nám Mỹ"
     ],
     "images": [
-      "/products/PROD-CRW-002.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-texture.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
     "variants": [
@@ -39511,10 +39409,10 @@ export const MOCK_PRODUCTS = [
       "Số 1 DHC Nhật"
     ],
     "images": [
-      "/products/PROD-CRW-003-detail.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-texture.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
     "variants": [
@@ -39567,10 +39465,10 @@ export const MOCK_PRODUCTS = [
       "500mg OPITAC"
     ],
     "images": [
-      "/products/PROD-CRW-003-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-texture.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
     "variants": [
@@ -39623,10 +39521,10 @@ export const MOCK_PRODUCTS = [
       "Bán Chạy Nhất"
     ],
     "images": [
-      "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-texture.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
     "variants": [
@@ -39679,10 +39577,10 @@ export const MOCK_PRODUCTS = [
       "Cho Phụ Nữ"
     ],
     "images": [
-      "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-texture.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
     "variants": [
@@ -39735,10 +39633,10 @@ export const MOCK_PRODUCTS = [
       "Vị Quả Mọng"
     ],
     "images": [
-      "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-texture.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
     "variants": [
@@ -39791,10 +39689,10 @@ export const MOCK_PRODUCTS = [
       "Bayer Pháp"
     ],
     "images": [
-      "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-texture.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-angle.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
     "variants": [
@@ -39847,10 +39745,10 @@ export const MOCK_PRODUCTS = [
       "Dập Viền Không Xơ"
     ],
     "images": [
-      "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-texture.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
     "variants": [
@@ -39903,10 +39801,10 @@ export const MOCK_PRODUCTS = [
       "3 Lớp Dày Dặn"
     ],
     "images": [
-      "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-texture.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
     "variants": [
@@ -39959,10 +39857,10 @@ export const MOCK_PRODUCTS = [
       "Không Huỳnh Quang"
     ],
     "images": [
-      "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-texture.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
     "variants": [
@@ -40015,10 +39913,10 @@ export const MOCK_PRODUCTS = [
       "Lotion Mask"
     ],
     "images": [
-      "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-3.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-texture.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
     "variants": [
@@ -40071,10 +39969,10 @@ export const MOCK_PRODUCTS = [
       "11.000 Rung/Phút"
     ],
     "images": [
-      "/products/PROD-CRW-003-texture.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-texture.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
     "variants": [
@@ -40127,10 +40025,10 @@ export const MOCK_PRODUCTS = [
       "Silicone Siêu Mềm"
     ],
     "images": [
-      "/products/PROD-CRW-003.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-texture.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
     "variants": [
@@ -40183,10 +40081,10 @@ export const MOCK_PRODUCTS = [
       "Công Nghệ Nhật"
     ],
     "images": [
-      "/products/PROD-CRW-004-detail.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-texture.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
     "variants": [
@@ -40239,10 +40137,10 @@ export const MOCK_PRODUCTS = [
       "Giá Học Sinh"
     ],
     "images": [
-      "/products/PROD-CRW-004-swatch.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-texture.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
     "variants": [
@@ -40295,10 +40193,10 @@ export const MOCK_PRODUCTS = [
       "Đẳng Cấp Thẩm Mỹ"
     ],
     "images": [
-      "/products/PROD-CRW-004-texture.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-texture.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
     "variants": [
@@ -40351,10 +40249,10 @@ export const MOCK_PRODUCTS = [
       "Mát Lạnh Tự Nhiên"
     ],
     "images": [
-      "/products/PROD-CRW-004.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-texture.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
     "variants": [
@@ -40407,10 +40305,10 @@ export const MOCK_PRODUCTS = [
       "Chống Sốc Thông Minh"
     ],
     "images": [
-      "/products/PROD-CRW-005-detail.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-texture.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
     "variants": [
@@ -40463,10 +40361,10 @@ export const MOCK_PRODUCTS = [
       "Ánh Sáng Sinh Học"
     ],
     "images": [
-      "/products/PROD-CRW-005-swatch.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg",
-      "/products/macro-back-label.jpg"
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-texture.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-angle.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
     "variants": [
