@@ -196,7 +196,29 @@ export function getProductMainCategory(p) {
     return 'HAIRCARE';
   }
 
-  // 5. Chăm sóc cơ thể (Bodycare)
+  // 5. Nước hoa (Perfume) - Loại trừ nước hoa hồng và sữa tắm hương nước hoa
+  const isToner = name.includes('nước hoa hồng') || name.includes('toner') || subCat.includes('toner');
+  const isShowerGel = name.includes('sữa tắm') || subCat.includes('sữa tắm');
+  if (
+    !isToner &&
+    !isShowerGel &&
+    (cat.includes('nước hoa') ||
+      cat.includes('perfume') ||
+      paths.includes('perfume') ||
+      paths.includes('fragrance') ||
+      subCat.includes('nước hoa') ||
+      subCat.includes('body mist') ||
+      name.includes('nước hoa') ||
+      name.includes('body mist') ||
+      name.includes('eau de parfum') ||
+      name.includes('eau de toilette') ||
+      name.includes('cologne') ||
+      name.includes('tinh dầu nước hoa'))
+  ) {
+    return 'PERFUME';
+  }
+
+  // 6. Chăm sóc cơ thể (Bodycare)
   if (
     cat.includes('cơ thể') ||
     paths.includes('body') ||
@@ -210,26 +232,6 @@ export function getProductMainCategory(p) {
     name.includes('kem dưỡng da tay')
   ) {
     return 'BODYCARE';
-  }
-
-  // 6. Nước hoa (Perfume) - Loại trừ nước hoa hồng và sữa tắm hương nước hoa
-  const isToner = name.includes('nước hoa hồng') || name.includes('toner') || subCat.includes('toner');
-  const isShowerGel = name.includes('sữa tắm') || subCat.includes('sữa tắm');
-  if (
-    !isToner &&
-    !isShowerGel &&
-    (cat.includes('nước hoa') ||
-      cat.includes('perfume') ||
-      paths.includes('perfume') ||
-      subCat.includes('nước hoa') ||
-      name.includes('nước hoa') ||
-      name.includes('body mist') ||
-      name.includes('eau de parfum') ||
-      name.includes('eau de toilette') ||
-      name.includes('cologne') ||
-      name.includes('tinh dầu nước hoa'))
-  ) {
-    return 'PERFUME';
   }
 
   // 7. Chăm sóc da mặt (Skincare)

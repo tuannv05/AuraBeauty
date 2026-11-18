@@ -684,18 +684,88 @@ export default function ProductDetailView({
             {product.longDescription || product.description}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', margin: '24px 0' }}>
-            <img
-              src={images[0]}
-              alt=""
-              style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }}
-            />
-            {images[1] && (
-              <img
-                src={images[1]}
-                alt=""
-                style={{ width: '100%', height: '240px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '24px',
+              margin: '28px 0'
+            }}
+          >
+            <div
+              style={{
+                flex: '1 1 320px',
+                maxWidth: images[1] ? '480px' : '520px',
+                minHeight: '340px',
+                maxHeight: '440px',
+                background: '#f8fafc',
+                border: '1px solid var(--hairline-soft)',
+                borderRadius: 'var(--radius-lg)',
+                padding: '24px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)'
+              }}
+            >
+              <ProductImage
+                src={images[0]}
+                images={images}
+                alt={product.name}
+                brand={product.brand}
+                productName={product.name}
+                objectFit="contain"
+                style={{
+                  maxWidth: '100%',
+                  maxHeight: '390px',
+                  width: 'auto',
+                  height: 'auto',
+                  objectFit: 'contain',
+                  display: 'block',
+                  margin: '0 auto'
+                }}
               />
+            </div>
+
+            {images[1] && (
+              <div
+                style={{
+                  flex: '1 1 320px',
+                  maxWidth: '480px',
+                  minHeight: '340px',
+                  maxHeight: '440px',
+                  background: '#f8fafc',
+                  border: '1px solid var(--hairline-soft)',
+                  borderRadius: 'var(--radius-lg)',
+                  padding: '24px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)'
+                }}
+              >
+                <ProductImage
+                  src={images[1]}
+                  images={images}
+                  alt={`${product.name} - Chi tiết`}
+                  brand={product.brand}
+                  productName={product.name}
+                  objectFit="contain"
+                  style={{
+                    maxWidth: '100%',
+                    maxHeight: '390px',
+                    width: 'auto',
+                    height: 'auto',
+                    objectFit: 'contain',
+                    display: 'block',
+                    margin: '0 auto'
+                  }}
+                />
+              </div>
             )}
           </div>
         </div>

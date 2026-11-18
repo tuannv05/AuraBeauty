@@ -402,7 +402,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'dau-xa',
     name: 'Dầu xả suôn mượt phục hồi',
     parent: 'Chăm sóc tóc & Da đầu',
-    keywords: ['dầu xả', 'conditioner', 'suôn mượt', 'xả tóc'],
+    keywords: ['dầu xả', 'conditioner', 'dầu xả phục hồi', 'xả tóc'],
     banner: {
       title: 'Dầu Xả Phục Hồi Keratin & Collagen Cho Tóc Xơ Rối',
       desc: 'Hàn gắn biểu bì tóc hư tổn do uốn nhuộm tẩy, mang lại mái tóc bồng bềnh óng ả và suôn mượt không xơ rối.',
@@ -424,7 +424,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'kem-u-toc',
     name: 'Kem ủ tóc & Mặt nạ ủ nhiệt Keratin',
     parent: 'Chăm sóc tóc & Da đầu',
-    keywords: ['kem ủ tóc', 'hair mask', 'ủ tóc', 'mặt nạ tóc', 'kem ủ / mặt nạ tóc', 'fino', 'tsubaki', 'phục hồi tóc'],
+    keywords: ['kem ủ tóc', 'hair mask', 'ủ tóc', 'mặt nạ tóc', 'kem ủ / mặt nạ tóc', 'kem ủ', 'fino premium touch'],
     banner: {
       title: 'Mặt Nạ Ủ Tóc Phục Hồi Chuyên Sâu Tsubaki & Fino Nhật Bản',
       desc: 'Công nghệ thẩm thấu CMC độc quyền đưa dưỡng chất sữa ong chúa và protein ngọc trai thấm sâu vào từng lõi tóc.',
@@ -4385,12 +4385,179 @@ export function getEnrichedCatalog(allProducts = []) {
   return [...allProducts, ...newNiche];
 }
 
+export const ALL_CATEGORY_SUBCHIPS = new Set([
+  'dầu gội', 'dầu xả', 'dầu gội khô', 'kem ủ / mặt nạ tóc', 'tinh dầu dưỡng tóc', 'xịt mọc tóc', 'thuốc nhuộm tóc',
+  'sữa tắm', 'tẩy da chết toàn thân', 'muối tắm thư giãn', 'sữa dưỡng thể (body lotion)', 'lăn / xịt khử mùi', 'kem dưỡng da tay / chân', 'triệt lông',
+  'tẩy trang', 'sữa rửa mặt', 'tẩy tế bào chết', 'toner / nước hoa hồng', 'serum / tinh chất', 'kem dưỡng ẩm', 'kem chống nắng', 'mặt nạ',
+  'kem nền & cushion', 'che khuyết điểm', 'phấn phủ', 'má hồng & highlight', 'son thỏi', 'son kem / tint', 'kẻ mắt & mascara',
+  'nước hoa nữ', 'nước hoa nam', 'nước hoa unisex', 'xịt thơm toàn thân (body mist)', 'nước hoa chiết mini 10ml',
+  'collagen', 'viên uống trắng da', 'viên uống trị mụn / nội tiết', 'vitamin tổng hợp', 'viên uống cấp nước',
+  'bông tẩy trang', 'bộ cọ trang điểm', 'mút tán nền', 'kẹp bấm mi', 'máy rửa mặt', 'máy massage nâng cơ'
+]);
+
+const CHIP_CAT_MAP = {
+  'chăm sóc cơ thể': 'BODYCARE',
+  'chăm sóc da mặt': 'SKINCARE',
+  'trang điểm': 'MAKEUP',
+  'chăm sóc tóc & da đầu': 'HAIRCARE',
+  'nước hoa': 'PERFUME',
+  'thực phẩm chức năng': 'SUPPLEMENTS',
+  'phụ kiện làm đẹp': 'BEAUTY_TOOLS'
+};
+
+/**
+ * Strict Subchip Matcher: Khắc phục triệt để 100% tình trạng hiện nhầm loại sản phẩm.
+ * Phân tách rõ ràng từng phân loại con, cách ly tuyệt đối rò rỉ chéo.
+ */
+export function matchSubChipFilter(p, chip, categoryName = '') {
+  if (!p || !chip) return false;
+  const catKey = (categoryName || '').toLowerCase();
+  const targetMain = CHIP_CAT_MAP[catKey];
+  const pMain = getProductMainCategory(p);
+  if (targetMain && pMain !== targetMain) {
+    return false;
+  }
+
+  const pName = (p.name || '').toLowerCase();
+  const pCat = (p.category || '').toLowerCase();
+  const pSubCat = (p.subCategory || '').toLowerCase();
+  const cLow = (chip || '').trim().toLowerCase();
+
+  switch (cLow) {
+    // === CHĂM SÓC TÓC & DA ĐẦU ===
+    case 'dầu gội':
+      return (pSubCat === 'dầu gội' || pName.includes('dầu gội') || pName.includes('shampoo')) &&
+             !pSubCat.includes('khô') && !pName.includes('dầu gội khô') && !pName.includes('dry shampoo') &&
+             !pSubCat.includes('xả') && !pName.includes('dầu xả') && !pName.includes('conditioner') &&
+             !pName.includes('mặt nạ tóc') && !pName.includes('kem ủ') && !pName.includes('nhuộm') &&
+             !pName.includes('xịt') && !pName.includes('tonic');
+    case 'dầu xả':
+      return (pSubCat.includes('dầu xả') || pName.includes('dầu xả') || pName.includes('conditioner')) &&
+             !pName.includes('dầu gội') && !pName.includes('nhuộm') && !pName.includes('mọc tóc') && !pName.includes('mặt nạ');
+    case 'dầu gội khô':
+      return pSubCat.includes('dầu gội khô') || pName.includes('dầu gội khô') || pName.includes('dry shampoo');
+    case 'kem ủ / mặt nạ tóc':
+      return (pSubCat.includes('kem ủ') || pSubCat.includes('mặt nạ tóc') || pName.includes('mặt nạ tóc') || pName.includes('kem ủ') || pName.includes('hair mask')) &&
+             !pName.includes('dầu gội') && !pName.includes('dầu xả') && !pName.includes('nhuộm') && !pName.includes('mọc tóc');
+    case 'tinh dầu dưỡng tóc':
+      return (pSubCat.includes('tinh dầu dưỡng') || pName.includes('tinh dầu dưỡng') || pName.includes('moroccanoil') || pName.includes('hair oil')) &&
+             !pName.includes('dầu gội') && !pName.includes('dầu xả') && !pName.includes('nhuộm');
+    case 'xịt mọc tóc':
+      return pSubCat.includes('xịt mọc tóc') || pName.includes('xịt mọc tóc') || pName.includes('nước dưỡng tóc') || pName.includes('hair tonic') || pName.includes('hair mist') || pName.includes('hair density');
+    case 'thuốc nhuộm tóc':
+      return pSubCat.includes('thuốc nhuộm') || pName.includes('thuốc nhuộm') || pName.includes('bọt nhuộm') || pName.includes('kem nhuộm') || pName.includes('hair color');
+
+    // === CHĂM SÓC CƠ THỂ ===
+    case 'sữa tắm':
+      return (pSubCat.includes('sữa tắm') || pName.includes('sữa tắm') || pName.includes('shower gel') || pName.includes('body wash')) &&
+             !pSubCat.includes('tẩy da chết') && !pName.includes('tẩy da chết') && !pName.includes('tẩy tế bào chết') &&
+             !pSubCat.includes('muối tắm') && !pName.includes('muối tắm') && !pName.includes('dưỡng thể');
+    case 'tẩy da chết toàn thân':
+      return pSubCat.includes('tẩy da chết') || pSubCat.includes('body_scrub') || pName.includes('tẩy da chết toàn thân') || pName.includes('body scrub');
+    case 'muối tắm thư giãn':
+      return pSubCat.includes('muối tắm') || pName.includes('muối tắm') || pName.includes('bath salt');
+    case 'sữa dưỡng thể (body lotion)':
+      return pSubCat.includes('dưỡng thể') || pSubCat.includes('body lotion') || pName.includes('dưỡng thể') || pName.includes('body lotion');
+    case 'lăn / xịt khử mùi':
+      return (pSubCat.includes('khử mùi') || pName.includes('khử mùi') || pName.includes('etiaxil') || pName.includes('deodorant')) && !pName.includes('vùng kín');
+    case 'kem dưỡng da tay / chân':
+      return pSubCat.includes('tay') || pSubCat.includes('chân') || pName.includes('dưỡng da tay') || pName.includes('gót chân') || pName.includes('hand cream');
+    case 'triệt lông':
+      return pSubCat.includes('triệt lông') || pSubCat.includes('tẩy lông') || pName.includes('tẩy lông') || pName.includes('triệt lông') || pName.includes('hair removal');
+
+    // === CHĂM SÓC DA MẶT ===
+    case 'tẩy trang':
+      return (pSubCat.includes('tẩy trang') || pName.includes('tẩy trang') || pName.includes('micellar') || pName.includes('cleansing oil') || pName.includes('cleansing water')) && !pName.includes('sữa rửa mặt');
+    case 'sữa rửa mặt':
+      return (pSubCat.includes('cleanser') || pSubCat.includes('rửa mặt') || pName.includes('sữa rửa mặt') || pName.includes('gel rửa mặt') || pName.includes('cleanser')) && !pName.includes('tẩy trang');
+    case 'tẩy tế bào chết':
+      return (pSubCat.includes('face_scrub') || pName.includes('tẩy tế bào chết da mặt') || pName.includes('peeling'));
+    case 'toner / nước hoa hồng':
+      return pSubCat.includes('toner') || pSubCat.includes('nước hoa hồng') || pName.includes('toner') || pName.includes('nước hoa hồng');
+    case 'serum / tinh chất':
+      return (pSubCat.includes('serum') || pName.includes('serum') || pName.includes('tinh chất') || pName.includes('ampoule')) &&
+             !pSubCat.includes('cleanser') && !pName.includes('rửa mặt') && !pName.includes('tẩy trang') && !pName.includes('mặt nạ') && !pName.includes('kem dưỡng') && !pName.includes('chống nắng') && !pName.includes('kem nền');
+    case 'kem dưỡng ẩm':
+      return (pSubCat.includes('moisturizer') || pName.includes('kem dưỡng ẩm') || (pName.includes('kem dưỡng') && !pName.includes('chống nắng') && !pName.includes('mắt'))) &&
+             !pSubCat.includes('cleanser') && !pName.includes('rửa mặt') && !pName.includes('tẩy trang') && !pName.includes('chống nắng') && !pName.includes('tay') && !pName.includes('mặt nạ');
+    case 'kem chống nắng':
+      return pSubCat.includes('sunscreen') || pSubCat.includes('chống nắng') || pName.includes('chống nắng') || pName.includes('sunscreen');
+    case 'mặt nạ':
+      return (pSubCat.includes('mặt nạ') || pName.includes('mặt nạ') || pName.includes('mask')) && !pName.includes('tóc') && !pSubCat.includes('tóc');
+
+    // === NƯỚC HOA ===
+    case 'nước hoa nữ':
+      return (pSubCat === 'Nước hoa Nữ' || pName.includes('nữ') || pName.includes('for her') || pName.includes('pour femme')) &&
+             !/(?:^|[\s_.,/-])(nam|men|homme|for him)(?:[\s_.,/-]|$)/i.test(pName) && !pName.includes('vùng kín') && !pName.includes('chiết');
+    case 'nước hoa nam':
+      return (pSubCat === 'Nước hoa Nam' || pName.includes('nam') || pName.includes('for him') || pName.includes('homme')) &&
+             !/(?:^|[\s_.,/-])(nữ|women|for her|pour femme)(?:[\s_.,/-]|$)/i.test(pName) && !pName.includes('vùng kín') && !pName.includes('chiết');
+    case 'nước hoa unisex':
+      return (pSubCat === 'Nước hoa Unisex' || pName.includes('unisex') || pName.includes('phi giới tính')) && !pName.includes('chiết');
+    case 'xịt thơm toàn thân (body mist)':
+      return pSubCat.includes('body mist') || pName.includes('body mist') || pName.includes('xịt thơm');
+    case 'nước hoa chiết mini 10ml':
+      return (pSubCat.includes('chiết') || (pName.includes('chiết') && !pName.includes('vùng kín'))) &&
+             !pName.includes('vùng kín') && !pSubCat.includes('vùng kín');
+
+    // === TRANG ĐIỂM ===
+    case 'kem nền & cushion':
+      return pName.includes('kem nền') || pName.includes('cushion') || pName.includes('foundation') || pSubCat.includes('cushion') || pSubCat.includes('foundation');
+    case 'che khuyết điểm':
+      return pSubCat.includes('khuyết điểm') || pName.includes('che khuyết điểm') || pName.includes('concealer');
+    case 'phấn phủ':
+      return pSubCat.includes('phấn phủ') || pName.includes('phấn phủ') || pName.includes('powder');
+    case 'má hồng & highlight':
+      return pSubCat.includes('má hồng') || pName.includes('má hồng') || pName.includes('blush') || pName.includes('highlight');
+    case 'son thỏi':
+      return (pSubCat.includes('lip') || pName.includes('son')) && (pName.includes('thỏi') || pName.includes('rouge') || pName.includes('matte lipstick') || (!pName.includes('kem') && !pName.includes('tint')));
+    case 'son kem / tint':
+      return (pSubCat.includes('lip') || pName.includes('son')) && (pName.includes('kem') || pName.includes('tint') || pName.includes('liquid') || pName.includes('velvet'));
+    case 'kẻ mắt & mascara':
+      return pSubCat.includes('kẻ mắt') || pSubCat.includes('mascara') || pName.includes('kẻ mắt') || pName.includes('eyeliner') || pName.includes('mascara');
+
+    // === THỰC PHẨM CHỨC NĂNG ===
+    case 'collagen':
+      return pSubCat.includes('collagen') || pName.includes('collagen');
+    case 'viên uống trắng da':
+      return pSubCat.includes('trắng da') || pName.includes('trắng da') || pName.includes('glutathione');
+    case 'viên uống trị mụn / nội tiết':
+      return pSubCat.includes('trị mụn') || pSubCat.includes('kẽm') || pName.includes('trị mụn') || pName.includes('kẽm') || pName.includes('nội tiết');
+    case 'vitamin tổng hợp':
+      return pSubCat.includes('vitamin') || pName.includes('vitamin') || pName.includes('multivitamin') || pName.includes('rau củ');
+    case 'viên uống cấp nước':
+      return pSubCat.includes('cấp nước') || pName.includes('cấp nước') || pName.includes('hyaluronic');
+
+    // === PHỤ KIỆN LÀM ĐẸP ===
+    case 'bông tẩy trang':
+      return pSubCat.includes('bông tẩy trang') || pName.includes('bông tẩy trang') || pName.includes('cotton');
+    case 'bộ cọ trang điểm':
+      return pSubCat.includes('cọ') || pName.includes('cọ trang điểm') || pName.includes('brush');
+    case 'mút tán nền':
+      return pSubCat.includes('mút') || pName.includes('mút tán') || pName.includes('sponge') || pName.includes('blender');
+    case 'kẹp bấm mi':
+      return pSubCat.includes('kẹp bấm mi') || pName.includes('kẹp bấm mi') || pName.includes('bấm mi');
+    case 'máy rửa mặt':
+      return pSubCat.includes('máy rửa mặt') || pName.includes('máy rửa mặt') || pName.includes('foreo');
+    case 'máy massage nâng cơ':
+      return pSubCat.includes('massage') || pSubCat.includes('nâng cơ') || pName.includes('nâng cơ') || pName.includes('massage');
+
+    default:
+      return false;
+  }
+}
+
 export function searchAndFilterProducts(allProducts = [], query = '', category = '') {
   const merged = getEnrichedCatalog(allProducts);
   const qClean = (query || '').trim().toLowerCase();
   const catClean = (category || '').trim().toLowerCase();
 
   if (!qClean && !catClean) return merged;
+
+  // Nếu query là Subchip đã chuẩn hóa, áp dụng bộ lọc nghiêm ngặt 100%
+  if (ALL_CATEGORY_SUBCHIPS.has(qClean)) {
+    return merged.filter((p) => matchSubChipFilter(p, qClean, category));
+  }
 
   // 1. Tìm xem query có ứng với Submenu nào không
   const meta = getSubmenuMetadata(qClean || catClean);
@@ -4502,7 +4669,7 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
         pName.includes('dầu gội') ||
         pName.includes('shampoo') ||
         pPaths.some((cp) => cp.includes('shampoo'));
-      if (!isShampoo) return false;
+      if (!isShampoo || pName.includes('khô') || pSubCat.includes('khô')) return false;
     }
 
     if ((meta && meta.slug === 'dau-xa') || qClean === 'dầu xả') {
@@ -4548,13 +4715,13 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
       if (!isToner) return false;
     }
 
-    // Nếu chỉ có catClean (người dùng click vào danh mục chính bên sidebar)
+    // Nếu chỉ có catClean (người dùng click vào danh mục chính bên sidebar không có query tìm kiếm)
     if (catClean && !qClean) {
       return true; // Đã vượt qua targetMainCategory isolation ở trên!
     }
 
-    // Khớp categoryPath trực tiếp (Null-Safe)
-    if (catClean && pPaths.some((cp) => cp === catClean || cp.includes(catClean))) {
+    // Khớp categoryPath trực tiếp (Chỉ khi không có query lọc cụ thể)
+    if (catClean && !qClean && pPaths.some((cp) => cp === catClean || cp.includes(catClean))) {
       return true;
     }
     if (qClean && pPaths.some((cp) => cp === qClean || cp.includes(qClean))) {
@@ -4562,7 +4729,7 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
     }
 
     // Nếu có meta keywords, kiểm tra khớp từ khóa
-    if (meta) {
+    if (meta && qClean) {
       const matchKeyword = meta.keywords.some((kw) => {
         const kwLow = (kw || '').toLowerCase();
         return (
@@ -4594,7 +4761,8 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
       }
     }
 
-    if (catClean) {
+    // Khi chỉ có catClean mà không có qClean
+    if (catClean && !qClean) {
       if (pPaths.some((cp) => cp.includes(catClean)) || pCat.includes(catClean) || pSubCat.includes(catClean)) return true;
     }
 
