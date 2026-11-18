@@ -43,7 +43,7 @@ export const MOCK_PRODUCTS = [
       "Top 1 Nữ"
     ],
     "images": [
-      "/products/perfume-dior-jadore.jpg"
+      "/products/perfume-dior-jadore.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -57,7 +57,7 @@ export const MOCK_PRODUCTS = [
         "price": 3450000,
         "originalPrice": 3850000,
         "onHand": 45,
-        "image": "/products/perfume-dior-jadore.jpg"
+        "image": "/products/perfume-dior-jadore.svg"
       }
     ]
   },
@@ -129,7 +129,7 @@ export const MOCK_PRODUCTS = [
       "Nữ Tính Tao Nhã"
     ],
     "images": [
-      "/products/perfume-gucci-bloom.jpg"
+      "/products/perfume-gucci-bloom.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -143,7 +143,7 @@ export const MOCK_PRODUCTS = [
         "price": 2950000,
         "originalPrice": 3350000,
         "onHand": 40,
-        "image": "/products/perfume-gucci-bloom.jpg"
+        "image": "/products/perfume-gucci-bloom.svg"
       }
     ]
   },
@@ -172,7 +172,7 @@ export const MOCK_PRODUCTS = [
       "Gợi Cảm Bí Ẩn"
     ],
     "images": [
-      "/products/perfume-narciso-for-her.jpg"
+      "/products/perfume-narciso-for-her.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -186,7 +186,7 @@ export const MOCK_PRODUCTS = [
         "price": 2750000,
         "originalPrice": 3100000,
         "onHand": 55,
-        "image": "/products/perfume-narciso-for-her.jpg"
+        "image": "/products/perfume-narciso-for-her.svg"
       }
     ]
   },
@@ -215,7 +215,7 @@ export const MOCK_PRODUCTS = [
       "Ngọt Ngào Quyến Rũ"
     ],
     "images": [
-      "/products/perfume-lancome-la-vie.jpg"
+      "/products/perfume-lancome-la-vie.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -229,7 +229,7 @@ export const MOCK_PRODUCTS = [
         "price": 2850000,
         "originalPrice": 3200000,
         "onHand": 38,
-        "image": "/products/perfume-lancome-la-vie.jpg"
+        "image": "/products/perfume-lancome-la-vie.svg"
       }
     ]
   },
@@ -258,7 +258,7 @@ export const MOCK_PRODUCTS = [
       "Phong Cách Tiểu Thư"
     ],
     "images": [
-      "/products/perfume-miss-dior-blooming.jpg"
+      "/products/perfume-miss-dior-blooming.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -272,7 +272,7 @@ export const MOCK_PRODUCTS = [
         "price": 3100000,
         "originalPrice": 3500000,
         "onHand": 42,
-        "image": "/products/perfume-miss-dior-blooming.jpg"
+        "image": "/products/perfume-miss-dior-blooming.svg"
       }
     ]
   },
@@ -301,7 +301,7 @@ export const MOCK_PRODUCTS = [
       "Thanh Khiết Duyên Dáng"
     ],
     "images": [
-      "/products/perfume-chanel-chance.jpg"
+      "/products/perfume-chanel-chance.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -315,7 +315,7 @@ export const MOCK_PRODUCTS = [
         "price": 3600000,
         "originalPrice": 4000000,
         "onHand": 35,
-        "image": "/products/perfume-chanel-chance.jpg"
+        "image": "/products/perfume-chanel-chance.svg"
       }
     ]
   },
@@ -344,7 +344,7 @@ export const MOCK_PRODUCTS = [
       "Hoàng Gia Anh"
     ],
     "images": [
-      "/products/perfume-jomalone-pear.jpg"
+      "/products/perfume-jomalone-pear.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -358,7 +358,7 @@ export const MOCK_PRODUCTS = [
         "price": 2150000,
         "originalPrice": 2450000,
         "onHand": 50,
-        "image": "/products/perfume-jomalone-pear.jpg"
+        "image": "/products/perfume-jomalone-pear.svg"
       }
     ]
   },
@@ -474,7 +474,7 @@ export const MOCK_PRODUCTS = [
       "Thần Tình Yêu Eros"
     ],
     "images": [
-      "/products/perfume-versace-eros.jpg"
+      "/products/perfume-versace-eros.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -488,7 +488,7 @@ export const MOCK_PRODUCTS = [
         "price": 2350000,
         "originalPrice": 2700000,
         "onHand": 60,
-        "image": "/products/perfume-versace-eros.jpg"
+        "image": "/products/perfume-versace-eros.svg"
       }
     ]
   },
@@ -517,7 +517,7 @@ export const MOCK_PRODUCTS = [
       "Giò Trắng Kinh Điển"
     ],
     "images": [
-      "/products/perfume-armani-gio.jpg"
+      "/products/perfume-armani-gio.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -531,7 +531,7 @@ export const MOCK_PRODUCTS = [
         "price": 2850000,
         "originalPrice": 3200000,
         "onHand": 48,
-        "image": "/products/perfume-armani-gio.jpg"
+        "image": "/products/perfume-armani-gio.svg"
       }
     ]
   },
@@ -560,7 +560,7 @@ export const MOCK_PRODUCTS = [
       "Xa Xỉ Đẳng Cấp"
     ],
     "images": [
-      "/products/perfume-tomford-oudwood.jpg"
+      "/products/perfume-tomford-oudwood.svg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -574,7 +574,7 @@ export const MOCK_PRODUCTS = [
         "price": 5600000,
         "originalPrice": 6200000,
         "onHand": 25,
-        "image": "/products/perfume-tomford-oudwood.jpg"
+        "image": "/products/perfume-tomford-oudwood.svg"
       }
     ]
   },
@@ -779,10 +779,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Bán Chạy"
     ],
     "images": [
-      "/products/innisfree-volcanic-clay-mask.jpg"
+      "/products/innisfree-volcanic-clay-mask.svg"
     ],
-    "image": "/products/innisfree-volcanic-clay-mask.jpg",
-    "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
+    "image": "/products/innisfree-volcanic-clay-mask.svg",
+    "imageUrl": "/products/innisfree-volcanic-clay-mask.svg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "CRUELTY_FREE",
@@ -803,7 +803,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 150,
         "stock": 150,
         "inStock": true,
-        "image": "/products/innisfree-volcanic-clay-mask.jpg"
+        "image": "/products/innisfree-volcanic-clay-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -893,10 +893,10 @@ export const MOCK_PRODUCTS = [
       "Giảm mụn sưng"
     ],
     "images": [
-      "/products/naruko-tea-tree-mask.jpg"
+      "/products/naruko-tea-tree-mask.svg"
     ],
-    "image": "/products/naruko-tea-tree-mask.jpg",
-    "imageUrl": "/products/naruko-tea-tree-mask.jpg",
+    "image": "/products/naruko-tea-tree-mask.svg",
+    "imageUrl": "/products/naruko-tea-tree-mask.svg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "CRUELTY_FREE",
@@ -917,7 +917,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 200,
         "stock": 200,
         "inStock": true,
-        "image": "/products/naruko-tea-tree-mask.jpg"
+        "image": "/products/naruko-tea-tree-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -1005,10 +1005,10 @@ export const MOCK_PRODUCTS = [
       "Cấp ẩm sâu"
     ],
     "images": [
-      "/products/laneige-water-sleeping-mask.jpg"
+      "/products/laneige-water-sleeping-mask.svg"
     ],
-    "image": "/products/laneige-water-sleeping-mask.jpg",
-    "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
+    "image": "/products/laneige-water-sleeping-mask.svg",
+    "imageUrl": "/products/laneige-water-sleeping-mask.svg",
     "safetyEthicsBadges": [
       "NON_COMEDOGENIC",
       "HYPOALLERGENIC",
@@ -1029,7 +1029,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 110,
         "stock": 110,
         "inStock": true,
-        "image": "/products/laneige-water-sleeping-mask.jpg"
+        "image": "/products/laneige-water-sleeping-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -1111,10 +1111,10 @@ export const MOCK_PRODUCTS = [
       "Cấp nước tức thì"
     ],
     "images": [
-      "/products/banobagi-jelly-mask.jpg"
+      "/products/banobagi-jelly-mask.svg"
     ],
-    "image": "/products/banobagi-jelly-mask.jpg",
-    "imageUrl": "/products/banobagi-jelly-mask.jpg",
+    "image": "/products/banobagi-jelly-mask.svg",
+    "imageUrl": "/products/banobagi-jelly-mask.svg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "ALCOHOL_FREE",
@@ -1135,7 +1135,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 240,
         "stock": 240,
         "inStock": true,
-        "image": "/products/banobagi-jelly-mask.jpg"
+        "image": "/products/banobagi-jelly-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -1223,10 +1223,10 @@ export const MOCK_PRODUCTS = [
       "Phục hồi da"
     ],
     "images": [
-      "/products/mediheal-b5-mask.jpg"
+      "/products/mediheal-b5-mask.svg"
     ],
-    "image": "/products/mediheal-b5-mask.jpg",
-    "imageUrl": "/products/mediheal-b5-mask.jpg",
+    "image": "/products/mediheal-b5-mask.svg",
+    "imageUrl": "/products/mediheal-b5-mask.svg",
     "safetyEthicsBadges": [
       "FRAGRANCE_FREE",
       "ALCOHOL_FREE",
@@ -1248,7 +1248,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 180,
         "stock": 180,
         "inStock": true,
-        "image": "/products/mediheal-b5-mask.jpg"
+        "image": "/products/mediheal-b5-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -1338,10 +1338,10 @@ export const MOCK_PRODUCTS = [
       "Sạch sâu lỗ chân lông"
     ],
     "images": [
-      "/products/kiehls-rare-earth-mask.jpg"
+      "/products/kiehls-rare-earth-mask.svg"
     ],
-    "image": "/products/kiehls-rare-earth-mask.jpg",
-    "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
+    "image": "/products/kiehls-rare-earth-mask.svg",
+    "imageUrl": "/products/kiehls-rare-earth-mask.svg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "FRAGRANCE_FREE",
@@ -1362,7 +1362,7 @@ export const MOCK_PRODUCTS = [
         "onHand": 85,
         "stock": 85,
         "inStock": true,
-        "image": "/products/kiehls-rare-earth-mask.jpg"
+        "image": "/products/kiehls-rare-earth-mask.svg"
       }
     ],
     "targetSkinTypes": [
@@ -34220,7 +34220,7 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
     "categoryPath": ["haircare", "shampoo", "anti_dandruff"],
-    "images": ["/products/selsun-shampoo.jpg"],
+    "images": ["/products/selsun-shampoo.svg"],
     "registrationNumber": "112233/20/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 42000,
