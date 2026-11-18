@@ -43,7 +43,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Nữ"
     ],
     "images": [
-      "/products/perfume-dior-jadore.jpg"
+      "/products/perfume-dior-jadore.jpg",
+      "/products/perfume-dior-jadore-angle.jpg",
+      "/products/perfume-dior-jadore-detail.jpg",
+      "/products/perfume-dior-jadore-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -59,7 +62,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 45,
         "image": "/products/perfume-dior-jadore.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-dior-jadore.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-YSL-LIBRE-50ML",
@@ -86,7 +90,10 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương 10H"
     ],
     "images": [
-      "/products/perfume-ysl-libre.jpg"
+      "/products/perfume-ysl-libre.jpg",
+      "/products/perfume-ysl-libre-angle.jpg",
+      "/products/perfume-ysl-libre-detail.jpg",
+      "/products/perfume-ysl-libre-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -102,7 +109,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 60,
         "image": "/products/perfume-ysl-libre.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-ysl-libre.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-GUCCI-BLOOM-50ML",
@@ -129,7 +137,10 @@ export const MOCK_PRODUCTS = [
       "Nữ Tính Tao Nhã"
     ],
     "images": [
-      "/products/perfume-gucci-bloom.jpg"
+      "/products/perfume-gucci-bloom.jpg",
+      "/products/perfume-gucci-bloom-angle.jpg",
+      "/products/perfume-gucci-bloom-detail.jpg",
+      "/products/perfume-gucci-bloom-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -145,7 +156,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 40,
         "image": "/products/perfume-gucci-bloom.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-gucci-bloom.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-NARCISO-FOR-HER-50ML",
@@ -172,7 +184,10 @@ export const MOCK_PRODUCTS = [
       "Gợi Cảm Bí Ẩn"
     ],
     "images": [
-      "/products/perfume-narciso-for-her.jpg"
+      "/products/perfume-narciso-for-her.jpg",
+      "/products/perfume-narciso-for-her-angle.jpg",
+      "/products/perfume-narciso-for-her-detail.jpg",
+      "/products/perfume-narciso-for-her-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -188,7 +203,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 55,
         "image": "/products/perfume-narciso-for-her.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-narciso-for-her.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-LANCOME-LA-VIE-50ML",
@@ -215,7 +231,10 @@ export const MOCK_PRODUCTS = [
       "Ngọt Ngào Quyến Rũ"
     ],
     "images": [
-      "/products/perfume-lancome-la-vie.jpg"
+      "/products/perfume-lancome-la-vie.jpg",
+      "/products/perfume-lancome-la-vie-angle.jpg",
+      "/products/perfume-lancome-la-vie-detail.jpg",
+      "/products/perfume-lancome-la-vie-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -231,7 +250,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 38,
         "image": "/products/perfume-lancome-la-vie.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-lancome-la-vie.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-MISS-DIOR-BLOOMING-50ML",
@@ -258,7 +278,10 @@ export const MOCK_PRODUCTS = [
       "Phong Cách Tiểu Thư"
     ],
     "images": [
-      "/products/perfume-miss-dior-blooming.jpg"
+      "/products/perfume-miss-dior-blooming.jpg",
+      "/products/perfume-miss-dior-blooming-angle.jpg",
+      "/products/perfume-miss-dior-blooming-detail.jpg",
+      "/products/perfume-miss-dior-blooming-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -274,7 +297,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 42,
         "image": "/products/perfume-miss-dior-blooming.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-miss-dior-blooming.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-CHANEL-CHANCE-50ML",
@@ -301,7 +325,10 @@ export const MOCK_PRODUCTS = [
       "Thanh Khiết Duyên Dáng"
     ],
     "images": [
-      "/products/perfume-chanel-chance.jpg"
+      "/products/perfume-chanel-chance.jpg",
+      "/products/perfume-chanel-chance-angle.jpg",
+      "/products/perfume-chanel-chance-detail.jpg",
+      "/products/perfume-chanel-chance-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -317,7 +344,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 35,
         "image": "/products/perfume-chanel-chance.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-chanel-chance.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-JO-MALONE-PEAR-30ML",
@@ -344,7 +372,10 @@ export const MOCK_PRODUCTS = [
       "Hoàng Gia Anh"
     ],
     "images": [
-      "/products/perfume-jomalone-pear.jpg"
+      "/products/perfume-jomalone-pear.jpg",
+      "/products/perfume-jomalone-pear-angle.jpg",
+      "/products/perfume-jomalone-pear-detail.jpg",
+      "/products/perfume-jomalone-pear-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -360,7 +391,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 50,
         "image": "/products/perfume-jomalone-pear.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-jomalone-pear.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-BLEU-DE-CHANEL-100ML",
@@ -388,7 +420,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Nam"
     ],
     "images": [
-      "/products/perfume-bleu-de-chanel.jpg"
+      "/products/perfume-bleu-de-chanel.jpg",
+      "/products/perfume-bleu-de-chanel-angle.jpg",
+      "/products/perfume-bleu-de-chanel-detail.jpg",
+      "/products/perfume-bleu-de-chanel-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -404,7 +439,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 40,
         "image": "/products/perfume-bleu-de-chanel.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-bleu-de-chanel.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-DIOR-SAUVAGE-100ML",
@@ -431,7 +467,10 @@ export const MOCK_PRODUCTS = [
       "Lôi Cuốn Hoang Dã"
     ],
     "images": [
-      "/products/perfume-dior-sauvage.jpg"
+      "/products/perfume-dior-sauvage.jpg",
+      "/products/perfume-dior-sauvage-angle.jpg",
+      "/products/perfume-dior-sauvage-detail.jpg",
+      "/products/perfume-dior-sauvage-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -447,7 +486,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 55,
         "image": "/products/perfume-dior-sauvage.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-dior-sauvage.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-VERSACE-EROS-100ML",
@@ -474,7 +514,10 @@ export const MOCK_PRODUCTS = [
       "Thần Tình Yêu Eros"
     ],
     "images": [
-      "/products/perfume-versace-eros.jpg"
+      "/products/perfume-versace-eros.jpg",
+      "/products/perfume-versace-eros-angle.jpg",
+      "/products/perfume-versace-eros-detail.jpg",
+      "/products/perfume-versace-eros-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -490,7 +533,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 60,
         "image": "/products/perfume-versace-eros.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-versace-eros.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-ARMANI-ACQUA-DI-GIO-100ML",
@@ -517,7 +561,10 @@ export const MOCK_PRODUCTS = [
       "Giò Trắng Kinh Điển"
     ],
     "images": [
-      "/products/perfume-armani-gio.jpg"
+      "/products/perfume-armani-gio.jpg",
+      "/products/perfume-armani-gio-angle.jpg",
+      "/products/perfume-armani-gio-detail.jpg",
+      "/products/perfume-armani-gio-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -533,7 +580,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 48,
         "image": "/products/perfume-armani-gio.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-armani-gio.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-TOM-FORD-OUD-WOOD-50ML",
@@ -560,7 +608,10 @@ export const MOCK_PRODUCTS = [
       "Xa Xỉ Đẳng Cấp"
     ],
     "images": [
-      "/products/perfume-tomford-oudwood.jpg"
+      "/products/perfume-tomford-oudwood.jpg",
+      "/products/perfume-tomford-oudwood-angle.jpg",
+      "/products/perfume-tomford-oudwood-detail.jpg",
+      "/products/perfume-tomford-oudwood-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -576,7 +627,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 25,
         "image": "/products/perfume-tomford-oudwood.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-tomford-oudwood.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-LE-LABO-SANTAL-33-50ML",
@@ -603,7 +655,10 @@ export const MOCK_PRODUCTS = [
       "Mùi Hương Biểu Tượng"
     ],
     "images": [
-      "/products/perfume-lelabo-santal33.jpg"
+      "/products/perfume-lelabo-santal33.jpg",
+      "/products/perfume-lelabo-santal33-angle.jpg",
+      "/products/perfume-lelabo-santal33-detail.jpg",
+      "/products/perfume-lelabo-santal33-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -619,7 +674,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 30,
         "image": "/products/perfume-lelabo-santal33.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-lelabo-santal33.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-LE-LABO-ANOTHER-13-50ML",
@@ -646,7 +702,10 @@ export const MOCK_PRODUCTS = [
       "Ambroxan Tinh Khiết"
     ],
     "images": [
-      "/products/perfume-lelabo-another13.jpg"
+      "/products/perfume-lelabo-another13.jpg",
+      "/products/perfume-lelabo-another13-angle.jpg",
+      "/products/perfume-lelabo-another13-detail.jpg",
+      "/products/perfume-lelabo-another13-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -662,7 +721,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 28,
         "image": "/products/perfume-lelabo-another13.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-lelabo-another13.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-MAISON-MARGIELA-JAZZ-100ML",
@@ -689,7 +749,10 @@ export const MOCK_PRODUCTS = [
       "Không Gian Quán Jazz"
     ],
     "images": [
-      "/products/perfume-replica-jazzclub.jpg"
+      "/products/perfume-replica-jazzclub.jpg",
+      "/products/perfume-replica-jazzclub-angle.jpg",
+      "/products/perfume-replica-jazzclub-detail.jpg",
+      "/products/perfume-replica-jazzclub-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -705,7 +768,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 35,
         "image": "/products/perfume-replica-jazzclub.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-replica-jazzclub.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-DIPTYQUE-TAM-DAO-75ML",
@@ -732,7 +796,10 @@ export const MOCK_PRODUCTS = [
       "Thanh Tịnh Thiền Định"
     ],
     "images": [
-      "/products/perfume-diptyque-tamdao.jpg"
+      "/products/perfume-diptyque-tamdao.jpg",
+      "/products/perfume-diptyque-tamdao-angle.jpg",
+      "/products/perfume-diptyque-tamdao-detail.jpg",
+      "/products/perfume-diptyque-tamdao-texture.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -748,7 +815,8 @@ export const MOCK_PRODUCTS = [
         "onHand": 25,
         "image": "/products/perfume-diptyque-tamdao.jpg"
       }
-    ]
+    ],
+    "image": "/products/perfume-diptyque-tamdao.jpg"
   },
   {
     "id": "PROD-FACIAL-MASK-INNISFREE-CLAY-100ML",
@@ -779,7 +847,10 @@ export const MOCK_PRODUCTS = [
       "Top 1 Bán Chạy"
     ],
     "images": [
-      "/products/innisfree-volcanic-clay-mask.jpg"
+      "/products/innisfree-volcanic-clay-mask.jpg",
+      "/products/innisfree-volcanic-clay-mask-angle.jpg",
+      "/products/innisfree-volcanic-clay-mask-detail.jpg",
+      "/products/innisfree-volcanic-clay-mask-texture.jpg"
     ],
     "image": "/products/innisfree-volcanic-clay-mask.jpg",
     "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
@@ -893,7 +964,10 @@ export const MOCK_PRODUCTS = [
       "Giảm mụn sưng"
     ],
     "images": [
-      "/products/naruko-tea-tree-mask.jpg"
+      "/products/naruko-tea-tree-mask.jpg",
+      "/products/naruko-tea-tree-mask-angle.jpg",
+      "/products/naruko-tea-tree-mask-detail.jpg",
+      "/products/naruko-tea-tree-mask-texture.jpg"
     ],
     "image": "/products/naruko-tea-tree-mask.jpg",
     "imageUrl": "/products/naruko-tea-tree-mask.jpg",
@@ -1005,7 +1079,10 @@ export const MOCK_PRODUCTS = [
       "Cấp ẩm sâu"
     ],
     "images": [
-      "/products/laneige-water-sleeping-mask.jpg"
+      "/products/laneige-water-sleeping-mask.jpg",
+      "/products/laneige-water-sleeping-mask-angle.jpg",
+      "/products/laneige-water-sleeping-mask-detail.jpg",
+      "/products/laneige-water-sleeping-mask-texture.jpg"
     ],
     "image": "/products/laneige-water-sleeping-mask.jpg",
     "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
@@ -1111,7 +1188,10 @@ export const MOCK_PRODUCTS = [
       "Cấp nước tức thì"
     ],
     "images": [
-      "/products/banobagi-jelly-mask.jpg"
+      "/products/banobagi-jelly-mask.jpg",
+      "/products/banobagi-jelly-mask-angle.jpg",
+      "/products/banobagi-jelly-mask-detail.jpg",
+      "/products/banobagi-jelly-mask-texture.jpg"
     ],
     "image": "/products/banobagi-jelly-mask.jpg",
     "imageUrl": "/products/banobagi-jelly-mask.jpg",
@@ -1223,7 +1303,10 @@ export const MOCK_PRODUCTS = [
       "Phục hồi da"
     ],
     "images": [
-      "/products/mediheal-b5-mask.jpg"
+      "/products/mediheal-b5-mask.jpg",
+      "/products/mediheal-b5-mask-angle.jpg",
+      "/products/mediheal-b5-mask-detail.jpg",
+      "/products/mediheal-b5-mask-texture.jpg"
     ],
     "image": "/products/mediheal-b5-mask.jpg",
     "imageUrl": "/products/mediheal-b5-mask.jpg",
@@ -1338,7 +1421,10 @@ export const MOCK_PRODUCTS = [
       "Sạch sâu lỗ chân lông"
     ],
     "images": [
-      "/products/kiehls-rare-earth-mask.jpg"
+      "/products/kiehls-rare-earth-mask.jpg",
+      "/products/kiehls-rare-earth-mask-angle.jpg",
+      "/products/kiehls-rare-earth-mask-detail.jpg",
+      "/products/kiehls-rare-earth-mask-texture.jpg"
     ],
     "image": "/products/kiehls-rare-earth-mask.jpg",
     "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
@@ -2179,7 +2265,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.674Z",
     "updatedAt": "2026-10-31T15:47:34.674Z",
-    "image": "/products/PROD-CRW-001.jpg",
+    "image": "/products/PROD-CRW-001-main.jpg",
     "imageUrl": "/products/PROD-CRW-001.jpg",
     "cbmpNumber": "393663/24/CBMP-QLD",
     "inciIngredients": [
@@ -2469,7 +2555,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-002.jpg",
+    "image": "/products/PROD-CRW-002-main.jpg",
     "imageUrl": "/products/PROD-CRW-002.jpg",
     "cbmpNumber": "299622/24/CBMP-QLD",
     "inciIngredients": [
@@ -2759,7 +2845,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-003.jpg",
+    "image": "/products/PROD-CRW-003-main.jpg",
     "imageUrl": "/products/PROD-CRW-003.jpg",
     "cbmpNumber": "632146/24/CBMP-QLD",
     "inciIngredients": [
@@ -3018,7 +3104,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-004.jpg",
+    "image": "/products/PROD-CRW-004-main.jpg",
     "imageUrl": "/products/PROD-CRW-004.jpg",
     "cbmpNumber": "336954/24/CBMP-QLD",
     "inciIngredients": [
@@ -3269,7 +3355,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-005.jpg",
+    "image": "/products/PROD-CRW-005-main.jpg",
     "imageUrl": "/products/PROD-CRW-005.jpg",
     "cbmpNumber": "788315/24/CBMP-QLD",
     "inciIngredients": [
@@ -3521,7 +3607,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-006.jpg",
+    "image": "/products/PROD-CRW-006-main.jpg",
     "imageUrl": "/products/PROD-CRW-006.jpg",
     "cbmpNumber": "547329/24/CBMP-QLD",
     "inciIngredients": [
@@ -3773,7 +3859,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-007.jpg",
+    "image": "/products/PROD-CRW-007-main.jpg",
     "imageUrl": "/products/PROD-CRW-007.jpg",
     "cbmpNumber": "134998/24/CBMP-QLD",
     "inciIngredients": [
@@ -4024,7 +4110,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-008.jpg",
+    "image": "/products/PROD-CRW-008-main.jpg",
     "imageUrl": "/products/PROD-CRW-008.jpg",
     "cbmpNumber": "191371/24/CBMP-QLD",
     "inciIngredients": [
@@ -4267,7 +4353,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-009.jpg",
+    "image": "/products/PROD-CRW-009-main.jpg",
     "imageUrl": "/products/PROD-CRW-009.jpg",
     "cbmpNumber": "446862/24/CBMP-QLD",
     "inciIngredients": [
@@ -4503,7 +4589,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-010.png",
+    "image": "/products/PROD-CRW-010-main.jpg",
     "imageUrl": "/products/PROD-CRW-010.png",
     "cbmpNumber": "967192/24/CBMP-QLD",
     "inciIngredients": [
@@ -4739,7 +4825,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-011.jpg",
+    "image": "/products/PROD-CRW-011-main.jpg",
     "imageUrl": "/products/PROD-CRW-011.jpg",
     "cbmpNumber": "930426/24/CBMP-QLD",
     "inciIngredients": [
@@ -4982,7 +5068,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-012.jpg",
+    "image": "/products/PROD-CRW-012-main.jpg",
     "imageUrl": "/products/PROD-CRW-012.jpg",
     "cbmpNumber": "287436/24/CBMP-QLD",
     "inciIngredients": [
@@ -5225,7 +5311,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-013.jpg",
+    "image": "/products/PROD-CRW-013-main.jpg",
     "imageUrl": "/products/PROD-CRW-013.jpg",
     "cbmpNumber": "586221/24/CBMP-QLD",
     "inciIngredients": [
@@ -5461,7 +5547,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-014.png",
+    "image": "/products/PROD-CRW-014-main.jpg",
     "imageUrl": "/products/PROD-CRW-014.png",
     "cbmpNumber": "186170/24/CBMP-QLD",
     "inciIngredients": [
@@ -5697,7 +5783,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-015.jpg",
+    "image": "/products/PROD-CRW-015-main.jpg",
     "imageUrl": "/products/PROD-CRW-015.jpg",
     "cbmpNumber": "595211/24/CBMP-QLD",
     "inciIngredients": [
@@ -5909,7 +5995,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-016.webp",
+    "image": "/products/PROD-CRW-016-main.jpg",
     "imageUrl": "/products/PROD-CRW-016.webp",
     "cbmpNumber": "386687/24/CBMP-QLD",
     "inciIngredients": [
@@ -6113,7 +6199,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-017.jpg",
+    "image": "/products/PROD-CRW-017-main.jpg",
     "imageUrl": "/products/PROD-CRW-017.jpg",
     "cbmpNumber": "574512/24/CBMP-QLD",
     "inciIngredients": [
@@ -6340,7 +6426,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-018.jpg",
+    "image": "/products/PROD-CRW-018-main.jpg",
     "imageUrl": "/products/PROD-CRW-018.jpg",
     "cbmpNumber": "961087/24/CBMP-QLD",
     "inciIngredients": [
@@ -6568,7 +6654,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-019.jpg",
+    "image": "/products/PROD-CRW-019-main.jpg",
     "imageUrl": "/products/PROD-CRW-019.jpg",
     "cbmpNumber": "621796/24/CBMP-QLD",
     "inciIngredients": [
@@ -6804,7 +6890,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-020.jpg",
+    "image": "/products/PROD-CRW-020-main.jpg",
     "imageUrl": "/products/PROD-CRW-020.jpg",
     "cbmpNumber": "379826/24/CBMP-QLD",
     "inciIngredients": [
@@ -7047,7 +7133,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-021.jpg",
+    "image": "/products/PROD-CRW-021-main.jpg",
     "imageUrl": "/products/PROD-CRW-021.jpg",
     "cbmpNumber": "533723/24/CBMP-QLD",
     "inciIngredients": [
@@ -7282,7 +7368,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-022.jpg",
+    "image": "/products/PROD-CRW-022-main.jpg",
     "imageUrl": "/products/PROD-CRW-022.jpg",
     "cbmpNumber": "916607/24/CBMP-QLD",
     "inciIngredients": [
@@ -7517,7 +7603,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-023.jpg",
+    "image": "/products/PROD-CRW-023-main.jpg",
     "imageUrl": "/products/PROD-CRW-023.jpg",
     "cbmpNumber": "114311/24/CBMP-QLD",
     "inciIngredients": [
@@ -7745,7 +7831,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-024.jpg",
+    "image": "/products/PROD-CRW-024-main.jpg",
     "imageUrl": "/products/PROD-CRW-024.jpg",
     "cbmpNumber": "787421/24/CBMP-QLD",
     "inciIngredients": [
@@ -7973,7 +8059,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-025.jpg",
+    "image": "/products/PROD-CRW-025-main.jpg",
     "imageUrl": "/products/PROD-CRW-025.jpg",
     "cbmpNumber": "899136/24/CBMP-QLD",
     "inciIngredients": [
@@ -8201,7 +8287,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-026.jpg",
+    "image": "/products/PROD-CRW-026-main.jpg",
     "imageUrl": "/products/PROD-CRW-026.jpg",
     "cbmpNumber": "628665/24/CBMP-QLD",
     "inciIngredients": [
@@ -8428,7 +8514,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-027.jpg",
+    "image": "/products/PROD-CRW-027-main.jpg",
     "imageUrl": "/products/PROD-CRW-027.jpg",
     "cbmpNumber": "568962/24/CBMP-QLD",
     "inciIngredients": [
@@ -8656,7 +8742,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-028.jpg",
+    "image": "/products/PROD-CRW-028-main.jpg",
     "imageUrl": "/products/PROD-CRW-028.jpg",
     "cbmpNumber": "132192/24/CBMP-QLD",
     "inciIngredients": [
@@ -8875,7 +8961,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-029.jpg",
+    "image": "/products/PROD-CRW-029-main.jpg",
     "imageUrl": "/products/PROD-CRW-029.jpg",
     "cbmpNumber": "418564/24/CBMP-QLD",
     "inciIngredients": [
@@ -9103,7 +9189,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-030.jpg",
+    "image": "/products/PROD-CRW-030-main.jpg",
     "imageUrl": "/products/PROD-CRW-030.jpg",
     "cbmpNumber": "524850/24/CBMP-QLD",
     "inciIngredients": [
@@ -9329,7 +9415,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-031.jpg",
+    "image": "/products/PROD-CRW-031-main.jpg",
     "imageUrl": "/products/PROD-CRW-031.jpg",
     "cbmpNumber": "419299/24/CBMP-QLD",
     "inciIngredients": [
@@ -9563,7 +9649,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-032.webp",
+    "image": "/products/PROD-CRW-032-main.jpg",
     "imageUrl": "/products/PROD-CRW-032.webp",
     "cbmpNumber": "230978/24/CBMP-QLD",
     "inciIngredients": [
@@ -9789,7 +9875,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-033.jpg",
+    "image": "/products/PROD-CRW-033-main.jpg",
     "imageUrl": "/products/PROD-CRW-033.jpg",
     "cbmpNumber": "697724/24/CBMP-QLD",
     "inciIngredients": [
@@ -10007,7 +10093,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-034.jpg",
+    "image": "/products/PROD-CRW-034-main.jpg",
     "imageUrl": "/products/PROD-CRW-034.jpg",
     "cbmpNumber": "881263/24/CBMP-QLD",
     "inciIngredients": [
@@ -10225,7 +10311,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-035.jpg",
+    "image": "/products/PROD-CRW-035-main.jpg",
     "imageUrl": "/products/PROD-CRW-035.jpg",
     "cbmpNumber": "453958/24/CBMP-QLD",
     "inciIngredients": [
@@ -10443,7 +10529,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-036.jpg",
+    "image": "/products/PROD-CRW-036-main.jpg",
     "imageUrl": "/products/PROD-CRW-036.jpg",
     "cbmpNumber": "873435/24/CBMP-QLD",
     "inciIngredients": [
@@ -10661,7 +10747,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-037.jpg",
+    "image": "/products/PROD-CRW-037-main.jpg",
     "imageUrl": "/products/PROD-CRW-037.jpg",
     "cbmpNumber": "179240/24/CBMP-QLD",
     "inciIngredients": [
@@ -10879,7 +10965,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-038.jpg",
+    "image": "/products/PROD-CRW-038-main.jpg",
     "imageUrl": "/products/PROD-CRW-038.jpg",
     "cbmpNumber": "720012/24/CBMP-QLD",
     "inciIngredients": [
@@ -11089,7 +11175,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-039.jpg",
+    "image": "/products/PROD-CRW-039-main.jpg",
     "imageUrl": "/products/PROD-CRW-039.jpg",
     "cbmpNumber": "459433/24/CBMP-QLD",
     "inciIngredients": [
@@ -11299,7 +11385,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-040.jpg",
+    "image": "/products/PROD-CRW-040-main.jpg",
     "imageUrl": "/products/PROD-CRW-040.jpg",
     "cbmpNumber": "724770/24/CBMP-QLD",
     "inciIngredients": [
@@ -11509,7 +11595,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-041.jpg",
+    "image": "/products/PROD-CRW-041-main.jpg",
     "imageUrl": "/products/PROD-CRW-041.jpg",
     "cbmpNumber": "103953/24/CBMP-QLD",
     "inciIngredients": [
@@ -11719,7 +11805,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-042.jpg",
+    "image": "/products/PROD-CRW-042-main.jpg",
     "imageUrl": "/products/PROD-CRW-042.jpg",
     "cbmpNumber": "990947/24/CBMP-QLD",
     "inciIngredients": [
@@ -11937,7 +12023,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-043.jpg",
+    "image": "/products/PROD-CRW-043-main.jpg",
     "imageUrl": "/products/PROD-CRW-043.jpg",
     "cbmpNumber": "738977/24/CBMP-QLD",
     "inciIngredients": [
@@ -12155,7 +12241,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-044.png",
+    "image": "/products/PROD-CRW-044-main.jpg",
     "imageUrl": "/products/PROD-CRW-044.png",
     "cbmpNumber": "266337/24/CBMP-QLD",
     "inciIngredients": [
@@ -12365,7 +12451,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-045.jpg",
+    "image": "/products/PROD-CRW-045-main.jpg",
     "imageUrl": "/products/PROD-CRW-045.jpg",
     "cbmpNumber": "500227/24/CBMP-QLD",
     "inciIngredients": [
@@ -12583,7 +12669,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-046.jpg",
+    "image": "/products/PROD-CRW-046-main.jpg",
     "imageUrl": "/products/PROD-CRW-046.jpg",
     "cbmpNumber": "798463/24/CBMP-QLD",
     "inciIngredients": [
@@ -12817,7 +12903,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-047.jpg",
+    "image": "/products/PROD-CRW-047-main.jpg",
     "imageUrl": "/products/PROD-CRW-047.jpg",
     "cbmpNumber": "182771/24/CBMP-QLD",
     "inciIngredients": [
@@ -13059,7 +13145,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-048.jpg",
+    "image": "/products/PROD-CRW-048-main.jpg",
     "imageUrl": "/products/PROD-CRW-048.jpg",
     "cbmpNumber": "602253/24/CBMP-QLD",
     "inciIngredients": [
@@ -13292,7 +13378,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-049.jpg",
+    "image": "/products/PROD-CRW-049-main.jpg",
     "imageUrl": "/products/PROD-CRW-049.jpg",
     "cbmpNumber": "448228/24/CBMP-QLD",
     "inciIngredients": [
@@ -13518,7 +13604,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-050.jpg",
+    "image": "/products/PROD-CRW-050-main.jpg",
     "imageUrl": "/products/PROD-CRW-050.jpg",
     "cbmpNumber": "274648/24/CBMP-QLD",
     "inciIngredients": [
@@ -13751,7 +13837,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-051.png",
+    "image": "/products/PROD-CRW-051-main.jpg",
     "imageUrl": "/products/PROD-CRW-051.png",
     "cbmpNumber": "928324/24/CBMP-QLD",
     "inciIngredients": [
@@ -13977,7 +14063,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-052.jpg",
+    "image": "/products/PROD-CRW-052-main.jpg",
     "imageUrl": "/products/PROD-CRW-052.jpg",
     "cbmpNumber": "180709/24/CBMP-QLD",
     "inciIngredients": [
@@ -14195,7 +14281,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-053.jpg",
+    "image": "/products/PROD-CRW-053-main.jpg",
     "imageUrl": "/products/PROD-CRW-053.jpg",
     "cbmpNumber": "503367/24/CBMP-QLD",
     "inciIngredients": [
@@ -14429,7 +14515,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-054.webp",
+    "image": "/products/PROD-CRW-054-main.jpg",
     "imageUrl": "/products/PROD-CRW-054.webp",
     "cbmpNumber": "628076/24/CBMP-QLD",
     "inciIngredients": [
@@ -14662,7 +14748,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-055.jpg",
+    "image": "/products/PROD-CRW-055-main.jpg",
     "imageUrl": "/products/PROD-CRW-055.jpg",
     "cbmpNumber": "285881/24/CBMP-QLD",
     "inciIngredients": [
@@ -14880,7 +14966,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-056.jpg",
+    "image": "/products/PROD-CRW-056-main.jpg",
     "imageUrl": "/products/PROD-CRW-056.jpg",
     "cbmpNumber": "429345/24/CBMP-QLD",
     "inciIngredients": [
@@ -15098,7 +15184,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-057.jpg",
+    "image": "/products/PROD-CRW-057-main.jpg",
     "imageUrl": "/products/PROD-CRW-057.jpg",
     "cbmpNumber": "930140/24/CBMP-QLD",
     "inciIngredients": [
@@ -15316,7 +15402,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-058.jpg",
+    "image": "/products/PROD-CRW-058-main.jpg",
     "imageUrl": "/products/PROD-CRW-058.jpg",
     "cbmpNumber": "816883/24/CBMP-QLD",
     "inciIngredients": [
@@ -15542,7 +15628,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-059.jpg",
+    "image": "/products/PROD-CRW-059-main.jpg",
     "imageUrl": "/products/PROD-CRW-059.jpg",
     "cbmpNumber": "674027/24/CBMP-QLD",
     "inciIngredients": [
@@ -15767,7 +15853,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-060.jpg",
+    "image": "/products/PROD-CRW-060-main.jpg",
     "imageUrl": "/products/PROD-CRW-060.jpg",
     "cbmpNumber": "649792/24/CBMP-QLD",
     "inciIngredients": [
@@ -15993,7 +16079,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-061.png",
+    "image": "/products/PROD-CRW-061-main.jpg",
     "imageUrl": "/products/PROD-CRW-061.png",
     "cbmpNumber": "665095/24/CBMP-QLD",
     "inciIngredients": [
@@ -16219,7 +16305,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-062.jpg",
+    "image": "/products/PROD-CRW-062-main.jpg",
     "imageUrl": "/products/PROD-CRW-062.jpg",
     "cbmpNumber": "597734/24/CBMP-QLD",
     "inciIngredients": [
@@ -16437,7 +16523,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-063.jpg",
+    "image": "/products/PROD-CRW-063-main.jpg",
     "imageUrl": "/products/PROD-CRW-063.jpg",
     "cbmpNumber": "620932/24/CBMP-QLD",
     "inciIngredients": [
@@ -16655,7 +16741,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-064.jpg",
+    "image": "/products/PROD-CRW-064-main.jpg",
     "imageUrl": "/products/PROD-CRW-064.jpg",
     "cbmpNumber": "315228/24/CBMP-QLD",
     "inciIngredients": [
@@ -16873,7 +16959,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-065.jpg",
+    "image": "/products/PROD-CRW-065-main.jpg",
     "imageUrl": "/products/PROD-CRW-065.jpg",
     "cbmpNumber": "269415/24/CBMP-QLD",
     "inciIngredients": [
@@ -17099,7 +17185,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-066.jpg",
+    "image": "/products/PROD-CRW-066-main.jpg",
     "imageUrl": "/products/PROD-CRW-066.jpg",
     "cbmpNumber": "329909/24/CBMP-QLD",
     "inciIngredients": [
@@ -17325,7 +17411,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-067.jpg",
+    "image": "/products/PROD-CRW-067-main.jpg",
     "imageUrl": "/products/PROD-CRW-067.jpg",
     "cbmpNumber": "435972/24/CBMP-QLD",
     "inciIngredients": [
@@ -17543,7 +17629,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-068.webp",
+    "image": "/products/PROD-CRW-068-main.jpg",
     "imageUrl": "/products/PROD-CRW-068.webp",
     "cbmpNumber": "816993/24/CBMP-QLD",
     "inciIngredients": [
@@ -17761,7 +17847,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-069.jpg",
+    "image": "/products/PROD-CRW-069-main.jpg",
     "imageUrl": "/products/PROD-CRW-069.jpg",
     "cbmpNumber": "434405/24/CBMP-QLD",
     "inciIngredients": [
@@ -17979,7 +18065,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-070.jpg",
+    "image": "/products/PROD-CRW-070-main.jpg",
     "imageUrl": "/products/PROD-CRW-070.jpg",
     "cbmpNumber": "901629/24/CBMP-QLD",
     "inciIngredients": [
@@ -18197,7 +18283,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-071.jpg",
+    "image": "/products/PROD-CRW-071-main.jpg",
     "imageUrl": "/products/PROD-CRW-071.jpg",
     "cbmpNumber": "995121/24/CBMP-QLD",
     "inciIngredients": [
@@ -18415,7 +18501,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-072.jpg",
+    "image": "/products/PROD-CRW-072-main.jpg",
     "imageUrl": "/products/PROD-CRW-072.jpg",
     "cbmpNumber": "130373/24/CBMP-QLD",
     "inciIngredients": [
@@ -18625,7 +18711,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-073.jpg",
+    "image": "/products/PROD-CRW-073-main.jpg",
     "imageUrl": "/products/PROD-CRW-073.jpg",
     "cbmpNumber": "588638/24/CBMP-QLD",
     "inciIngredients": [
@@ -18835,7 +18921,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-074.jpg",
+    "image": "/products/PROD-CRW-074-main.jpg",
     "imageUrl": "/products/PROD-CRW-074.jpg",
     "cbmpNumber": "630632/24/CBMP-QLD",
     "inciIngredients": [
@@ -19053,7 +19139,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-075.jpg",
+    "image": "/products/PROD-CRW-075-main.jpg",
     "imageUrl": "/products/PROD-CRW-075.jpg",
     "cbmpNumber": "843202/24/CBMP-QLD",
     "inciIngredients": [
@@ -19225,7 +19311,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-076.webp",
+    "image": "/products/PROD-CRW-076-main.jpg",
     "imageUrl": "/products/PROD-CRW-076.webp",
     "cbmpNumber": "904365/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -19419,7 +19505,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-077.jpg",
+    "image": "/products/PROD-CRW-077-main.jpg",
     "imageUrl": "/products/PROD-CRW-077.jpg",
     "cbmpNumber": "234589/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -19596,7 +19682,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-078.webp",
+    "image": "/products/PROD-CRW-078-main.jpg",
     "imageUrl": "/products/PROD-CRW-078.webp",
     "cbmpNumber": "693016/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -19757,7 +19843,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-079.webp",
+    "image": "/products/PROD-CRW-079-main.jpg",
     "imageUrl": "/products/PROD-CRW-079.webp",
     "cbmpNumber": "193753/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -19910,7 +19996,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-080.jpg",
+    "image": "/products/PROD-CRW-080-main.jpg",
     "imageUrl": "/products/PROD-CRW-080.jpg",
     "cbmpNumber": "907794/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20065,7 +20151,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-081.webp",
+    "image": "/products/PROD-CRW-081-main.jpg",
     "imageUrl": "/products/PROD-CRW-081.webp",
     "cbmpNumber": "105934/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20227,7 +20313,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-082.jpg",
+    "image": "/products/PROD-CRW-082-main.jpg",
     "imageUrl": "/products/PROD-CRW-082.jpg",
     "cbmpNumber": "707174/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20391,7 +20477,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-083.jpg",
+    "image": "/products/PROD-CRW-083-main.jpg",
     "imageUrl": "/products/PROD-CRW-083.jpg",
     "cbmpNumber": "631172/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20556,7 +20642,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-084.jpg",
+    "image": "/products/PROD-CRW-084-main.jpg",
     "imageUrl": "/products/PROD-CRW-084.jpg",
     "cbmpNumber": "445884/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20718,7 +20804,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-085.webp",
+    "image": "/products/PROD-CRW-085-main.jpg",
     "imageUrl": "/products/PROD-CRW-085.webp",
     "cbmpNumber": "780118/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -20871,7 +20957,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-086.png",
+    "image": "/products/PROD-CRW-086-main.jpg",
     "imageUrl": "/products/PROD-CRW-086.png",
     "cbmpNumber": "639037/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21023,7 +21109,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-087.webp",
+    "image": "/products/PROD-CRW-087-main.jpg",
     "imageUrl": "/products/PROD-CRW-087.webp",
     "cbmpNumber": "361939/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21177,7 +21263,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-088.jpg",
+    "image": "/products/PROD-CRW-088-main.jpg",
     "imageUrl": "/products/PROD-CRW-088.jpg",
     "cbmpNumber": "564845/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21333,7 +21419,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-089.jpg",
+    "image": "/products/PROD-CRW-089-main.jpg",
     "imageUrl": "/products/PROD-CRW-089.jpg",
     "cbmpNumber": "440367/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21487,7 +21573,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-090.webp",
+    "image": "/products/PROD-CRW-090-main.jpg",
     "imageUrl": "/products/PROD-CRW-090.webp",
     "cbmpNumber": "845374/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21639,7 +21725,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-091.jpg",
+    "image": "/products/PROD-CRW-091-main.jpg",
     "imageUrl": "/products/PROD-CRW-091.jpg",
     "cbmpNumber": "472199/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21790,7 +21876,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-092.jpg",
+    "image": "/products/PROD-CRW-092-main.jpg",
     "imageUrl": "/products/PROD-CRW-092.jpg",
     "cbmpNumber": "956230/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -21936,7 +22022,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-093.jpg",
+    "image": "/products/PROD-CRW-093-main.jpg",
     "imageUrl": "/products/PROD-CRW-093.jpg",
     "cbmpNumber": "396297/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22081,7 +22167,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-094.jpg",
+    "image": "/products/PROD-CRW-094-main.jpg",
     "imageUrl": "/products/PROD-CRW-094.jpg",
     "cbmpNumber": "367059/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22239,7 +22325,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-095.png",
+    "image": "/products/PROD-CRW-095-main.jpg",
     "imageUrl": "/products/PROD-CRW-095.png",
     "cbmpNumber": "448934/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22384,7 +22470,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-096.jpg",
+    "image": "/products/PROD-CRW-096-main.jpg",
     "imageUrl": "/products/PROD-CRW-096.jpg",
     "cbmpNumber": "946098/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22526,7 +22612,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-097.webp",
+    "image": "/products/PROD-CRW-097-main.jpg",
     "imageUrl": "/products/PROD-CRW-097.webp",
     "cbmpNumber": "534797/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22678,7 +22764,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-098.jpg",
+    "image": "/products/PROD-CRW-098-main.jpg",
     "imageUrl": "/products/PROD-CRW-098.jpg",
     "cbmpNumber": "577686/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22832,7 +22918,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-099.jpg",
+    "image": "/products/PROD-CRW-099-main.jpg",
     "imageUrl": "/products/PROD-CRW-099.jpg",
     "cbmpNumber": "672063/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -22988,7 +23074,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-100.jpg",
+    "image": "/products/PROD-CRW-100-main.jpg",
     "imageUrl": "/products/PROD-CRW-100.jpg",
     "cbmpNumber": "668306/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -23133,7 +23219,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-101.png",
+    "image": "/products/PROD-CRW-101-main.jpg",
     "imageUrl": "/products/PROD-CRW-101.png",
     "cbmpNumber": "844801/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -23278,7 +23364,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-102.png",
+    "image": "/products/PROD-CRW-102-main.jpg",
     "imageUrl": "/products/PROD-CRW-102.png",
     "cbmpNumber": "802329/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -23437,7 +23523,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-103.webp",
+    "image": "/products/PROD-CRW-103-main.jpg",
     "imageUrl": "/products/PROD-CRW-103.webp",
     "cbmpNumber": "366987/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -23594,7 +23680,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-104.jpg",
+    "image": "/products/PROD-CRW-104-main.jpg",
     "imageUrl": "/products/PROD-CRW-104.jpg",
     "cbmpNumber": "619272/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -23746,7 +23832,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-105.png",
+    "image": "/products/PROD-CRW-105-main.jpg",
     "imageUrl": "/products/PROD-CRW-105.png",
     "cbmpNumber": "994690/24/CBMP-QLD",
     "inciIngredients": [
@@ -23881,7 +23967,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-106.png",
+    "image": "/products/PROD-CRW-106-main.jpg",
     "imageUrl": "/products/PROD-CRW-106.png",
     "cbmpNumber": "454585/24/CBMP-QLD",
     "inciIngredients": [
@@ -24021,7 +24107,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-107.png",
+    "image": "/products/PROD-CRW-107-main.jpg",
     "imageUrl": "/products/PROD-CRW-107.png",
     "cbmpNumber": "287973/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24174,7 +24260,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-108.jpg",
+    "image": "/products/PROD-CRW-108-main.jpg",
     "imageUrl": "/products/PROD-CRW-108.jpg",
     "cbmpNumber": "944857/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24331,7 +24417,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-109.jpg",
+    "image": "/products/PROD-CRW-109-main.jpg",
     "imageUrl": "/products/PROD-CRW-109.jpg",
     "cbmpNumber": "886618/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24476,7 +24562,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-110.jpg",
+    "image": "/products/PROD-CRW-110-main.jpg",
     "imageUrl": "/products/PROD-CRW-110.jpg",
     "cbmpNumber": "259319/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24628,7 +24714,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-111.jpg",
+    "image": "/products/PROD-CRW-111-main.jpg",
     "imageUrl": "/products/PROD-CRW-111.jpg",
     "cbmpNumber": "894982/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24783,7 +24869,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-112.jpg",
+    "image": "/products/PROD-CRW-112-main.jpg",
     "imageUrl": "/products/PROD-CRW-112.jpg",
     "cbmpNumber": "213160/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -24933,7 +25019,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-113.jpg",
+    "image": "/products/PROD-CRW-113-main.jpg",
     "imageUrl": "/products/PROD-CRW-113.jpg",
     "cbmpNumber": "325236/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25088,7 +25174,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-114.webp",
+    "image": "/products/PROD-CRW-114-main.jpg",
     "imageUrl": "/products/PROD-CRW-114.webp",
     "cbmpNumber": "423748/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25239,7 +25325,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-115.jpg",
+    "image": "/products/PROD-CRW-115-main.jpg",
     "imageUrl": "/products/PROD-CRW-115.jpg",
     "cbmpNumber": "857730/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25400,7 +25486,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-116.jpg",
+    "image": "/products/PROD-CRW-116-main.jpg",
     "imageUrl": "/products/PROD-CRW-116.jpg",
     "cbmpNumber": "601779/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25562,7 +25648,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-117.jpg",
+    "image": "/products/PROD-CRW-117-main.jpg",
     "imageUrl": "/products/PROD-CRW-117.jpg",
     "cbmpNumber": "476415/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25715,7 +25801,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-118.jpg",
+    "image": "/products/PROD-CRW-118-main.jpg",
     "imageUrl": "/products/PROD-CRW-118.jpg",
     "cbmpNumber": "632622/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -25861,7 +25947,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-119.png",
+    "image": "/products/PROD-CRW-119-main.jpg",
     "imageUrl": "/products/PROD-CRW-119.png",
     "cbmpNumber": "902211/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26006,7 +26092,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-120.jpg",
+    "image": "/products/PROD-CRW-120-main.jpg",
     "imageUrl": "/products/PROD-CRW-120.jpg",
     "cbmpNumber": "624805/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26159,7 +26245,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-121.jpg",
+    "image": "/products/PROD-CRW-121-main.jpg",
     "imageUrl": "/products/PROD-CRW-121.jpg",
     "cbmpNumber": "171913/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26310,7 +26396,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-122.jpg",
+    "image": "/products/PROD-CRW-122-main.jpg",
     "imageUrl": "/products/PROD-CRW-122.jpg",
     "cbmpNumber": "356611/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26472,7 +26558,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-123.jpg",
+    "image": "/products/PROD-CRW-123-main.jpg",
     "imageUrl": "/products/PROD-CRW-123.jpg",
     "cbmpNumber": "618985/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26636,7 +26722,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-124.webp",
+    "image": "/products/PROD-CRW-124-main.jpg",
     "imageUrl": "/products/PROD-CRW-124.webp",
     "cbmpNumber": "346493/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26790,7 +26876,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-125.jpg",
+    "image": "/products/PROD-CRW-125-main.jpg",
     "imageUrl": "/products/PROD-CRW-125.jpg",
     "cbmpNumber": "938007/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -26952,7 +27038,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-126.jpg",
+    "image": "/products/PROD-CRW-126-main.jpg",
     "imageUrl": "/products/PROD-CRW-126.jpg",
     "cbmpNumber": "228296/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -27116,7 +27202,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-127.jpg",
+    "image": "/products/PROD-CRW-127-main.jpg",
     "imageUrl": "/products/PROD-CRW-127.jpg",
     "cbmpNumber": "443295/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -27271,7 +27357,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-128.jpg",
+    "image": "/products/PROD-CRW-128-main.jpg",
     "imageUrl": "/products/PROD-CRW-128.jpg",
     "cbmpNumber": "252548/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -27418,7 +27504,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-129.jpg",
+    "image": "/products/PROD-CRW-129-main.jpg",
     "imageUrl": "/products/PROD-CRW-129.jpg",
     "cbmpNumber": "311007/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -27562,7 +27648,7 @@ export const MOCK_PRODUCTS = [
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-130.webp",
+    "image": "/products/PROD-CRW-130-main.jpg",
     "imageUrl": "/products/PROD-CRW-130.webp",
     "cbmpNumber": "958552/24/CBMP-QLD",
     "targetSkinTypes": [
@@ -27706,7 +27792,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-131-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-131.webp",
+    "image": "/products/PROD-CRW-131-main.jpg",
     "imageUrl": "/products/PROD-CRW-131.webp",
     "registrationNo": "117947/26/CBMP-QLD",
     "cbmpNumber": "117947/26/CBMP-QLD",
@@ -27858,7 +27944,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-132-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-132.jpg",
+    "image": "/products/PROD-CRW-132-main.jpg",
     "imageUrl": "/products/PROD-CRW-132.jpg",
     "registrationNo": "118084/26/CBMP-QLD",
     "cbmpNumber": "118084/26/CBMP-QLD",
@@ -28000,7 +28086,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-133-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-133.jpg",
+    "image": "/products/PROD-CRW-133-main.jpg",
     "imageUrl": "/products/PROD-CRW-133.jpg",
     "registrationNo": "118221/26/CBMP-QLD",
     "cbmpNumber": "118221/26/CBMP-QLD",
@@ -28117,7 +28203,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-134-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-134.jpg",
+    "image": "/products/PROD-CRW-134-main.jpg",
     "imageUrl": "/products/PROD-CRW-134.jpg",
     "registrationNo": "118358/26/CBMP-QLD",
     "cbmpNumber": "118358/26/CBMP-QLD",
@@ -28259,7 +28345,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-135-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-135.jpg",
+    "image": "/products/PROD-CRW-135-main.jpg",
     "imageUrl": "/products/PROD-CRW-135.jpg",
     "registrationNo": "118495/26/CBMP-QLD",
     "cbmpNumber": "118495/26/CBMP-QLD",
@@ -28397,7 +28483,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-136-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-136.jpg",
+    "image": "/products/PROD-CRW-136-main.jpg",
     "imageUrl": "/products/PROD-CRW-136.jpg",
     "registrationNo": "118632/26/CBMP-QLD",
     "cbmpNumber": "118632/26/CBMP-QLD",
@@ -28542,7 +28628,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-137-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-137.jpg",
+    "image": "/products/PROD-CRW-137-main.jpg",
     "imageUrl": "/products/PROD-CRW-137.jpg",
     "registrationNo": "118769/26/CBMP-QLD",
     "cbmpNumber": "118769/26/CBMP-QLD",
@@ -28747,7 +28833,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-138-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-138.jpg",
+    "image": "/products/PROD-CRW-138-main.jpg",
     "imageUrl": "/products/PROD-CRW-138.jpg",
     "registrationNo": "118906/26/CBMP-QLD",
     "cbmpNumber": "118906/26/CBMP-QLD",
@@ -28972,7 +29058,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-139-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-139.jpg",
+    "image": "/products/PROD-CRW-139-main.jpg",
     "imageUrl": "/products/PROD-CRW-139.jpg",
     "registrationNo": "119043/26/CBMP-QLD",
     "cbmpNumber": "119043/26/CBMP-QLD",
@@ -29135,7 +29221,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-140-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-140.jpg",
+    "image": "/products/PROD-CRW-140-main.jpg",
     "imageUrl": "/products/PROD-CRW-140.jpg",
     "registrationNo": "119180/26/CBMP-QLD",
     "cbmpNumber": "119180/26/CBMP-QLD",
@@ -29272,7 +29358,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-141-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-141.jpg",
+    "image": "/products/PROD-CRW-141-main.jpg",
     "imageUrl": "/products/PROD-CRW-141.jpg",
     "registrationNo": "119317/26/CBMP-QLD",
     "cbmpNumber": "119317/26/CBMP-QLD",
@@ -29424,7 +29510,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-142-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-142.webp",
+    "image": "/products/PROD-CRW-142-main.jpg",
     "imageUrl": "/products/PROD-CRW-142.webp",
     "registrationNo": "119454/26/CBMP-QLD",
     "cbmpNumber": "119454/26/CBMP-QLD",
@@ -29583,7 +29669,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-143-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-143.jpg",
+    "image": "/products/PROD-CRW-143-main.jpg",
     "imageUrl": "/products/PROD-CRW-143.jpg",
     "registrationNo": "119591/26/CBMP-QLD",
     "cbmpNumber": "119591/26/CBMP-QLD",
@@ -29727,7 +29813,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-144-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-144.jpg",
+    "image": "/products/PROD-CRW-144-main.jpg",
     "imageUrl": "/products/PROD-CRW-144.jpg",
     "registrationNo": "119728/26/CBMP-QLD",
     "cbmpNumber": "119728/26/CBMP-QLD",
@@ -29862,7 +29948,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-145-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-145.png",
+    "image": "/products/PROD-CRW-145-main.jpg",
     "imageUrl": "/products/PROD-CRW-145.png",
     "registrationNo": "119865/26/CBMP-QLD",
     "cbmpNumber": "119865/26/CBMP-QLD",
@@ -30012,7 +30098,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-146-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-146.webp",
+    "image": "/products/PROD-CRW-146-main.jpg",
     "imageUrl": "/products/PROD-CRW-146.webp",
     "registrationNo": "120002/26/CBMP-QLD",
     "cbmpNumber": "120002/26/CBMP-QLD",
@@ -30156,7 +30242,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-147-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-147.jpg",
+    "image": "/products/PROD-CRW-147-main.jpg",
     "imageUrl": "/products/PROD-CRW-147.jpg",
     "registrationNo": "120139/26/CBMP-QLD",
     "cbmpNumber": "120139/26/CBMP-QLD",
@@ -30289,7 +30375,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-148-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-148.webp",
+    "image": "/products/PROD-CRW-148-main.jpg",
     "imageUrl": "/products/PROD-CRW-148.webp",
     "registrationNo": "120276/26/CBMP-QLD",
     "cbmpNumber": "120276/26/CBMP-QLD",
@@ -30428,7 +30514,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-149-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-149.webp",
+    "image": "/products/PROD-CRW-149-main.jpg",
     "imageUrl": "/products/PROD-CRW-149.webp",
     "registrationNo": "120413/26/CBMP-QLD",
     "cbmpNumber": "120413/26/CBMP-QLD",
@@ -30571,7 +30657,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-150-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-150.webp",
+    "image": "/products/PROD-CRW-150-main.jpg",
     "imageUrl": "/products/PROD-CRW-150.webp",
     "registrationNo": "120550/26/CBMP-QLD",
     "cbmpNumber": "120550/26/CBMP-QLD",
@@ -30714,7 +30800,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-151-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-151.jpg",
+    "image": "/products/PROD-CRW-151-main.jpg",
     "imageUrl": "/products/PROD-CRW-151.jpg",
     "registrationNo": "120687/26/CBMP-QLD",
     "cbmpNumber": "120687/26/CBMP-QLD",
@@ -30849,7 +30935,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-152-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-152.jpg",
+    "image": "/products/PROD-CRW-152-main.jpg",
     "imageUrl": "/products/PROD-CRW-152.jpg",
     "registrationNo": "120824/26/CBMP-QLD",
     "cbmpNumber": "120824/26/CBMP-QLD",
@@ -30984,7 +31070,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-153-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-153.jpg",
+    "image": "/products/PROD-CRW-153-main.jpg",
     "imageUrl": "/products/PROD-CRW-153.jpg",
     "registrationNo": "120961/26/CBMP-QLD",
     "cbmpNumber": "120961/26/CBMP-QLD",
@@ -31124,7 +31210,7 @@ export const MOCK_PRODUCTS = [
       "/products/PROD-CRW-154-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-154.jpg",
+    "image": "/products/PROD-CRW-154-main.jpg",
     "imageUrl": "/products/PROD-CRW-154.jpg",
     "registrationNo": "121098/26/CBMP-QLD",
     "cbmpNumber": "121098/26/CBMP-QLD",
@@ -31237,7 +31323,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-ZINC-KGN-60D",
         "title": "Gói 60 viên uống 60 ngày",
         "price": 110000,
-        "onHand": 1500
+        "onHand": 1500,
+        "image": "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31245,7 +31332,8 @@ export const MOCK_PRODUCTS = [
         "name": "Kẽm 15mg, Crom 60mcg, Selen 50mcg",
         "function": "Giảm bài tiết bã nhờn, kháng viêm mụn cám mụn đầu đen"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-02",
@@ -31283,7 +31371,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SWISSE-ZINC-60V",
         "title": "Lọ 60 viên nén Swisse Úc",
         "price": 240000,
-        "onHand": 430
+        "onHand": 430,
+        "image": "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31291,7 +31380,8 @@ export const MOCK_PRODUCTS = [
         "name": "Zinc Amino Acid Chelate 25mg, Vitamin A & Vitamin B6",
         "function": "Kiểm soát dầu nhờn vùng chữ T"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-03",
@@ -31330,7 +31420,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BLACKMORES-BIOZINC-84V",
         "title": "Lọ thủy tinh 84 viên",
         "price": 290000,
-        "onHand": 510
+        "onHand": 510,
+        "image": "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31338,7 +31429,8 @@ export const MOCK_PRODUCTS = [
         "name": "Kẽm sinh học & Magie, Mangan",
         "function": "Lành vết thương do mụn, điều hòa tuyến bã nhờn"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-04",
@@ -31373,7 +31465,8 @@ export const MOCK_PRODUCTS = [
         "sku": "PURITAN-ZINC-100V",
         "title": "Lọ 100 viên nén",
         "price": 195000,
-        "onHand": 620
+        "onHand": 620,
+        "image": "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31381,7 +31474,8 @@ export const MOCK_PRODUCTS = [
         "name": "Zinc Gluconate 50mg",
         "function": "Giảm bóng nhờn và se nhỏ lỗ chân lông"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-05",
@@ -31416,7 +31510,8 @@ export const MOCK_PRODUCTS = [
         "sku": "ACNES-ZINC-30V",
         "title": "Hộp 3 vỉ x 10 viên",
         "price": 85000,
-        "onHand": 950
+        "onHand": 950,
+        "image": "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31424,7 +31519,8 @@ export const MOCK_PRODUCTS = [
         "name": "Kẽm sinh học & Chiết xuất nghệ Curcumin",
         "function": "Kháng viêm kiềm nhờn mờ thâm mụn"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-01",
@@ -31463,7 +31559,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SHISEIDO-213-MAIN",
         "title": "Kẹp mi + 1 Đệm silicone thay thế",
         "price": 165000,
-        "onHand": 450
+        "onHand": 450,
+        "image": "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31471,7 +31568,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép carbon không gỉ & Đệm cao su silicon y tế",
         "function": "Bấm mi cong vút không gãy rụng"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-02",
@@ -31510,7 +31608,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SHU-CURLER-CLASSIC",
         "title": "Bản Cổ Điển Mạ Bạc Kèm Đệm",
         "price": 395000,
-        "onHand": 280
+        "onHand": 280,
+        "image": "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31518,7 +31617,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép không gỉ cao cấp mạ chrome",
         "function": "Vòm cong chuẩn mắt châu Á"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-03",
@@ -31557,7 +31657,8 @@ export const MOCK_PRODUCTS = [
         "sku": "VACOSI-BM01",
         "title": "Cán Đen Chuẩn Salon Hàn Quốc",
         "price": 65000,
-        "onHand": 800
+        "onHand": 800,
+        "image": "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31565,7 +31666,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép hợp kim phủ sơn tĩnh điện",
         "function": "Khung bấm chắc chắn nhẹ tay"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-04",
@@ -31604,7 +31706,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-CURLER-WIDE",
         "title": "Bản Vòm Mắt Châu Á Tiêu Chuẩn",
         "price": 175000,
-        "onHand": 350
+        "onHand": 350,
+        "image": "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31612,7 +31715,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép mạ niken & Đệm cao su mềm",
         "function": "Ôm trọn sợi mi từ gốc đến ngọn"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-05",
@@ -31651,7 +31755,8 @@ export const MOCK_PRODUCTS = [
         "sku": "KAI-COMPACT-PINK",
         "title": "Màu Hồng Pastel Kèm Đệm Sơ Cua",
         "price": 79000,
-        "onHand": 620
+        "onHand": 620,
+        "image": "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31659,7 +31764,8 @@ export const MOCK_PRODUCTS = [
         "name": "Nhựa Polycarbonate & Kháng khuẩn",
         "function": "Gập phẳng tiện lợi du lịch"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-01",
@@ -31701,7 +31807,8 @@ export const MOCK_PRODUCTS = [
         "sku": "RT-SPONGE-ORANGE",
         "title": "Mút Đơn Cam Classic Vát Phẳng",
         "price": 145000,
-        "onHand": 950
+        "onHand": 950,
+        "image": "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31709,7 +31816,8 @@ export const MOCK_PRODUCTS = [
         "name": "100% Polyurethane Foam không mủ cao su",
         "function": "Kháng khuẩn, tán kem nền mỏng mịn không vệt"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-02",
@@ -31749,7 +31857,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BB-ORIGINAL-PINK",
         "title": "Màu Hồng Nguyên Bản Quả Trứng",
         "price": 420000,
-        "onHand": 210
+        "onHand": 210,
+        "image": "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31757,7 +31866,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hydrophilic Polyurethane Foam",
         "function": "Nở gấp đôi khi ngậm nước tạo hiệu ứng filter"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-03",
@@ -31796,7 +31906,8 @@ export const MOCK_PRODUCTS = [
         "sku": "FOCALLURE-EGG-MATCHA",
         "title": "Màu Xanh Matcha Mềm Mịn",
         "price": 42000,
-        "onHand": 1200
+        "onHand": 1200,
+        "image": "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31804,7 +31915,8 @@ export const MOCK_PRODUCTS = [
         "name": "Bọt xốp vi mô không mùi",
         "function": "Tán phấn nước và kem nền kiềm dầu"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-04",
@@ -31843,7 +31955,8 @@ export const MOCK_PRODUCTS = [
         "sku": "VACOSI-BP21-PURPLE",
         "title": "Tím Lavender Hồ Lô Vát",
         "price": 68000,
-        "onHand": 740
+        "onHand": 740,
+        "image": "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31851,7 +31964,8 @@ export const MOCK_PRODUCTS = [
         "name": "Polymer xốp cấu trúc hạt siêu mịn",
         "function": "Che phủ khuyết điểm và rãnh cười"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-05",
@@ -31890,7 +32004,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BEALY-SET3-BOX",
         "title": "Set 3 Quả Kèm Hộp Nhựa Bảo Quản",
         "price": 95000,
-        "onHand": 510
+        "onHand": 510,
+        "image": "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31898,7 +32013,8 @@ export const MOCK_PRODUCTS = [
         "name": "Bọt biển thế hệ mới siêu ngậm nước",
         "function": "Tán nền mướt mịn không mốc cakey"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-01",
@@ -31932,7 +32048,8 @@ export const MOCK_PRODUCTS = [
         "sku": "KAI-SET3-RAZOR",
         "title": "Vỉ 3 cây màu pastel kèm nắp đậy",
         "price": 52000,
-        "onHand": 1400
+        "onHand": 1400,
+        "image": "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31940,7 +32057,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép không gỉ Thụy Điển & Nhựa ABS",
         "function": "Cạo sạch lông mày êm dịu không xước da"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-02",
@@ -31974,7 +32092,8 @@ export const MOCK_PRODUCTS = [
         "sku": "KEMNGHIA-N402",
         "title": "Thép không gỉ mạ niken đầu xéo",
         "price": 48000,
-        "onHand": 950
+        "onHand": 950,
+        "image": "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -31982,7 +32101,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép không gỉ Inox cao cấp",
         "function": "Gắp chuẩn xác từng sợi lông mày nhỏ nhất"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-03",
@@ -32016,7 +32136,8 @@ export const MOCK_PRODUCTS = [
         "sku": "INNI-RAZOR-FOLD",
         "title": "Cây gấp gọn màu trắng an toàn",
         "price": 45000,
-        "onHand": 620
+        "onHand": 620,
+        "image": "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32024,7 +32145,8 @@ export const MOCK_PRODUCTS = [
         "name": "Lưỡi dao thép vi lưới an toàn",
         "function": "Tạo dáng chân mày sắc nét"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-04",
@@ -32058,7 +32180,8 @@ export const MOCK_PRODUCTS = [
         "sku": "FEATHER-PIANY-3P",
         "title": "Hộp 3 cây 3 màu lưỡi mạ platinum",
         "price": 68000,
-        "onHand": 780
+        "onHand": 780,
+        "image": "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32066,7 +32189,8 @@ export const MOCK_PRODUCTS = [
         "name": "Platinum Coated Stainless Steel",
         "function": "Lướt êm trên bề mặt da mặt và chân mày"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-05",
@@ -32100,7 +32224,8 @@ export const MOCK_PRODUCTS = [
         "sku": "VACOSI-T01-SILVER",
         "title": "Bản Bạc Trơn Đầu Nhọn T01",
         "price": 40000,
-        "onHand": 550
+        "onHand": 550,
+        "image": "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32108,7 +32233,8 @@ export const MOCK_PRODUCTS = [
         "name": "Thép phẫu thuật không rỉ",
         "function": "Bấm sát chân lông mày chống đứt gãy"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-01",
@@ -32142,7 +32268,8 @@ export const MOCK_PRODUCTS = [
         "sku": "VACOSI-SET14-LEATHER",
         "title": "Bộ 14 cây + Bao Da Đen Đựng Cọ",
         "price": 345000,
-        "onHand": 380
+        "onHand": 380,
+        "image": "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32150,7 +32277,8 @@ export const MOCK_PRODUCTS = [
         "name": "Sợi tổng hợp bionic mềm mượt",
         "function": "Bám phấn đều, tán má hồng, phấn phủ, phấn mắt"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-02",
@@ -32184,7 +32312,8 @@ export const MOCK_PRODUCTS = [
         "sku": "RT-EVERYDAY-5P",
         "title": "Bộ 4 Cọ Chuyên Nghiệp + 1 Mút RT",
         "price": 389000,
-        "onHand": 410
+        "onHand": 410,
+        "image": "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32192,7 +32321,8 @@ export const MOCK_PRODUCTS = [
         "name": "UltraPlush Synthetic Bristles",
         "function": "Lông cọ thiết kế công thái học dễ vệ sinh"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-03",
@@ -32226,7 +32356,8 @@ export const MOCK_PRODUCTS = [
         "sku": "FOCALLURE-SET10-PINK",
         "title": "Bộ 10 Cây Hồng Gold Sang Trọng",
         "price": 165000,
-        "onHand": 830
+        "onHand": 830,
+        "image": "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32234,7 +32365,8 @@ export const MOCK_PRODUCTS = [
         "name": "Lông sợi nhung kháng khuẩn",
         "function": "Tán phấn mắt, highlight, tạo khối tự nhiên"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-04",
@@ -32268,7 +32400,8 @@ export const MOCK_PRODUCTS = [
         "sku": "MAANGE-SET18-BAG",
         "title": "Bộ 18 Cây Đen Khung Bạc + Túi Da",
         "price": 195000,
-        "onHand": 650
+        "onHand": 650,
+        "image": "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32276,7 +32409,8 @@ export const MOCK_PRODUCTS = [
         "name": "Sợi fiber tổng hợp mật độ cao",
         "function": "Không hút sản phẩm, giữ độ mịn của nền"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-05",
@@ -32310,7 +32444,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BEALY-SET12-GOAT",
         "title": "Hộp 12 Cây Thân Gỗ Cổ Điển",
         "price": 450000,
-        "onHand": 240
+        "onHand": 240,
+        "image": "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32318,7 +32453,8 @@ export const MOCK_PRODUCTS = [
         "name": "Lông dê tự nhiên tiệt trùng 100%",
         "function": "Ăn phấn đều màu cho makeup artist"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-01",
@@ -32363,7 +32499,8 @@ export const MOCK_PRODUCTS = [
         "sku": "COCOON-POMELO-140ML",
         "title": "Chai xịt 140ml phiên bản nâng cấp",
         "price": 145000,
-        "onHand": 1500
+        "onHand": 1500,
+        "image": "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32371,7 +32508,8 @@ export const MOCK_PRODUCTS = [
         "name": "Tinh dầu vỏ bưởi nguyên chất & Vitamin B5 (Panthenol)",
         "function": "Kích thích nang tóc phát triển dày mượt"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-02",
@@ -32405,7 +32543,8 @@ export const MOCK_PRODUCTS = [
         "sku": "MILAGANICS-HAIR-100ML",
         "title": "Chai xịt 100ml hương bưởi ngọt",
         "price": 85000,
-        "onHand": 850
+        "onHand": 850,
+        "image": "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32413,7 +32552,8 @@ export const MOCK_PRODUCTS = [
         "name": "Grapefruit Essential Oil & D-Panthenol",
         "function": "Phục hồi chân tóc suy yếu"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-03",
@@ -32447,7 +32587,8 @@ export const MOCK_PRODUCTS = [
         "sku": "THORAKAO-BUOI-150ML",
         "title": "Chai 150ml vòi xịt phun sương",
         "price": 55000,
-        "onHand": 1100
+        "onHand": 1100,
+        "image": "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32455,7 +32596,8 @@ export const MOCK_PRODUCTS = [
         "name": "Citrus Grandis Peel Oil",
         "function": "Nuôi dưỡng da đầu thoáng sạch khỏe khoắn"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-04",
@@ -32496,7 +32638,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TO-HAIR-DENSITY-60ML",
         "title": "Chai thủy tinh nhỏ giọt 60ml",
         "price": 420000,
-        "onHand": 420
+        "onHand": 420,
+        "image": "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32504,7 +32647,8 @@ export const MOCK_PRODUCTS = [
         "name": "REDENSYL™, Procapil™, CAPIXYL™ Peptide Complex",
         "function": "Tăng mật độ nang tóc gấp 3 lần"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-05",
@@ -32538,7 +32682,8 @@ export const MOCK_PRODUCTS = [
         "sku": "WEILAIYA-TONIC-100ML",
         "title": "Chai xịt 100ml tinh chất gừng",
         "price": 450000,
-        "onHand": 350
+        "onHand": 350,
+        "image": "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32546,7 +32691,8 @@ export const MOCK_PRODUCTS = [
         "name": "Chiết xuất gừng tươi & Hà thủ ô đỏ",
         "function": "Lưu thông máu da đầu kích thích mọc tóc"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-01",
@@ -32580,7 +32726,8 @@ export const MOCK_PRODUCTS = [
         "sku": "MISE-BUBBLE-7K",
         "title": "Màu 7K Ash Khaki Brown Nâu Rêu Khói",
         "price": 175000,
-        "onHand": 820
+        "onHand": 820,
+        "image": "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32588,7 +32735,8 @@ export const MOCK_PRODUCTS = [
         "name": "Tinh chất hạt trà xanh & Dầu hạt camellia",
         "function": "Lên màu chuẩn mà không làm khô xơ tóc"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-02",
@@ -32622,7 +32770,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BIGEN-SILK-3N",
         "title": "Màu 3N Nâu Đen Tự Nhiên",
         "price": 185000,
-        "onHand": 680
+        "onHand": 680,
+        "image": "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32630,7 +32779,8 @@ export const MOCK_PRODUCTS = [
         "name": "Dầu ô liu, nhân sâm & Bạc hà",
         "function": "Bảo vệ da đầu không xót"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-03",
@@ -32664,7 +32814,8 @@ export const MOCK_PRODUCTS = [
         "sku": "LOREAL-EXCELLENCE-4",
         "title": "Màu 4 Nâu Tự Nhiên Quý Phái",
         "price": 195000,
-        "onHand": 720
+        "onHand": 720,
+        "image": "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32672,7 +32823,8 @@ export const MOCK_PRODUCTS = [
         "name": "Pro-Keratin, Ceramide & Collagen",
         "function": "Phục hồi sợi tóc trước và sau khi nhuộm"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-04",
@@ -32706,7 +32858,8 @@ export const MOCK_PRODUCTS = [
         "sku": "THAIDUONG-NHUOM-5G",
         "title": "Hộp 5 gói x 10g bột thảo mộc",
         "price": 95000,
-        "onHand": 940
+        "onHand": 940,
+        "image": "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32714,7 +32867,8 @@ export const MOCK_PRODUCTS = [
         "name": "Bột lá móng Lawsonia Inermis tự nhiên",
         "function": "Phủ đen tóc bạc an toàn không kích ứng"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-05",
@@ -32748,7 +32902,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BEAUTYLABO-HONEY",
         "title": "Màu Honey Chiffon Vàng Mật Ong",
         "price": 160000,
-        "onHand": 510
+        "onHand": 510,
+        "image": "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32756,7 +32911,8 @@ export const MOCK_PRODUCTS = [
         "name": "Mật ong & Tinh dầu hoa cúc dại",
         "function": "Giữ sợi tóc bóng mượt bồng bềnh"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-01",
@@ -32790,7 +32946,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TSUBAKI-COND-RED-490",
         "title": "Chai vòi bơm 490ml Đỏ Dưỡng Ẩm",
         "price": 189000,
-        "onHand": 890
+        "onHand": 890,
+        "image": "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32798,7 +32955,8 @@ export const MOCK_PRODUCTS = [
         "name": "Dầu hoa trà Nhật Bản & Protein đậu nành",
         "function": "Phục hồi lõi tóc hư tổn do uốn nhuộm"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-02",
@@ -32832,7 +32990,8 @@ export const MOCK_PRODUCTS = [
         "sku": "COCOON-COND-310ML",
         "title": "Chai 310ml nắp bật tiện lợi",
         "price": 165000,
-        "onHand": 740
+        "onHand": 740,
+        "image": "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32840,7 +32999,8 @@ export const MOCK_PRODUCTS = [
         "name": "Tinh dầu bưởi & Xylishine™ từ tảo nâu",
         "function": "Cung cấp dưỡng chất bóng mượt không gây bẹp tóc"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-03",
@@ -32874,7 +33034,8 @@ export const MOCK_PRODUCTS = [
         "sku": "PANTENE-3MM-180ML",
         "title": "Tuýp 180ml Total Damage Care",
         "price": 85000,
-        "onHand": 1200
+        "onHand": 1200,
+        "image": "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32882,7 +33043,8 @@ export const MOCK_PRODUCTS = [
         "name": "Pro-Vitamin B5 công thức đậm đặc",
         "function": "Xử lý tóc chẻ ngọn và khô xơ trong 3 phút"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-04",
@@ -32916,7 +33078,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TRESEMME-KERATIN-640",
         "title": "Chai lớn 640g vòi nhấn",
         "price": 195000,
-        "onHand": 830
+        "onHand": 830,
+        "image": "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32924,7 +33087,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hydrolyzed Keratin & Dầu Marula",
         "function": "Chống xù rối và giữ nếp tóc bồng bềnh"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-05",
@@ -32958,7 +33122,8 @@ export const MOCK_PRODUCTS = [
         "sku": "LOREAL-ELSEVE-280ML",
         "title": "Chai nắp bật 280ml",
         "price": 125000,
-        "onHand": 650
+        "onHand": 650,
+        "image": "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -32966,7 +33131,8 @@ export const MOCK_PRODUCTS = [
         "name": "Micro-Ceramide lấp đầy kẽ nứt tóc",
         "function": "Chống đứt gãy, thô ráp và xỉn màu"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-01",
@@ -33000,7 +33166,8 @@ export const MOCK_PRODUCTS = [
         "sku": "LELABO-33-10ML",
         "title": "Ống chiết thủy tinh 10ml vòi phun sương",
         "price": 580000,
-        "onHand": 240
+        "onHand": 240,
+        "image": "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33008,7 +33175,8 @@ export const MOCK_PRODUCTS = [
         "name": "Cardamom, Iris, Violet, Sandalwood, Cedarwood",
         "function": "Hương thơm cá tính nịnh mũi"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-02",
@@ -33042,7 +33210,8 @@ export const MOCK_PRODUCTS = [
         "sku": "REPLICA-JAZZ-10ML",
         "title": "Ống 10ml nắp bạc chống rò rỉ",
         "price": 490000,
-        "onHand": 190
+        "onHand": 190,
+        "image": "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33050,7 +33219,8 @@ export const MOCK_PRODUCTS = [
         "name": "Pink Pepper, Neroli, Rum, Tobacco Leaf, Vanilla",
         "function": "Phong cách quý ông lãng tử"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-03",
@@ -33084,7 +33254,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BLEU-CHANEL-10ML",
         "title": "Chai chiết vỏ kim loại xoay 10ml",
         "price": 450000,
-        "onHand": 380
+        "onHand": 380,
+        "image": "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33092,7 +33263,8 @@ export const MOCK_PRODUCTS = [
         "name": "Bưởi chùm, Hương trầm, Tuyết tùng & Hổ phách",
         "function": "Lôi cuốn phái nữ mọi ánh nhìn"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-04",
@@ -33126,7 +33298,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DIOR-SAUVAGE-10ML",
         "title": "Ống chiết tiện lợi 10ml",
         "price": 420000,
-        "onHand": 420
+        "onHand": 420,
+        "image": "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33134,7 +33307,8 @@ export const MOCK_PRODUCTS = [
         "name": "Cam Bergamot Calabria, Tiêu Tứ Xuyên & Ambroxan",
         "function": "Phóng khoáng mạnh mẽ"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-05",
@@ -33168,7 +33342,8 @@ export const MOCK_PRODUCTS = [
         "sku": "YSL-LIBRE-10ML",
         "title": "Chai chiết vòi phun nano 10ml",
         "price": 430000,
-        "onHand": 310
+        "onHand": 310,
+        "image": "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33176,7 +33351,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hoa oải hương Pháp, Hoa cam Morocco & Vani Madagascar",
         "function": "Tự do kiêu kỳ"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-01",
@@ -33211,7 +33387,8 @@ export const MOCK_PRODUCTS = [
         "sku": "FOELLIE-BIJOU-5ML",
         "title": "Chai 5ml vỏ đen huyền bí",
         "price": 185000,
-        "onHand": 1100
+        "onHand": 1100,
+        "image": "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33219,7 +33396,8 @@ export const MOCK_PRODUCTS = [
         "name": "Dầu hoa anh thảo, Dầu argan, Dầu jojoba & Tinh dầu hạt hướng dương",
         "function": "Cân bằng pH và khử mùi vùng nhạy cảm 48h"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-02",
@@ -33254,7 +33432,8 @@ export const MOCK_PRODUCTS = [
         "sku": "FOELLIE-BONBON-5ML",
         "title": "Chai 5ml vỏ trắng tinh khôi",
         "price": 185000,
-        "onHand": 840
+        "onHand": 840,
+        "image": "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33262,7 +33441,8 @@ export const MOCK_PRODUCTS = [
         "name": "6 loại tinh dầu thiên nhiên cao cấp",
         "function": "Mang lại cảm giác thơm mát sạch sẽ suốt chu kỳ"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-03",
@@ -33297,7 +33477,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DIONEL-BLACK-5ML",
         "title": "Chai thủy tinh 5ml giọt nén",
         "price": 195000,
-        "onHand": 620
+        "onHand": 620,
+        "image": "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33305,7 +33486,8 @@ export const MOCK_PRODUCTS = [
         "name": "Dầu hạt macadamia, Oenothera Biennis Oil",
         "function": "Diệt khuẩn Candida và tạo hương say đắm"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-04",
@@ -33340,7 +33522,8 @@ export const MOCK_PRODUCTS = [
         "sku": "CENOTA-SEXY-10ML",
         "title": "Chai 10ml tiết kiệm gấp đôi",
         "price": 160000,
-        "onHand": 510
+        "onHand": 510,
+        "image": "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33348,7 +33531,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hương hoa linh lan & Tinh dầu hạnh nhân",
         "function": "Kháng khuẩn và khử mùi hôi"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-05",
@@ -33383,7 +33567,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DEMEMORIA-FLORAL-5ML",
         "title": "Chai 5ml hương hoa hồng Montmartre",
         "price": 175000,
-        "onHand": 430
+        "onHand": 430,
+        "image": "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33391,7 +33576,8 @@ export const MOCK_PRODUCTS = [
         "name": "Rose Damascena Flower Oil & Chamomilla Recutita",
         "function": "Làm dịu và ngăn mùi bí bách"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-01",
@@ -33434,7 +33620,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BLACKMORES-EPO-190V",
         "title": "Hộp 190 viên nang mềm",
         "price": 520000,
-        "onHand": 550
+        "onHand": 550,
+        "image": "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33442,7 +33629,8 @@ export const MOCK_PRODUCTS = [
         "name": "Evening Primrose Oil 1000mg (chứa Gamma-Linolenic Acid GLA 100mg)",
         "function": "Điều hòa kinh nguyệt, giảm mụn nội tiết cằm và lưng"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-02",
@@ -33481,7 +33669,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-ZINC-60D",
         "title": "Gói 60 viên uống trong 60 ngày",
         "price": 110000,
-        "onHand": 1800
+        "onHand": 1800,
+        "image": "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33489,7 +33678,8 @@ export const MOCK_PRODUCTS = [
         "name": "Kẽm Gluconate 15mg, Crom 60mcg, Selen 50mcg",
         "function": "Kháng viêm gom cồi mụn, ức chế tuyến dầu"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-03",
@@ -33526,7 +33716,8 @@ export const MOCK_PRODUCTS = [
         "sku": "PAIR-A-120V",
         "title": "Hộp thủy tinh 120 viên nén",
         "price": 280000,
-        "onHand": 620
+        "onHand": 620,
+        "image": "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33534,7 +33725,8 @@ export const MOCK_PRODUCTS = [
         "name": "Glucuronolactone, L-Cysteine, Vitamin B2 & Vitamin B6",
         "function": "Đào thải độc tố gan, ngăn chặn mụn tái phát"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-04",
@@ -33571,7 +33763,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-VEGE-60D",
         "title": "Gói 240 viên uống 60 ngày",
         "price": 260000,
-        "onHand": 1300
+        "onHand": 1300,
+        "image": "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33579,7 +33772,8 @@ export const MOCK_PRODUCTS = [
         "name": "100% rau củ quốc sản Nhật Bản & 1000 tỷ lợi khuẩn Lactic Acid",
         "function": "Mát gan tiêu độc, hỗ trợ tiêu hóa không táo bón"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-05",
@@ -33613,7 +33807,8 @@ export const MOCK_PRODUCTS = [
         "sku": "NATFORM-BIO-200V",
         "title": "Hộp phân hủy sinh học 200 viên",
         "price": 320000,
-        "onHand": 480
+        "onHand": 480,
+        "image": "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33621,7 +33816,8 @@ export const MOCK_PRODUCTS = [
         "name": "Organic Evening Primrose Oil 500mg ép lạnh nguyên chất",
         "function": "Cải thiện làn da khô ráp sần sùi mụn do rối loạn nội tiết"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-01",
@@ -33663,7 +33859,8 @@ export const MOCK_PRODUCTS = [
         "sku": "INNERB-DOUBLEUP-70V",
         "title": "Lọ 70 viên nang mềm vàng gold",
         "price": 450000,
-        "onHand": 780
+        "onHand": 780,
+        "image": "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33671,7 +33868,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hyaluronic Acid 240mg, Collagen thủy phân & Ceramide cá",
         "function": "Ngậm nước tầng sâu giúp da ẩm mượt căng bóng suốt ngày dài"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-02",
@@ -33709,7 +33907,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-HA-60D",
         "title": "Gói 120 viên uống 60 ngày",
         "price": 295000,
-        "onHand": 690
+        "onHand": 690,
+        "image": "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33717,7 +33916,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hyaluronic Acid 150mg, Squalane & Chiết xuất hạt vải thiều",
         "function": "Tạo màng ẩm tự nhiên bảo vệ da mặt và cơ thể"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-03",
@@ -33755,7 +33955,8 @@ export const MOCK_PRODUCTS = [
         "sku": "HUONS-AQUA-60V",
         "title": "Lọ 60 viên màu xanh ngọc bích",
         "price": 380000,
-        "onHand": 430
+        "onHand": 430,
+        "image": "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33763,7 +33964,8 @@ export const MOCK_PRODUCTS = [
         "name": "Hyaluronic Acid, L-Glutathione & Vitamin C",
         "function": "Vừa cấp nước khóa ẩm vừa làm mờ sạm nám"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-04",
@@ -33802,7 +34004,8 @@ export const MOCK_PRODUCTS = [
         "sku": "ASTALIFT-MOIST-60V",
         "title": "Lọ 60 viên công nghệ Fujifilm",
         "price": 680000,
-        "onHand": 220
+        "onHand": 220,
+        "image": "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33810,7 +34013,8 @@ export const MOCK_PRODUCTS = [
         "name": "Nano Astaxanthin, Ceramide & Hyaluronic Acid vi mô",
         "function": "Phục hồi hàng rào giữ nước đa tầng"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-05",
@@ -33848,7 +34052,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SHISEIDO-COLLAGEN-BOX",
         "title": "Hộp 10 chai x 50ml vị trái cây",
         "price": 580000,
-        "onHand": 920
+        "onHand": 920,
+        "image": "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg"
       }
     ],
     "inciIngredients": [
@@ -33856,7 +34061,8 @@ export const MOCK_PRODUCTS = [
         "name": "Collagen Peptide 1000mg, Hyaluronic Acid 5mg, Ceramide 600mcg & Trái Amla",
         "function": "Tăng độ đàn hồi căng mọng mịn màng cho da"
       }
-    ]
+    ],
+    "image": "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg"
   },
   {
     "id": "niche-body-001",
@@ -33865,7 +34071,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
     "images": [
-      "/products/niche-body-001.jpg"
+      "/products/niche-body-001.jpg",
+      "/products/niche-body-001-angle.jpg",
+      "/products/niche-body-001-detail.jpg",
+      "/products/niche-body-001-texture.jpg"
     ],
     "registrationNumber": "002145/22/CBMP-HCM",
     "rating": 4.9,
@@ -33904,7 +34113,8 @@ export const MOCK_PRODUCTS = [
         "title": "Hũ 200ml",
         "price": 125000,
         "originalPrice": 145000,
-        "onHand": 150
+        "onHand": 150,
+        "image": "/products/niche-body-001.jpg"
       }
     ],
     "inciIngredients": [
@@ -33920,7 +34130,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Khóa ẩm, làm mềm mịn da"
       }
-    ]
+    ],
+    "image": "/products/niche-body-001.jpg"
   },
   {
     "id": "niche-body-002",
@@ -33929,7 +34140,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-002.jpg"
+      "/products/niche-body-002.jpg",
+      "/products/niche-body-002-angle.jpg",
+      "/products/niche-body-002-detail.jpg",
+      "/products/niche-body-002-texture.jpg"
     ],
     "registrationNumber": "003912/23/CBMP-QLD",
     "rating": 4.8,
@@ -33962,7 +34176,8 @@ export const MOCK_PRODUCTS = [
         "sku": "EPSOM-LAVENDER-500G",
         "title": "Túi 500g",
         "price": 180000,
-        "onHand": 120
+        "onHand": 120,
+        "image": "/products/niche-body-002.jpg"
       }
     ],
     "inciIngredients": [
@@ -33972,7 +34187,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Muối khoáng làm dịu cơ bắp và da"
       }
-    ]
+    ],
+    "image": "/products/niche-body-002.jpg"
   },
   {
     "id": "niche-body-003",
@@ -33981,7 +34197,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem triệt lông dịu nhẹ",
     "images": [
-      "/products/niche-body-003.jpg"
+      "/products/niche-body-003.jpg",
+      "/products/niche-body-003-angle.jpg",
+      "/products/niche-body-003-detail.jpg",
+      "/products/niche-body-003-texture.jpg"
     ],
     "registrationNumber": "110293/21/CBMP-QLD",
     "rating": 4.7,
@@ -34012,7 +34231,8 @@ export const MOCK_PRODUCTS = [
         "title": "Tuýp 100ml",
         "price": 95000,
         "originalPrice": 110000,
-        "onHand": 200
+        "onHand": 200,
+        "image": "/products/niche-body-003.jpg"
       }
     ],
     "inciIngredients": [
@@ -34022,7 +34242,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 1,
         "function": "Làm mềm và rụng lông nhẹ dịu"
       }
-    ]
+    ],
+    "image": "/products/niche-body-003.jpg"
   },
   {
     "id": "niche-body-004",
@@ -34031,7 +34252,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay & gót chân",
     "images": [
-      "/products/niche-body-004.jpg"
+      "/products/niche-body-004.jpg",
+      "/products/niche-body-004-angle.jpg",
+      "/products/niche-body-004-detail.jpg",
+      "/products/niche-body-004-texture.jpg"
     ],
     "registrationNumber": "19820/22/CBMP-QLD",
     "rating": 4.9,
@@ -34065,7 +34289,8 @@ export const MOCK_PRODUCTS = [
         "sku": "LOCCITANE-SHEA-75ML",
         "title": "Tuýp 75ml",
         "price": 620000,
-        "onHand": 80
+        "onHand": 80,
+        "image": "/products/niche-body-004.jpg"
       }
     ],
     "inciIngredients": [
@@ -34075,7 +34300,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "20% Bơ hạt mỡ dưỡng ẩm sâu"
       }
-    ]
+    ],
+    "image": "/products/niche-body-004.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-COCOON-POMELO-310ML",
@@ -34084,19 +34310,45 @@ export const MOCK_PRODUCTS = [
     "brand": "Cocoon",
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
-    "categoryPath": ["haircare", "shampoo", "hair_fall"],
-    "images": ["/products/cocoon-pomelo-shampoo.jpg"],
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "hair_fall"
+    ],
+    "images": [
+      "/products/cocoon-pomelo-shampoo.jpg",
+      "/products/cocoon-pomelo-shampoo-angle.jpg",
+      "/products/cocoon-pomelo-shampoo-detail.jpg",
+      "/products/cocoon-pomelo-shampoo-texture.jpg"
+    ],
     "registrationNumber": "165432/22/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 18500,
     "price": 265000,
     "originalPrice": 295000,
     "inStock": true,
-    "badges": ["Chính Hãng", "Thuần Chay", "Kích Mọc Tóc"],
-    "targetSkinTypes": ["ALL", "OILY"],
-    "skinConcerns": ["HAIR_LOSS", "OIL_CONTROL"],
-    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
-    "safetyEthicsBadges": ["SULFATE_FREE", "PARABEN_FREE", "CRUELTY_FREE", "VEGAN"],
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Kích Mọc Tóc"
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "OILY"
+    ],
+    "skinConcerns": [
+      "HAIR_LOSS",
+      "OIL_CONTROL"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "SULFATE_FREE",
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "VEGAN"
+    ],
     "formulationTexture": "GEL",
     "originCountry": "Vietnam",
     "variants": [
@@ -34104,7 +34356,8 @@ export const MOCK_PRODUCTS = [
         "sku": "COCOON-POMELO-310ML",
         "title": "Chai 310ml",
         "price": 265000,
-        "onHand": 500
+        "onHand": 500,
+        "image": "/products/cocoon-pomelo-shampoo.jpg"
       }
     ],
     "inciIngredients": [
@@ -34120,7 +34373,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Vitamin B5 phục hồi sợi tóc chắc khỏe"
       }
-    ]
+    ],
+    "image": "/products/cocoon-pomelo-shampoo.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-TSUBAKI-REPAIR-490ML",
@@ -34129,19 +34383,42 @@ export const MOCK_PRODUCTS = [
     "brand": "Tsubaki",
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
-    "categoryPath": ["haircare", "shampoo", "damaged_hair"],
-    "images": ["/products/tsubaki-repair-shampoo.jpg"],
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "damaged_hair"
+    ],
+    "images": [
+      "/products/tsubaki-repair-shampoo.jpg",
+      "/products/tsubaki-repair-shampoo-angle.jpg",
+      "/products/tsubaki-repair-shampoo-detail.jpg",
+      "/products/tsubaki-repair-shampoo-texture.jpg"
+    ],
     "registrationNumber": "198765/22/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 21000,
     "price": 235000,
     "originalPrice": 270000,
     "inStock": true,
-    "badges": ["Chính Hãng", "Số 1 Nhật Bản", "Phục Hồi Sâu"],
-    "targetSkinTypes": ["DRY", "NORMAL"],
-    "skinConcerns": ["DAMAGED_HAIR", "DEHYDRATION"],
-    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
-    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Nhật Bản",
+      "Phục Hồi Sâu"
+    ],
+    "targetSkinTypes": [
+      "DRY",
+      "NORMAL"
+    ],
+    "skinConcerns": [
+      "DAMAGED_HAIR",
+      "DEHYDRATION"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
     "formulationTexture": "CREAM",
     "originCountry": "Japan",
     "variants": [
@@ -34149,7 +34426,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TSUBAKI-MOIST-490ML",
         "title": "Chai vòi nhấn 490ml",
         "price": 235000,
-        "onHand": 420
+        "onHand": 420,
+        "image": "/products/tsubaki-repair-shampoo.jpg"
       }
     ],
     "inciIngredients": [
@@ -34165,7 +34443,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Sữa ong chúa giàu protein nuôi dưỡng biểu bì tóc"
       }
-    ]
+    ],
+    "image": "/products/tsubaki-repair-shampoo.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-TRESEMME-KERATIN-640G",
@@ -34174,19 +34453,41 @@ export const MOCK_PRODUCTS = [
     "brand": "TRESemmé",
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
-    "categoryPath": ["haircare", "shampoo", "salon_smooth"],
-    "images": ["/products/tresemme-keratin.jpg"],
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "salon_smooth"
+    ],
+    "images": [
+      "/products/tresemme-keratin.jpg",
+      "/products/tresemme-keratin-angle.jpg",
+      "/products/tresemme-keratin-detail.jpg",
+      "/products/tresemme-keratin-texture.jpg"
+    ],
     "registrationNumber": "142389/21/CBMP-QLD",
     "rating": 4.8,
     "soldCount": 35000,
     "price": 219000,
     "originalPrice": 255000,
     "inStock": true,
-    "badges": ["Chính Hãng", "Chuẩn Salon", "Suôn Mượt 72h"],
-    "targetSkinTypes": ["ALL"],
-    "skinConcerns": ["FRIZZY_HAIR", "FLYAWAY"],
-    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
-    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn Salon",
+      "Suôn Mượt 72h"
+    ],
+    "targetSkinTypes": [
+      "ALL"
+    ],
+    "skinConcerns": [
+      "FRIZZY_HAIR",
+      "FLYAWAY"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
     "formulationTexture": "CREAM",
     "originCountry": "USA",
     "variants": [
@@ -34194,7 +34495,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TRESEMME-KERATIN-640G",
         "title": "Chai 640g",
         "price": 219000,
-        "onHand": 600
+        "onHand": 600,
+        "image": "/products/tresemme-keratin.jpg"
       }
     ],
     "inciIngredients": [
@@ -34210,7 +34512,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Dầu Argan Ma-rốc làm bóng mượt sợi tóc"
       }
-    ]
+    ],
+    "image": "/products/tresemme-keratin.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-SELSUN-100ML",
@@ -34219,19 +34522,41 @@ export const MOCK_PRODUCTS = [
     "brand": "Selsun",
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
-    "categoryPath": ["haircare", "shampoo", "anti_dandruff"],
-    "images": ["/products/selsun-shampoo.jpg"],
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "anti_dandruff"
+    ],
+    "images": [
+      "/products/selsun-shampoo.jpg",
+      "/products/selsun-shampoo-angle.jpg",
+      "/products/selsun-shampoo-detail.jpg",
+      "/products/selsun-shampoo-texture.jpg"
+    ],
     "registrationNumber": "112233/20/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 42000,
     "price": 105000,
     "originalPrice": 120000,
     "inStock": true,
-    "badges": ["Chính Hãng", "Dược Liệu Trị Gàu", "Bác Sĩ Khuyên Dùng"],
-    "targetSkinTypes": ["OILY"],
-    "skinConcerns": ["DANDRUFF", "ITCHY_SCALP"],
-    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
-    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "badges": [
+      "Chính Hãng",
+      "Dược Liệu Trị Gàu",
+      "Bác Sĩ Khuyên Dùng"
+    ],
+    "targetSkinTypes": [
+      "OILY"
+    ],
+    "skinConcerns": [
+      "DANDRUFF",
+      "ITCHY_SCALP"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
     "formulationTexture": "LOTION",
     "originCountry": "Japan",
     "variants": [
@@ -34239,7 +34564,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SELSUN-100ML",
         "title": "Chai 100ml",
         "price": 105000,
-        "onHand": 800
+        "onHand": 800,
+        "image": "/products/selsun-shampoo.jpg"
       }
     ],
     "inciIngredients": [
@@ -34249,7 +34575,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Diệt vi nấm Malassezia gây gàu ngứa dai dẳng"
       }
-    ]
+    ],
+    "image": "/products/selsun-shampoo.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-LOREAL-ELSEVE-330ML",
@@ -34258,19 +34585,41 @@ export const MOCK_PRODUCTS = [
     "brand": "L'Oréal",
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội",
-    "categoryPath": ["haircare", "shampoo", "repair"],
-    "images": ["/products/loreal-elseve-shampoo.jpg"],
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "repair"
+    ],
+    "images": [
+      "/products/loreal-elseve-shampoo.jpg",
+      "/products/loreal-elseve-shampoo-angle.jpg",
+      "/products/loreal-elseve-shampoo-detail.jpg",
+      "/products/loreal-elseve-shampoo-texture.jpg"
+    ],
     "registrationNumber": "178901/22/CBMP-QLD",
     "rating": 4.8,
     "soldCount": 28000,
     "price": 149000,
     "originalPrice": 175000,
     "inStock": true,
-    "badges": ["Chính Hãng", "Phục Hồi 5 Dấu Hiệu Hư Tổn"],
-    "targetSkinTypes": ["ALL", "DRY"],
-    "skinConcerns": ["DAMAGED_HAIR", "SPLIT_ENDS"],
-    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
-    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "badges": [
+      "Chính Hãng",
+      "Phục Hồi 5 Dấu Hiệu Hư Tổn"
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "skinConcerns": [
+      "DAMAGED_HAIR",
+      "SPLIT_ENDS"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
     "formulationTexture": "CREAM",
     "originCountry": "France",
     "variants": [
@@ -34278,7 +34627,8 @@ export const MOCK_PRODUCTS = [
         "sku": "LOREAL-ELSEVE-330ML",
         "title": "Chai 330ml",
         "price": 149000,
-        "onHand": 550
+        "onHand": 550,
+        "image": "/products/loreal-elseve-shampoo.jpg"
       }
     ],
     "inciIngredients": [
@@ -34288,7 +34638,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Mô phỏng chất xi măng tự nhiên hàn gắn vết nứt sợi tóc"
       }
-    ]
+    ],
+    "image": "/products/loreal-elseve-shampoo.jpg"
   },
   {
     "id": "niche-hair-001",
@@ -34297,7 +34648,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội khô tiện lợi",
     "images": [
-      "/products/niche-hair-001.webp"
+      "/products/niche-hair-001.webp",
+      "/products/niche-hair-001-angle.webp",
+      "/products/niche-hair-001-detail.webp",
+      "/products/niche-hair-001-texture.webp"
     ],
     "registrationNumber": "189201/22/CBMP-QLD",
     "rating": 4.8,
@@ -34327,7 +34681,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BATISTE-ORIG-200ML",
         "title": "Chai 200ml",
         "price": 165000,
-        "onHand": 300
+        "onHand": 300,
+        "image": "/products/niche-hair-001.webp"
       }
     ],
     "inciIngredients": [
@@ -34337,7 +34692,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Bột gạo hút sạch dầu bã nhờn"
       }
-    ]
+    ],
+    "image": "/products/niche-hair-001.webp"
   },
   {
     "id": "niche-hair-002",
@@ -34346,7 +34702,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Tinh dầu dưỡng bóng tóc",
     "images": [
-      "/products/niche-hair-002.png"
+      "/products/niche-hair-002.png",
+      "/products/niche-hair-002-angle.png",
+      "/products/niche-hair-002-detail.png",
+      "/products/niche-hair-002-texture.png"
     ],
     "registrationNumber": "109823/21/CBMP-QLD",
     "rating": 5,
@@ -34378,7 +34737,8 @@ export const MOCK_PRODUCTS = [
         "sku": "MOROCCAN-OIL-100ML",
         "title": "Chai 100ml",
         "price": 890000,
-        "onHand": 140
+        "onHand": 140,
+        "image": "/products/niche-hair-002.png"
       }
     ],
     "inciIngredients": [
@@ -34388,7 +34748,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Dầu argan phục hồi ngọn tóc hư tổn"
       }
-    ]
+    ],
+    "image": "/products/niche-hair-002.png"
   },
   {
     "id": "niche-hair-003",
@@ -34402,7 +34763,10 @@ export const MOCK_PRODUCTS = [
       "hair_mask"
     ],
     "images": [
-      "/products/niche-hair-003.jpg"
+      "/products/niche-hair-003.jpg",
+      "/products/niche-hair-003-angle.jpg",
+      "/products/niche-hair-003-detail.jpg",
+      "/products/niche-hair-003-texture.jpg"
     ],
     "registrationNumber": "154092/22/CBMP-QLD",
     "rating": 4.9,
@@ -34431,7 +34795,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SHISEIDO-FINO-230G",
         "title": "Hũ 230g",
         "price": 215000,
-        "onHand": 240
+        "onHand": 240,
+        "image": "/products/niche-hair-003.jpg"
       }
     ],
     "inciIngredients": [
@@ -34441,7 +34806,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Sữa ong chúa nuôi dưỡng sợi tóc"
       }
-    ]
+    ],
+    "image": "/products/niche-hair-003.jpg"
   },
   {
     "id": "niche-frag-001",
@@ -34450,7 +34816,10 @@ export const MOCK_PRODUCTS = [
     "category": "Nước hoa",
     "subCategory": "Nước hoa Nữ",
     "images": [
-      "/products/niche-frag-001.webp"
+      "/products/niche-frag-001.webp",
+      "/products/niche-frag-001-angle.webp",
+      "/products/niche-frag-001-detail.webp",
+      "/products/niche-frag-001-texture.webp"
     ],
     "registrationNumber": "198200/23/CBMP-QLD",
     "rating": 5,
@@ -34480,7 +34849,8 @@ export const MOCK_PRODUCTS = [
         "sku": "CHANEL-COCO-50ML",
         "title": "Chai 50ml",
         "price": 3450000,
-        "onHand": 50
+        "onHand": 50,
+        "image": "/products/niche-frag-001.webp"
       }
     ],
     "inciIngredients": [
@@ -34490,7 +34860,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Tinh dầu cam tươi ngọt thanh"
       }
-    ]
+    ],
+    "image": "/products/niche-frag-001.webp"
   },
   {
     "id": "niche-frag-002",
@@ -34499,7 +34870,10 @@ export const MOCK_PRODUCTS = [
     "category": "Nước hoa",
     "subCategory": "Xịt thơm toàn thân (Body Mist)",
     "images": [
-      "/products/niche-frag-002.jpg"
+      "/products/niche-frag-002.jpg",
+      "/products/niche-frag-002-angle.jpg",
+      "/products/niche-frag-002-detail.jpg",
+      "/products/niche-frag-002-texture.jpg"
     ],
     "registrationNumber": "142301/22/CBMP-QLD",
     "rating": 4.8,
@@ -34528,7 +34902,8 @@ export const MOCK_PRODUCTS = [
         "sku": "BBW-GINGHAM-236ML",
         "title": "Chai 236ml",
         "price": 295000,
-        "onHand": 180
+        "onHand": 180,
+        "image": "/products/niche-frag-002.jpg"
       }
     ],
     "inciIngredients": [
@@ -34538,7 +34913,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Nha đam dưỡng ẩm cơ thể"
       }
-    ]
+    ],
+    "image": "/products/niche-frag-002.jpg"
   },
   {
     "id": "niche-supp-001",
@@ -34547,7 +34923,10 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Nước uống / Viên uống Collagen",
     "images": [
-      "/products/niche-supp-001.jpg"
+      "/products/niche-supp-001.jpg",
+      "/products/niche-supp-001-angle.jpg",
+      "/products/niche-supp-001-detail.jpg",
+      "/products/niche-supp-001-texture.jpg"
     ],
     "registrationNumber": "4892/2020/ĐKSP-ATTP",
     "rating": 4.9,
@@ -34578,7 +34957,8 @@ export const MOCK_PRODUCTS = [
         "sku": "DHC-COLLAGEN-360V",
         "title": "Gói 360 viên (60 ngày)",
         "price": 385000,
-        "onHand": 420
+        "onHand": 420,
+        "image": "/products/niche-supp-001.jpg"
       }
     ],
     "inciIngredients": [
@@ -34588,7 +34968,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Collagen thủy phân từ cá biển sâu"
       }
-    ]
+    ],
+    "image": "/products/niche-supp-001.jpg"
   },
   {
     "id": "niche-supp-002",
@@ -34597,7 +34978,10 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Viên uống trắng da",
     "images": [
-      "/products/niche-supp-002.jpg"
+      "/products/niche-supp-002.jpg",
+      "/products/niche-supp-002-angle.jpg",
+      "/products/niche-supp-002-detail.jpg",
+      "/products/niche-supp-002-texture.jpg"
     ],
     "registrationNumber": "7821/2021/ĐKSP-ATTP",
     "rating": 4.9,
@@ -34628,7 +35012,8 @@ export const MOCK_PRODUCTS = [
         "sku": "TRANSINO-WHITE-120V",
         "title": "Hộp 120 viên",
         "price": 495000,
-        "onHand": 160
+        "onHand": 160,
+        "image": "/products/niche-supp-002.jpg"
       }
     ],
     "inciIngredients": [
@@ -34638,7 +35023,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Ức chế hắc sắc tố Melanin"
       }
-    ]
+    ],
+    "image": "/products/niche-supp-002.jpg"
   },
   {
     "id": "niche-tool-001",
@@ -34647,7 +35033,10 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Bông tẩy trang",
     "images": [
-      "/products/niche-tool-001.webp"
+      "/products/niche-tool-001.webp",
+      "/products/niche-tool-001-angle.webp",
+      "/products/niche-tool-001-detail.webp",
+      "/products/niche-tool-001-texture.webp"
     ],
     "registrationNumber": "TCCS-0912/20",
     "rating": 5,
@@ -34680,7 +35069,8 @@ export const MOCK_PRODUCTS = [
         "sku": "SILCOT-DUO-40M",
         "title": "Hộp 40 miếng đôi",
         "price": 58000,
-        "onHand": 600
+        "onHand": 600,
+        "image": "/products/niche-tool-001.webp"
       }
     ],
     "inciIngredients": [
@@ -34690,7 +35080,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Sợi bọt biển mềm mịn không xơ"
       }
-    ]
+    ],
+    "image": "/products/niche-tool-001.webp"
   },
   {
     "id": "niche-tool-002",
@@ -34699,7 +35090,10 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Máy rửa mặt sóng âm T-Sonic",
     "images": [
-      "/products/niche-tool-002.png"
+      "/products/niche-tool-002.png",
+      "/products/niche-tool-002-angle.png",
+      "/products/niche-tool-002-detail.png",
+      "/products/niche-tool-002-texture.png"
     ],
     "registrationNumber": "TCCS-LUNA4-2023",
     "rating": 4.9,
@@ -34733,13 +35127,15 @@ export const MOCK_PRODUCTS = [
         "sku": "FOREO-LUNA4-PINK",
         "title": "Màu Hồng (Da Thường)",
         "price": 3850000,
-        "onHand": 40
+        "onHand": 40,
+        "image": "/products/niche-tool-002.png"
       },
       {
         "sku": "FOREO-LUNA4-BLUE",
         "title": "Màu Xanh (Da Hỗn Hợp)",
         "price": 3850000,
-        "onHand": 35
+        "onHand": 35,
+        "image": "/products/niche-tool-002.png"
       }
     ],
     "inciIngredients": [
@@ -34749,7 +35145,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Silicon y tế kháng khuẩn 35 lần"
       }
-    ]
+    ],
+    "image": "/products/niche-tool-002.png"
   },
   {
     "id": "niche-tool-003",
@@ -34758,7 +35155,10 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
     "images": [
-      "/products/niche-tool-003.jpg"
+      "/products/niche-tool-003.jpg",
+      "/products/niche-tool-003-angle.jpg",
+      "/products/niche-tool-003-detail.jpg",
+      "/products/niche-tool-003-texture.jpg"
     ],
     "registrationNumber": "TCCS-YAMAN-2023",
     "rating": 5,
@@ -34789,7 +35189,8 @@ export const MOCK_PRODUCTS = [
         "sku": "YAMAN-PHOTO-HRF10T",
         "title": "Máy Ya-Man Gold",
         "price": 7900000,
-        "onHand": 25
+        "onHand": 25,
+        "image": "/products/niche-tool-003.jpg"
       }
     ],
     "inciIngredients": [
@@ -34799,7 +35200,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Sóng vô tuyến RF kích sinh collagen"
       }
-    ]
+    ],
+    "image": "/products/niche-tool-003.jpg"
   },
   {
     "id": "niche-makeup-001",
@@ -34808,7 +35210,10 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Kem che khuyết điểm (Concealer)",
     "images": [
-      "/products/niche-makeup-001.jpg"
+      "/products/niche-makeup-001.jpg",
+      "/products/niche-makeup-001-angle.jpg",
+      "/products/niche-makeup-001-detail.jpg",
+      "/products/niche-makeup-001-texture.jpg"
     ],
     "registrationNumber": "CBMP-19342/22/CBMP-QLD",
     "rating": 4.8,
@@ -34841,14 +35246,16 @@ export const MOCK_PRODUCTS = [
         "title": "Tone 1.5 Natural Beige",
         "price": 89000,
         "originalPrice": 110000,
-        "onHand": 350
+        "onHand": 350,
+        "image": "/products/niche-makeup-001.jpg"
       },
       {
         "sku": "THESAEM-TIP-01",
         "title": "Tone 01 Clear Beige",
         "price": 89000,
         "originalPrice": 110000,
-        "onHand": 280
+        "onHand": 280,
+        "image": "/products/niche-makeup-001.jpg"
       }
     ],
     "inciIngredients": [
@@ -34864,7 +35271,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Rau má làm dịu nốt mụn viêm sưng"
       }
-    ]
+    ],
+    "image": "/products/niche-makeup-001.jpg"
   },
   {
     "id": "niche-makeup-002",
@@ -34873,7 +35281,10 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
     "images": [
-      "/products/niche-makeup-002.jpg"
+      "/products/niche-makeup-002.jpg",
+      "/products/niche-makeup-002-angle.jpg",
+      "/products/niche-makeup-002-detail.jpg",
+      "/products/niche-makeup-002-texture.jpg"
     ],
     "registrationNumber": "CBMP-18230/21/CBMP-QLD",
     "rating": 4.9,
@@ -34906,7 +35317,8 @@ export const MOCK_PRODUCTS = [
         "title": "Hộp 5g",
         "price": 135000,
         "originalPrice": 160000,
-        "onHand": 500
+        "onHand": 500,
+        "image": "/products/niche-makeup-002.jpg"
       }
     ],
     "inciIngredients": [
@@ -34922,7 +35334,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Khoáng núi lửa đảo Jeju giữ da thông thoáng"
       }
-    ]
+    ],
+    "image": "/products/niche-makeup-002.jpg"
   },
   {
     "id": "niche-makeup-003",
@@ -34931,7 +35344,10 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Bút kẻ mắt (Eyeliner nước / chì)",
     "images": [
-      "/products/niche-makeup-003.webp"
+      "/products/niche-makeup-003.webp",
+      "/products/niche-makeup-003-angle.webp",
+      "/products/niche-makeup-003-detail.webp",
+      "/products/niche-makeup-003-texture.webp"
     ],
     "registrationNumber": "CBMP-14221/20/CBMP-QLD",
     "rating": 4.9,
@@ -34961,14 +35377,16 @@ export const MOCK_PRODUCTS = [
         "title": "Màu Đen Jet Black 01",
         "price": 235000,
         "originalPrice": 275000,
-        "onHand": 160
+        "onHand": 160,
+        "image": "/products/niche-makeup-003.webp"
       },
       {
         "sku": "KISSME-EYE-02",
         "title": "Màu Nâu Tự Nhiên 02",
         "price": 235000,
         "originalPrice": 275000,
-        "onHand": 140
+        "onHand": 140,
+        "image": "/products/niche-makeup-003.webp"
       }
     ],
     "inciIngredients": [
@@ -34984,7 +35402,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Vitamin B5 nuôi dưỡng chân mi chắc khỏe"
       }
-    ]
+    ],
+    "image": "/products/niche-makeup-003.webp"
   },
   {
     "id": "niche-makeup-004",
@@ -34993,7 +35412,10 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Mascara làm dài và cong mi",
     "images": [
-      "/products/niche-makeup-004.jpg"
+      "/products/niche-makeup-004.jpg",
+      "/products/niche-makeup-004-angle.jpg",
+      "/products/niche-makeup-004-detail.jpg",
+      "/products/niche-makeup-004-texture.jpg"
     ],
     "registrationNumber": "CBMP-19945/22/CBMP-QLD",
     "rating": 4.8,
@@ -35023,7 +35445,8 @@ export const MOCK_PRODUCTS = [
         "title": "Đen Huyền Very Black",
         "price": 219000,
         "originalPrice": 260000,
-        "onHand": 380
+        "onHand": 380,
+        "image": "/products/niche-makeup-004.jpg"
       }
     ],
     "inciIngredients": [
@@ -35039,7 +35462,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Sáp ong tự nhiên định hình độ cong mi bền bỉ 24H"
       }
-    ]
+    ],
+    "image": "/products/niche-makeup-004.jpg"
   },
   {
     "id": "niche-makeup-005",
@@ -35048,7 +35472,10 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Chì kẻ mày & Gel định hình mày",
     "images": [
-      "/products/niche-makeup-005.webp"
+      "/products/niche-makeup-005.webp",
+      "/products/niche-makeup-005-angle.webp",
+      "/products/niche-makeup-005-detail.webp",
+      "/products/niche-makeup-005-texture.webp"
     ],
     "registrationNumber": "CBMP-17552/21/CBMP-QLD",
     "rating": 4.7,
@@ -35078,14 +35505,16 @@ export const MOCK_PRODUCTS = [
         "title": "Màu 04 Nâu Xám (Ash Brown)",
         "price": 79000,
         "originalPrice": 95000,
-        "onHand": 240
+        "onHand": 240,
+        "image": "/products/niche-makeup-005.webp"
       },
       {
         "sku": "INNI-EYEBROW-05",
         "title": "Màu 05 Nâu Đậm (Espresso Brown)",
         "price": 79000,
         "originalPrice": 95000,
-        "onHand": 210
+        "onHand": 210,
+        "image": "/products/niche-makeup-005.webp"
       }
     ],
     "inciIngredients": [
@@ -35101,7 +35530,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Hạt màu khoáng tinh khiết an toàn cho vùng mắt"
       }
-    ]
+    ],
+    "image": "/products/niche-makeup-005.webp"
   },
   {
     "id": "niche-body-005",
@@ -35110,7 +35540,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm dưỡng ẩm & Lưu hương",
     "images": [
-      "/products/niche-body-005.jpg"
+      "/products/niche-body-005.jpg",
+      "/products/niche-body-005-angle.jpg",
+      "/products/niche-body-005-detail.jpg",
+      "/products/niche-body-005-texture.jpg"
     ],
     "registrationNumber": "CBMP-15431/21/CBMP-QLD",
     "rating": 4.8,
@@ -35143,7 +35576,8 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 250ml",
         "price": 249000,
         "originalPrice": 289000,
-        "onHand": 190
+        "onHand": 190,
+        "image": "/products/niche-body-005.jpg"
       }
     ],
     "inciIngredients": [
@@ -35153,7 +35587,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Chiết xuất hoa hồng hữu cơ giữ ẩm và dưỡng da mịn lụa"
       }
-    ]
+    ],
+    "image": "/products/niche-body-005.jpg"
   },
   {
     "id": "niche-body-006",
@@ -35162,7 +35597,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-006.jpg"
+      "/products/niche-body-006.jpg",
+      "/products/niche-body-006-angle.jpg",
+      "/products/niche-body-006-detail.jpg",
+      "/products/niche-body-006-texture.jpg"
     ],
     "registrationNumber": "CBMP-16540/22/CBMP-QLD",
     "rating": 4.9,
@@ -35195,7 +35633,8 @@ export const MOCK_PRODUCTS = [
         "title": "Chai lăn 50ml nắp trắng",
         "price": 235000,
         "originalPrice": 275000,
-        "onHand": 280
+        "onHand": 280,
+        "image": "/products/niche-body-006.jpg"
       }
     ],
     "inciIngredients": [
@@ -35211,7 +35650,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Nước khoáng núi lửa làm dịu vùng da dưới cánh tay"
       }
-    ]
+    ],
+    "image": "/products/niche-body-006.jpg"
   },
   {
     "id": "niche-body-007",
@@ -35220,7 +35660,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-007.jpg"
+      "/products/niche-body-007.jpg",
+      "/products/niche-body-007-angle.jpg",
+      "/products/niche-body-007-detail.jpg",
+      "/products/niche-body-007-texture.jpg"
     ],
     "registrationNumber": "CBMP-19842/23/CBMP-QLD",
     "rating": 4.8,
@@ -35253,14 +35696,16 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 500g",
         "price": 145000,
         "originalPrice": 175000,
-        "onHand": 150
+        "onHand": 150,
+        "image": "/products/niche-body-007.jpg"
       },
       {
         "sku": "DOVE-DM-1000G",
         "title": "Chai Đại 1000g Tiết Kiệm",
         "price": 235000,
         "originalPrice": 280000,
-        "onHand": 120
+        "onHand": 120,
+        "image": "/products/niche-body-007.jpg"
       }
     ],
     "inciIngredients": [
@@ -35276,7 +35721,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Khóa ẩm ngăn ngừa tình trạng da khô căng sau khi tắm"
       }
-    ]
+    ],
+    "image": "/products/niche-body-007.jpg"
   },
   {
     "id": "niche-body-008",
@@ -35285,7 +35731,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-008.jpg"
+      "/products/niche-body-008.jpg",
+      "/products/niche-body-008-angle.jpg",
+      "/products/niche-body-008-detail.jpg",
+      "/products/niche-body-008-texture.jpg"
     ],
     "registrationNumber": "CBMP-22341/22/CBMP-QLD",
     "rating": 4.9,
@@ -35320,7 +35769,8 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 245ml",
         "price": 295000,
         "originalPrice": 340000,
-        "onHand": 110
+        "onHand": 110,
+        "image": "/products/niche-body-008.jpg"
       }
     ],
     "inciIngredients": [
@@ -35336,7 +35786,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Chiết xuất hoa thủy tiên biển ức chế melanin sạm màu"
       }
-    ]
+    ],
+    "image": "/products/niche-body-008.jpg"
   },
   {
     "id": "niche-body-009",
@@ -35345,7 +35796,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-009.jpg"
+      "/products/niche-body-009.jpg",
+      "/products/niche-body-009-angle.jpg",
+      "/products/niche-body-009-detail.jpg",
+      "/products/niche-body-009-texture.jpg"
     ],
     "registrationNumber": "CBMP-18239/22/CBMP-QLD",
     "rating": 4.9,
@@ -35379,14 +35833,16 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 300ml (Chống nắng SPF50+)",
         "price": 185000,
         "originalPrice": 220000,
-        "onHand": 240
+        "onHand": 240,
+        "image": "/products/niche-body-009.jpg"
       },
       {
         "sku": "VASELINE-GLUTA-330ML",
         "title": "Chai 330ml (Gluta-Hya Vàng)",
         "price": 175000,
         "originalPrice": 210000,
-        "onHand": 180
+        "onHand": 180,
+        "image": "/products/niche-body-009.jpg"
       }
     ],
     "inciIngredients": [
@@ -35402,7 +35858,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Cấp nước tầng sâu cho làn da căng mọng rạng rỡ"
       }
-    ]
+    ],
+    "image": "/products/niche-body-009.jpg"
   },
   {
     "id": "niche-body-010",
@@ -35411,7 +35868,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-010.jpg"
+      "/products/niche-body-010.jpg",
+      "/products/niche-body-010-angle.jpg",
+      "/products/niche-body-010-detail.jpg",
+      "/products/niche-body-010-texture.jpg"
     ],
     "registrationNumber": "CBMP-14920/21/CBMP-QLD",
     "rating": 4.9,
@@ -35446,14 +35906,16 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 236ml",
         "price": 345000,
         "originalPrice": 390000,
-        "onHand": 160
+        "onHand": 160,
+        "image": "/products/niche-body-010.jpg"
       },
       {
         "sku": "CERAVE-LOTION-473ML",
         "title": "Chai Lớn 473ml Tiết Kiệm",
         "price": 465000,
         "originalPrice": 520000,
-        "onHand": 95
+        "onHand": 95,
+        "image": "/products/niche-body-010.jpg"
       }
     ],
     "inciIngredients": [
@@ -35469,7 +35931,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Duy trì độ ẩm tự nhiên suốt 24 giờ với công nghệ MVE"
       }
-    ]
+    ],
+    "image": "/products/niche-body-010.jpg"
   },
   {
     "id": "niche-body-011",
@@ -35478,7 +35941,13 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
     "description": "Kem tắm tẩy tế bào chết toàn thân Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter chiết xuất hạt lựu đỏ và bơ hạt mỡ. Công thức giàu độ ẩm với 1/4 kem dưỡng ẩm của Dove tạo sự mềm mại tức thì, hạt tẩy tế bào chết kích thước cát mịn nhẹ nhàng loại bỏ lớp da chết xỉn màu và phục hồi dưỡng chất tự nhiên.",
-    "images": ["/products/dove-pomegranate-top-lid.jpg","/products/dove-pomegranate-cream-texture.jpg","/products/dove-pomegranate-swatch.jpg","/products/dove-pomegranate-back-label.jpg","/products/dove-pomegranate-main.jpg"],
+    "images": [
+      "/products/dove-pomegranate-top-lid.jpg",
+      "/products/dove-pomegranate-cream-texture.jpg",
+      "/products/dove-pomegranate-swatch.jpg",
+      "/products/dove-pomegranate-back-label.jpg",
+      "/products/dove-pomegranate-main.jpg"
+    ],
     "registrationNumber": "CBMP-19834/23/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 14500,
@@ -35583,7 +36052,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Cồn béo dưỡng ẩm làm mềm da không gây khô căng"
       }
-    ]
+    ],
+    "image": "/products/dove-pomegranate-top-lid.jpg"
   },
   {
     "id": "niche-body-012",
@@ -35592,7 +36062,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-012.jpg"
+      "/products/niche-body-012.jpg",
+      "/products/niche-body-012-angle.jpg",
+      "/products/niche-body-012-detail.jpg",
+      "/products/niche-body-012-texture.jpg"
     ],
     "registrationNumber": "CBMP-10492/21/CBMP-QLD",
     "rating": 4.8,
@@ -35625,7 +36098,8 @@ export const MOCK_PRODUCTS = [
         "title": "Túi zip 350g",
         "price": 45000,
         "originalPrice": 55000,
-        "onHand": 350
+        "onHand": 350,
+        "image": "/products/niche-body-012.jpg"
       }
     ],
     "inciIngredients": [
@@ -35641,7 +36115,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Protein sữa thủy phân làm trắng sáng và mềm mại da"
       }
-    ]
+    ],
+    "image": "/products/niche-body-012.jpg"
   },
   {
     "id": "niche-body-013",
@@ -35650,7 +36125,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-013.jpg"
+      "/products/niche-body-013.jpg",
+      "/products/niche-body-013-angle.jpg",
+      "/products/niche-body-013-detail.jpg",
+      "/products/niche-body-013-texture.jpg"
     ],
     "registrationNumber": "CBMP-12849/21/CBMP-QLD",
     "rating": 4.9,
@@ -35682,14 +36160,16 @@ export const MOCK_PRODUCTS = [
         "title": "Chai 15ml Nhãn Đỏ (Da thường)",
         "price": 215000,
         "originalPrice": 250000,
-        "onHand": 210
+        "onHand": 210,
+        "image": "/products/niche-body-013.jpg"
       },
       {
         "sku": "ETIAXIL-GREEN-15ML",
         "title": "Chai 15ml Nhãn Xanh (Da nhạy cảm)",
         "price": 215000,
         "originalPrice": 250000,
-        "onHand": 180
+        "onHand": 180,
+        "image": "/products/niche-body-013.jpg"
       }
     ],
     "inciIngredients": [
@@ -35699,7 +36179,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Tác động trực tiếp làm se khít tuyến mồ hôi tối ưu 48-72h"
       }
-    ]
+    ],
+    "image": "/products/niche-body-013.jpg"
   },
   {
     "id": "niche-body-014",
@@ -35708,7 +36189,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Triệt lông",
     "images": [
-      "/products/niche-body-014.jpg"
+      "/products/niche-body-014.jpg",
+      "/products/niche-body-014-angle.jpg",
+      "/products/niche-body-014-detail.jpg",
+      "/products/niche-body-014-texture.jpg"
     ],
     "registrationNumber": "CBMP-09432/20/CBMP-QLD",
     "rating": 4.7,
@@ -35739,7 +36223,8 @@ export const MOCK_PRODUCTS = [
         "title": "Tuýp 50g Dịu Nhẹ",
         "price": 55000,
         "originalPrice": 68000,
-        "onHand": 260
+        "onHand": 260,
+        "image": "/products/niche-body-014.jpg"
       }
     ],
     "inciIngredients": [
@@ -35749,7 +36234,8 @@ export const MOCK_PRODUCTS = [
         "irritationRating": 0,
         "function": "Dầu bơ thiên nhiên xoa dịu vùng da sau khi tẩy lông"
       }
-    ]
+    ],
+    "image": "/products/niche-body-014.jpg"
   },
   {
     "id": "niche-body-015",
@@ -35758,7 +36244,10 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay / chân",
     "images": [
-      "/products/niche-body-015.jpg"
+      "/products/niche-body-015.jpg",
+      "/products/niche-body-015-angle.jpg",
+      "/products/niche-body-015-detail.jpg",
+      "/products/niche-body-015-texture.jpg"
     ],
     "registrationNumber": "CBMP-14238/22/CBMP-QLD",
     "rating": 4.9,
@@ -35791,7 +36280,8 @@ export const MOCK_PRODUCTS = [
         "title": "Tuýp 60ml",
         "price": 165000,
         "originalPrice": 195000,
-        "onHand": 90
+        "onHand": 90,
+        "image": "/products/niche-body-015.jpg"
       }
     ],
     "inciIngredients": [
@@ -35800,6 +36290,4151 @@ export const MOCK_PRODUCTS = [
         "comedogenicRating": 0,
         "irritationRating": 0,
         "function": "Hoạt chất vàng tiêu sừng làm mềm nhanh các mảng chai nứt gót"
+      }
+    ],
+    "image": "/products/niche-body-015.jpg"
+  },
+  {
+    "id": "PROD-BODY-WASH-HATOMUGI-800ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Tắm Hạt Ý Dĩ Hatomugi Nhật Bản Dưỡng Ẩm & Sáng Da 800ml",
+    "brand": "Hatomugi",
+    "description": "Chiết xuất từ hạt ý dĩ (Coix Seed) tự nhiên giàu acid béo và vitamin B1, B12, sữa tắm Hatomugi giúp làm sạch sâu dịu lành, cân bằng độ ẩm và dưỡng sáng đều màu da toàn thân.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa tắm",
+    "categoryPath": [
+      "bodycare",
+      "body_wash",
+      "moisturizing"
+    ],
+    "rating": 4.9,
+    "soldCount": 18500,
+    "reviewCount": 4200,
+    "price": 210000,
+    "originalPrice": 250000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Nhật Bản",
+      "Ý Dĩ Tự Nhiên"
+    ],
+    "images": [
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-angle.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-detail.jpg",
+      "/products/PROD-BODY-WASH-HATOMUGI-800ML-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-WASH-HATOMUGI-800ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 210000,
+        "originalPrice": 250000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-WASH-STIVES-OATMEAL-650ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Tắm Dưỡng Ẩm Chuyên Sâu St.Ives Yến Mạch & Bơ Hạt Mỡ 650ml",
+    "brand": "St.Ives",
+    "description": "Công thức 100% bơ hạt mỡ và yến mạch thiên nhiên giúp nuôi dưỡng làn da khô ráp, mang lại cảm giác mịn màng như nhung cùng hương thơm ngọt ngào thư giãn suốt cả ngày.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa tắm",
+    "categoryPath": [
+      "bodycare",
+      "body_wash",
+      "soothing"
+    ],
+    "rating": 4.8,
+    "soldCount": 12400,
+    "reviewCount": 2900,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Yến Mạch Mỹ"
+    ],
+    "images": [
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-angle.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-detail.jpg",
+      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-WASH-STIVES-OATMEAL-650ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-SCRUB-QUE-HOI-380G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tẩy Tế Bào Chết Cơ Thể Quế Hồi Nga Bio Spa 380g Giảm Mụn Lưng",
+    "brand": "Bio Spa",
+    "description": "Sự kết hợp giữa tinh dầu quế hồi, cà phê và chiết xuất thì là giúp tẩy sạch lớp sừng già cỗi, thúc đẩy lưu thông máu, hỗ trợ làm mờ vết rạn da và mụn thâm lưng hiệu quả.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
+    "categoryPath": [
+      "bodycare",
+      "body_scrub",
+      "cinnamon"
+    ],
+    "rating": 4.8,
+    "soldCount": 28900,
+    "reviewCount": 6100,
+    "price": 135000,
+    "originalPrice": 160000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Top 1 Mụn Lưng",
+      "Quế Hồi Nga"
+    ],
+    "images": [
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-angle.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-detail.jpg",
+      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-SCRUB-QUE-HOI-380G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 135000,
+        "originalPrice": 160000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tẩy Tế Bào Chết Cơ Thể Tree Hut Shea Sugar Scrub Moroccan Rose 510g",
+    "brand": "Tree Hut",
+    "description": "Hạt đường tự nhiên hòa quyện cùng bơ hạt mỡ hữu cơ và tinh dầu hoa hồng Morocco nguyên chất giúp đánh bóng bề mặt da, mang lại làn da căng bóng mịn màng tỏa hương quyến rũ.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
+    "categoryPath": [
+      "bodycare",
+      "body_scrub",
+      "sugar_scrub"
+    ],
+    "rating": 4.9,
+    "soldCount": 9600,
+    "reviewCount": 2450,
+    "price": 380000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hạt Đường Mỹ",
+      "Hương Hoa Hồng"
+    ],
+    "images": [
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-angle.jpg",
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-detail.jpg",
+      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 380000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-YOKO-MILK-300G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Sữa Bò Tẩy Tế Bào Chết Yoko Spa Milk Salt 300g Thái Lan",
+    "brand": "Yoko",
+    "description": "Muối biển tự nhiên tinh chế kết hợp sữa bò nguyên chất và Vitamin E giúp loại bỏ da sần bì sạm màu ở cùi chỏ, đầu gối và dưỡng ẩm sâu cho làn da sáng mịn rạng rỡ.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "milk"
+    ],
+    "rating": 4.8,
+    "soldCount": 31000,
+    "reviewCount": 7800,
+    "price": 45000,
+    "originalPrice": 60000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bán Chạy Nhất",
+      "Thái Lan"
+    ],
+    "images": [
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-angle.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-detail.jpg",
+      "/products/PROD-BATH-SALT-YOKO-MILK-300G-texture.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-YOKO-MILK-300G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 45000,
+        "originalPrice": 60000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-ABONNE-COFFEE-350G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Trắng Da Cà Phê A Bonne Spa Coffee Milk Salt 350g",
+    "brand": "A Bonne",
+    "description": "Hạt muối mịn chiết xuất cà phê nguyên chất giúp thanh lọc độc tố biểu bì, làm săn chắc làn da và hỗ trợ làm đều màu da cơ thể nhanh chóng.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "coffee"
+    ],
+    "rating": 4.8,
+    "soldCount": 22000,
+    "reviewCount": 4900,
+    "price": 55000,
+    "originalPrice": 70000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cà Phê Sữa",
+      "Săn Chắc Da"
+    ],
+    "images": [
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-angle.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-detail.jpg",
+      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-texture.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-ABONNE-COFFEE-350G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 55000,
+        "originalPrice": 70000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Thảo Dược Trị Mụn Lưng & Thư Giãn Ecolife 400g Tinh Dầu Tràm Trà",
+    "brand": "Ecolife",
+    "description": "Muối khoáng thiên nhiên kết hợp tràm trà và hoa oải hương, giải tỏa căng thẳng cơ bắp, hỗ trợ làm dịu mụn viêm nang lông vùng ngực lưng.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "herbal"
+    ],
+    "rating": 4.9,
+    "soldCount": 8400,
+    "reviewCount": 1950,
+    "price": 120000,
+    "originalPrice": 150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "100% Tự Nhiên",
+      "Kháng Viêm"
+    ],
+    "images": [
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-angle.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-detail.jpg",
+      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-texture.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 120000,
+        "originalPrice": 150000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-HATOMUGI-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Hạt Ý Dĩ Hatomugi Dưỡng Trắng & Chống Nắng SPF31 PA+++ 250ml",
+    "brand": "Hatomugi",
+    "description": "Sữa dưỡng thể ban ngày kết hợp 2 trong 1: dưỡng trắng phục hồi làn da với hạt ý dĩ và bảo vệ da trước tia UV với chỉ số SPF31 PA+++ tiện lợi.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "whitening"
+    ],
+    "rating": 4.9,
+    "soldCount": 26000,
+    "reviewCount": 5700,
+    "price": 185000,
+    "originalPrice": 220000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chống Nắng SPF31",
+      "Top 1 Hatomugi"
+    ],
+    "images": [
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-angle.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-HATOMUGI-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 220000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Phục Hồi & Chống Nắng Nivea Extra White Repair & Protect 350ml",
+    "brand": "Nivea",
+    "description": "Chứa dẫn xuất Vitamin C tinh khiết gấp 50 lần kết hợp màng lọc SPF30 giúp phục hồi da sạm cháy nắng, duy trì độ ẩm suốt 24 giờ cho da sáng mịn ngọc ngà.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "repair"
+    ],
+    "rating": 4.8,
+    "soldCount": 34000,
+    "reviewCount": 8200,
+    "price": 149000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vitamin C 50x",
+      "SPF30 Chống Nắng"
+    ],
+    "images": [
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-angle.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 149000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Trắng Da Chuyên Sâu Olay B3+ Retinol Body Cellscience 250ml",
+    "brand": "Olay",
+    "description": "Niacinamide B3 độ tinh khiết cao kết hợp Retinol thúc đẩy tái tạo tế bào da, bật tông da trắng hồng rạng rỡ và xóa mờ các đốm nâu toàn thân sau 14 ngày.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "retinol"
+    ],
+    "rating": 4.9,
+    "soldCount": 42000,
+    "reviewCount": 9800,
+    "price": 360000,
+    "originalPrice": 410000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "B3+ Retinol",
+      "Bật Tông 14 Ngày"
+    ],
+    "images": [
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-angle.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-detail.jpg",
+      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-texture.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 410000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sáp Khử Mùi Nam Old Spice High Endurance Pure Sport 85g Mỹ",
+    "brand": "Old Spice",
+    "description": "Sáp khử mùi dạng gel xanh khô thoáng tức thì, công nghệ khóa mùi 48 giờ chuẩn phong thái thể thao bản lĩnh Mỹ mà không để lại vệt ố vàng áo.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "men"
+    ],
+    "rating": 4.9,
+    "soldCount": 38000,
+    "reviewCount": 9100,
+    "price": 125000,
+    "originalPrice": 150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Khô Thoáng 48H",
+      "Số 1 Nam Giới"
+    ],
+    "images": [
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-angle.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-detail.jpg",
+      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-texture.jpg"
+    ],
+    "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 125000,
+        "originalPrice": 150000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-SCION-NUSKIN-75ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Lăn Khử Mùi Trắng Da Mờ Thâm Scion Pure White Roll On Nuskin 75ml",
+    "brand": "Scion",
+    "description": "Chiết xuất cam thảo và rễ dâu tằm dưỡng trắng sáng vùng nách thâm sạm, công thức diệt khuẩn tự nhiên giữ vùng da dưới cánh tay khô thoáng thơm mát.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "whitening"
+    ],
+    "rating": 4.8,
+    "soldCount": 19500,
+    "reviewCount": 4600,
+    "price": 175000,
+    "originalPrice": 210000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mờ Thâm Nách",
+      "Dịu Nhẹ"
+    ],
+    "images": [
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-angle.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-detail.jpg",
+      "/products/PROD-DEO-SCION-NUSKIN-75ML-texture.jpg"
+    ],
+    "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-SCION-NUSKIN-75ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 210000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-NIVEA-MEN-DRY-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Khử Mùi Nam Khô Thoáng 48h Nivea Men Dry Impact 150ml Đức",
+    "brand": "Nivea Men",
+    "description": "Chứa hợp chất nhôm chlorohydrate kiểm soát mồ hôi hiệu quả trong suốt 48h vận động cường độ cao, hương nam tính lịch lãm.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "spray"
+    ],
+    "rating": 4.8,
+    "soldCount": 14200,
+    "reviewCount": 3100,
+    "price": 95000,
+    "originalPrice": 115000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Kháng Khuẩn 48h",
+      "Khô Thoáng"
+    ],
+    "images": [
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-angle.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-detail.jpg",
+      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-texture.jpg"
+    ],
+    "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-NIVEA-MEN-DRY-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 95000,
+        "originalPrice": 115000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-INNISFREE-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Da Tay Hương Nước Hoa Innisfree Jeju Life Perfumed Hand Cream 30ml",
+    "brand": "Innisfree",
+    "description": "Mang trọn hơi thở thiên nhiên đảo Jeju với bơ hạt mỡ và tinh dầu thực vật, dưỡng ẩm sâu giúp bàn tay mềm mại và lưu giữ hương hoa cỏ dài lâu.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "jeju"
+    ],
+    "rating": 4.9,
+    "soldCount": 21000,
+    "reviewCount": 5100,
+    "price": 90000,
+    "originalPrice": 110000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đảo Jeju",
+      "Hương Nước Hoa"
+    ],
+    "images": [
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-angle.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-INNISFREE-30ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-INNISFREE-30ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 90000,
+        "originalPrice": 110000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Ẩm Da Tay Chiết Xuất Cúc La Mã Kamill Hand & Nagelcreme Classic 100ml",
+    "brand": "Kamill",
+    "description": "Thương hiệu kem dưỡng tay số 1 tại Đức với hoa cúc La Mã hữu cơ và bisabolol tự nhiên làm dịu da nứt nẻ, nuôi dưỡng móng tay chắc khỏe.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "chamomile"
+    ],
+    "rating": 4.8,
+    "soldCount": 17500,
+    "reviewCount": 3900,
+    "price": 115000,
+    "originalPrice": 140000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Tại Đức",
+      "Cúc La Mã"
+    ],
+    "images": [
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-angle.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 115000,
+        "originalPrice": 140000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-VASELINE-DEEP-60ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Da Tay & Móng Tay Chuyên Sâu Vaseline Deep Moisture Hand & Nail 60ml",
+    "brand": "Vaseline",
+    "description": "Chứa phức hợp Keratin và giọt sáp Vaseline Jelly chữa lành tổn thương khô ráp, dưỡng móng tay cứng cáp gấp 10 lần sau 2 tuần.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "nail"
+    ],
+    "rating": 4.8,
+    "soldCount": 32000,
+    "reviewCount": 7400,
+    "price": 65000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Keratin Dưỡng Móng",
+      "Cấp Ẩm Sâu"
+    ],
+    "images": [
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-angle.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-detail.jpg",
+      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-VASELINE-DEEP-60ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 65000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-EPILAT-150G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Tẩy Lông Dành Cho Da Nhạy Cảm Epilat Kracie Nhật Bản 150g Kèm Gạt",
+    "brand": "Epilat",
+    "description": "Công thức chứa Ceramide, hoa cúc và rong biển nhẹ nhàng làm mủn chân lông trong 5 phút mà không châm chích, làm chậm quá trình mọc lại của sợi lông.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "sensitive"
+    ],
+    "rating": 4.9,
+    "soldCount": 15400,
+    "reviewCount": 3800,
+    "price": 260000,
+    "originalPrice": 295000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nhật Bản",
+      "Không Đau Rát"
+    ],
+    "images": [
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-angle.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-EPILAT-150G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 260000,
+        "originalPrice": 295000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-VELVET-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Tẩy Lông Chiết Xuất Trà Xanh Dịu Nhẹ Velvet Nga 100ml",
+    "brand": "Velvet",
+    "description": "Chiết xuất trà xanh và dầu ôliu giúp triệt lông sạch sẽ ở cánh tay, chân và vùng bikini, giữ da trơn láng và kháng khuẩn sau khi tẩy.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "tea_tree"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6500,
+    "price": 75000,
+    "originalPrice": 95000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nga Giá Tốt",
+      "Trà Xanh Dịu Nhẹ"
+    ],
+    "images": [
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-angle.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-VELVET-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 75000,
+        "originalPrice": 95000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-MOOM-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Bọt Tẩy Lông Nhanh Chóng Maycreate Moom 150ml Dễ Dùng",
+    "brand": "Maycreate",
+    "description": "Dạng bọt tuyết siêu tiện lợi xịt đều khắp bề mặt da, làm mềm mủn nang lông chỉ sau 8 phút, dễ dàng lau sạch bằng khăn ẩm.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "foam"
+    ],
+    "rating": 4.7,
+    "soldCount": 16800,
+    "reviewCount": 3400,
+    "price": 89000,
+    "originalPrice": 110000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dạng Bọt Xịt",
+      "Nhanh Chóng"
+    ],
+    "images": [
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-angle.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-detail.jpg",
+      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-MOOM-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 89000,
+        "originalPrice": 110000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-ROSETTE-120G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Gel Tẩy Tế Bào Chết Sinh Học Rosette Gommage Peeling Gel Nhật Bản 120g",
+    "brand": "Rosette",
+    "description": "Chứa AHA chiết xuất từ 3 loại axit trái cây tự nhiên làm bong tróc lớp da chết sần sùi nhẹ nhàng, đánh bay mụn đầu đen và sợi bã nhờn vùng mũi.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "aha"
+    ],
+    "rating": 4.9,
+    "soldCount": 45000,
+    "reviewCount": 11200,
+    "price": 125000,
+    "originalPrice": 155000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "AHA Trái Cây",
+      "Top 1 Cosme"
+    ],
+    "images": [
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-angle.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-detail.jpg",
+      "/products/PROD-FACE-SCRUB-ROSETTE-120G-texture.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-ROSETTE-120G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 125000,
+        "originalPrice": 155000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Cà Phê Đắk Lắk Làm Sạch Da Chết Da Mặt Cocoon Coffee Face Polish 150ml",
+    "brand": "Cocoon",
+    "description": "Hạt cà phê Đắk Lắk xay nhuyễn kết hợp bơ ca cao Tiền Giang giúp cuốn trôi da chết mà không gây xước da, để lại làn da mềm mại như em bé.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "coffee"
+    ],
+    "rating": 4.9,
+    "soldCount": 38000,
+    "reviewCount": 9400,
+    "price": 145000,
+    "originalPrice": 165000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay 100%",
+      "Cà Phê Đắk Lắk"
+    ],
+    "images": [
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-angle.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-detail.jpg",
+      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-texture.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 145000,
+        "originalPrice": 165000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-CURE-AQUA-250G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Gel Tẩy Tế Bào Chết Dịu Lành Cure Natural Aqua Gel Nhật Bản 250g",
+    "brand": "Cure",
+    "description": "Chứa 91% nước tinh khiết kích hoạt phân tử hydro và chiết xuất lô hội bạch quả, là biểu tượng gel tẩy da chết y khoa lành tính nhất Nhật Bản.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "cure"
+    ],
+    "rating": 4.9,
+    "soldCount": 18000,
+    "reviewCount": 4300,
+    "price": 495000,
+    "originalPrice": 550000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Huyền Thoại Nhật",
+      "91% Nước"
+    ],
+    "images": [
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-angle.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-detail.jpg",
+      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-texture.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-CURE-AQUA-250G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 495000,
+        "originalPrice": 550000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TONER-KIEHLS-CALENDULA-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Cân Bằng Hoa Cúc Làm Dịu Da Kiehl's Calendula Herbal-Extract Toner 250ml",
+    "brand": "Kiehl's",
+    "description": "Chứa cánh hoa cúc tươi vớt tay và rễ ngưu bàng, làm dịu tức thì làn da kích ứng, kháng viêm mụn và cân bằng dầu nhờn mà không chứa cồn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Toner / Nước hoa hồng",
+    "categoryPath": [
+      "skincare",
+      "toner",
+      "calendula"
+    ],
+    "rating": 4.9,
+    "soldCount": 14000,
+    "reviewCount": 3600,
+    "price": 1050000,
+    "originalPrice": 1200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cánh Hoa Cúc",
+      "High-End"
+    ],
+    "images": [
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-angle.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-detail.jpg",
+      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-texture.jpg"
+    ],
+    "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TONER-KIEHLS-CALENDULA-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1050000,
+        "originalPrice": 1200000,
+        "inventory": 150,
+        "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Chống Nắng Kiềm Dầu La Roche-Posay Anthelios Dry Touch SPF50+ 50ml",
+    "brand": "La Roche-Posay",
+    "description": "Màng lọc độc quyền XL-Protect kết hợp hoạt chất kiềm dầu Airlicium hấp thu bã nhờn gấp 100 lần trọng lượng, giữ mặt khô ráo không bóng dầu suốt 8 tiếng.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem chống nắng",
+    "categoryPath": [
+      "skincare",
+      "sunscreen",
+      "dry_touch"
+    ],
+    "rating": 4.9,
+    "soldCount": 52000,
+    "reviewCount": 13500,
+    "price": 425000,
+    "originalPrice": 475000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Top 1 Da Dầu",
+      "Kiềm Dầu 8H"
+    ],
+    "images": [
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-angle.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-detail.jpg",
+      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-texture.jpg"
+    ],
+    "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 425000,
+        "originalPrice": 475000,
+        "inventory": 150,
+        "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUNSCREEN-BIORE-AQUARICH-50G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Chống Nắng Dạng Sữa Dưỡng Ẩm Biore UV Aqua Rich Watery Essence SPF50+ 50g",
+    "brand": "Biore",
+    "description": "Công nghệ Micro Defense màng nước vi điểm che phủ từng rãnh da siêu nhỏ, kết cấu mỏng nhẹ tan trên da như nước và bổ sung Hyaluronic Acid cấp ẩm.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem chống nắng",
+    "categoryPath": [
+      "skincare",
+      "sunscreen",
+      "watery"
+    ],
+    "rating": 4.8,
+    "soldCount": 68000,
+    "reviewCount": 16200,
+    "price": 185000,
+    "originalPrice": 215000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Màng Nước Mát",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-angle.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-detail.jpg",
+      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-texture.jpg"
+    ],
+    "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUNSCREEN-BIORE-AQUARICH-50G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 215000,
+        "inventory": 150,
+        "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm Mịn Lì Maybelline Fit Me Concealer 6.8ml",
+    "brand": "Maybelline",
+    "description": "Độ che phủ hoàn hảo các vết mụn đỏ và quầng thâm mắt, kết cấu mỏng nhẹ không dầu (oil-free) tệp vào da tự nhiên mà không gây mốc cakey.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "fit_me"
+    ],
+    "rating": 4.8,
+    "soldCount": 39000,
+    "reviewCount": 9500,
+    "price": 155000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Che Phủ Cao",
+      "Không Bí Da"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-angle.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 155000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm Chống Nắng The Saem Cover Perfection Tip Concealer SPF28 6.5g",
+    "brand": "The Saem",
+    "description": "Hạt phấn siêu mịn bám chặt vào da che phủ đến 99% đốm nâu và sẹo mụn, tích hợp chỉ số chống nắng SPF28 bảo vệ vùng da nhạy cảm dưới mắt.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "tip"
+    ],
+    "rating": 4.8,
+    "soldCount": 54000,
+    "reviewCount": 13000,
+    "price": 95000,
+    "originalPrice": 115000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Quốc Dân Hàn",
+      "SPF28 Chống Nắng"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-angle.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 95000,
+        "originalPrice": 115000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bút Che Khuyết Điểm Quầng Thâm Mắt Maybelline Instant Age Rewind Eraser 6ml",
+    "brand": "Maybelline",
+    "description": "Thiết kế đầu mút micro-eraser độc đáo cùng tinh chất quả kỷ tử (Goji Berry) và Haloxyl giúp xóa tan bọng mắt mệt mỏi và rãnh cười tức thì.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "age_rewind"
+    ],
+    "rating": 4.9,
+    "soldCount": 28000,
+    "reviewCount": 6800,
+    "price": 210000,
+    "originalPrice": 245000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đầu Mút Độc Bản",
+      "Xóa Quầng Thâm"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-angle.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 210000,
+        "originalPrice": 245000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm 3 Ô Chuyên Nghiệp TFIT Cover Up Pro Concealer 15g",
+    "brand": "TFIT",
+    "description": "Bảng che khuyết điểm 3 màu tích hợp: che quầng thâm, triệt sắc đỏ mụn và tạo khối bắt sáng cho gương mặt thon gọn sắc nét chuẩn chuyên gia.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "3_color"
+    ],
+    "rating": 4.9,
+    "soldCount": 23000,
+    "reviewCount": 5200,
+    "price": 285000,
+    "originalPrice": 330000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "3 Ô Đa Năng",
+      "Chuẩn Makeup Artist"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-angle.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-detail.jpg",
+      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 285000,
+        "originalPrice": 330000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Bột Kiềm Dầu Khoáng Innisfree No-Sebum Mineral Powder 5g",
+    "brand": "Innisfree",
+    "description": "Bột khoáng thiên nhiên và bạc hà đảo Jeju hút sạch dầu thừa bết dính trong 1 giây, cho lớp nền trong trẻo mịn lì tự nhiên cả ngày.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "mineral"
+    ],
+    "rating": 4.9,
+    "soldCount": 72000,
+    "reviewCount": 18400,
+    "price": 120000,
+    "originalPrice": 145000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Huyền Thoại Kiềm Dầu",
+      "Khoáng Jeju"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-angle.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 120000,
+        "originalPrice": 145000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Bột Không Màu Kiềm Dầu Đỉnh Cao Laura Mercier Translucent Setting Powder 29g",
+    "brand": "Laura Mercier",
+    "description": "Hạt phấn micro-refined siêu nhẹ như lụa tạo hiệu ứng làm mờ lỗ chân lông (soft-focus blur) hoàn mỹ, giữ lớp trang điểm bền màu 16 giờ không trôi.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "translucent"
+    ],
+    "rating": 4.9,
+    "soldCount": 11000,
+    "reviewCount": 2900,
+    "price": 950000,
+    "originalPrice": 1100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "High-End Đỉnh Cao",
+      "Giữ Nền 16H"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-angle.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 950000,
+        "originalPrice": 1100000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Nén Kiềm Dầu Mịn Lì Maybelline Fit Me Matte + Poreless Powder 8.5g",
+    "brand": "Maybelline",
+    "description": "Hạt phấn Perlite thấm dầu hiệu quả, che phủ lỗ chân lông và kiểm soát bóng nhờn tới 12 giờ, thiết kế hộp kèm gương và bông phấn tiện lợi mang theo.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "fit_me_matte"
+    ],
+    "rating": 4.8,
+    "soldCount": 36000,
+    "reviewCount": 8700,
+    "price": 175000,
+    "originalPrice": 205000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Kiềm Dầu 12H",
+      "Mịn Lì Khô Thoáng"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-angle.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-detail.jpg",
+      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 205000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mascara Làm Dài & Dày Mi Không Lem Trôi Maybelline Lash Sensational Sky High 7.2ml",
+    "brand": "Maybelline",
+    "description": "Đầu chổi Flex Tower linh hoạt chạm đến từng sợi mi ngắn nhất, chiết xuất tre và sợi fiber tơi mi giúp mi dài cong vút từ mọi góc nhìn suốt 24 giờ.",
+    "category": "Trang điểm",
+    "subCategory": "Mascara làm dài và cong mi",
+    "categoryPath": [
+      "makeup",
+      "mascara",
+      "sky_high"
+    ],
+    "rating": 4.9,
+    "soldCount": 46000,
+    "reviewCount": 11800,
+    "price": 225000,
+    "originalPrice": 255000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dài Mi Vô Cực",
+      "Chống Nước 24H"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-angle.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-detail.jpg",
+      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 225000,
+        "originalPrice": 255000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-EYELINER-KISSME-0.4ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bút Kẻ Mắt Nước Nét Siêu Mảnh Kháng Nước Kissme Heroine Make Smooth Liquid Eyeliner 0.4ml",
+    "brand": "Kissme",
+    "description": "Đầu bút dạ siêu mảnh 0.1mm tạo nét vẽ sắc sảo, công nghệ polymer chống nước, mồ hôi và bã nhờn tuyệt đối, không lem không nhòe cả ngày.",
+    "category": "Trang điểm",
+    "subCategory": "Bút kẻ mắt (Eyeliner nước / chì)",
+    "categoryPath": [
+      "makeup",
+      "eyeliner",
+      "kissme"
+    ],
+    "rating": 4.9,
+    "soldCount": 39000,
+    "reviewCount": 9600,
+    "price": 275000,
+    "originalPrice": 310000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nét Mảnh 0.1mm",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-angle.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-detail.jpg",
+      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-EYELINER-KISSME-0.4ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 275000,
+        "originalPrice": 310000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mascara Làm Cong & Tơi Mi Suốt Ngày Dài Kissme Heroine Make Long & Curl Mascara 6g",
+    "brand": "Kissme",
+    "description": "Chứa sợi polymer định hình giữ mi cong vút góc 80 độ mà không sụp mi, bổ sung dầu hoa trà và sữa ong chúa nuôi dưỡng sợi mi bóng khỏe.",
+    "category": "Trang điểm",
+    "subCategory": "Mascara làm dài và cong mi",
+    "categoryPath": [
+      "makeup",
+      "mascara",
+      "curl"
+    ],
+    "rating": 4.9,
+    "soldCount": 29000,
+    "reviewCount": 7100,
+    "price": 280000,
+    "originalPrice": 320000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Siêu Cong Mi",
+      "Kháng Nước"
+    ],
+    "images": [
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-angle.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-detail.jpg",
+      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-texture.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 280000,
+        "originalPrice": 320000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Colab Dry Shampoo Original Hương Tươi Mát 200ml Anh Quốc",
+    "brand": "Colab",
+    "description": "Công nghệ xịt hạt bột tàng hình độc quyền không để lại vệt bột trắng trên tóc đen, hút dầu bết dính tức thì và lưu lại hương cam bergamot sảng khoái.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "colab"
+    ],
+    "rating": 4.9,
+    "soldCount": 22000,
+    "reviewCount": 5400,
+    "price": 145000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Không Bột Trắng",
+      "Anh Quốc"
+    ],
+    "images": [
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-angle.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 145000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Làm Phồng Tóc Tức Thì Girlz Only Dazzling Volume 200ml",
+    "brand": "Girlz Only",
+    "description": "Chứa bột gạo tự nhiên hút sạch dầu nhờn ở chân tóc trong 30 giây, tạo độ bồng bềnh tự nhiên cho mái tóc xẹp lép sau khi đội mũ bảo hiểm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "volume"
+    ],
+    "rating": 4.8,
+    "soldCount": 18000,
+    "reviewCount": 4200,
+    "price": 115000,
+    "originalPrice": 140000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bồng Bềnh 30s",
+      "Giá Tốt"
+    ],
+    "images": [
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-angle.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 115000,
+        "originalPrice": 140000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Chiết Xuất Yến Mạch Dịu Lành Cho Da Đầu Klorane Dry Shampoo 150ml Pháp",
+    "brand": "Klorane",
+    "description": "Sữa yến mạch hữu cơ từ vùng Tây Nam nước Pháp giúp làm sạch da đầu nhạy cảm mà không cần xả nước, an toàn cho cả phụ nữ mang thai.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "oat"
+    ],
+    "rating": 4.9,
+    "soldCount": 9400,
+    "reviewCount": 2300,
+    "price": 360000,
+    "originalPrice": 410000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dược Mỹ Phẩm Pháp",
+      "Yến Mạch Hữu Cơ"
+    ],
+    "images": [
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-angle.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 410000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Tinh Dầu Argan Moroccanoil Dry Shampoo Dark Tones 205ml",
+    "brand": "Moroccanoil",
+    "description": "Dành riêng cho tóc màu tối châu Á với hạt tinh bột gạo siêu mịn phủ ánh nâu tự nhiên và tinh dầu Argan dưỡng ẩm sâu, khử mùi khói bụi hoàn hảo.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "argan"
+    ],
+    "rating": 4.9,
+    "soldCount": 7600,
+    "reviewCount": 1900,
+    "price": 650000,
+    "originalPrice": 720000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Salon Cao Cấp",
+      "Tinh Dầu Argan"
+    ],
+    "images": [
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-angle.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-detail.jpg",
+      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 650000,
+        "originalPrice": 720000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-TSUBAKI-EX-180G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ủ Tóc Phục Hồi Chuyên Sâu Tsubaki Premium EX Repair Mask Vàng 180g",
+    "brand": "Tsubaki",
+    "description": "Công nghệ thẩm thấu CMC đưa protein ngọc trai và sữa ong chúa thấm sâu vào từng lõi tóc ngay tức thì không cần thời gian chờ, xả sạch ngay mà tóc vẫn suôn mượt.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "tsubaki_ex"
+    ],
+    "rating": 4.9,
+    "soldCount": 35000,
+    "reviewCount": 8900,
+    "price": 195000,
+    "originalPrice": 235000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Xả Ngay 0 Giây",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-angle.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-detail.jpg",
+      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-TSUBAKI-EX-180G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 195000,
+        "originalPrice": 235000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Ủ Tóc Keratin Smooth Chuẩn Salon TRESemmé 180ml",
+    "brand": "TRESemmé",
+    "description": "Hàn gắn các đứt gãy biểu bì tóc do nhiệt máy uốn nhuộm với tinh dầu Marula và Keratin tinh khiết, cho mái tóc vào nếp suôn mượt chuẩn salon suốt 72 giờ.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "keratin"
+    ],
+    "rating": 4.8,
+    "soldCount": 27000,
+    "reviewCount": 6400,
+    "price": 140000,
+    "originalPrice": 165000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Keratin Chuẩn Salon",
+      "Vào Nếp 72H"
+    ],
+    "images": [
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-angle.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 140000,
+        "originalPrice": 165000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-COCOON-POMELO-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ủ Tóc Tinh Dầu Bưởi Giảm Gãy Rụng Cocoon Pomelo Hair Mask 200ml",
+    "brand": "Cocoon",
+    "description": "Chiết xuất vỏ bưởi nguyên chất kết hợp Vitamin B5 và Xylishine dưỡng tóc bóng khỏe, phục hồi cấu trúc sợi tóc yếu dễ gãy rụng do uốn nhuộm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "pomelo"
+    ],
+    "rating": 4.9,
+    "soldCount": 19000,
+    "reviewCount": 4700,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Giảm Rụng Tóc"
+    ],
+    "images": [
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-angle.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-COCOON-POMELO-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-KARSEELL-MACA-500ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Hấp Dầu Kem Ủ Tóc Phục Hồi Collagen Karseell Maca Power 500ml",
+    "brand": "Karseell",
+    "description": "Chứa tinh chất Maca và Collagen thủy phân siêu dưỡng giúp lấp đầy các tế bào tóc hư nát, mang lại mái tóc bóng sáng mềm mượt tức thì sau lần ủ đầu tiên.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "collagen"
+    ],
+    "rating": 4.9,
+    "soldCount": 31000,
+    "reviewCount": 7600,
+    "price": 260000,
+    "originalPrice": 310000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Collagen Thủy Phân",
+      "Bóng Mượt Đỉnh Cao"
+    ],
+    "images": [
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-angle.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-detail.jpg",
+      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-KARSEELL-MACA-500ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 260000,
+        "originalPrice": 310000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Dưỡng Tóc Tinh Dầu Hoa Tự Nhiên L'Oreal Paris Elseve Extra High Shine Oil 100ml",
+    "brand": "L'Oréal Paris",
+    "description": "Chiết xuất từ 6 loại hoa quý thiên nhiên nuôi dưỡng ngọn tóc xơ chẻ ngọn, tạo màng chắn bảo vệ tóc khỏi nhiệt độ máy sấy lên tới 230°C.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "loreal"
+    ],
+    "rating": 4.9,
+    "soldCount": 33000,
+    "reviewCount": 8100,
+    "price": 225000,
+    "originalPrice": 260000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "6 Loại Hoa Quý",
+      "Chống Nhiệt 230°C"
+    ],
+    "images": [
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-angle.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 225000,
+        "originalPrice": 260000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tinh Dầu Dưỡng Tóc Phục Hồi Miseen Scène Perfect Serum Original 80ml Hàn Quốc",
+    "brand": "Mise En Scene",
+    "description": "Hỗn hợp 7 loại dầu thực vật tinh tuyển (Argan, hoa trà, marula, olive, jojoba, dừa, quả mơ) giải cứu mái tóc khô xơ chẻ ngọn chỉ sau 3 ngày.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "perfect_serum"
+    ],
+    "rating": 4.9,
+    "soldCount": 52000,
+    "reviewCount": 12500,
+    "price": 175000,
+    "originalPrice": 210000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Hàn Quốc",
+      "7 Loại Tinh Dầu"
+    ],
+    "images": [
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-angle.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 210000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-RAIP-R3-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tinh Dầu Dưỡng Tóc Argan Raip R3 Argan Hair Oil Hàn Quốc 100ml Hương Baby Powder",
+    "brand": "Raip R3",
+    "description": "Dầu argan nguyên chất thấm cực nhanh vào từng sợi tóc mà không gây bết dính, để lại hương phấn thơm dịu ngọt nhẹ nhàng quyến rũ.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "raip_r3"
+    ],
+    "rating": 4.8,
+    "soldCount": 26000,
+    "reviewCount": 6200,
+    "price": 110000,
+    "originalPrice": 135000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Phấn Em Bé",
+      "Không Bết Tóc"
+    ],
+    "images": [
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-angle.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-RAIP-R3-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 110000,
+        "originalPrice": 135000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Dưỡng Phục Hồi Liên Kết Tóc Hư Tổn Nặng Olaplex No.7 Bonding Oil 30ml",
+    "brand": "Olaplex",
+    "description": "Công nghệ độc quyền Bis-Aminopropyl Diglycol Dimaleate hàn gắn các liên kết disunfua gãy rụng bên trong sợi tóc, tăng 125% độ bóng và bảo vệ màu nhuộm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "olaplex"
+    ],
+    "rating": 4.9,
+    "soldCount": 12000,
+    "reviewCount": 3100,
+    "price": 720000,
+    "originalPrice": 850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Phục Hồi Liên Kết",
+      "Đẳng Cấp Salon"
+    ],
+    "images": [
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-angle.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-detail.jpg",
+      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-texture.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 720000,
+        "originalPrice": 850000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Tom Ford Neroli Portofino Eau De Parfum 50ml Tươi Mát Địa Trung Hải",
+    "brand": "Tom Ford",
+    "description": "Tái hiện lại vẻ đẹp lộng lẫy của bờ biển Riviera nước Ý với nốt hương hoa cam Neroli tinh khiết, cam Bergamot sảng khoái và hổ phách ấm áp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 4200,
+    "reviewCount": 1100,
+    "price": 5200000,
+    "originalPrice": 5800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Niche Xa Xỉ",
+      "Hương Hoa Cam Ý"
+    ],
+    "images": [
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-angle.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-detail.jpg",
+      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-texture.jpg"
+    ],
+    "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 5200000,
+        "originalPrice": 5800000,
+        "inventory": 150,
+        "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Victoria's Secret Bare Vanilla Fragrance Mist 250ml",
+    "brand": "Victoria's Secret",
+    "description": "Sự hòa quyện ngọt ngào gợi cảm giữa vani nguyên chất và xạ hương mềm mại, mang lại cảm giác ấm áp quyến rũ lưu hương suốt 4-6 giờ.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "bare_vanilla"
+    ],
+    "rating": 4.9,
+    "soldCount": 31000,
+    "reviewCount": 7800,
+    "price": 350000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vani Ngọt Ngào",
+      "Top 1 Victoria Secret"
+    ],
+    "images": [
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-angle.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-texture.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 350000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Victoria's Secret Pure Seduction Fragrance Mist 250ml",
+    "brand": "Victoria's Secret",
+    "description": "Hương thơm mận đỏ mọng nước và hoa lan Nam Phi tươi trẻ bùng nổ năng lượng nữ tính, lý tưởng cho những buổi hẹn hò hay dạo phố mùa hè.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "pure_seduction"
+    ],
+    "rating": 4.8,
+    "soldCount": 28000,
+    "reviewCount": 6900,
+    "price": 350000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mận Đỏ Nữ Tính",
+      "Mỹ Chính Hãng"
+    ],
+    "images": [
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-angle.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-texture.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 350000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Bath & Body Works Into The Night Fine Fragrance Mist 236ml",
+    "brand": "Bath & Body Works",
+    "description": "Bản hòa ca lộng lẫy của quả mâm xôi đen, hoa nhài đêm và hổ phách lung linh, mang phong thái sang trọng bí ẩn chuẩn mùi hương tiệc tối.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "into_the_night"
+    ],
+    "rating": 4.9,
+    "soldCount": 36000,
+    "reviewCount": 8900,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bí Ẩn Quyến Rũ",
+      "Lưu Hương Lâu"
+    ],
+    "images": [
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-angle.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-texture.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Bath & Body Works Japanese Cherry Blossom 236ml",
+    "brand": "Bath & Body Works",
+    "description": "Hương hoa anh đào Nhật Bản nở rộ kết hợp quả lê châu Á và gỗ tuyết tùng trầm ấm, là mùi hương bán chạy nhất mọi thời đại của BBW.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "cherry_blossom"
+    ],
+    "rating": 4.9,
+    "soldCount": 42000,
+    "reviewCount": 10400,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Anh Đào",
+      "Bán Chạy Nhất BBW"
+    ],
+    "images": [
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-angle.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-detail.jpg",
+      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-texture.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Uống Collagen Trẻ Hóa Da Shiseido The Collagen EXR Nhật Bản Hộp 10 Chai x 50ml",
+    "brand": "Shiseido",
+    "description": "Chứa 1000mg Collagen peptide phân tử thấp cùng chiết xuất trái dâu Lingonberry và quả Amla độc quyền, giúp phục hồi đàn hồi da và làm mờ nếp nhăn nhanh chóng.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "shiseido_exr"
+    ],
+    "rating": 4.9,
+    "soldCount": 16000,
+    "reviewCount": 4100,
+    "price": 750000,
+    "originalPrice": 850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Độc Quyền Shiseido",
+      "Căng Mịn Da"
+    ],
+    "images": [
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-angle.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 750000,
+        "originalPrice": 850000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Uống Collagen Nucos Super White Làm Trắng Da Chống Lão Hóa Hộp 10 Chai x 50ml",
+    "brand": "Nucos",
+    "description": "Hàm lượng Collagen cá biển sâu kết hợp Coenzyme Q10, Vitamin C và chiết xuất men nấm men Glutathione giúp mờ thâm nám và nuôi dưỡng làn da trắng sáng đều màu.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "nucos_white"
+    ],
+    "rating": 4.9,
+    "soldCount": 11500,
+    "reviewCount": 2800,
+    "price": 980000,
+    "originalPrice": 1150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Collagen Cá Biển",
+      "Bật Tông Da"
+    ],
+    "images": [
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-angle.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 980000,
+        "originalPrice": 1150000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bột Uống Collagen Lựu Đỏ Căng Bóng Da Bio Cell Pomegranate Collagen Hàn Quốc Hộp 30 Gói",
+    "brand": "Bio Cell",
+    "description": "Chiết xuất lựu đỏ đậm đặc chứa acid ellagic chống oxy hóa mạnh mẽ kết hợp collagen phân tử siêu nhỏ 1000Da dễ dàng hấp thu, vị chua ngọt thơm ngon.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "pomegranate"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6800,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Lựu Đỏ Hàn Quốc",
+      "Vị Trái Cây Thơm"
+    ],
+    "images": [
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-angle.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-detail.jpg",
+      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-RELUMINS-90CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Mờ Nám Relumins Advance White Glutathione 1650mg 90 Viên Mỹ",
+    "brand": "Relumins",
+    "description": "Chứa phức hợp Glutathione hàm lượng cao kết hợp Alpha Lipoic Acid và Vitamin E ức chế enzym tyrosinase sinh hắc sắc tố melanin, giải quyết nám chân sâu.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "relumins"
+    ],
+    "rating": 4.9,
+    "soldCount": 9200,
+    "reviewCount": 2400,
+    "price": 950000,
+    "originalPrice": 1100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "1650mg Glutathione",
+      "Mờ Nám Mỹ"
+    ],
+    "images": [
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-angle.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-RELUMINS-90CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 950000,
+        "originalPrice": 1100000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-DHC-COIX-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Chiết Xuất Ý Dĩ DHC Coix Extract Gói 60 Viên (60 Ngày)",
+    "brand": "DHC",
+    "description": "Cô đặc từ hạt Coix ý dĩ hữu cơ Nhật Bản với tỷ lệ 13:1 bổ sung vitamin E tự nhiên giúp nuôi dưỡng làn da tươi trẻ, mịn màng và giảm sắc tố thâm mụn.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "dhc_coix"
+    ],
+    "rating": 4.8,
+    "soldCount": 38000,
+    "reviewCount": 9500,
+    "price": 185000,
+    "originalPrice": 220000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Ý Dĩ 13x",
+      "Số 1 DHC Nhật"
+    ],
+    "images": [
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-angle.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-DHC-COIX-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 220000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Chống Oxy Hóa Jarrow Formulas L-Glutathione 500mg 60 Viên",
+    "brand": "Jarrow Formulas",
+    "description": "Sử dụng dạng OPITAC L-Glutathione lên men tự nhiên đạt chuẩn dược điển Mỹ (USP), tăng cường sức đề kháng tế bào và làm sáng đều màu da.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "jarrow"
+    ],
+    "rating": 4.9,
+    "soldCount": 14000,
+    "reviewCount": 3500,
+    "price": 780000,
+    "originalPrice": 890000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn Dược Điển USP",
+      "500mg OPITAC"
+    ],
+    "images": [
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-angle.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-detail.jpg",
+      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 780000,
+        "originalPrice": 890000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Bổ Sung Vitamin Tổng Hợp & Khoáng Chất DHC Multi Vitamin Gói 60 Viên",
+    "brand": "DHC",
+    "description": "Chứa 12 dưỡng chất thiết yếu (Vitamin A, B1, B2, B6, B12, C, D, E, acid folic, biotin...) hỗ trợ nâng cao thể trạng, giảm căng thẳng và làm đẹp da.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "dhc_multi"
+    ],
+    "rating": 4.9,
+    "soldCount": 48000,
+    "reviewCount": 11900,
+    "price": 135000,
+    "originalPrice": 160000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "12 Loại Vitamin",
+      "Bán Chạy Nhất"
+    ],
+    "images": [
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-angle.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 135000,
+        "originalPrice": 160000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Bổ Sung Vitamin Tổng Hợp Cho Nữ Blackmores Women's Vitality Multi 50 Viên Úc",
+    "brand": "Blackmores",
+    "description": "Công thức chuyên biệt dành cho phụ nữ hiện đại bổ sung 24 vi chất dinh dưỡng, nhân sâm Siberia và tảo xoắn spirulina tăng cường năng lượng suốt cả ngày.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "blackmores"
+    ],
+    "rating": 4.9,
+    "soldCount": 16500,
+    "reviewCount": 3900,
+    "price": 360000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Úc Chính Hãng",
+      "Cho Phụ Nữ"
+    ],
+    "images": [
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-angle.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kẹo Dẻo Bổ Sung Vitamin Tổng Hợp Cho Người Lớn Nature's Way Adult Vita Gummies 120 Viên",
+    "brand": "Nature's Way",
+    "description": "Kẹo dẻo vị quả mọng thơm ngon không cần dùng nước, cung cấp 14 loại vitamin khoáng chất thiết yếu giúp tăng cường miễn dịch và duy trì đôi mắt sáng.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "gummies"
+    ],
+    "rating": 4.8,
+    "soldCount": 19000,
+    "reviewCount": 4400,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dạng Kẹo Dẻo",
+      "Vị Quả Mọng"
+    ],
+    "images": [
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-angle.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-BEROCCA-10TAB",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Sủi Bổ Sung Vitamin Nhóm B, C & Khoáng Chất Berocca Performance Hộp 10 Viên",
+    "brand": "Berocca",
+    "description": "Bổ sung ngay tức thì năng lượng thể chất và sự tỉnh táo tinh thần với 8 vitamin nhóm B, Vitamin C, magie và kẽm dạng viên sủi vị cam sảng khoái.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "berocca"
+    ],
+    "rating": 4.9,
+    "soldCount": 65000,
+    "reviewCount": 14800,
+    "price": 75000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Viên Sủi Tỉnh Táo",
+      "Bayer Pháp"
+    ],
+    "images": [
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-angle.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-detail.jpg",
+      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-texture.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-BEROCCA-10TAB-STD",
+        "title": "Tiêu chuẩn",
+        "price": 75000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-IPEK-150PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang 100% Cotton Tự Nhiên Ipek Klasik Cotton Pads 150 Miếng Thổ Nhĩ Kỳ",
+    "brand": "Ipek",
+    "description": "100% cotton tự nhiên dập viền chắc chắn không để lại xơ bông trên mặt, bề mặt mềm mịn êm dịu nâng niu làn da nhạy cảm nhất.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "ipek"
+    ],
+    "rating": 4.9,
+    "soldCount": 95000,
+    "reviewCount": 23000,
+    "price": 38000,
+    "originalPrice": 45000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "100% Cotton",
+      "Dập Viền Không Xơ"
+    ],
+    "images": [
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-angle.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-IPEK-150PCS-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-IPEK-150PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 38000,
+        "originalPrice": 45000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-MAYCREATE-222PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Dày Dặn 3 Lớp Maycreate Lameila Hộp 222 Miếng Tiết Kiệm",
+    "brand": "Maycreate",
+    "description": "Thiết kế 3 lớp nén chắc với 2 mặt ép viền thông minh, mặt vân dập nổi làm sạch sâu bã nhờn và mặt phẳng êm dịu vỗ toner.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "maycreate"
+    ],
+    "rating": 4.8,
+    "soldCount": 82000,
+    "reviewCount": 19500,
+    "price": 35000,
+    "originalPrice": 42000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "222 Miếng Siêu Rẻ",
+      "3 Lớp Dày Dặn"
+    ],
+    "images": [
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-angle.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-MAYCREATE-222PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 35000,
+        "originalPrice": 42000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-JOMI-120PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Không Xơ Bông Jomi 100% Pure Cotton Nhật Bản 120 Miếng",
+    "brand": "Jomi",
+    "description": "Thương hiệu bông tẩy trang y tế hàng đầu Nhật Bản không chứa chất huỳnh quang tẩy trắng hóa học, thấm hút dung dịch tẩy trang tiết kiệm gấp 2 lần.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "jomi"
+    ],
+    "rating": 4.9,
+    "soldCount": 41000,
+    "reviewCount": 9800,
+    "price": 35000,
+    "originalPrice": 45000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nhật Bản Chuẩn Y Tế",
+      "Không Huỳnh Quang"
+    ],
+    "images": [
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-angle.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-JOMI-120PCS-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-JOMI-120PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 35000,
+        "originalPrice": 45000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-MINISO-1000PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Mỏng Tiết Kiệm Nước Tẩy Trang Miniso Hộp 1000 Miếng Đa Năng",
+    "brand": "Miniso",
+    "description": "Miếng bông siêu mỏng dùng làm lotion mask hoặc lau nhẹ mặt, thiết kế hộp nhựa trong suốt bảo quản vệ sinh chống bụi bẩn tuyệt đối.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "miniso"
+    ],
+    "rating": 4.8,
+    "soldCount": 34000,
+    "reviewCount": 7800,
+    "price": 65000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "1000 Miếng Khổng Lồ",
+      "Lotion Mask"
+    ],
+    "images": [
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-angle.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-detail.jpg",
+      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-MINISO-1000PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 65000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-HALIO",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Sóng Âm Làm Sạch Sâu Halio Facial Cleansing & Massaging Device Mỹ",
+    "brand": "Halio",
+    "description": "Công nghệ sóng âm T-Sonic với 11.000 rung động/phút và đầu gai silicone kháng khuẩn 0.6mm giúp đánh bật 99.5% bụi bẩn dầu thừa mà không làm xệ cơ mặt.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "halio"
+    ],
+    "rating": 4.9,
+    "soldCount": 24000,
+    "reviewCount": 5800,
+    "price": 650000,
+    "originalPrice": 810000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bảo Hành 1 Năm",
+      "11.000 Rung/Phút"
+    ],
+    "images": [
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-angle.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-HALIO-STD",
+        "title": "Tiêu chuẩn",
+        "price": 650000,
+        "originalPrice": 810000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-EMMIE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Thông Minh Thế Hệ Mới Emmié by Happy Skin Premium Cleansing Device",
+    "brand": "Emmié by Happy Skin",
+    "description": "Silicone Food Grade đạt chuẩn FDA Hoa Kỳ mềm mại như bơ, thiết kế cong ôm sát cánh mũi và cằm, tích hợp 7 chế độ rung điều chỉnh thông minh.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "emmie"
+    ],
+    "rating": 4.9,
+    "soldCount": 18500,
+    "reviewCount": 4300,
+    "price": 750000,
+    "originalPrice": 900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn FDA Mỹ",
+      "Silicone Siêu Mềm"
+    ],
+    "images": [
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-angle.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-EMMIE-STD",
+        "title": "Tiêu chuẩn",
+        "price": 750000,
+        "originalPrice": 900000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Công Nghệ Sóng Siêu Âm Nóng Lạnh Maxcare Nhật Bản Đầu Mạ Vàng",
+    "brand": "Maxcare",
+    "description": "Chế độ chườm nhiệt 42°C làm giãn nở lỗ chân lông đẩy sạch cặn trang điểm và chế độ lạnh 10°C se khít lỗ chân lông và làm săn chắc da mặt.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "maxcare"
+    ],
+    "rating": 4.9,
+    "soldCount": 7800,
+    "reviewCount": 1950,
+    "price": 1100000,
+    "originalPrice": 1350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nóng Lạnh 2 Đầu",
+      "Công Nghệ Nhật"
+    ],
+    "images": [
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-angle.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1100000,
+        "originalPrice": 1350000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Silicon Hình Cá Hỗ Trợ Nâng Cơ Wellderma Cleansing Fish Hàn Quốc",
+    "brand": "Wellderma",
+    "description": "Thiết kế đuôi cá độc đáo bằng kim loại mát lạnh dùng để massage nâng cơ cằm V-line, phần thân bằng silicon mềm rung sóng âm làm sạch mụn cám.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "wellderma"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6800,
+    "price": 280000,
+    "originalPrice": 350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đuôi Cá V-Line",
+      "Giá Học Sinh"
+    ],
+    "images": [
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-angle.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-detail.jpg",
+      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-STD",
+        "title": "Tiêu chuẩn",
+        "price": 280000,
+        "originalPrice": 350000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Cây Lăn Massage Nâng Cơ Mặt & Chống Chảy Xệ 3D Refa Carat Ray Nhật Bản",
+    "brand": "ReFa",
+    "description": "Tấm pin năng lượng mặt trời tạo dòng điện siêu vi mô Microcurrent kích thích tăng sinh ATP collagen, hai quả cầu cắt giác bạch kim xoay tròn mô phỏng bàn tay chuyên gia thẩm mỹ.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "refa"
+    ],
+    "rating": 4.9,
+    "soldCount": 6500,
+    "reviewCount": 1800,
+    "price": 4600000,
+    "originalPrice": 5200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bạch Kim Nguyên Khối",
+      "Đẳng Cấp Thẩm Mỹ"
+    ],
+    "images": [
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-angle.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY-STD",
+        "title": "Tiêu chuẩn",
+        "price": 4600000,
+        "originalPrice": 5200000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-GUASHA-ROLLER",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Thanh Lăn Massage Mặt & Cổ Bằng Đá Thạch Anh Hồng Tự Nhiên Guasha Roller",
+    "brand": "Aura Spa Tool",
+    "description": "Chế tác từ đá thạch anh hồng 100% tự nhiên mang năng lượng làm dịu mát làn da, xua tan bọng mắt và thúc đẩy hệ bạch huyết đào thải độc tố dưới da.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "guasha"
+    ],
+    "rating": 4.8,
+    "soldCount": 31000,
+    "reviewCount": 7400,
+    "price": 160000,
+    "originalPrice": 200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đá Thạch Anh 100%",
+      "Mát Lạnh Tự Nhiên"
+    ],
+    "images": [
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-angle.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-GUASHA-ROLLER-STD",
+        "title": "Tiêu chuẩn",
+        "price": 160000,
+        "originalPrice": 200000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-FOREO-BEAR",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Thiết Bị Nâng Cơ Trẻ Hóa Da Vi Dòng Điện Microcurrent Foreo Bear Thụy Điển",
+    "brand": "Foreo",
+    "description": "Hệ thống Anti-Shock System độc quyền quét điện trở da đo lường an toàn tuyệt đối, sóng T-Sonic và dòng microcurrent giúp nâng cung chân mày và định hình đường viền hàm sắc sảo.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "foreo_bear"
+    ],
+    "rating": 4.9,
+    "soldCount": 5200,
+    "reviewCount": 1450,
+    "price": 6900000,
+    "originalPrice": 7900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thụy Điển High-Tech",
+      "Chống Sốc Thông Minh"
+    ],
+    "images": [
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-angle.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-FOREO-BEAR-STD",
+        "title": "Tiêu chuẩn",
+        "price": 6900000,
+        "originalPrice": 7900000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Đẩy Tinh Chất Trắng Da & Nâng Cơ Nóng Lạnh Halio Ion Hot & Cool Beauty Device",
+    "brand": "Halio",
+    "description": "Công nghệ Ion Galvanic đẩy dưỡng chất thấm sâu gấp 3.5 lần vào tầng trung bì, chế độ ánh sáng sinh học đỏ và xanh hỗ trợ trẻ hóa da và kháng viêm mụn.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "halio_ion"
+    ],
+    "rating": 4.9,
+    "soldCount": 22000,
+    "reviewCount": 5300,
+    "price": 1450000,
+    "originalPrice": 1750000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Ion Galvanic 3.5x",
+      "Ánh Sáng Sinh Học"
+    ],
+    "images": [
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-angle.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-detail.jpg",
+      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-texture.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1450000,
+        "originalPrice": 1750000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
       }
     ]
   }
@@ -35873,16 +40508,36 @@ export const MOCK_VOUCHERS = [
   }
 ];
 
-// Blog Posts
+// Blog Posts (Cẩm Nang Skincare Khoa Học Y Khoa Aura)
 export const MOCK_BLOG_POSTS = [
   {
     id: 'blog-1',
     category: 'Kiến thức Skincare',
     title: 'Hiểu đúng về Niacinamide: Nồng độ nào an toàn cho da mụn nhạy cảm?',
     date: '28/10/2026',
-    readTime: '4 phút đọc',
-    image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&auto=format&fit=crop&q=80',
-    summary: 'Phân tích khoa học về khả năng kiềm dầu, giảm thâm và cách kết hợp Niacinamide với BHA an toàn không lo kích ứng.'
+    readTime: '5 phút đọc',
+    image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'BS.CKII Nguyễn Thu Hằng',
+      title: 'Chuyên gia Da liễu Y khoa Aura',
+      avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Phân tích khoa học về khả năng kiềm dầu, giảm thâm và cách kết hợp Niacinamide với BHA an toàn không lo kích ứng hay đỏ rát.',
+    sections: [
+      {
+        heading: '1. Niacinamide (Vitamin B3) tác động lên biểu bì da như thế nào?',
+        text: 'Niacinamide là dẫn xuất của Vitamin B3, hoạt động như một coenzyme tham gia vào quá trình sửa chữa tế bào và tổng hợp ceramide nội sinh. Nghiên cứu lâm sàng chứng minh nồng độ 2% - 5% giúp tăng cường 34% hàng rào bảo vệ da và giảm tiết bã nhờn sau 4 tuần.'
+      },
+      {
+        heading: '2. Nồng độ nào là chân ái cho làn da của bạn?',
+        text: '• 2% - 5%: Nồng độ an toàn tuyệt đối cho người mới bắt đầu hoặc da đang treatment nhạy cảm, giúp làm dịu và cân bằng dầu thừa.\n• 10%: Nồng độ tiêu chuẩn vàng để làm mờ thâm mụn PIH, se khít lỗ chân lông và làm đều màu da rõ rệt.\n• 15% - 20%: Dành riêng cho làn da đã quen treatment, da dày sừng hoặc lỗ chân lông bị bít tắc nặng. Cần kết hợp dưỡng ẩm phục hồi đi kèm.'
+      },
+      {
+        heading: '3. Phác đồ kết hợp Niacinamide an toàn không kích ứng',
+        text: 'Nên thoa Niacinamide sau bước Toner cấp ẩm và trước Kem dưỡng ẩm. Khi dùng chung với BHA hoặc Retinol, hãy dùng cách ngày hoặc dùng BHA buổi sáng (kèm kem chống nắng phổ rộng) và Niacinamide buổi tối.'
+      }
+    ],
+    recommendedProductIds: ['PROD-CRW-102', 'PROD-CRW-104']
   },
   {
     id: 'blog-2',
@@ -35890,8 +40545,28 @@ export const MOCK_BLOG_POSTS = [
     title: 'Top 5 kem chống nắng phổ rộng bảo vệ hoàn hảo dưới nắng hè nhiệt đới',
     date: '26/10/2026',
     readTime: '6 phút đọc',
-    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&auto=format&fit=crop&q=80',
-    summary: 'Đánh giá màng lọc chống tia UVA/UVB thế hệ mới, chỉ số PPD và khả năng kháng nước bền bỉ suốt ngày dài.'
+    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'Dược sĩ Trần Quốc Bảo',
+      title: 'Viện Nghiên cứu Dược Mỹ Phẩm',
+      avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Đánh giá màng lọc chống tia UVA/UVB thế hệ mới (Tinosorb S, Mexoryl XL), chỉ số PPD và khả năng kháng nước bền bỉ suốt ngày dài.',
+    sections: [
+      {
+        heading: '1. Tại sao chỉ số SPF thôi là chưa đủ ở khí hậu nhiệt đới?',
+        text: 'SPF chỉ đo lường khả năng ngăn chặn tia UVB gây cháy nắng. Trong khi đó, tia UVA chiếm 95% bức xạ mặt trời và xuyên qua mây kính, là thủ phạm gây lão hóa, đứt gãy collagen và nám sâu. Cần chọn kem chống nắng có PPD >= 16 hoặc PA++++.'
+      },
+      {
+        heading: '2. Sự bứt phá của màng lọc chống nắng thế hệ mới',
+        text: 'Các màng lọc lai như Tinosorb S, Tinosorb M và Uvinul A Plus mang lại khả năng quang hóa bền vững trên 4 giờ mà không gây cay mắt, không để lại vệt trắng bệch trên nền da châu Á.'
+      },
+      {
+        heading: '3. Bí quyết bôi lại kem chống nắng giữa ngày không bị vón cục',
+        text: 'Dùng bông tẩy trang thấm toner nhẹ để lau sạch bã nhờn bụi bẩn bề mặt, sau đó dặm lại lượng kem khoảng 1 đồng xu cho toàn mặt. Nếu có trang điểm, có thể dùng kem chống nắng dạng cushion hoặc xịt chống nắng chuyên dụng.'
+      }
+    ],
+    recommendedProductIds: ['PROD-CRW-127', 'PROD-CRW-137']
   },
   {
     id: 'blog-3',
@@ -35899,8 +40574,103 @@ export const MOCK_BLOG_POSTS = [
     title: 'Phục hồi hàng rào màng lipid da sau peel và laser: Những chất phải có',
     date: '24/10/2026',
     readTime: '5 phút đọc',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80',
-    summary: 'Tại sao Ceramide, Hyaluronic Acid và dịch nhầy ốc sên là bộ ba bất bại giúp da tổn thương lành lặn chỉ sau 7 ngày.'
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'ThS.BS Lê Hoàng Nam',
+      title: 'Cố vấn Y khoa Thẩm mỹ Aura',
+      avatar: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Tại sao Ceramide tỷ lệ vàng 3:1:1, Hyaluronic Acid đa tầng và chiết xuất rau má Centella là chìa khóa lành da chỉ sau 7 ngày.',
+    sections: [
+      {
+        heading: '1. Hàng rào màng lipid da bị tổn thương sau thủ thuật như thế nào?',
+        text: 'Sau peel hóa học hoặc điều trị laser, lớp màng sừng (Stratum Corneum) mất đi 60% liên kết lipid ngoại bào, dẫn đến hiện tượng mất nước qua biểu bì (TEWL) tăng vọt, gây đỏ rát, khô căng và nhạy cảm với ánh sáng.'
+      },
+      {
+        heading: '2. Bộ ba hoạt chất phục hồi phục kích tốc độ tái tạo',
+        text: '• Ceramide NP/AP/EOP: Tái lập liên kết vữa tế bào da, giữ ẩm và ngăn vi khuẩn xâm nhập.\n• Centella Asiatica & Madecassoside: Làm dịu phản ứng viêm cấp tính, giảm 85% cảm giác nóng rát trong 12 giờ đầu.\n• Panthenol (Vitamin B5) 5%: Kích thích phân bào fibroblast, đẩy nhanh quá trình kéo da non.'
+      },
+      {
+        heading: '3. Quy tắc 3 KHÔNG sau khi can thiệp laser / peel',
+        text: 'Tuyệt đối KHÔNG tẩy tế bào chết hạt to trong 14 ngày, KHÔNG dùng sữa rửa mặt pH > 6.0, và KHÔNG bỏ quên kem chống nắng vật lý lành tính.'
+      }
+    ],
+    recommendedProductIds: ['PROD-CRW-104', 'PROD-CRW-077']
+  },
+  {
+    id: 'blog-4',
+    category: 'Kiến thức Skincare',
+    title: 'Cách dùng BHA và Retinol cho người mới bắt đầu: Tránh bùng mụn & bong tróc',
+    date: '20/10/2026',
+    readTime: '7 phút đọc',
+    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'BS.CKI Đặng Minh Châu',
+      title: 'Hội Da Liễu Việt Nam',
+      avatar: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Lộ trình đệm ẩm (sandwich technique), tần suất tăng dần và cách nhận biết đẩy mụn (purging) khác biệt với kích ứng dị ứng (breakout).',
+    sections: [
+      {
+        heading: '1. Phân biệt đẩy mụn sinh lý (Purging) và bùng mụn kích ứng (Breakout)',
+        text: 'Purging chỉ xảy ra ở những vị trí bạn thường có mụn ẩn từ trước, cồi mụn gom nhanh và khô cồi sau 3-5 ngày. Ngược lại, Breakout xuất hiện mụn đỏ ngứa li ti ở những vùng da chưa bao giờ có mụn kèm rát đỏ - khi đó cần ngưng hoạt chất ngay.'
+      },
+      {
+        heading: '2. Phương pháp bôi đệm ẩm kẹp sandwich',
+        text: 'Thoa một lớp kem dưỡng mỏng trước -> thoa Retinol -> khóa lại bằng một lớp kem dưỡng phục hồi. Phương pháp này giảm 70% nguy cơ khô rát mà không làm giảm hiệu quả chống lão hóa của Retinoid.'
+      }
+    ],
+    recommendedProductIds: ['PROD-CRW-101', 'PROD-CRW-104']
+  },
+  {
+    id: 'blog-5',
+    category: 'Chăm sóc tóc & Da đầu',
+    title: 'Chăm sóc tóc rụng nhiều: Giải mã chu trình nuôi dưỡng nang tóc với Biotin & Vỏ bưởi',
+    date: '18/10/2026',
+    readTime: '5 phút đọc',
+    image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'Chuyên gia Vũ Thanh Tâm',
+      title: 'Chuyên gia Da đầu & Nang tóc',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Nguyên nhân rụng tóc telogen effluvium và cách massage kích hoạt vi tuần hoàn máu nuôi nang tóc con phát triển dày khỏe.',
+    sections: [
+      {
+        heading: '1. Vì sao nang tóc bị teo nhỏ và rụng sớm?',
+        text: 'Bã nhờn bít tắc lỗ chân tóc kết hợp căng thẳng và thiếu hụt Biotin/kẽm làm co thắt mạch máu dưới da đầu, rút ngắn giai đoạn anagen (sinh trưởng) của sợi tóc.'
+      },
+      {
+        heading: '2. Liệu trình 3 bước phục hồi tóc rụng',
+        text: '• Bước 1: Gội sạch sâu da đầu với dầu gội bưởi không sulfate.\n• Bước 2: Dưỡng ẩm thân tóc với kem ủ keratin phục hồi biểu bì.\n• Bước 3: Xịt dưỡng tinh chất bưởi & peptide trực tiếp vào chân tóc khi da đầu còn ẩm, massage xoay tròn 3 phút.'
+      }
+    ],
+    recommendedProductIds: ['PROD-HAIR-SHAMPOO-COCOON-POMELO-310ML', 'PROD-CRW-XMT-01', 'niche-hair-003']
+  },
+  {
+    id: 'blog-6',
+    category: 'Nước hoa',
+    title: 'Nghệ thuật lưu hương nước hoa cả ngày: Bí quyết xịt đúng điểm mạch & tầng hương',
+    date: '15/10/2026',
+    readTime: '4 phút đọc',
+    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&auto=format&fit=crop&q=80',
+    author: {
+      name: 'Nghệ nhân Lê Viết Hùng',
+      title: 'Fragrance Sommelier Quốc Tế',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80'
+    },
+    summary: 'Xịt nước hoa không bay mùi nhanh: Dưỡng ẩm điểm mạch bằng vaseline/lotion không mùi, xịt lên lược chải tóc và kỹ thuật layering hương thơm.',
+    sections: [
+      {
+        heading: '1. Điểm mạch phát tán hương thơm tự nhiên nhất',
+        text: 'Không nên chà xát 2 cổ tay vào nhau vì nhiệt ma sát sẽ phá vỡ các phân tử hương đầu (Top notes) tinh tế như cam bergamot và tiêu hồng. Hãy chấm nhẹ lên cổ tay, hai bên mang tai và hõm xương quai xanh.'
+      },
+      {
+        heading: '2. Bí quyết dưỡng ẩm nền tăng độ bám tỏa gấp 2 lần',
+        text: 'Nước hoa bám tỏa kém nhất trên nền da khô nứt. Thoa một lớp lotion không mùi hoặc một chút sáp dưỡng ẩm lên điểm mạch trước khi xịt sẽ giúp khóa chặt tinh dầu hương thơm suốt 8-12 tiếng.'
+      }
+    ],
+    recommendedProductIds: ['PROD-PERFUME-WOMEN-DIOR-JADORE-50ML', 'PROD-PERFUME-MEN-BLEU-DE-CHANEL-100ML']
   }
 ];
 

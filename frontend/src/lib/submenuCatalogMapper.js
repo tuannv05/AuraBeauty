@@ -4471,7 +4471,8 @@ export function matchSubChipFilter(p, chip, categoryName = '') {
     case 'sữa rửa mặt':
       return (pSubCat.includes('cleanser') || pSubCat.includes('rửa mặt') || pName.includes('sữa rửa mặt') || pName.includes('gel rửa mặt') || pName.includes('cleanser')) && !pName.includes('tẩy trang');
     case 'tẩy tế bào chết':
-      return (pSubCat.includes('face_scrub') || pName.includes('tẩy tế bào chết da mặt') || pName.includes('peeling'));
+      return (pSubCat.includes('face_scrub') || pSubCat === 'tẩy tế bào chết' || pName.includes('tẩy tế bào chết') || pName.includes('peeling') || pName.includes('gommage')) &&
+             !pCat.includes('cơ thể') && !pCat.includes('body') && !pName.includes('toàn thân') && !pName.includes('body') && !pName.includes('môi') && !pName.includes('muối tắm');
     case 'toner / nước hoa hồng':
       return pSubCat.includes('toner') || pSubCat.includes('nước hoa hồng') || pName.includes('toner') || pName.includes('nước hoa hồng');
     case 'serum / tinh chất':

@@ -91,6 +91,11 @@ export default function HomeView({
   // Photo Review Modal
   const [activeFeedItem, setActiveFeedItem] = useState(null);
 
+  // Skincare Guide Blog Modals
+  const [selectedBlogPost, setSelectedBlogPost] = useState(null);
+  const [isAllPostsOpen, setIsAllPostsOpen] = useState(false);
+  const [blogFilterCategory, setBlogFilterCategory] = useState('Tất cả');
+
   // Slide autoplay
   useEffect(() => {
     if (isSlidePaused) return;
@@ -1241,28 +1246,61 @@ export default function HomeView({
             <h3 style={{ fontSize: '22px', fontWeight: 750 }}>Cẩm Nang Skincare Khoa Học</h3>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Kiến thức chăm sóc da từ các chuyên gia da liễu</p>
           </div>
-          <button onClick={() => onNavigateCatalog()} className="btn-pill-soft">
-            Xem tất cả bài viết →
+          <button onClick={() => setIsAllPostsOpen(true)} className="btn-pill-soft" style={{ cursor: 'pointer' }}>
+            Xem tất cả bài viết ({MOCK_BLOG_POSTS.length}) →
           </button>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-          {MOCK_BLOG_POSTS.map((post) => (
-            <div key={post.id} className="squircle-card">
-              <div style={{ height: '170px', overflow: 'hidden' }}>
+          {MOCK_BLOG_POSTS.slice(0, 3).map((post) => (
+            <div
+              key={post.id}
+              onClick={() => setSelectedBlogPost(post)}
+              className="squircle-card"
+              style={{
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+                overflow: 'hidden'
+              }}
+            >
+              <div style={{ height: '170px', overflow: 'hidden', position: 'relative' }}>
                 <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: '10px',
+                    right: '10px',
+                    background: 'rgba(0,0,0,0.65)',
+                    color: '#fff',
+                    fontSize: '11px',
+                    padding: '3px 8px',
+                    borderRadius: 'var(--radius-full)'
+                  }}
+                >
+                  {post.readTime}
+                </span>
               </div>
-              <div style={{ padding: '18px' }}>
+              <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
                   <span className="badge-pill badge-neutral">{post.category}</span>
-                  <span>{post.date} · {post.readTime}</span>
+                  <span>{post.date}</span>
                 </div>
                 <h4 style={{ fontSize: '15px', fontWeight: 700, lineHeight: 1.35, marginBottom: '8px' }}>
                   {post.title}
                 </h4>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.45, lineClamp: 2, WebkitLineClamp: 2, display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.45, lineClamp: 2, WebkitLineClamp: 2, display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: '14px' }}>
                   {post.summary}
                 </p>
+                <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '8px', paddingTop: '10px', borderTop: '1px solid var(--hairline-soft)' }}>
+                  {post.author?.avatar && (
+                    <img src={post.author.avatar} alt="" style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover' }} />
+                  )}
+                  <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ink)' }}>{post.author?.name || 'Aura Medical Board'}</span>
+                  <span style={{ marginLeft: 'auto', fontSize: '12px', color: 'var(--accent)', fontWeight: 650 }}>Đọc ngay →</span>
+                </div>
               </div>
             </div>
           ))}
@@ -1340,6 +1378,363 @@ export default function HomeView({
               <button onClick={() => { setActiveFeedItem(null); onNavigateCatalog(); }} className="btn-pill-primary" style={{ fontSize: '12px', padding: '6px 16px' }}>
                 Xem sản phẩm →
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CẨM NANG SKINCARE KHOA HỌC: MODAL ĐỌC BÀI VIẾT CHI TIẾT */}
+      {selectedBlogPost && (
+        <div className="modal-backdrop" onClick={() => setSelectedBlogPost(null)} style={{ zIndex: 1100 }}>
+          <div
+            className="modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '760px',
+              width: '94%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              padding: '32px',
+              borderRadius: 'var(--radius-xl)'
+            }}
+          >
+            {/* Top Bar */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span className="badge-pill badge-neutral" style={{ fontSize: '12.5px', padding: '4px 12px' }}>
+                  {selectedBlogPost.category}
+                </span>
+                <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                  {selectedBlogPost.date} · {selectedBlogPost.readTime}
+                </span>
+              </div>
+              <button
+                onClick={() => setSelectedBlogPost(null)}
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--canvas-soft)',
+                  border: '1px solid var(--hairline)',
+                  cursor: 'pointer',
+                  color: 'var(--ink)'
+                }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Title */}
+            <h2 style={{ fontSize: '24px', fontWeight: 800, lineHeight: 1.35, marginBottom: '16px', color: 'var(--ink)' }}>
+              {selectedBlogPost.title}
+            </h2>
+
+            {/* Author Card */}
+            {selectedBlogPost.author && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '12px 16px',
+                  background: 'var(--canvas-soft)',
+                  borderRadius: 'var(--radius-md)',
+                  marginBottom: '20px',
+                  border: '1px solid var(--hairline-soft)'
+                }}
+              >
+                <img
+                  src={selectedBlogPost.author.avatar}
+                  alt={selectedBlogPost.author.name}
+                  style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover' }}
+                />
+                <div>
+                  <h4 style={{ fontSize: '14px', fontWeight: 700, margin: 0 }}>{selectedBlogPost.author.name}</h4>
+                  <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', margin: 0 }}>{selectedBlogPost.author.title}</p>
+                </div>
+                <span
+                  style={{
+                    marginLeft: 'auto',
+                    fontSize: '11px',
+                    color: '#059669',
+                    background: 'rgba(16, 185, 129, 0.1)',
+                    padding: '3px 8px',
+                    borderRadius: 'var(--radius-full)',
+                    fontWeight: 600
+                  }}
+                >
+                  ✓ Thẩm định y khoa
+                </span>
+              </div>
+            )}
+
+            {/* Cover Image */}
+            <div style={{ width: '100%', height: '300px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: '22px' }}>
+              <img
+                src={selectedBlogPost.image}
+                alt={selectedBlogPost.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </div>
+
+            {/* Summary Box */}
+            <div
+              style={{
+                background: '#f8fafc',
+                borderLeft: '4px solid var(--ink)',
+                padding: '16px 20px',
+                borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
+                marginBottom: '24px',
+                fontSize: '14px',
+                lineHeight: 1.6,
+                fontStyle: 'italic',
+                color: 'var(--ink)'
+              }}
+            >
+              <strong>Tóm tắt cốt lõi: </strong>
+              {selectedBlogPost.summary}
+            </div>
+
+            {/* Article Sections */}
+            <div style={{ fontSize: '14.5px', lineHeight: 1.7, color: 'var(--ink)', marginBottom: '32px' }}>
+              {selectedBlogPost.sections ? (
+                selectedBlogPost.sections.map((sec, idx) => (
+                  <div key={idx} style={{ marginBottom: '22px' }}>
+                    <h3 style={{ fontSize: '16.5px', fontWeight: 750, marginBottom: '8px', color: 'var(--ink)' }}>
+                      {sec.heading}
+                    </h3>
+                    <p style={{ whiteSpace: 'pre-line', margin: 0, color: '#334155' }}>
+                      {sec.text}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p>{selectedBlogPost.summary}</p>
+              )}
+            </div>
+
+            {/* Recommended Products in this Guide */}
+            {selectedBlogPost.recommendedProductIds && selectedBlogPost.recommendedProductIds.length > 0 && (
+              <div
+                style={{
+                  background: 'var(--canvas-soft)',
+                  borderRadius: 'var(--radius-lg)',
+                  padding: '20px',
+                  marginBottom: '20px',
+                  border: '1px solid var(--hairline-soft)'
+                }}
+              >
+                <h4 style={{ fontSize: '15px', fontWeight: 750, marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span>🧴</span> Sản Phẩm Khuyên Dùng Trong Bài Viết
+                </h4>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+                  {selectedBlogPost.recommendedProductIds.map((pId) => {
+                    const prod = MOCK_PRODUCTS.find((p) => p.id === pId);
+                    if (!prod) return null;
+                    return (
+                      <div
+                        key={pId}
+                        style={{
+                          background: '#ffffff',
+                          borderRadius: 'var(--radius-md)',
+                          padding: '12px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '12px',
+                          border: '1px solid var(--hairline)',
+                          boxShadow: '0 1px 3px rgba(0,0,0,0.02)'
+                        }}
+                      >
+                        <div style={{ width: '56px', height: '56px', flexShrink: 0, borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
+                          <ProductImage
+                            src={prod.images?.[0] || prod.image}
+                            alt={prod.name}
+                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                          />
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: 0 }}>{prod.brand}</p>
+                          <h5
+                            style={{
+                              fontSize: '12.5px',
+                              fontWeight: 650,
+                              margin: '2px 0 4px',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}
+                          >
+                            {prod.name}
+                          </h5>
+                          <span style={{ fontSize: '13px', fontWeight: 750, color: 'var(--ink)' }}>
+                            {prod.price?.toLocaleString('vi-VN')} đ
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => {
+                            setSelectedBlogPost(null);
+                            onSelectProduct(prod);
+                          }}
+                          className="btn-pill-primary"
+                          style={{ fontSize: '11.5px', padding: '6px 12px', flexShrink: 0 }}
+                        >
+                          Xem →
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Footer Buttons */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', paddingTop: '16px', borderTop: '1px solid var(--hairline-soft)' }}>
+              <button onClick={() => setSelectedBlogPost(null)} className="btn-pill-soft" style={{ padding: '8px 20px' }}>
+                Đóng
+              </button>
+              <button
+                onClick={() => {
+                  setSelectedBlogPost(null);
+                  setIsAllPostsOpen(true);
+                }}
+                className="btn-pill-primary"
+                style={{ padding: '8px 20px' }}
+              >
+                Khám phá bài viết khác →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CẨM NANG SKINCARE KHOA HỌC: MODAL TẤT CẢ BÀI VIẾT */}
+      {isAllPostsOpen && (
+        <div className="modal-backdrop" onClick={() => setIsAllPostsOpen(false)} style={{ zIndex: 1100 }}>
+          <div
+            className="modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '920px',
+              width: '94%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              padding: '32px',
+              borderRadius: 'var(--radius-xl)'
+            }}
+          >
+            {/* Header */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+              <div>
+                <h2 style={{ fontSize: '24px', fontWeight: 800, margin: '0 0 4px', color: 'var(--ink)' }}>
+                  Cẩm Nang Skincare & Làm Đẹp Khoa Học
+                </h2>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>
+                  Kho tàng kiến thức da liễu chuẩn y khoa được thẩm định bởi đội ngũ bác sĩ chuyên khoa Aura
+                </p>
+              </div>
+              <button
+                onClick={() => setIsAllPostsOpen(false)}
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'var(--canvas-soft)',
+                  border: '1px solid var(--hairline)',
+                  cursor: 'pointer',
+                  color: 'var(--ink)'
+                }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Category Filter Chips */}
+            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '16px', marginBottom: '16px' }}>
+              {['Tất cả', 'Kiến thức Skincare', 'Routine Chuẩn Y Khoa', 'Xu hướng Làm đẹp', 'Chăm sóc tóc & Da đầu', 'Nước hoa'].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setBlogFilterCategory(cat)}
+                  style={{
+                    padding: '7px 16px',
+                    borderRadius: 'var(--radius-full)',
+                    fontSize: '13px',
+                    fontWeight: blogFilterCategory === cat ? 700 : 500,
+                    background: blogFilterCategory === cat ? 'var(--ink)' : 'var(--canvas-soft)',
+                    color: blogFilterCategory === cat ? '#ffffff' : 'var(--text-muted)',
+                    border: '1px solid var(--hairline)',
+                    whiteSpace: 'nowrap',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s'
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            {/* Articles Grid */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+              {MOCK_BLOG_POSTS.filter((p) => blogFilterCategory === 'Tất cả' || p.category === blogFilterCategory).map((post) => (
+                <div
+                  key={post.id}
+                  onClick={() => {
+                    setIsAllPostsOpen(false);
+                    setSelectedBlogPost(post);
+                  }}
+                  className="squircle-card"
+                  style={{
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    height: '100%',
+                    overflow: 'hidden'
+                  }}
+                >
+                  <div style={{ height: '160px', overflow: 'hidden', position: 'relative' }}>
+                    <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: '8px',
+                        right: '8px',
+                        background: 'rgba(0,0,0,0.65)',
+                        color: '#fff',
+                        fontSize: '11px',
+                        padding: '2px 8px',
+                        borderRadius: 'var(--radius-full)'
+                      }}
+                    >
+                      {post.readTime}
+                    </span>
+                  </div>
+                  <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>
+                      <span className="badge-pill badge-neutral">{post.category}</span>
+                      <span>{post.date}</span>
+                    </div>
+                    <h4 style={{ fontSize: '14.5px', fontWeight: 700, lineHeight: 1.35, marginBottom: '8px' }}>
+                      {post.title}
+                    </h4>
+                    <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', lineHeight: 1.45, lineClamp: 2, WebkitLineClamp: 2, display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: '12px' }}>
+                      {post.summary}
+                    </p>
+                    <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '8px', paddingTop: '8px', borderTop: '1px solid var(--hairline-soft)' }}>
+                      {post.author?.avatar && (
+                        <img src={post.author.avatar} alt="" style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover' }} />
+                      )}
+                      <span style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--ink)' }}>{post.author?.name || 'Aura Medical'}</span>
+                      <span style={{ marginLeft: 'auto', fontSize: '11.5px', color: 'var(--accent)', fontWeight: 650 }}>Xem →</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
