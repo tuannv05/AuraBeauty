@@ -7,5 +7,6 @@ export { StaggerContainer, StaggerItem } from './stagger-container';
 export { default as VariantColorPicker } from '../VariantColorPicker';
 export { default as AuraIntroOverlay } from './AuraIntroOverlay';
 export { default as AuraBrandLogo } from './AuraBrandLogo';
+export { default as AuraBrandLogo3D } from './AuraBrandLogo3D';
 export { ProductImage } from './ProductImage';
 

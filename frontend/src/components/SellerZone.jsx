@@ -18,7 +18,7 @@ import {
   ShopManagementViews
 } from '../features/seller';
 import WholesaleDashboard from './WholesaleDashboard';
-import { NumberTicker, AnimatedBadge, SpringButton, AuraBrandLogo } from './ui';
+import { NumberTicker, AnimatedBadge, SpringButton, AuraBrandLogo, AuraBrandLogo3D } from './ui';
 
 // ============================================================================
 // 7 PHÂN HỆ & 32 SUB-MENUS KÊNH NGƯỜI BÁN AURA (AURA SELLER CENTER)
@@ -211,7 +211,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             onClick={onNavigateHome}
             className="flex items-center gap-2 cursor-pointer group"
           >
-            <AuraBrandLogo size={28} />
+            <AuraBrandLogo3D compact={true} className="h-7 w-7" />
             <span className="font-extrabold text-sm tracking-tight text-slate-900 group-hover:text-pink-600 transition">
               AURA BEAUTY MALL
             </span>

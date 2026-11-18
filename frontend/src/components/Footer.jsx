@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Mail, Send, CheckCircle2, ShieldCheck, Lock, ExternalLink } from 'lucide-react';
 import { FooterInfoModal } from './FooterInfoModal';
-import { AuraBrandLogo } from './ui';
+import { AuraBrandLogo, AuraBrandLogo3D } from './ui';
 
 export default function Footer({ onAddToast, onNavigateTracking, onOpenSellerRegistration }) {
   const [email, setEmail] = useState('');
@@ -43,7 +43,7 @@ export default function Footer({ onAddToast, onNavigateTracking, onOpenSellerReg
           {/* CỘT 1: VỀ AURA BEAUTY MALL */}
           <div>
             <div style={{ marginBottom: '18px' }}>
-              <AuraBrandLogo variant="light" size="md" />
+              <AuraBrandLogo3D theme="light" className="h-10 w-auto" />
             </div>
             <div
               onClick={() => setAboutOpen(!aboutOpen)}

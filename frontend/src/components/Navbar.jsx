@@ -8,7 +8,7 @@ import {
 import { MOCK_PRODUCTS } from '../api';
 import { searchCatalogProducts } from '../lib/searchEngine';
 import { getEnrichedCatalog } from '../lib/submenuCatalogMapper';
-import { AuraBrandLogo } from './ui';
+import { AuraBrandLogo, AuraBrandLogo3D } from './ui';
 
 const TOP_BAR_ANNOUNCEMENTS = [
   '🚚 FREESHIP TOÀN QUỐC CHO ĐƠN TỪ 199K',
@@ -599,9 +599,9 @@ export default function Navbar({
               <Menu size={24} />
             </button>
 
-            <AuraBrandLogo
-              variant="dark"
-              size="md"
+            <AuraBrandLogo3D
+              theme="dark"
+              className="h-11 w-auto"
               onClick={onNavigateHome}
             />
           </div>
@@ -1773,9 +1773,9 @@ export default function Navbar({
           >
             {/* Drawer Header */}
             <div style={{ padding: '16px 20px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <AuraBrandLogo
-                variant="dark"
-                size="sm"
+              <AuraBrandLogo3D
+                theme="dark"
+                className="h-9 w-auto"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   if (onNavigateHome) onNavigateHome();

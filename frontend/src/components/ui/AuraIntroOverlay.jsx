@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Sparkles, Dna } from 'lucide-react';
+import AuraBrandLogo3D from './AuraBrandLogo3D';
 
 /**
  * AuraIntroOverlay — 5-Scene Master Timeline Intro
@@ -206,256 +207,23 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
               padding: '20px'
             }}
           >
-            <svg
-              viewBox="0 0 740 180"
+            <div
               style={{
+                perspective: 1200,
+                transformStyle: 'preserve-3d',
                 width: '100%',
-                maxWidth: '700px',
-                height: 'auto',
-                overflow: 'visible'
+                maxWidth: '680px',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center'
               }}
             >
-              <defs>
-                {/* Feminine French Rose & Peony Gradient */}
-                <linearGradient id="aura-intro-iso-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFA5BA" />
-                  <stop offset="40%" stopColor="#F43F5E" />
-                  <stop offset="100%" stopColor="#BE123C" />
-                </linearGradient>
-
-                {/* Master SVG Mask: Cutting through the Rhombus (In Local Coordinate Space) */}
-                <mask id="aura-intro-master-mask">
-                  <rect x="-150" y="-150" width="300" height="300" fill="#FFFFFF" />
-
-                  {/* Scene 3: 3 SVG Cutting Ellipses sweeping in */}
-                  {/* Ellipse 1 */}
-                  <motion.ellipse
-                    initial={{ cx: 80, cy: 90, rx: 90, ry: 90, strokeWidth: 40, opacity: 0 }}
-                    animate={{ cx: 0, cy: -38, rx: 58, ry: 58, strokeWidth: 2.4, opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    fill="none"
-                    stroke="#000000"
-                  />
-
-                  {/* Ellipse 2 */}
-                  <motion.ellipse
-                    initial={{ cx: 80, cy: 90, rx: 90, ry: 90, strokeWidth: 40, opacity: 0 }}
-                    animate={{ cx: 36, cy: -18, rx: 58, ry: 58, strokeWidth: 2.4, opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.60, ease: [0.16, 1, 0.3, 1] }}
-                    fill="none"
-                    stroke="#000000"
-                  />
-
-                  {/* Ellipse 3 */}
-                  <motion.ellipse
-                    initial={{ cx: 80, cy: 90, rx: 90, ry: 90, strokeWidth: 40, opacity: 0 }}
-                    animate={{ cx: 22, cy: 30, rx: 58, ry: 58, strokeWidth: 2.4, opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                    fill="none"
-                    stroke="#000000"
-                  />
-
-                  {/* Scene 4: 3 Nodal Intersection Circles */}
-                  <motion.circle
-                    cx={10}
-                    cy={-10}
-                    r={5}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 0.95, ease: [0.65, 0, 0.35, 1] }}
-                    fill="#000000"
-                  />
-                  <motion.circle
-                    cx={-12}
-                    cy={12}
-                    r={4.2}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 1.05, ease: [0.65, 0, 0.35, 1] }}
-                    fill="#000000"
-                  />
-                  <motion.circle
-                    cx={18}
-                    cy={16}
-                    r={4.5}
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 1.15, ease: [0.65, 0, 0.35, 1] }}
-                    fill="#000000"
-                  />
-                </mask>
-              </defs>
-
-              {/* =========================================================================
-                  SCENE 1 & 2: #iso Rhombus Morph & Rotation in Rose Glow
-                  ========================================================================= */}
-              <g transform="translate(115, 90)">
-                <motion.rect
-                  id="iso"
-                  x="-45"
-                  y="-45"
-                  width="90"
-                  height="90"
-                  initial={{
-                    rx: 45,
-                    ry: 45,
-                    rotate: 90,
-                    scale: 0,
-                    opacity: 0
-                  }}
-                  animate={{
-                    rx: [45, 45, 14, 14],
-                    ry: [45, 45, 14, 14],
-                    rotate: [90, 45, -45, -45],
-                    scale: [0, 1.06, 1, 1],
-                    opacity: [0, 1, 1, 1]
-                  }}
-                  transition={{
-                    duration: 1.15,
-                    times: [0, 0.45, 0.85, 1],
-                    ease: 'easeInOut'
-                  }}
-                  fill="url(#aura-intro-iso-gradient)"
-                  mask="url(#aura-intro-master-mask)"
-                  style={{
-                    transformOrigin: '0px 0px',
-                    filter: 'drop-shadow(0 8px 24px rgba(244, 63, 94, 0.45)) drop-shadow(0 2px 8px rgba(255, 105, 180, 0.6))'
-                  }}
-                />
-              </g>
-
-              {/* =========================================================================
-                  SCENE 5: Staggered Elastic Text Entrance (.word) in Chic Pink Typography
-                  ========================================================================= */}
-              <g transform="translate(195, 98)">
-                {/* AURA (Deep Luxury Ink Noir) */}
-                {auraLetters.map((char, index) => (
-                  <motion.text
-                    key={`aura-${index}`}
-                    x={index * 34}
-                    y="0"
-                    className="word"
-                    initial={{ opacity: 0, scale: 0.8, x: -16 }}
-                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                    transition={{
-                      type: 'spring',
-                      stiffness: 240,
-                      damping: 15,
-                      delay: 1.15 + index * 0.06
-                    }}
-                    style={{
-                      fontFamily: "'Inter', -apple-system, sans-serif",
-                      fontSize: '44px',
-                      fontWeight: 900,
-                      letterSpacing: '-0.02em',
-                      fill: '#1E1B22',
-                      textAnchor: 'start'
-                    }}
-                  >
-                    {char}
-                  </motion.text>
-                ))}
-
-                {/* BEAUTY (Iconic French Peony Rose) */}
-                {beautyLetters.map((char, index) => (
-                  <motion.text
-                    key={`beauty-${index}`}
-                    x={146 + index * 30}
-                    y="0"
-                    className="word"
-                    initial={{ opacity: 0, scale: 0.8, x: -16 }}
-                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                    transition={{
-                      type: 'spring',
-                      stiffness: 240,
-                      damping: 15,
-                      delay: 1.40 + index * 0.05
-                    }}
-                    style={{
-                      fontFamily: "'Inter', -apple-system, sans-serif",
-                      fontSize: '44px',
-                      fontWeight: 900,
-                      letterSpacing: '-0.02em',
-                      fill: '#F43F5E',
-                      textAnchor: 'start',
-                      filter: 'drop-shadow(0 2px 10px rgba(244, 63, 94, 0.35))'
-                    }}
-                  >
-                    {char}
-                  </motion.text>
-                ))}
-
-                {/* MALL (Deep Plum Velvet) */}
-                {mallLetters.map((char, index) => (
-                  <motion.text
-                    key={`mall-${index}`}
-                    x={336 + index * 24}
-                    y="0"
-                    className="word"
-                    initial={{ opacity: 0, scale: 0.8, x: -16 }}
-                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                    transition={{
-                      type: 'spring',
-                      stiffness: 240,
-                      damping: 15,
-                      delay: 1.70 + index * 0.05
-                    }}
-                    style={{
-                      fontFamily: "'Inter', -apple-system, sans-serif",
-                      fontSize: '32px',
-                      fontWeight: 800,
-                      letterSpacing: '0.04em',
-                      fill: '#4C1D2F',
-                      textAnchor: 'start'
-                    }}
-                  >
-                    {char}
-                  </motion.text>
-                ))}
-
-                {/* TM Symbol in Peony Rose */}
-                <motion.text
-                  x={440}
-                  y="-18"
-                  className="word"
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 280,
-                    damping: 15,
-                    delay: 1.95
-                  }}
-                  style={{
-                    fontFamily: "'Inter', -apple-system, sans-serif",
-                    fontSize: '15px',
-                    fontWeight: 900,
-                    fill: '#F43F5E'
-                  }}
-                >
-                  ™
-                </motion.text>
-
-                {/* Subtitle: High-Fashion Women's Beauty Credential */}
-                <motion.text
-                  x="2"
-                  y="28"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 0.95, y: 0 }}
-                  transition={{ duration: 0.5, delay: 2.05 }}
-                  style={{
-                    fontFamily: "'Inter', -apple-system, sans-serif",
-                    fontSize: '11.5px',
-                    fontWeight: 750,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                    fill: '#83274A'
-                  }}
-                >
-                  SÀN TMĐT MỸ PHẨM CHÍNH HÃNG PHÁI ĐẸP • CHUẨN Y KHOA CBMP
-                </motion.text>
-              </g>
-            </svg>
+              <AuraBrandLogo3D
+                theme="dark"
+                animated={true}
+                className="w-full h-auto drop-shadow-2xl"
+              />
+            </div>
 
             {/* 3. Three Quality Guarantee Badges in White & Rose Glassmorphism */}
             <motion.div
