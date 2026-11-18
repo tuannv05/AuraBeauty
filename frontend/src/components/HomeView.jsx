@@ -16,6 +16,7 @@ import {
   StaggerItem,
   ProductImage
 } from './ui';
+import { HeroProductShowcaseSection } from '../features/hero3d';
 
 const HERO_SLIDES = [
   {
@@ -76,7 +77,8 @@ export default function HomeView({
   onOpenTryOn,
   onOpenSkinScanner,
   onOpenBeautyPass,
-  onNavigateRoutine
+  onNavigateRoutine,
+  onAddToast
 }) {
   // Hero Slider
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -606,6 +608,15 @@ export default function HomeView({
           </StaggerContainer>
         </div>
       </section>
+
+      {/* VÙNG B3: AURA HAUTE-COUTURE 3D PBR MASTERPIECE SHOWCASE */}
+      <HeroProductShowcaseSection
+        onAddToCart={onAddToCart}
+        onOpenTryOn={onOpenTryOn}
+        onSelectProduct={onSelectProduct}
+        onAddToast={onAddToast}
+      />
+
       <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
           <div>

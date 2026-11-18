@@ -342,6 +342,7 @@ export default function BuyerZone({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
+          onAddToast={onAddToast}
         />
       )}
 
