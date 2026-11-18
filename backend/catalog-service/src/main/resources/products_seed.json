@@ -34659,5 +34659,6052 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-DIOR-JADORE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Dior J'adore Eau De Parfum 50ml Quý Phái Quyến Rũ",
+    "brand": "Dior",
+    "description": "Biểu tượng nước hoa nữ vượt thời gian của Dior với nốt hương hoa ngọc lan tây, hoa hồng Đan Mạch và hoa nhài Sambac cao quý, mang lại vẻ đẹp gợi cảm, nữ tính và quyền lực.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3200,
+    "reviewCount": 890,
+    "price": 3450000,
+    "originalPrice": 3850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Hoa Cỏ",
+      "Lưu Hương 8-12H",
+      "Top 1 Nữ"
+    ],
+    "images": [
+      "/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg",
+      "/products/prod-perfume-women-dior-jadore-50ml-real-2.jpg",
+      "/products/prod-perfume-women-dior-jadore-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIOR-JADORE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 3450000,
+        "originalPrice": 3850000,
+        "onHand": 45,
+        "image": "/products/perfume-dior-jadore.jpg"
+      }
+    ],
+    "image": "/products/perfume-dior-jadore.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-YSL-LIBRE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ YSL Yves Saint Laurent Libre Eau De Parfum 50ml Sang Trọng Đẳng Cấp",
+    "brand": "YSL",
+    "description": "Nước hoa nữ mang tuyên ngôn tự do của Yves Saint Laurent, kết hợp hoàn hảo giữa hoa oải hương Pháp nồng nàn và hoa cam Morocco rực rỡ, nhấn nhá xạ hương quyến rũ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 4500,
+    "reviewCount": 1200,
+    "price": 3200000,
+    "originalPrice": 3600000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Lavender & Hoa Cam",
+      "Lưu Hương 10H"
+    ],
+    "images": [
+      "/products/prod-perfume-women-ysl-libre-50ml-real-1.jpg",
+      "/products/prod-perfume-women-ysl-libre-50ml-real-2.jpg",
+      "/products/prod-perfume-women-ysl-libre-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "YSL-LIBRE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 3200000,
+        "originalPrice": 3600000,
+        "onHand": 60,
+        "image": "/products/perfume-ysl-libre.jpg"
+      }
+    ],
+    "image": "/products/perfume-ysl-libre.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-GUCCI-BLOOM-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Gucci Bloom Eau De Parfum 50ml Hương Hoa Huệ & Nhài Tinh Khôi",
+    "brand": "Gucci",
+    "description": "Vườn hoa ngát hương thuần khiết với hoa huệ trắng tinh khôi, nụ hoa nhài và rễ hoa diên vĩ, tạo nên mùi hương nhẹ nhàng, thanh tao và lãng mạn cho phái đẹp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.8,
+    "soldCount": 2800,
+    "reviewCount": 750,
+    "price": 2950000,
+    "originalPrice": 3350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Huệ Trắng",
+      "Nữ Tính Tao Nhã"
+    ],
+    "images": [
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-1.jpg",
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-2.jpg",
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "GUCCI-BLOOM-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 2950000,
+        "originalPrice": 3350000,
+        "onHand": 40,
+        "image": "/products/perfume-gucci-bloom.jpg"
+      }
+    ],
+    "image": "/products/perfume-gucci-bloom.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-NARCISO-FOR-HER-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Narciso Rodriguez For Her Eau De Parfum 50ml Xạ Hương Gợi Cảm",
+    "brand": "Narciso Rodriguez",
+    "description": "Vũ khí gợi cảm huyền bí với nốt hương xạ hương độc quyền hòa quyện cùng cánh hoa hồng và quả đào mọng, lưu lại dấu ấn khó phai trên làn da người phụ nữ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 5100,
+    "reviewCount": 1400,
+    "price": 2750000,
+    "originalPrice": 3100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Xạ Hương Hồng",
+      "Gợi Cảm Bí Ẩn"
+    ],
+    "images": [
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-1.jpg",
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-2.jpg",
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "NARCISO-FOR-HER-50ML",
+        "title": "Chai 50ml EDP Hồng",
+        "price": 2750000,
+        "originalPrice": 3100000,
+        "onHand": 55,
+        "image": "/products/perfume-narciso-for-her.jpg"
+      }
+    ],
+    "image": "/products/perfume-narciso-for-her.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-LANCOME-LA-VIE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Lancôme La Vie Est Belle L'Eau De Parfum 50ml Ngọt Ngào Thanh Lịch",
+    "brand": "Lancôme",
+    "description": "Hương thơm của nụ cười và hạnh phúc từ Lancôme với hoa diên vĩ Pallida, kẹo hạt dẻ Praline ngọt ngào và vani béo ngậy, mang đến nguồn năng lượng tích cực rạng rỡ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3900,
+    "reviewCount": 980,
+    "price": 2850000,
+    "originalPrice": 3200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vani & Kẹo Hạt Dẻ",
+      "Ngọt Ngào Quyến Rũ"
+    ],
+    "images": [
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-1.jpg",
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-2.jpg",
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "LANCOME-LA-VIE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 2850000,
+        "originalPrice": 3200000,
+        "onHand": 38,
+        "image": "/products/perfume-lancome-la-vie.jpg"
+      }
+    ],
+    "image": "/products/perfume-lancome-la-vie.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-MISS-DIOR-BLOOMING-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Miss Dior Blooming Bouquet Eau De Toilette 50ml Tiểu Thư Ngọt Ngào",
+    "brand": "Dior",
+    "description": "Bản hòa ca của hoa mẫu đơn Damascus và hoa hồng tươi thắm, kết hợp vỏ cam Bergamot và xạ hương trắng, tôn vinh nét đẹp thanh xuân trong sáng của nàng tiểu thư Dior.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 4200,
+    "reviewCount": 1100,
+    "price": 3100000,
+    "originalPrice": 3500000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Mẫu Đơn",
+      "Phong Cách Tiểu Thư"
+    ],
+    "images": [
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-1.jpg",
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-2.jpg",
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "MISS-DIOR-50ML",
+        "title": "Chai 50ml EDT",
+        "price": 3100000,
+        "originalPrice": 3500000,
+        "onHand": 42,
+        "image": "/products/perfume-miss-dior-blooming.jpg"
+      }
+    ],
+    "image": "/products/perfume-miss-dior-blooming.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-CHANEL-CHANCE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Chanel Chance Eau Tendre Eau De Toilette 50ml Tươi Trẻ Duyên Dáng",
+    "brand": "Chanel",
+    "description": "Chanel Chance màu hồng ngọt ngào với hương thơm dịu mát của bưởi, hoa mộc qua, hoa nhài và xạ hương trắng tinh khiết, mang lại cảm giác nữ tính, thanh lịch và tươi vui.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 3600,
+    "reviewCount": 950,
+    "price": 3600000,
+    "originalPrice": 4000000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chanel Chance Hồng",
+      "Thanh Khiết Duyên Dáng"
+    ],
+    "images": [
+      "/products/prod-perfume-women-chanel-chance-50ml-real-1.jpg",
+      "/products/prod-perfume-women-chanel-chance-50ml-real-2.jpg",
+      "/products/prod-perfume-women-chanel-chance-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "CHANEL-CHANCE-50ML",
+        "title": "Chai 50ml EDT",
+        "price": 3600000,
+        "originalPrice": 4000000,
+        "onHand": 35,
+        "image": "/products/perfume-chanel-chance.jpg"
+      }
+    ],
+    "image": "/products/perfume-chanel-chance.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-JO-MALONE-PEAR-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Jo Malone London English Pear & Freesia Cologne 30ml Tao Nhã",
+    "brand": "Jo Malone",
+    "description": "Hương thơm tao nhã của quả lê chín mọng mùa thu bọc trong làn hương hoa lan Nam Phi trắng tinh khôi, làm dịu êm bởi hổ phách, hoắc hương và hương gỗ ấm áp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "cologne"
+    ],
+    "rating": 4.8,
+    "soldCount": 2900,
+    "reviewCount": 680,
+    "price": 2150000,
+    "originalPrice": 2450000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Quả Lê & Lan Nam Phi",
+      "Hoàng Gia Anh"
+    ],
+    "images": [
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-1.jpg",
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-2.jpg",
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "UK",
+    "variants": [
+      {
+        "sku": "JOMALONE-PEAR-30ML",
+        "title": "Chai 30ml Cologne",
+        "price": 2150000,
+        "originalPrice": 2450000,
+        "onHand": 50,
+        "image": "/products/perfume-jomalone-pear.jpg"
+      }
+    ],
+    "image": "/products/perfume-jomalone-pear.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-MEN-BLEU-DE-CHANEL-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Chanel Bleu De Chanel Eau De Parfum 100ml Bản Lĩnh Đẳng Cấp",
+    "brand": "Chanel",
+    "description": "Vua nước hoa nam thế giới kết hợp cam bưởi tươi mát, bạc hà sảng khoái cùng gỗ tuyết tùng và hổ phách trầm ấm, tôn vinh khí chất lịch lãm, tự do và kiên định của phái mạnh.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 6800,
+    "reviewCount": 1900,
+    "price": 4200000,
+    "originalPrice": 4600000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Tuyết Tùng",
+      "Lưu Hương 12H",
+      "Top 1 Nam"
+    ],
+    "images": [
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-1.jpg",
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-2.jpg",
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "BLEU-DE-CHANEL-100ML",
+        "title": "Chai 100ml EDP",
+        "price": 4200000,
+        "originalPrice": 4600000,
+        "onHand": 40,
+        "image": "/products/perfume-bleu-de-chanel.jpg"
+      }
+    ],
+    "image": "/products/perfume-bleu-de-chanel.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-MEN-DIOR-SAUVAGE-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Dior Sauvage Eau De Parfum 100ml Hoang Dã Lôi Cuốn",
+    "brand": "Dior",
+    "description": "Hương thơm nam tính bùng nổ lấy cảm hứng từ sa mạc lúc hoàng hôn, phối hợp giữa cam Bergamot vùng Calabria tươi mát, tiêu Tứ Xuyên cay nồng và hương vani phương Đông mê hoặc.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 8200,
+    "reviewCount": 2400,
+    "price": 3950000,
+    "originalPrice": 4350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cam Bergamot & Tiêu Đen",
+      "Lôi Cuốn Hoang Dã"
+    ],
+    "images": [
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-1.jpg",
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-2.jpg",
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIOR-SAUVAGE-100ML",
+        "title": "Chai 100ml EDP",
+        "price": 3950000,
+        "originalPrice": 4350000,
+        "onHand": 55,
+        "image": "/products/perfume-dior-sauvage.jpg"
+      }
+    ],
+    "image": "/products/perfume-dior-sauvage.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-MEN-VERSACE-EROS-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Versace Eros Eau De Toilette 100ml Quyến Rũ Quyền Lực",
+    "brand": "Versace",
+    "description": "Hiện thân của vị thần tình yêu Hy Lạp Eros với nốt hương bạc hà thanh mát, táo xanh giòn rụm kết hợp đậu Tonka ngọt ngào và gỗ tuyết tùng kiêu hãnh.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edt"
+    ],
+    "rating": 4.8,
+    "soldCount": 5400,
+    "reviewCount": 1350,
+    "price": 2350000,
+    "originalPrice": 2700000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bạc Hà & Đậu Tonka",
+      "Thần Tình Yêu Eros"
+    ],
+    "images": [
+      "/products/prod-perfume-men-versace-eros-100ml-real-1.jpg",
+      "/products/prod-perfume-men-versace-eros-100ml-real-2.jpg",
+      "/products/prod-perfume-men-versace-eros-100ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "VERSACE-EROS-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 2350000,
+        "originalPrice": 2700000,
+        "onHand": 60,
+        "image": "/products/perfume-versace-eros.jpg"
+      }
+    ],
+    "image": "/products/perfume-versace-eros.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-MEN-ARMANI-ACQUA-DI-GIO-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Giorgio Armani Acqua Di Giò Pour Homme EDT 100ml Tươi Mát Biển Cả",
+    "brand": "Giorgio Armani",
+    "description": "Nước hoa nam kinh điển huyền thoại Giò Trắng, mang trọn hương vị gió biển Địa Trung Hải tươi mát, hương cam chanh thanh lọc và gỗ sồi nam tính phóng khoáng.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 4700,
+    "reviewCount": 1100,
+    "price": 2850000,
+    "originalPrice": 3200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Biển Địa Trung Hải",
+      "Giò Trắng Kinh Điển"
+    ],
+    "images": [
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-1.jpg",
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-2.jpg",
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "ARMANI-GIO-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 2850000,
+        "originalPrice": 3200000,
+        "onHand": 48,
+        "image": "/products/perfume-armani-gio.jpg"
+      }
+    ],
+    "image": "/products/perfume-armani-gio.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-MEN-TOM-FORD-OUD-WOOD-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Tom Ford Oud Wood Eau De Parfum 50ml Trầm Hương Quý Hiếm Đẳng Cấp",
+    "brand": "Tom Ford",
+    "description": "Kiệt tác nước hoa xa xỉ của Tom Ford khai thác vẻ đẹp kỳ bí của gỗ trầm hương Oud quý hiếm, gỗ hồng mộc và bạch đậu khấu, tỏa hương quyền lực và giàu sang tột bậc.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 5,
+    "soldCount": 1800,
+    "reviewCount": 520,
+    "price": 5600000,
+    "originalPrice": 6200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Trầm Hương Oud",
+      "Xa Xỉ Đẳng Cấp"
+    ],
+    "images": [
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-1.jpg",
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-2.jpg",
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "TOMFORD-OUDWOOD-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5600000,
+        "originalPrice": 6200000,
+        "onHand": 25,
+        "image": "/products/perfume-tomford-oudwood.jpg"
+      }
+    ],
+    "image": "/products/perfume-tomford-oudwood.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-LE-LABO-SANTAL-33-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Le Labo Santal 33 Eau De Parfum 50ml Gỗ Đàn Hương Độc Bản",
+    "brand": "Le Labo",
+    "description": "Mùi hương Niche biểu tượng toàn cầu với 33 thành phần xoay quanh gỗ đàn hương Úc, tuyết tùng Virginia, bạch đậu khấu và hoa tím, tạo nên khí chất độc bản phi giới tính.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3400,
+    "reviewCount": 960,
+    "price": 5200000,
+    "originalPrice": 5800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Đàn Hương Úc",
+      "Mùi Hương Biểu Tượng"
+    ],
+    "images": [
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "LELABO-SANTAL-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5200000,
+        "originalPrice": 5800000,
+        "onHand": 30,
+        "image": "/products/perfume-lelabo-santal33.jpg"
+      }
+    ],
+    "image": "/products/perfume-lelabo-santal33.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-LE-LABO-ANOTHER-13-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Le Labo Another 13 Eau De Parfum 50ml Trong Trẻo Tinh Tế",
+    "brand": "Le Labo",
+    "description": "Tuyệt phẩm mùi hương da thịt mê hoặc với hợp chất Iso E Super và Ambroxan long diên hương, hòa quyện cùng cánh hoa nhài và xạ hương tạo cảm giác trong veo, cuốn hút lạ kỳ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 5,
+    "soldCount": 3100,
+    "reviewCount": 890,
+    "price": 5400000,
+    "originalPrice": 5900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mùi Da Thịt Cuốn Hút",
+      "Ambroxan Tinh Khiết"
+    ],
+    "images": [
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "LELABO-ANOTHER-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5400000,
+        "originalPrice": 5900000,
+        "onHand": 28,
+        "image": "/products/perfume-lelabo-another13.jpg"
+      }
+    ],
+    "image": "/products/perfume-lelabo-another13.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-MAISON-MARGIELA-JAZZ-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Maison Margiela Replica Jazz Club EDT 100ml Rượu Rum & Vani Trầm Ấm",
+    "brand": "Maison Margiela",
+    "description": "Tái hiện không gian quán bar Jazz Brooklyn ấm áp với nốt hương nồng nàn của rượu Rum hảo hạng, lá thuốc lá thượng hạng và vani da thuộc béo ngậy ngọt ngào.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 2600,
+    "reviewCount": 710,
+    "price": 3450000,
+    "originalPrice": 3850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Rượu Rum & Lá Thuốc Lá",
+      "Không Gian Quán Jazz"
+    ],
+    "images": [
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-1.jpg",
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-2.jpg",
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "REPLICA-JAZZ-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 3450000,
+        "originalPrice": 3850000,
+        "onHand": 35,
+        "image": "/products/perfume-replica-jazzclub.jpg"
+      }
+    ],
+    "image": "/products/perfume-replica-jazzclub.jpg"
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-DIPTYQUE-TAM-DAO-75ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Diptyque Tam Dao Eau De Parfum 75ml Rừng Già Gỗ Đàn Hương Trầm Mặc",
+    "brand": "Diptyque",
+    "description": "Lấy cảm hứng từ rừng thiêng Tam Đảo Việt Nam, Diptyque khắc họa mùi hương gỗ đàn hương Goa thanh tịnh, gỗ bách và tuyết tùng mang lại sự tĩnh lặng, an yên cho tâm hồn.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 1900,
+    "reviewCount": 540,
+    "price": 4350000,
+    "originalPrice": 4800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Đàn Hương Tam Đảo",
+      "Thanh Tịnh Thiền Định"
+    ],
+    "images": [
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-1.jpg",
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-2.jpg",
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-3.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIPTYQUE-TAMDAO-75ML",
+        "title": "Chai 75ml EDP",
+        "price": 4350000,
+        "originalPrice": 4800000,
+        "onHand": 25,
+        "image": "/products/perfume-diptyque-tamdao.jpg"
+      }
+    ],
+    "image": "/products/perfume-diptyque-tamdao.jpg"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-INNISFREE-CLAY-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Đất Sét Innisfree Super Volcanic Pore Clay Mask 2X 100ml",
+    "brand": "Innisfree",
+    "description": "Mặt nạ đất sét tro núi lửa Innisfree Super Volcanic Pore Clay Mask 2X công thức đa tác động: làm sạch sâu bã nhờn, se khít lỗ chân lông, tẩy tế bào chết và làm sáng mịn làn da dầu nhờn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "189420/23/CBMP-QLD",
+    "registrationNo": "189420/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 8600,
+    "reviewCount": 2140,
+    "reviews": 2140,
+    "price": 289000,
+    "originalPrice": 340000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Đất sét Jeju",
+      "Hút bã nhờn",
+      "Top 1 Bán Chạy"
+    ],
+    "images": [
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-1.jpg",
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-2.jpg",
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-3.jpg"
+    ],
+    "image": "/products/innisfree-volcanic-clay-mask.jpg",
+    "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "MINERAL_OIL_FREE"
+    ],
+    "formulationTexture": "CLAY_PASTE",
+    "texture": "CLAY_PASTE",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "INNISFREE-CLAY-100ML",
+        "skuCode": "INNISFREE-CLAY-100ML",
+        "title": "Hũ 100ml",
+        "name": "Hũ 100ml",
+        "price": 289000,
+        "originalPrice": 340000,
+        "onHand": 150,
+        "stock": 150,
+        "inStock": true,
+        "image": "/products/innisfree-volcanic-clay-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "PORES",
+      "SEBUM",
+      "BLACKHEADS"
+    ],
+    "concerns": [
+      "PORES",
+      "SEBUM",
+      "BLACKHEADS"
+    ],
+    "keyActiveGroups": [
+      "SEBUM_CONTROL",
+      "PORE_CARE"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Volcanic Ash (Jeju Volcanic Clusters)",
+        "function": "Hút sạch bã nhờn và tạp chất sâu trong lỗ chân lông",
+        "purpose": "Hút sạch bã nhờn và tạp chất sâu trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Kaolin",
+        "function": "Đất sét tự nhiên làm sạch da dịu nhẹ",
+        "purpose": "Đất sét tự nhiên làm sạch da dịu nhẹ",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Lactic Acid (AHA)",
+        "function": "Tẩy tế bào chết nhẹ nhàng bề mặt",
+        "purpose": "Tẩy tế bào chết nhẹ nhàng bề mặt",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Juglans Regia (Walnut) Shell Powder",
+        "function": "Hạt tẩy tế bào chết vi hạt",
+        "purpose": "Hạt tẩy tế bào chết vi hạt",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-NARUKO-TEA-TREE-8PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Tràm Trà Kiểm Soát Dầu & Giảm Mụn Naruko Tea Tree Shine Control (Hộp 8 miếng)",
+    "brand": "Naruko",
+    "description": "Mặt nạ than hoạt tính tràm trà Naruko Tea Tree Shine Control & Blemish Clear Mask giúp hấp thụ dầu thừa, làm dịu các nốt mụn sưng đỏ, kháng viêm và ngăn ngừa mụn tái phát.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "135678/22/CBMP-QLD",
+    "registrationNo": "135678/22/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 12400,
+    "reviewCount": 3500,
+    "reviews": 3500,
+    "price": 199000,
+    "originalPrice": 260000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Tràm Trà",
+      "Giảm mụn sưng"
+    ],
+    "images": [
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-1.jpg",
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-2.jpg",
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-3.jpg"
+    ],
+    "image": "/products/naruko-tea-tree-mask.jpg",
+    "imageUrl": "/products/naruko-tea-tree-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "VEGAN"
+    ],
+    "formulationTexture": "SHEET_MASK",
+    "texture": "SHEET_MASK",
+    "originCountry": "TAIWAN",
+    "origin": "Đài Loan",
+    "variants": [
+      {
+        "sku": "NARUKO-TEA-TREE-8PCS",
+        "skuCode": "NARUKO-TEA-TREE-8PCS",
+        "title": "Hộp 8 miếng",
+        "name": "Hộp 8 miếng",
+        "price": 199000,
+        "originalPrice": 260000,
+        "onHand": 200,
+        "stock": 200,
+        "inStock": true,
+        "image": "/products/naruko-tea-tree-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "ACNE_PRONE",
+      "OILY"
+    ],
+    "suitableSkinTypes": [
+      "ACNE_PRONE",
+      "OILY"
+    ],
+    "skinConcerns": [
+      "ACNE",
+      "BLEMISH"
+    ],
+    "concerns": [
+      "ACNE",
+      "BLEMISH"
+    ],
+    "keyActiveGroups": [
+      "ACNE_CARE",
+      "SOOTHING"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+        "function": "Tinh dầu tràm trà kháng khuẩn mụn tự nhiên",
+        "purpose": "Tinh dầu tràm trà kháng khuẩn mụn tự nhiên",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Salicylic Acid (BHA)",
+        "function": "Làm sạch bã nhờn tắc nghẽn trong lỗ chân lông",
+        "purpose": "Làm sạch bã nhờn tắc nghẽn trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Hamamelis Virginiana (Witch Hazel) Extract",
+        "function": "Chiết xuất cây phỉ làm dịu da và se khít lỗ chân lông",
+        "purpose": "Chiết xuất cây phỉ làm dịu da và se khít lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Tranexamic Acid",
+        "function": "Làm mờ vết thâm sau mụn",
+        "purpose": "Làm mờ vết thâm sau mụn",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-LANEIGE-SLEEPING-70ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ngủ Cấp Ẩm Phục Hồi Da Laneige Water Sleeping Mask EX 70ml",
+    "brand": "Laneige",
+    "description": "Mặt nạ ngủ Laneige Water Sleeping Mask EX ứng dụng công nghệ Sleeping Micro Biome™ và phức hợp Probiotics giúp tăng cường sức đề kháng da, phục hồi làn da thiếu sức sống suốt đêm.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "172450/23/CBMP-QLD",
+    "registrationNo": "172450/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 9800,
+    "reviewCount": 2800,
+    "reviews": 2800,
+    "price": 620000,
+    "originalPrice": 750000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Mặt nạ ngủ",
+      "Cấp ẩm sâu"
+    ],
+    "images": [
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-1.jpg",
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-2.jpg",
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-3.jpg"
+    ],
+    "image": "/products/laneige-water-sleeping-mask.jpg",
+    "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
+    "safetyEthicsBadges": [
+      "NON_COMEDOGENIC",
+      "HYPOALLERGENIC",
+      "DERMATOLOGICALLY_TESTED"
+    ],
+    "formulationTexture": "GEL_CREAM",
+    "texture": "GEL_CREAM",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "LANEIGE-SLEEPING-70ML",
+        "skuCode": "LANEIGE-SLEEPING-70ML",
+        "title": "Hũ 70ml",
+        "name": "Hũ 70ml",
+        "price": 620000,
+        "originalPrice": 750000,
+        "onHand": 110,
+        "stock": 110,
+        "inStock": true,
+        "image": "/products/laneige-water-sleeping-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "DRY",
+      "DEHYDRATED",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "DRY",
+      "DEHYDRATED",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "DRYNESS",
+      "DULLNESS"
+    ],
+    "concerns": [
+      "DRYNESS",
+      "DULLNESS"
+    ],
+    "keyActiveGroups": [
+      "HYDRATION",
+      "BARRIER_REPAIR"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Probiotics Complex (Lactobacillus Ferment Lysate)",
+        "function": "Tăng cường hàng rào bảo vệ da và cân bằng hệ vi sinh",
+        "purpose": "Tăng cường hàng rào bảo vệ da và cân bằng hệ vi sinh",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Squalane",
+        "function": "Khóa ẩm tự nhiên giữ da mềm mọng suốt đêm",
+        "purpose": "Khóa ẩm tự nhiên giữ da mềm mọng suốt đêm",
+        "comedogenicRating": 1,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Trehalose",
+        "function": "Cấp nước và giữ ẩm cho tế bào da",
+        "purpose": "Cấp nước và giữ ẩm cho tế bào da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-BANOBAGI-JELLY-HYDRATING",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Giấy Banobagi Vita Genic Jelly Mask Hydrating Cấp Ẩm Chuyên Sâu (Hộp 10 miếng)",
+    "brand": "Banobagi",
+    "description": "Mặt nạ thạch Banobagi Vita Genic Jelly Mask Hydrating chứa 50.000ppm phức hợp 11 loại vitamin và khoáng chất nước giàu oxy từ đảo Jeju giúp cấp ẩm sâu và làm dịu tức thì.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "148920/22/CBMP-QLD",
+    "registrationNo": "148920/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 21000,
+    "reviewCount": 5400,
+    "reviews": 5400,
+    "price": 220000,
+    "originalPrice": 300000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Vitamin E",
+      "Cấp nước tức thì"
+    ],
+    "images": [
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-1.jpg",
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-2.jpg",
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-3.jpg"
+    ],
+    "image": "/products/banobagi-jelly-mask.jpg",
+    "imageUrl": "/products/banobagi-jelly-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "ALCOHOL_FREE",
+      "HYPOALLERGENIC"
+    ],
+    "formulationTexture": "JELLY_SHEET_MASK",
+    "texture": "JELLY_SHEET_MASK",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "BANOBAGI-JELLY-10PCS",
+        "skuCode": "BANOBAGI-JELLY-10PCS",
+        "title": "Hộp 10 miếng",
+        "name": "Hộp 10 miếng",
+        "price": 220000,
+        "originalPrice": 300000,
+        "onHand": 240,
+        "stock": 240,
+        "inStock": true,
+        "image": "/products/banobagi-jelly-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "suitableSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "skinConcerns": [
+      "DEHYDRATION",
+      "DULLNESS"
+    ],
+    "concerns": [
+      "DEHYDRATION",
+      "DULLNESS"
+    ],
+    "keyActiveGroups": [
+      "HYDRATION",
+      "BRIGHTENING"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Jeju Oxygen Water",
+        "function": "Nước khoáng giàu oxy đảo Jeju cấp ẩm căng mọng",
+        "purpose": "Nước khoáng giàu oxy đảo Jeju cấp ẩm căng mọng",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Tocopheryl Acetate (Vitamin E)",
+        "function": "Chống oxy hóa và làm mềm mịn da",
+        "purpose": "Chống oxy hóa và làm mềm mịn da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Niacinamide (Vitamin B3)",
+        "function": "Làm sáng đều màu da và hỗ trợ thu nhỏ lỗ chân lông",
+        "purpose": "Làm sáng đều màu da và hỗ trợ thu nhỏ lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Sodium Hyaluronate",
+        "function": "Hút nước đa tầng",
+        "purpose": "Hút nước đa tầng",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-MEDIHEAL-B5-AMPOULE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Dưỡng Phục Hồi Da Nhạy Cảm Mediheal Derma Ampoule Mask B5 (Hộp 10 miếng)",
+    "brand": "Mediheal",
+    "description": "Mặt nạ tinh chất Mediheal Derma Ampoule Mask B5 nồng độ cao D-Panthenol kết hợp phức hợp rau má Cica giúp hạ nhiệt da, giảm đỏ rát và phục hồi da nhạy cảm sau xâm lấn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "163290/23/CBMP-QLD",
+    "registrationNo": "163290/23/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 15200,
+    "reviewCount": 4100,
+    "reviews": 4100,
+    "price": 239000,
+    "originalPrice": 320000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "B5 Panthenol",
+      "Phục hồi da"
+    ],
+    "images": [
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-1.jpg",
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-2.jpg",
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-3.jpg"
+    ],
+    "image": "/products/mediheal-b5-mask.jpg",
+    "imageUrl": "/products/mediheal-b5-mask.jpg",
+    "safetyEthicsBadges": [
+      "FRAGRANCE_FREE",
+      "ALCOHOL_FREE",
+      "PARABEN_FREE",
+      "HYPOALLERGENIC"
+    ],
+    "formulationTexture": "COTTON_SHEET_MASK",
+    "texture": "COTTON_SHEET_MASK",
+    "originCountry": "KOREA",
+    "origin": "Hàn Quốc",
+    "variants": [
+      {
+        "sku": "MEDIHEAL-B5-10PCS",
+        "skuCode": "MEDIHEAL-B5-10PCS",
+        "title": "Hộp 10 miếng",
+        "name": "Hộp 10 miếng",
+        "price": 239000,
+        "originalPrice": 320000,
+        "onHand": 180,
+        "stock": 180,
+        "inStock": true,
+        "image": "/products/mediheal-b5-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "SENSITIVE",
+      "ALL"
+    ],
+    "suitableSkinTypes": [
+      "SENSITIVE",
+      "ALL"
+    ],
+    "skinConcerns": [
+      "BARRIER_REPAIR",
+      "REDNESS",
+      "SENSITIVITY"
+    ],
+    "concerns": [
+      "BARRIER_REPAIR",
+      "REDNESS",
+      "SENSITIVITY"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING",
+      "BARRIER_REPAIR"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Panthenol (Vitamin B5)",
+        "function": "Làm dịu kích ứng và phục hồi màng bảo vệ da tổn thương",
+        "purpose": "Làm dịu kích ứng và phục hồi màng bảo vệ da tổn thương",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Centella Asiatica Extract",
+        "function": "Chiết xuất rau má làm mát dịu và hỗ trợ lành da",
+        "purpose": "Chiết xuất rau má làm mát dịu và hỗ trợ lành da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Madecassoside",
+        "function": "Hợp chất hoạt tính chống viêm phục hồi da",
+        "purpose": "Hợp chất hoạt tính chống viêm phục hồi da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Ceramide NP",
+        "function": "Củng cố lớp lipid liên kết tế bào",
+        "purpose": "Củng cố lớp lipid liên kết tế bào",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-FACIAL-MASK-KIEHLS-RARE-EARTH-125ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Đất Sét Thu Nhỏ Lỗ Chân Lông Kiehl's Rare Earth Deep Pore Cleansing Masque 125ml",
+    "brand": "Kiehl's",
+    "description": "Mặt nạ đất sét Kiehl's Rare Earth Deep Pore Cleansing Masque chiết xuất từ đất sét trắng vùng Amazon giúp thải độc, hút sạch dầu thừa và se khít lỗ chân lông hiệu quả rõ rệt.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Mặt nạ",
+    "categoryPath": [
+      "skincare",
+      "facial_care",
+      "mask"
+    ],
+    "registrationNumber": "128410/22/CBMP-QLD",
+    "registrationNo": "128410/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 6700,
+    "reviewCount": 1900,
+    "reviews": 1900,
+    "price": 850000,
+    "originalPrice": 950000,
+    "inStock": true,
+    "badges": [
+      "Chính hãng",
+      "Đất sét trắng Amazon",
+      "Sạch sâu lỗ chân lông"
+    ],
+    "images": [
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-1.jpg",
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-2.jpg",
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-3.jpg"
+    ],
+    "image": "/products/kiehls-rare-earth-mask.jpg",
+    "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "FRAGRANCE_FREE",
+      "MINERAL_OIL_FREE"
+    ],
+    "formulationTexture": "CLAY_PASTE",
+    "texture": "CLAY_PASTE",
+    "originCountry": "USA",
+    "origin": "Mỹ",
+    "variants": [
+      {
+        "sku": "KIEHLS-RARE-EARTH-125ML",
+        "skuCode": "KIEHLS-RARE-EARTH-125ML",
+        "title": "Hũ 125ml",
+        "name": "Hũ 125ml",
+        "price": 850000,
+        "originalPrice": 950000,
+        "onHand": 85,
+        "stock": 85,
+        "inStock": true,
+        "image": "/products/kiehls-rare-earth-mask.jpg"
+      }
+    ],
+    "targetSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "suitableSkinTypes": [
+      "OILY",
+      "COMBINATION"
+    ],
+    "skinConcerns": [
+      "PORES",
+      "SEBUM",
+      "CLOGGED_PORES"
+    ],
+    "concerns": [
+      "PORES",
+      "SEBUM",
+      "CLOGGED_PORES"
+    ],
+    "keyActiveGroups": [
+      "PORE_CARE",
+      "DETOX"
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "Amazonian White Clay (Kaolin)",
+        "function": "Đất sét trắng Amazon thanh lọc độc tố và dầu nhờn",
+        "purpose": "Đất sét trắng Amazon thanh lọc độc tố và dầu nhờn",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Bentonite",
+        "function": "Đất sét khoáng hút bã nhờn sâu trong lỗ chân lông",
+        "purpose": "Đất sét khoáng hút bã nhờn sâu trong lỗ chân lông",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Aloe Barbadensis Leaf Juice",
+        "function": "Nước ép lô hội làm dịu mát và giữ ẩm cho da",
+        "purpose": "Nước ép lô hội làm dịu mát và giữ ẩm cho da",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      },
+      {
+        "inciName": "Avena Sativa (Oat) Kernel Flour",
+        "function": "Bột yến mạch chống kích ứng tự nhiên",
+        "purpose": "Bột yến mạch chống kích ứng tự nhiên",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "safetyLevel": "SAFE"
+      }
+    ],
+    "vtoConfig": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-COCOON-POMELO-310ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Bưởi Cocoon Giảm Gãy Rụng & Kích Thích Mọc Tóc 310ml",
+    "brand": "Cocoon",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "hair_fall"
+    ],
+    "images": [
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-1.jpg",
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-2.jpg",
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-3.jpg"
+    ],
+    "registrationNumber": "165432/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 18500,
+    "price": 265000,
+    "originalPrice": 295000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Kích Mọc Tóc"
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "OILY"
+    ],
+    "skinConcerns": [
+      "HAIR_LOSS",
+      "OIL_CONTROL"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "SULFATE_FREE",
+      "PARABEN_FREE",
+      "CRUELTY_FREE",
+      "VEGAN"
+    ],
+    "formulationTexture": "GEL",
+    "originCountry": "Vietnam",
+    "variants": [
+      {
+        "sku": "COCOON-POMELO-310ML",
+        "title": "Chai 310ml",
+        "price": 265000,
+        "onHand": 500,
+        "image": "/products/cocoon-pomelo-shampoo.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Citrus Grandis Peel Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Tinh dầu vỏ bưởi kích mọc nang tóc"
+      },
+      {
+        "name": "Panthenol",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Vitamin B5 phục hồi sợi tóc chắc khỏe"
+      }
+    ],
+    "image": "/products/cocoon-pomelo-shampoo.jpg"
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-TSUBAKI-REPAIR-490ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Phục Hồi Tóc Hư Tổn Tsubaki Premium Moist & Repair Shampoo 490ml",
+    "brand": "Tsubaki",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "damaged_hair"
+    ],
+    "images": [
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-1.jpg",
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-2.jpg",
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-3.jpg"
+    ],
+    "registrationNumber": "198765/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 21000,
+    "price": 235000,
+    "originalPrice": 270000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Nhật Bản",
+      "Phục Hồi Sâu"
+    ],
+    "targetSkinTypes": [
+      "DRY",
+      "NORMAL"
+    ],
+    "skinConcerns": [
+      "DAMAGED_HAIR",
+      "DEHYDRATION"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
+    "formulationTexture": "CREAM",
+    "originCountry": "Japan",
+    "variants": [
+      {
+        "sku": "TSUBAKI-MOIST-490ML",
+        "title": "Chai vòi nhấn 490ml",
+        "price": 235000,
+        "onHand": 420,
+        "image": "/products/tsubaki-repair-shampoo.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Camellia Japonica Seed Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Dầu hoa trà đỏ cấp ẩm bóng mượt"
+      },
+      {
+        "name": "Royal Jelly Extract",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Sữa ong chúa giàu protein nuôi dưỡng biểu bì tóc"
+      }
+    ],
+    "image": "/products/tsubaki-repair-shampoo.jpg"
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-TRESEMME-KERATIN-640G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Giúp Tóc Vào Nếp Chuẩn Salon TRESemmé Keratin Smooth 640g",
+    "brand": "TRESemmé",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "salon_smooth"
+    ],
+    "images": [
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-1.jpg",
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-2.jpg",
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-3.jpg"
+    ],
+    "registrationNumber": "142389/21/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 35000,
+    "price": 219000,
+    "originalPrice": 255000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn Salon",
+      "Suôn Mượt 72h"
+    ],
+    "targetSkinTypes": [
+      "ALL"
+    ],
+    "skinConcerns": [
+      "FRIZZY_HAIR",
+      "FLYAWAY"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
+    "formulationTexture": "CREAM",
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "TRESEMME-KERATIN-640G",
+        "title": "Chai 640g",
+        "price": 219000,
+        "onHand": 600,
+        "image": "/products/tresemme-keratin.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Hydrolyzed Keratin",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Keratin thủy phân khóa ẩm và chống xơ rối"
+      },
+      {
+        "name": "Argania Spinosa Kernel Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Dầu Argan Ma-rốc làm bóng mượt sợi tóc"
+      }
+    ],
+    "image": "/products/tresemme-keratin.jpg"
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-SELSUN-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Chống Gàu & Ngứa Da Đầu Selsun Selenium Sulfide 1% 100ml",
+    "brand": "Selsun",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "anti_dandruff"
+    ],
+    "images": [
+      "/products/prod-hair-shampoo-selsun-100ml-real-1.jpg",
+      "/products/prod-hair-shampoo-selsun-100ml-real-2.jpg",
+      "/products/prod-hair-shampoo-selsun-100ml-real-3.jpg"
+    ],
+    "registrationNumber": "112233/20/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 42000,
+    "price": 105000,
+    "originalPrice": 120000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dược Liệu Trị Gàu",
+      "Bác Sĩ Khuyên Dùng"
+    ],
+    "targetSkinTypes": [
+      "OILY"
+    ],
+    "skinConcerns": [
+      "DANDRUFF",
+      "ITCHY_SCALP"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
+    "formulationTexture": "LOTION",
+    "originCountry": "Japan",
+    "variants": [
+      {
+        "sku": "SELSUN-100ML",
+        "title": "Chai 100ml",
+        "price": 105000,
+        "onHand": 800,
+        "image": "/products/selsun-shampoo.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Selenium Sulfide 1%",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Diệt vi nấm Malassezia gây gàu ngứa dai dẳng"
+      }
+    ],
+    "image": "/products/selsun-shampoo.jpg"
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-LOREAL-ELSEVE-330ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Phục Hồi Toàn Diện L'Oréal Paris Elseve Total Repair 5 330ml",
+    "brand": "L'Oréal",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": [
+      "haircare",
+      "shampoo",
+      "repair"
+    ],
+    "images": [
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-1.jpg",
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-2.jpg",
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-3.jpg"
+    ],
+    "registrationNumber": "178901/22/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 28000,
+    "price": 149000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Phục Hồi 5 Dấu Hiệu Hư Tổn"
+    ],
+    "targetSkinTypes": [
+      "ALL",
+      "DRY"
+    ],
+    "skinConcerns": [
+      "DAMAGED_HAIR",
+      "SPLIT_ENDS"
+    ],
+    "keyActiveGroups": [
+      "SOOTHING_BOTANICAL"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE"
+    ],
+    "formulationTexture": "CREAM",
+    "originCountry": "France",
+    "variants": [
+      {
+        "sku": "LOREAL-ELSEVE-330ML",
+        "title": "Chai 330ml",
+        "price": 149000,
+        "onHand": 550,
+        "image": "/products/loreal-elseve-shampoo.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Cement-Ceramide",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Mô phỏng chất xi măng tự nhiên hàn gắn vết nứt sợi tóc"
+      }
+    ],
+    "image": "/products/loreal-elseve-shampoo.jpg"
+  },
+  {
+    "id": "PROD-BODY-WASH-HATOMUGI-800ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Tắm Hạt Ý Dĩ Hatomugi Nhật Bản Dưỡng Ẩm & Sáng Da 800ml",
+    "brand": "Hatomugi",
+    "description": "Chiết xuất từ hạt ý dĩ (Coix Seed) tự nhiên giàu acid béo và vitamin B1, B12, sữa tắm Hatomugi giúp làm sạch sâu dịu lành, cân bằng độ ẩm và dưỡng sáng đều màu da toàn thân.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa tắm",
+    "categoryPath": [
+      "bodycare",
+      "body_wash",
+      "moisturizing"
+    ],
+    "rating": 4.9,
+    "soldCount": 18500,
+    "reviewCount": 4200,
+    "price": 210000,
+    "originalPrice": 250000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Nhật Bản",
+      "Ý Dĩ Tự Nhiên"
+    ],
+    "images": [
+      "/products/prod-body-wash-hatomugi-800ml-real-1.jpg",
+      "/products/prod-body-wash-hatomugi-800ml-real-2.jpg",
+      "/products/prod-body-wash-hatomugi-800ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-WASH-HATOMUGI-800ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 210000,
+        "originalPrice": 250000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-WASH-STIVES-OATMEAL-650ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Tắm Dưỡng Ẩm Chuyên Sâu St.Ives Yến Mạch & Bơ Hạt Mỡ 650ml",
+    "brand": "St.Ives",
+    "description": "Công thức 100% bơ hạt mỡ và yến mạch thiên nhiên giúp nuôi dưỡng làn da khô ráp, mang lại cảm giác mịn màng như nhung cùng hương thơm ngọt ngào thư giãn suốt cả ngày.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa tắm",
+    "categoryPath": [
+      "bodycare",
+      "body_wash",
+      "soothing"
+    ],
+    "rating": 4.8,
+    "soldCount": 12400,
+    "reviewCount": 2900,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Yến Mạch Mỹ"
+    ],
+    "images": [
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-1.jpg",
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-2.jpg",
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-WASH-STIVES-OATMEAL-650ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-SCRUB-QUE-HOI-380G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tẩy Tế Bào Chết Cơ Thể Quế Hồi Nga Bio Spa 380g Giảm Mụn Lưng",
+    "brand": "Bio Spa",
+    "description": "Sự kết hợp giữa tinh dầu quế hồi, cà phê và chiết xuất thì là giúp tẩy sạch lớp sừng già cỗi, thúc đẩy lưu thông máu, hỗ trợ làm mờ vết rạn da và mụn thâm lưng hiệu quả.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
+    "categoryPath": [
+      "bodycare",
+      "body_scrub",
+      "cinnamon"
+    ],
+    "rating": 4.8,
+    "soldCount": 28900,
+    "reviewCount": 6100,
+    "price": 135000,
+    "originalPrice": 160000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Top 1 Mụn Lưng",
+      "Quế Hồi Nga"
+    ],
+    "images": [
+      "/products/prod-body-scrub-que-hoi-380g-real-1.jpg",
+      "/products/prod-body-scrub-que-hoi-380g-real-2.jpg",
+      "/products/prod-body-scrub-que-hoi-380g-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-SCRUB-QUE-HOI-380G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 135000,
+        "originalPrice": 160000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tẩy Tế Bào Chết Cơ Thể Tree Hut Shea Sugar Scrub Moroccan Rose 510g",
+    "brand": "Tree Hut",
+    "description": "Hạt đường tự nhiên hòa quyện cùng bơ hạt mỡ hữu cơ và tinh dầu hoa hồng Morocco nguyên chất giúp đánh bóng bề mặt da, mang lại làn da căng bóng mịn màng tỏa hương quyến rũ.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
+    "categoryPath": [
+      "bodycare",
+      "body_scrub",
+      "sugar_scrub"
+    ],
+    "rating": 4.9,
+    "soldCount": 9600,
+    "reviewCount": 2450,
+    "price": 380000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hạt Đường Mỹ",
+      "Hương Hoa Hồng"
+    ],
+    "images": [
+      "/products/prod-body-scrub-treehut-shea-510g-real-1.jpg",
+      "/products/prod-body-scrub-treehut-shea-510g-real-2.jpg",
+      "/products/prod-body-scrub-treehut-shea-510g-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 380000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-YOKO-MILK-300G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Sữa Bò Tẩy Tế Bào Chết Yoko Spa Milk Salt 300g Thái Lan",
+    "brand": "Yoko",
+    "description": "Muối biển tự nhiên tinh chế kết hợp sữa bò nguyên chất và Vitamin E giúp loại bỏ da sần bì sạm màu ở cùi chỏ, đầu gối và dưỡng ẩm sâu cho làn da sáng mịn rạng rỡ.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "milk"
+    ],
+    "rating": 4.8,
+    "soldCount": 31000,
+    "reviewCount": 7800,
+    "price": 45000,
+    "originalPrice": 60000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bán Chạy Nhất",
+      "Thái Lan"
+    ],
+    "images": [
+      "/products/prod-bath-salt-yoko-milk-300g-real-1.jpg",
+      "/products/prod-bath-salt-yoko-milk-300g-real-2.jpg",
+      "/products/prod-bath-salt-yoko-milk-300g-real-3.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-YOKO-MILK-300G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 45000,
+        "originalPrice": 60000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-ABONNE-COFFEE-350G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Trắng Da Cà Phê A Bonne Spa Coffee Milk Salt 350g",
+    "brand": "A Bonne",
+    "description": "Hạt muối mịn chiết xuất cà phê nguyên chất giúp thanh lọc độc tố biểu bì, làm săn chắc làn da và hỗ trợ làm đều màu da cơ thể nhanh chóng.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "coffee"
+    ],
+    "rating": 4.8,
+    "soldCount": 22000,
+    "reviewCount": 4900,
+    "price": 55000,
+    "originalPrice": 70000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cà Phê Sữa",
+      "Săn Chắc Da"
+    ],
+    "images": [
+      "/products/prod-bath-salt-abonne-coffee-350g-real-1.jpg",
+      "/products/prod-bath-salt-abonne-coffee-350g-real-2.jpg",
+      "/products/prod-bath-salt-abonne-coffee-350g-real-3.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-ABONNE-COFFEE-350G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 55000,
+        "originalPrice": 70000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Muối Tắm Thảo Dược Trị Mụn Lưng & Thư Giãn Ecolife 400g Tinh Dầu Tràm Trà",
+    "brand": "Ecolife",
+    "description": "Muối khoáng thiên nhiên kết hợp tràm trà và hoa oải hương, giải tỏa căng thẳng cơ bắp, hỗ trợ làm dịu mụn viêm nang lông vùng ngực lưng.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Muối tắm thư giãn",
+    "categoryPath": [
+      "bodycare",
+      "bath_salt",
+      "herbal"
+    ],
+    "rating": 4.9,
+    "soldCount": 8400,
+    "reviewCount": 1950,
+    "price": 120000,
+    "originalPrice": 150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "100% Tự Nhiên",
+      "Kháng Viêm"
+    ],
+    "images": [
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-1.jpg",
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-2.jpg",
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-3.jpg"
+    ],
+    "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 120000,
+        "originalPrice": 150000,
+        "inventory": 150,
+        "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-HATOMUGI-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Hạt Ý Dĩ Hatomugi Dưỡng Trắng & Chống Nắng SPF31 PA+++ 250ml",
+    "brand": "Hatomugi",
+    "description": "Sữa dưỡng thể ban ngày kết hợp 2 trong 1: dưỡng trắng phục hồi làn da với hạt ý dĩ và bảo vệ da trước tia UV với chỉ số SPF31 PA+++ tiện lợi.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "whitening"
+    ],
+    "rating": 4.9,
+    "soldCount": 26000,
+    "reviewCount": 5700,
+    "price": 185000,
+    "originalPrice": 220000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chống Nắng SPF31",
+      "Top 1 Hatomugi"
+    ],
+    "images": [
+      "/products/prod-body-lotion-hatomugi-250ml-real-1.jpg",
+      "/products/prod-body-lotion-hatomugi-250ml-real-2.jpg",
+      "/products/prod-body-lotion-hatomugi-250ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-HATOMUGI-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 220000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Phục Hồi & Chống Nắng Nivea Extra White Repair & Protect 350ml",
+    "brand": "Nivea",
+    "description": "Chứa dẫn xuất Vitamin C tinh khiết gấp 50 lần kết hợp màng lọc SPF30 giúp phục hồi da sạm cháy nắng, duy trì độ ẩm suốt 24 giờ cho da sáng mịn ngọc ngà.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "repair"
+    ],
+    "rating": 4.8,
+    "soldCount": 34000,
+    "reviewCount": 8200,
+    "price": 149000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vitamin C 50x",
+      "SPF30 Chống Nắng"
+    ],
+    "images": [
+      "/products/prod-body-lotion-nivea-repair-350ml-real-1.jpg",
+      "/products/prod-body-lotion-nivea-repair-350ml-real-2.jpg",
+      "/products/prod-body-lotion-nivea-repair-350ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 149000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sữa Dưỡng Thể Trắng Da Chuyên Sâu Olay B3+ Retinol Body Cellscience 250ml",
+    "brand": "Olay",
+    "description": "Niacinamide B3 độ tinh khiết cao kết hợp Retinol thúc đẩy tái tạo tế bào da, bật tông da trắng hồng rạng rỡ và xóa mờ các đốm nâu toàn thân sau 14 ngày.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Sữa dưỡng thể (Body Lotion)",
+    "categoryPath": [
+      "bodycare",
+      "body_lotion",
+      "retinol"
+    ],
+    "rating": 4.9,
+    "soldCount": 42000,
+    "reviewCount": 9800,
+    "price": 360000,
+    "originalPrice": 410000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "B3+ Retinol",
+      "Bật Tông 14 Ngày"
+    ],
+    "images": [
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-1.jpg",
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-2.jpg",
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 410000,
+        "inventory": 150,
+        "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Sáp Khử Mùi Nam Old Spice High Endurance Pure Sport 85g Mỹ",
+    "brand": "Old Spice",
+    "description": "Sáp khử mùi dạng gel xanh khô thoáng tức thì, công nghệ khóa mùi 48 giờ chuẩn phong thái thể thao bản lĩnh Mỹ mà không để lại vệt ố vàng áo.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "men"
+    ],
+    "rating": 4.9,
+    "soldCount": 38000,
+    "reviewCount": 9100,
+    "price": 125000,
+    "originalPrice": 150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Khô Thoáng 48H",
+      "Số 1 Nam Giới"
+    ],
+    "images": [
+      "/products/prod-deo-old-spice-pure-sport-85g-real-1.jpg",
+      "/products/prod-deo-old-spice-pure-sport-85g-real-2.jpg",
+      "/products/prod-deo-old-spice-pure-sport-85g-real-3.jpg"
+    ],
+    "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 125000,
+        "originalPrice": 150000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-SCION-NUSKIN-75ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Lăn Khử Mùi Trắng Da Mờ Thâm Scion Pure White Roll On Nuskin 75ml",
+    "brand": "Scion",
+    "description": "Chiết xuất cam thảo và rễ dâu tằm dưỡng trắng sáng vùng nách thâm sạm, công thức diệt khuẩn tự nhiên giữ vùng da dưới cánh tay khô thoáng thơm mát.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "whitening"
+    ],
+    "rating": 4.8,
+    "soldCount": 19500,
+    "reviewCount": 4600,
+    "price": 175000,
+    "originalPrice": 210000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mờ Thâm Nách",
+      "Dịu Nhẹ"
+    ],
+    "images": [
+      "/products/prod-deo-scion-nuskin-75ml-real-1.jpg",
+      "/products/prod-deo-scion-nuskin-75ml-real-2.jpg",
+      "/products/prod-deo-scion-nuskin-75ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-SCION-NUSKIN-75ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 210000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-DEO-NIVEA-MEN-DRY-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Khử Mùi Nam Khô Thoáng 48h Nivea Men Dry Impact 150ml Đức",
+    "brand": "Nivea Men",
+    "description": "Chứa hợp chất nhôm chlorohydrate kiểm soát mồ hôi hiệu quả trong suốt 48h vận động cường độ cao, hương nam tính lịch lãm.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Lăn / Xịt khử mùi",
+    "categoryPath": [
+      "bodycare",
+      "deodorant",
+      "spray"
+    ],
+    "rating": 4.8,
+    "soldCount": 14200,
+    "reviewCount": 3100,
+    "price": 95000,
+    "originalPrice": 115000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Kháng Khuẩn 48h",
+      "Khô Thoáng"
+    ],
+    "images": [
+      "/products/prod-deo-nivea-men-dry-150ml-real-1.jpg",
+      "/products/prod-deo-nivea-men-dry-150ml-real-2.jpg",
+      "/products/prod-deo-nivea-men-dry-150ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-DEO-NIVEA-MEN-DRY-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 95000,
+        "originalPrice": 115000,
+        "inventory": 150,
+        "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-INNISFREE-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Da Tay Hương Nước Hoa Innisfree Jeju Life Perfumed Hand Cream 30ml",
+    "brand": "Innisfree",
+    "description": "Mang trọn hơi thở thiên nhiên đảo Jeju với bơ hạt mỡ và tinh dầu thực vật, dưỡng ẩm sâu giúp bàn tay mềm mại và lưu giữ hương hoa cỏ dài lâu.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "jeju"
+    ],
+    "rating": 4.9,
+    "soldCount": 21000,
+    "reviewCount": 5100,
+    "price": 90000,
+    "originalPrice": 110000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đảo Jeju",
+      "Hương Nước Hoa"
+    ],
+    "images": [
+      "/products/prod-hand-cream-innisfree-30ml-real-1.jpg",
+      "/products/prod-hand-cream-innisfree-30ml-real-2.jpg",
+      "/products/prod-hand-cream-innisfree-30ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-INNISFREE-30ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 90000,
+        "originalPrice": 110000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Ẩm Da Tay Chiết Xuất Cúc La Mã Kamill Hand & Nagelcreme Classic 100ml",
+    "brand": "Kamill",
+    "description": "Thương hiệu kem dưỡng tay số 1 tại Đức với hoa cúc La Mã hữu cơ và bisabolol tự nhiên làm dịu da nứt nẻ, nuôi dưỡng móng tay chắc khỏe.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "chamomile"
+    ],
+    "rating": 4.8,
+    "soldCount": 17500,
+    "reviewCount": 3900,
+    "price": 115000,
+    "originalPrice": 140000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Tại Đức",
+      "Cúc La Mã"
+    ],
+    "images": [
+      "/products/prod-hand-cream-kamill-classic-100ml-real-1.jpg",
+      "/products/prod-hand-cream-kamill-classic-100ml-real-2.jpg",
+      "/products/prod-hand-cream-kamill-classic-100ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 115000,
+        "originalPrice": 140000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAND-CREAM-VASELINE-DEEP-60ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Dưỡng Da Tay & Móng Tay Chuyên Sâu Vaseline Deep Moisture Hand & Nail 60ml",
+    "brand": "Vaseline",
+    "description": "Chứa phức hợp Keratin và giọt sáp Vaseline Jelly chữa lành tổn thương khô ráp, dưỡng móng tay cứng cáp gấp 10 lần sau 2 tuần.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Kem dưỡng da tay / chân",
+    "categoryPath": [
+      "bodycare",
+      "hand_cream",
+      "nail"
+    ],
+    "rating": 4.8,
+    "soldCount": 32000,
+    "reviewCount": 7400,
+    "price": 65000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Keratin Dưỡng Móng",
+      "Cấp Ẩm Sâu"
+    ],
+    "images": [
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-1.jpg",
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-2.jpg",
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAND-CREAM-VASELINE-DEEP-60ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 65000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-EPILAT-150G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Tẩy Lông Dành Cho Da Nhạy Cảm Epilat Kracie Nhật Bản 150g Kèm Gạt",
+    "brand": "Epilat",
+    "description": "Công thức chứa Ceramide, hoa cúc và rong biển nhẹ nhàng làm mủn chân lông trong 5 phút mà không châm chích, làm chậm quá trình mọc lại của sợi lông.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "sensitive"
+    ],
+    "rating": 4.9,
+    "soldCount": 15400,
+    "reviewCount": 3800,
+    "price": 260000,
+    "originalPrice": 295000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nhật Bản",
+      "Không Đau Rát"
+    ],
+    "images": [
+      "/products/prod-hair-removal-epilat-150g-real-1.jpg",
+      "/products/prod-hair-removal-epilat-150g-real-2.jpg",
+      "/products/prod-hair-removal-epilat-150g-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-EPILAT-150G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 260000,
+        "originalPrice": 295000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-VELVET-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Tẩy Lông Chiết Xuất Trà Xanh Dịu Nhẹ Velvet Nga 100ml",
+    "brand": "Velvet",
+    "description": "Chiết xuất trà xanh và dầu ôliu giúp triệt lông sạch sẽ ở cánh tay, chân và vùng bikini, giữ da trơn láng và kháng khuẩn sau khi tẩy.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "tea_tree"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6500,
+    "price": 75000,
+    "originalPrice": 95000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nga Giá Tốt",
+      "Trà Xanh Dịu Nhẹ"
+    ],
+    "images": [
+      "/products/prod-hair-removal-velvet-100ml-real-1.jpg",
+      "/products/prod-hair-removal-velvet-100ml-real-2.jpg",
+      "/products/prod-hair-removal-velvet-100ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-VELVET-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 75000,
+        "originalPrice": 95000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-REMOVAL-MOOM-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Bọt Tẩy Lông Nhanh Chóng Maycreate Moom 150ml Dễ Dùng",
+    "brand": "Maycreate",
+    "description": "Dạng bọt tuyết siêu tiện lợi xịt đều khắp bề mặt da, làm mềm mủn nang lông chỉ sau 8 phút, dễ dàng lau sạch bằng khăn ẩm.",
+    "category": "Chăm sóc cơ thể",
+    "subCategory": "Triệt lông",
+    "categoryPath": [
+      "bodycare",
+      "hair_removal",
+      "foam"
+    ],
+    "rating": 4.7,
+    "soldCount": 16800,
+    "reviewCount": 3400,
+    "price": 89000,
+    "originalPrice": 110000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dạng Bọt Xịt",
+      "Nhanh Chóng"
+    ],
+    "images": [
+      "/products/prod-hair-removal-moom-150ml-real-1.jpg",
+      "/products/prod-hair-removal-moom-150ml-real-2.jpg",
+      "/products/prod-hair-removal-moom-150ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-REMOVAL-MOOM-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 89000,
+        "originalPrice": 110000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-ROSETTE-120G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Gel Tẩy Tế Bào Chết Sinh Học Rosette Gommage Peeling Gel Nhật Bản 120g",
+    "brand": "Rosette",
+    "description": "Chứa AHA chiết xuất từ 3 loại axit trái cây tự nhiên làm bong tróc lớp da chết sần sùi nhẹ nhàng, đánh bay mụn đầu đen và sợi bã nhờn vùng mũi.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "aha"
+    ],
+    "rating": 4.9,
+    "soldCount": 45000,
+    "reviewCount": 11200,
+    "price": 125000,
+    "originalPrice": 155000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "AHA Trái Cây",
+      "Top 1 Cosme"
+    ],
+    "images": [
+      "/products/prod-face-scrub-rosette-120g-real-1.jpg",
+      "/products/prod-face-scrub-rosette-120g-real-2.jpg",
+      "/products/prod-face-scrub-rosette-120g-real-3.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-ROSETTE-120G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 125000,
+        "originalPrice": 155000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Cà Phê Đắk Lắk Làm Sạch Da Chết Da Mặt Cocoon Coffee Face Polish 150ml",
+    "brand": "Cocoon",
+    "description": "Hạt cà phê Đắk Lắk xay nhuyễn kết hợp bơ ca cao Tiền Giang giúp cuốn trôi da chết mà không gây xước da, để lại làn da mềm mại như em bé.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "coffee"
+    ],
+    "rating": 4.9,
+    "soldCount": 38000,
+    "reviewCount": 9400,
+    "price": 145000,
+    "originalPrice": 165000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay 100%",
+      "Cà Phê Đắk Lắk"
+    ],
+    "images": [
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-1.jpg",
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-2.jpg",
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 145000,
+        "originalPrice": 165000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FACE-SCRUB-CURE-AQUA-250G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Gel Tẩy Tế Bào Chết Dịu Lành Cure Natural Aqua Gel Nhật Bản 250g",
+    "brand": "Cure",
+    "description": "Chứa 91% nước tinh khiết kích hoạt phân tử hydro và chiết xuất lô hội bạch quả, là biểu tượng gel tẩy da chết y khoa lành tính nhất Nhật Bản.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Tẩy tế bào chết",
+    "categoryPath": [
+      "skincare",
+      "face_scrub",
+      "cure"
+    ],
+    "rating": 4.9,
+    "soldCount": 18000,
+    "reviewCount": 4300,
+    "price": 495000,
+    "originalPrice": 550000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Huyền Thoại Nhật",
+      "91% Nước"
+    ],
+    "images": [
+      "/products/prod-face-scrub-cure-aqua-250g-real-1.jpg",
+      "/products/prod-face-scrub-cure-aqua-250g-real-2.jpg",
+      "/products/prod-face-scrub-cure-aqua-250g-real-3.jpg"
+    ],
+    "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FACE-SCRUB-CURE-AQUA-250G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 495000,
+        "originalPrice": 550000,
+        "inventory": 150,
+        "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TONER-KIEHLS-CALENDULA-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Cân Bằng Hoa Cúc Làm Dịu Da Kiehl's Calendula Herbal-Extract Toner 250ml",
+    "brand": "Kiehl's",
+    "description": "Chứa cánh hoa cúc tươi vớt tay và rễ ngưu bàng, làm dịu tức thì làn da kích ứng, kháng viêm mụn và cân bằng dầu nhờn mà không chứa cồn.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Toner / Nước hoa hồng",
+    "categoryPath": [
+      "skincare",
+      "toner",
+      "calendula"
+    ],
+    "rating": 4.9,
+    "soldCount": 14000,
+    "reviewCount": 3600,
+    "price": 1050000,
+    "originalPrice": 1200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cánh Hoa Cúc",
+      "High-End"
+    ],
+    "images": [
+      "/products/prod-toner-kiehls-calendula-250ml-real-1.jpg",
+      "/products/prod-toner-kiehls-calendula-250ml-real-2.jpg",
+      "/products/prod-toner-kiehls-calendula-250ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TONER-KIEHLS-CALENDULA-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1050000,
+        "originalPrice": 1200000,
+        "inventory": 150,
+        "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Chống Nắng Kiềm Dầu La Roche-Posay Anthelios Dry Touch SPF50+ 50ml",
+    "brand": "La Roche-Posay",
+    "description": "Màng lọc độc quyền XL-Protect kết hợp hoạt chất kiềm dầu Airlicium hấp thu bã nhờn gấp 100 lần trọng lượng, giữ mặt khô ráo không bóng dầu suốt 8 tiếng.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem chống nắng",
+    "categoryPath": [
+      "skincare",
+      "sunscreen",
+      "dry_touch"
+    ],
+    "rating": 4.9,
+    "soldCount": 52000,
+    "reviewCount": 13500,
+    "price": 425000,
+    "originalPrice": 475000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Top 1 Da Dầu",
+      "Kiềm Dầu 8H"
+    ],
+    "images": [
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-1.jpg",
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-2.jpg",
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 425000,
+        "originalPrice": 475000,
+        "inventory": 150,
+        "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUNSCREEN-BIORE-AQUARICH-50G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Chống Nắng Dạng Sữa Dưỡng Ẩm Biore UV Aqua Rich Watery Essence SPF50+ 50g",
+    "brand": "Biore",
+    "description": "Công nghệ Micro Defense màng nước vi điểm che phủ từng rãnh da siêu nhỏ, kết cấu mỏng nhẹ tan trên da như nước và bổ sung Hyaluronic Acid cấp ẩm.",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem chống nắng",
+    "categoryPath": [
+      "skincare",
+      "sunscreen",
+      "watery"
+    ],
+    "rating": 4.8,
+    "soldCount": 68000,
+    "reviewCount": 16200,
+    "price": 185000,
+    "originalPrice": 215000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Màng Nước Mát",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/prod-sunscreen-biore-aquarich-50g-real-1.jpg",
+      "/products/prod-sunscreen-biore-aquarich-50g-real-2.jpg",
+      "/products/prod-sunscreen-biore-aquarich-50g-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUNSCREEN-BIORE-AQUARICH-50G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 215000,
+        "inventory": 150,
+        "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm Mịn Lì Maybelline Fit Me Concealer 6.8ml",
+    "brand": "Maybelline",
+    "description": "Độ che phủ hoàn hảo các vết mụn đỏ và quầng thâm mắt, kết cấu mỏng nhẹ không dầu (oil-free) tệp vào da tự nhiên mà không gây mốc cakey.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "fit_me"
+    ],
+    "rating": 4.8,
+    "soldCount": 39000,
+    "reviewCount": 9500,
+    "price": 155000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Che Phủ Cao",
+      "Không Bí Da"
+    ],
+    "images": [
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-1.jpg",
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-2.jpg",
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 155000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm Chống Nắng The Saem Cover Perfection Tip Concealer SPF28 6.5g",
+    "brand": "The Saem",
+    "description": "Hạt phấn siêu mịn bám chặt vào da che phủ đến 99% đốm nâu và sẹo mụn, tích hợp chỉ số chống nắng SPF28 bảo vệ vùng da nhạy cảm dưới mắt.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "tip"
+    ],
+    "rating": 4.8,
+    "soldCount": 54000,
+    "reviewCount": 13000,
+    "price": 95000,
+    "originalPrice": 115000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Quốc Dân Hàn",
+      "SPF28 Chống Nắng"
+    ],
+    "images": [
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-1.jpg",
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-2.jpg",
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 95000,
+        "originalPrice": 115000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bút Che Khuyết Điểm Quầng Thâm Mắt Maybelline Instant Age Rewind Eraser 6ml",
+    "brand": "Maybelline",
+    "description": "Thiết kế đầu mút micro-eraser độc đáo cùng tinh chất quả kỷ tử (Goji Berry) và Haloxyl giúp xóa tan bọng mắt mệt mỏi và rãnh cười tức thì.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "age_rewind"
+    ],
+    "rating": 4.9,
+    "soldCount": 28000,
+    "reviewCount": 6800,
+    "price": 210000,
+    "originalPrice": 245000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đầu Mút Độc Bản",
+      "Xóa Quầng Thâm"
+    ],
+    "images": [
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-1.jpg",
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-2.jpg",
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 210000,
+        "originalPrice": 245000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Che Khuyết Điểm 3 Ô Chuyên Nghiệp TFIT Cover Up Pro Concealer 15g",
+    "brand": "TFIT",
+    "description": "Bảng che khuyết điểm 3 màu tích hợp: che quầng thâm, triệt sắc đỏ mụn và tạo khối bắt sáng cho gương mặt thon gọn sắc nét chuẩn chuyên gia.",
+    "category": "Trang điểm",
+    "subCategory": "Kem che khuyết điểm (Concealer)",
+    "categoryPath": [
+      "makeup",
+      "concealer",
+      "3_color"
+    ],
+    "rating": 4.9,
+    "soldCount": 23000,
+    "reviewCount": 5200,
+    "price": 285000,
+    "originalPrice": 330000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "3 Ô Đa Năng",
+      "Chuẩn Makeup Artist"
+    ],
+    "images": [
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-1.jpg",
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-2.jpg",
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 285000,
+        "originalPrice": 330000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Bột Kiềm Dầu Khoáng Innisfree No-Sebum Mineral Powder 5g",
+    "brand": "Innisfree",
+    "description": "Bột khoáng thiên nhiên và bạc hà đảo Jeju hút sạch dầu thừa bết dính trong 1 giây, cho lớp nền trong trẻo mịn lì tự nhiên cả ngày.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "mineral"
+    ],
+    "rating": 4.9,
+    "soldCount": 72000,
+    "reviewCount": 18400,
+    "price": 120000,
+    "originalPrice": 145000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Huyền Thoại Kiềm Dầu",
+      "Khoáng Jeju"
+    ],
+    "images": [
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-1.jpg",
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-2.jpg",
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 120000,
+        "originalPrice": 145000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Bột Không Màu Kiềm Dầu Đỉnh Cao Laura Mercier Translucent Setting Powder 29g",
+    "brand": "Laura Mercier",
+    "description": "Hạt phấn micro-refined siêu nhẹ như lụa tạo hiệu ứng làm mờ lỗ chân lông (soft-focus blur) hoàn mỹ, giữ lớp trang điểm bền màu 16 giờ không trôi.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "translucent"
+    ],
+    "rating": 4.9,
+    "soldCount": 11000,
+    "reviewCount": 2900,
+    "price": 950000,
+    "originalPrice": 1100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "High-End Đỉnh Cao",
+      "Giữ Nền 16H"
+    ],
+    "images": [
+      "/products/prod-makeup-powder-laura-mercier-29g-real-1.jpg",
+      "/products/prod-makeup-powder-laura-mercier-29g-real-2.jpg",
+      "/products/prod-makeup-powder-laura-mercier-29g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 950000,
+        "originalPrice": 1100000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Phấn Phủ Nén Kiềm Dầu Mịn Lì Maybelline Fit Me Matte + Poreless Powder 8.5g",
+    "brand": "Maybelline",
+    "description": "Hạt phấn Perlite thấm dầu hiệu quả, che phủ lỗ chân lông và kiểm soát bóng nhờn tới 12 giờ, thiết kế hộp kèm gương và bông phấn tiện lợi mang theo.",
+    "category": "Trang điểm",
+    "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
+    "categoryPath": [
+      "makeup",
+      "powder",
+      "fit_me_matte"
+    ],
+    "rating": 4.8,
+    "soldCount": 36000,
+    "reviewCount": 8700,
+    "price": 175000,
+    "originalPrice": 205000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Kiềm Dầu 12H",
+      "Mịn Lì Khô Thoáng"
+    ],
+    "images": [
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-1.jpg",
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-2.jpg",
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 205000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mascara Làm Dài & Dày Mi Không Lem Trôi Maybelline Lash Sensational Sky High 7.2ml",
+    "brand": "Maybelline",
+    "description": "Đầu chổi Flex Tower linh hoạt chạm đến từng sợi mi ngắn nhất, chiết xuất tre và sợi fiber tơi mi giúp mi dài cong vút từ mọi góc nhìn suốt 24 giờ.",
+    "category": "Trang điểm",
+    "subCategory": "Mascara làm dài và cong mi",
+    "categoryPath": [
+      "makeup",
+      "mascara",
+      "sky_high"
+    ],
+    "rating": 4.9,
+    "soldCount": 46000,
+    "reviewCount": 11800,
+    "price": 225000,
+    "originalPrice": 255000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dài Mi Vô Cực",
+      "Chống Nước 24H"
+    ],
+    "images": [
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-1.jpg",
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-2.jpg",
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 225000,
+        "originalPrice": 255000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-EYELINER-KISSME-0.4ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bút Kẻ Mắt Nước Nét Siêu Mảnh Kháng Nước Kissme Heroine Make Smooth Liquid Eyeliner 0.4ml",
+    "brand": "Kissme",
+    "description": "Đầu bút dạ siêu mảnh 0.1mm tạo nét vẽ sắc sảo, công nghệ polymer chống nước, mồ hôi và bã nhờn tuyệt đối, không lem không nhòe cả ngày.",
+    "category": "Trang điểm",
+    "subCategory": "Bút kẻ mắt (Eyeliner nước / chì)",
+    "categoryPath": [
+      "makeup",
+      "eyeliner",
+      "kissme"
+    ],
+    "rating": 4.9,
+    "soldCount": 39000,
+    "reviewCount": 9600,
+    "price": 275000,
+    "originalPrice": 310000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nét Mảnh 0.1mm",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-1.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-2.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-EYELINER-KISSME-0.4ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 275000,
+        "originalPrice": 310000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mascara Làm Cong & Tơi Mi Suốt Ngày Dài Kissme Heroine Make Long & Curl Mascara 6g",
+    "brand": "Kissme",
+    "description": "Chứa sợi polymer định hình giữ mi cong vút góc 80 độ mà không sụp mi, bổ sung dầu hoa trà và sữa ong chúa nuôi dưỡng sợi mi bóng khỏe.",
+    "category": "Trang điểm",
+    "subCategory": "Mascara làm dài và cong mi",
+    "categoryPath": [
+      "makeup",
+      "mascara",
+      "curl"
+    ],
+    "rating": 4.9,
+    "soldCount": 29000,
+    "reviewCount": 7100,
+    "price": 280000,
+    "originalPrice": 320000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Siêu Cong Mi",
+      "Kháng Nước"
+    ],
+    "images": [
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-1.jpg",
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-2.jpg",
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-3.jpg"
+    ],
+    "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 280000,
+        "originalPrice": 320000,
+        "inventory": 150,
+        "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Colab Dry Shampoo Original Hương Tươi Mát 200ml Anh Quốc",
+    "brand": "Colab",
+    "description": "Công nghệ xịt hạt bột tàng hình độc quyền không để lại vệt bột trắng trên tóc đen, hút dầu bết dính tức thì và lưu lại hương cam bergamot sảng khoái.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "colab"
+    ],
+    "rating": 4.9,
+    "soldCount": 22000,
+    "reviewCount": 5400,
+    "price": 145000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Không Bột Trắng",
+      "Anh Quốc"
+    ],
+    "images": [
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 145000,
+        "originalPrice": 175000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Làm Phồng Tóc Tức Thì Girlz Only Dazzling Volume 200ml",
+    "brand": "Girlz Only",
+    "description": "Chứa bột gạo tự nhiên hút sạch dầu nhờn ở chân tóc trong 30 giây, tạo độ bồng bềnh tự nhiên cho mái tóc xẹp lép sau khi đội mũ bảo hiểm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "volume"
+    ],
+    "rating": 4.8,
+    "soldCount": 18000,
+    "reviewCount": 4200,
+    "price": 115000,
+    "originalPrice": 140000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bồng Bềnh 30s",
+      "Giá Tốt"
+    ],
+    "images": [
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 115000,
+        "originalPrice": 140000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Chiết Xuất Yến Mạch Dịu Lành Cho Da Đầu Klorane Dry Shampoo 150ml Pháp",
+    "brand": "Klorane",
+    "description": "Sữa yến mạch hữu cơ từ vùng Tây Nam nước Pháp giúp làm sạch da đầu nhạy cảm mà không cần xả nước, an toàn cho cả phụ nữ mang thai.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "oat"
+    ],
+    "rating": 4.9,
+    "soldCount": 9400,
+    "reviewCount": 2300,
+    "price": 360000,
+    "originalPrice": 410000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dược Mỹ Phẩm Pháp",
+      "Yến Mạch Hữu Cơ"
+    ],
+    "images": [
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 410000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Khô Tinh Dầu Argan Moroccanoil Dry Shampoo Dark Tones 205ml",
+    "brand": "Moroccanoil",
+    "description": "Dành riêng cho tóc màu tối châu Á với hạt tinh bột gạo siêu mịn phủ ánh nâu tự nhiên và tinh dầu Argan dưỡng ẩm sâu, khử mùi khói bụi hoàn hảo.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội khô tiện lợi",
+    "categoryPath": [
+      "haircare",
+      "dry_shampoo",
+      "argan"
+    ],
+    "rating": 4.9,
+    "soldCount": 7600,
+    "reviewCount": 1900,
+    "price": 650000,
+    "originalPrice": 720000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Salon Cao Cấp",
+      "Tinh Dầu Argan"
+    ],
+    "images": [
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 650000,
+        "originalPrice": 720000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-TSUBAKI-EX-180G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ủ Tóc Phục Hồi Chuyên Sâu Tsubaki Premium EX Repair Mask Vàng 180g",
+    "brand": "Tsubaki",
+    "description": "Công nghệ thẩm thấu CMC đưa protein ngọc trai và sữa ong chúa thấm sâu vào từng lõi tóc ngay tức thì không cần thời gian chờ, xả sạch ngay mà tóc vẫn suôn mượt.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "tsubaki_ex"
+    ],
+    "rating": 4.9,
+    "soldCount": 35000,
+    "reviewCount": 8900,
+    "price": 195000,
+    "originalPrice": 235000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Xả Ngay 0 Giây",
+      "Số 1 Nhật Bản"
+    ],
+    "images": [
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-1.jpg",
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-2.jpg",
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-TSUBAKI-EX-180G-STD",
+        "title": "Tiêu chuẩn",
+        "price": 195000,
+        "originalPrice": 235000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kem Ủ Tóc Keratin Smooth Chuẩn Salon TRESemmé 180ml",
+    "brand": "TRESemmé",
+    "description": "Hàn gắn các đứt gãy biểu bì tóc do nhiệt máy uốn nhuộm với tinh dầu Marula và Keratin tinh khiết, cho mái tóc vào nếp suôn mượt chuẩn salon suốt 72 giờ.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "keratin"
+    ],
+    "rating": 4.8,
+    "soldCount": 27000,
+    "reviewCount": 6400,
+    "price": 140000,
+    "originalPrice": 165000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Keratin Chuẩn Salon",
+      "Vào Nếp 72H"
+    ],
+    "images": [
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-1.jpg",
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-2.jpg",
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 140000,
+        "originalPrice": 165000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-COCOON-POMELO-200ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Mặt Nạ Ủ Tóc Tinh Dầu Bưởi Giảm Gãy Rụng Cocoon Pomelo Hair Mask 200ml",
+    "brand": "Cocoon",
+    "description": "Chiết xuất vỏ bưởi nguyên chất kết hợp Vitamin B5 và Xylishine dưỡng tóc bóng khỏe, phục hồi cấu trúc sợi tóc yếu dễ gãy rụng do uốn nhuộm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "pomelo"
+    ],
+    "rating": 4.9,
+    "soldCount": 19000,
+    "reviewCount": 4700,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thuần Chay",
+      "Giảm Rụng Tóc"
+    ],
+    "images": [
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-1.jpg",
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-2.jpg",
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-COCOON-POMELO-200ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-MASK-KARSEELL-MACA-500ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Hấp Dầu Kem Ủ Tóc Phục Hồi Collagen Karseell Maca Power 500ml",
+    "brand": "Karseell",
+    "description": "Chứa tinh chất Maca và Collagen thủy phân siêu dưỡng giúp lấp đầy các tế bào tóc hư nát, mang lại mái tóc bóng sáng mềm mượt tức thì sau lần ủ đầu tiên.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Kem ủ tóc & Mặt nạ tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_mask",
+      "collagen"
+    ],
+    "rating": 4.9,
+    "soldCount": 31000,
+    "reviewCount": 7600,
+    "price": 260000,
+    "originalPrice": 310000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Collagen Thủy Phân",
+      "Bóng Mượt Đỉnh Cao"
+    ],
+    "images": [
+      "/products/prod-hair-mask-karseell-maca-500ml-real-1.jpg",
+      "/products/prod-hair-mask-karseell-maca-500ml-real-2.jpg",
+      "/products/prod-hair-mask-karseell-maca-500ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-MASK-KARSEELL-MACA-500ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 260000,
+        "originalPrice": 310000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Dưỡng Tóc Tinh Dầu Hoa Tự Nhiên L'Oreal Paris Elseve Extra High Shine Oil 100ml",
+    "brand": "L'Oréal Paris",
+    "description": "Chiết xuất từ 6 loại hoa quý thiên nhiên nuôi dưỡng ngọn tóc xơ chẻ ngọn, tạo màng chắn bảo vệ tóc khỏi nhiệt độ máy sấy lên tới 230°C.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "loreal"
+    ],
+    "rating": 4.9,
+    "soldCount": 33000,
+    "reviewCount": 8100,
+    "price": 225000,
+    "originalPrice": 260000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "6 Loại Hoa Quý",
+      "Chống Nhiệt 230°C"
+    ],
+    "images": [
+      "/products/prod-hair-oil-loreal-extra-100ml-real-1.jpg",
+      "/products/prod-hair-oil-loreal-extra-100ml-real-2.jpg",
+      "/products/prod-hair-oil-loreal-extra-100ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 225000,
+        "originalPrice": 260000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tinh Dầu Dưỡng Tóc Phục Hồi Miseen Scène Perfect Serum Original 80ml Hàn Quốc",
+    "brand": "Mise En Scene",
+    "description": "Hỗn hợp 7 loại dầu thực vật tinh tuyển (Argan, hoa trà, marula, olive, jojoba, dừa, quả mơ) giải cứu mái tóc khô xơ chẻ ngọn chỉ sau 3 ngày.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "perfect_serum"
+    ],
+    "rating": 4.9,
+    "soldCount": 52000,
+    "reviewCount": 12500,
+    "price": 175000,
+    "originalPrice": 210000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Số 1 Hàn Quốc",
+      "7 Loại Tinh Dầu"
+    ],
+    "images": [
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-1.jpg",
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-2.jpg",
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 175000,
+        "originalPrice": 210000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-RAIP-R3-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Tinh Dầu Dưỡng Tóc Argan Raip R3 Argan Hair Oil Hàn Quốc 100ml Hương Baby Powder",
+    "brand": "Raip R3",
+    "description": "Dầu argan nguyên chất thấm cực nhanh vào từng sợi tóc mà không gây bết dính, để lại hương phấn thơm dịu ngọt nhẹ nhàng quyến rũ.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "raip_r3"
+    ],
+    "rating": 4.8,
+    "soldCount": 26000,
+    "reviewCount": 6200,
+    "price": 110000,
+    "originalPrice": 135000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Phấn Em Bé",
+      "Không Bết Tóc"
+    ],
+    "images": [
+      "/products/prod-hair-oil-raip-r3-100ml-real-1.jpg",
+      "/products/prod-hair-oil-raip-r3-100ml-real-2.jpg",
+      "/products/prod-hair-oil-raip-r3-100ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-RAIP-R3-100ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 110000,
+        "originalPrice": 135000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Dưỡng Phục Hồi Liên Kết Tóc Hư Tổn Nặng Olaplex No.7 Bonding Oil 30ml",
+    "brand": "Olaplex",
+    "description": "Công nghệ độc quyền Bis-Aminopropyl Diglycol Dimaleate hàn gắn các liên kết disunfua gãy rụng bên trong sợi tóc, tăng 125% độ bóng và bảo vệ màu nhuộm.",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Tinh dầu dưỡng bóng tóc",
+    "categoryPath": [
+      "haircare",
+      "hair_oil",
+      "olaplex"
+    ],
+    "rating": 4.9,
+    "soldCount": 12000,
+    "reviewCount": 3100,
+    "price": 720000,
+    "originalPrice": 850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Phục Hồi Liên Kết",
+      "Đẳng Cấp Salon"
+    ],
+    "images": [
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-1.jpg",
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-2.jpg",
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 720000,
+        "originalPrice": 850000,
+        "inventory": 150,
+        "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Tom Ford Neroli Portofino Eau De Parfum 50ml Tươi Mát Địa Trung Hải",
+    "brand": "Tom Ford",
+    "description": "Tái hiện lại vẻ đẹp lộng lẫy của bờ biển Riviera nước Ý với nốt hương hoa cam Neroli tinh khiết, cam Bergamot sảng khoái và hổ phách ấm áp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 4200,
+    "reviewCount": 1100,
+    "price": 5200000,
+    "originalPrice": 5800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Niche Xa Xỉ",
+      "Hương Hoa Cam Ý"
+    ],
+    "images": [
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 5200000,
+        "originalPrice": 5800000,
+        "inventory": 150,
+        "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Victoria's Secret Bare Vanilla Fragrance Mist 250ml",
+    "brand": "Victoria's Secret",
+    "description": "Sự hòa quyện ngọt ngào gợi cảm giữa vani nguyên chất và xạ hương mềm mại, mang lại cảm giác ấm áp quyến rũ lưu hương suốt 4-6 giờ.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "bare_vanilla"
+    ],
+    "rating": 4.9,
+    "soldCount": 31000,
+    "reviewCount": 7800,
+    "price": 350000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vani Ngọt Ngào",
+      "Top 1 Victoria Secret"
+    ],
+    "images": [
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-1.jpg",
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-2.jpg",
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 350000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Victoria's Secret Pure Seduction Fragrance Mist 250ml",
+    "brand": "Victoria's Secret",
+    "description": "Hương thơm mận đỏ mọng nước và hoa lan Nam Phi tươi trẻ bùng nổ năng lượng nữ tính, lý tưởng cho những buổi hẹn hò hay dạo phố mùa hè.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "pure_seduction"
+    ],
+    "rating": 4.8,
+    "soldCount": 28000,
+    "reviewCount": 6900,
+    "price": 350000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mận Đỏ Nữ Tính",
+      "Mỹ Chính Hãng"
+    ],
+    "images": [
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-1.jpg",
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-2.jpg",
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 350000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Bath & Body Works Into The Night Fine Fragrance Mist 236ml",
+    "brand": "Bath & Body Works",
+    "description": "Bản hòa ca lộng lẫy của quả mâm xôi đen, hoa nhài đêm và hổ phách lung linh, mang phong thái sang trọng bí ẩn chuẩn mùi hương tiệc tối.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "into_the_night"
+    ],
+    "rating": 4.9,
+    "soldCount": 36000,
+    "reviewCount": 8900,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bí Ẩn Quyến Rũ",
+      "Lưu Hương Lâu"
+    ],
+    "images": [
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-1.jpg",
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-2.jpg",
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Xịt Thơm Toàn Thân Bath & Body Works Japanese Cherry Blossom 236ml",
+    "brand": "Bath & Body Works",
+    "description": "Hương hoa anh đào Nhật Bản nở rộ kết hợp quả lê châu Á và gỗ tuyết tùng trầm ấm, là mùi hương bán chạy nhất mọi thời đại của BBW.",
+    "category": "Nước hoa",
+    "subCategory": "Xịt thơm toàn thân (Body Mist)",
+    "categoryPath": [
+      "perfume",
+      "body_mist",
+      "cherry_blossom"
+    ],
+    "rating": 4.9,
+    "soldCount": 42000,
+    "reviewCount": 10400,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Anh Đào",
+      "Bán Chạy Nhất BBW"
+    ],
+    "images": [
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-1.jpg",
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-2.jpg",
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Uống Collagen Trẻ Hóa Da Shiseido The Collagen EXR Nhật Bản Hộp 10 Chai x 50ml",
+    "brand": "Shiseido",
+    "description": "Chứa 1000mg Collagen peptide phân tử thấp cùng chiết xuất trái dâu Lingonberry và quả Amla độc quyền, giúp phục hồi đàn hồi da và làm mờ nếp nhăn nhanh chóng.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "shiseido_exr"
+    ],
+    "rating": 4.9,
+    "soldCount": 16000,
+    "reviewCount": 4100,
+    "price": 750000,
+    "originalPrice": 850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Độc Quyền Shiseido",
+      "Căng Mịn Da"
+    ],
+    "images": [
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-1.jpg",
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-2.jpg",
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 750000,
+        "originalPrice": 850000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Uống Collagen Nucos Super White Làm Trắng Da Chống Lão Hóa Hộp 10 Chai x 50ml",
+    "brand": "Nucos",
+    "description": "Hàm lượng Collagen cá biển sâu kết hợp Coenzyme Q10, Vitamin C và chiết xuất men nấm men Glutathione giúp mờ thâm nám và nuôi dưỡng làn da trắng sáng đều màu.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "nucos_white"
+    ],
+    "rating": 4.9,
+    "soldCount": 11500,
+    "reviewCount": 2800,
+    "price": 980000,
+    "originalPrice": 1150000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Collagen Cá Biển",
+      "Bật Tông Da"
+    ],
+    "images": [
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-1.jpg",
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-2.jpg",
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-STD",
+        "title": "Tiêu chuẩn",
+        "price": 980000,
+        "originalPrice": 1150000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bột Uống Collagen Lựu Đỏ Căng Bóng Da Bio Cell Pomegranate Collagen Hàn Quốc Hộp 30 Gói",
+    "brand": "Bio Cell",
+    "description": "Chiết xuất lựu đỏ đậm đặc chứa acid ellagic chống oxy hóa mạnh mẽ kết hợp collagen phân tử siêu nhỏ 1000Da dễ dàng hấp thu, vị chua ngọt thơm ngon.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Nước uống / Viên uống Collagen",
+    "categoryPath": [
+      "supplements",
+      "collagen",
+      "pomegranate"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6800,
+    "price": 165000,
+    "originalPrice": 195000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Lựu Đỏ Hàn Quốc",
+      "Vị Trái Cây Thơm"
+    ],
+    "images": [
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-1.jpg",
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-2.jpg",
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-STD",
+        "title": "Tiêu chuẩn",
+        "price": 165000,
+        "originalPrice": 195000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-RELUMINS-90CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Mờ Nám Relumins Advance White Glutathione 1650mg 90 Viên Mỹ",
+    "brand": "Relumins",
+    "description": "Chứa phức hợp Glutathione hàm lượng cao kết hợp Alpha Lipoic Acid và Vitamin E ức chế enzym tyrosinase sinh hắc sắc tố melanin, giải quyết nám chân sâu.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "relumins"
+    ],
+    "rating": 4.9,
+    "soldCount": 9200,
+    "reviewCount": 2400,
+    "price": 950000,
+    "originalPrice": 1100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "1650mg Glutathione",
+      "Mờ Nám Mỹ"
+    ],
+    "images": [
+      "/products/prod-supp-white-relumins-90cap-real-1.jpg",
+      "/products/prod-supp-white-relumins-90cap-real-2.jpg",
+      "/products/prod-supp-white-relumins-90cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-RELUMINS-90CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 950000,
+        "originalPrice": 1100000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-DHC-COIX-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Chiết Xuất Ý Dĩ DHC Coix Extract Gói 60 Viên (60 Ngày)",
+    "brand": "DHC",
+    "description": "Cô đặc từ hạt Coix ý dĩ hữu cơ Nhật Bản với tỷ lệ 13:1 bổ sung vitamin E tự nhiên giúp nuôi dưỡng làn da tươi trẻ, mịn màng và giảm sắc tố thâm mụn.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "dhc_coix"
+    ],
+    "rating": 4.8,
+    "soldCount": 38000,
+    "reviewCount": 9500,
+    "price": 185000,
+    "originalPrice": 220000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Ý Dĩ 13x",
+      "Số 1 DHC Nhật"
+    ],
+    "images": [
+      "/products/prod-supp-white-dhc-coix-60cap-real-1.jpg",
+      "/products/prod-supp-white-dhc-coix-60cap-real-2.jpg",
+      "/products/prod-supp-white-dhc-coix-60cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-DHC-COIX-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 185000,
+        "originalPrice": 220000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Trắng Da Chống Oxy Hóa Jarrow Formulas L-Glutathione 500mg 60 Viên",
+    "brand": "Jarrow Formulas",
+    "description": "Sử dụng dạng OPITAC L-Glutathione lên men tự nhiên đạt chuẩn dược điển Mỹ (USP), tăng cường sức đề kháng tế bào và làm sáng đều màu da.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Viên uống trắng da",
+    "categoryPath": [
+      "supplements",
+      "whitening",
+      "jarrow"
+    ],
+    "rating": 4.9,
+    "soldCount": 14000,
+    "reviewCount": 3500,
+    "price": 780000,
+    "originalPrice": 890000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn Dược Điển USP",
+      "500mg OPITAC"
+    ],
+    "images": [
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-1.jpg",
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-2.jpg",
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 780000,
+        "originalPrice": 890000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Bổ Sung Vitamin Tổng Hợp & Khoáng Chất DHC Multi Vitamin Gói 60 Viên",
+    "brand": "DHC",
+    "description": "Chứa 12 dưỡng chất thiết yếu (Vitamin A, B1, B2, B6, B12, C, D, E, acid folic, biotin...) hỗ trợ nâng cao thể trạng, giảm căng thẳng và làm đẹp da.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "dhc_multi"
+    ],
+    "rating": 4.9,
+    "soldCount": 48000,
+    "reviewCount": 11900,
+    "price": 135000,
+    "originalPrice": 160000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "12 Loại Vitamin",
+      "Bán Chạy Nhất"
+    ],
+    "images": [
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-1.jpg",
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-2.jpg",
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 135000,
+        "originalPrice": 160000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Uống Bổ Sung Vitamin Tổng Hợp Cho Nữ Blackmores Women's Vitality Multi 50 Viên Úc",
+    "brand": "Blackmores",
+    "description": "Công thức chuyên biệt dành cho phụ nữ hiện đại bổ sung 24 vi chất dinh dưỡng, nhân sâm Siberia và tảo xoắn spirulina tăng cường năng lượng suốt cả ngày.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "blackmores"
+    ],
+    "rating": 4.9,
+    "soldCount": 16500,
+    "reviewCount": 3900,
+    "price": 360000,
+    "originalPrice": 420000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Úc Chính Hãng",
+      "Cho Phụ Nữ"
+    ],
+    "images": [
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-1.jpg",
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-2.jpg",
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 360000,
+        "originalPrice": 420000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Kẹo Dẻo Bổ Sung Vitamin Tổng Hợp Cho Người Lớn Nature's Way Adult Vita Gummies 120 Viên",
+    "brand": "Nature's Way",
+    "description": "Kẹo dẻo vị quả mọng thơm ngon không cần dùng nước, cung cấp 14 loại vitamin khoáng chất thiết yếu giúp tăng cường miễn dịch và duy trì đôi mắt sáng.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "gummies"
+    ],
+    "rating": 4.8,
+    "soldCount": 19000,
+    "reviewCount": 4400,
+    "price": 320000,
+    "originalPrice": 380000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Dạng Kẹo Dẻo",
+      "Vị Quả Mọng"
+    ],
+    "images": [
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-1.jpg",
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-2.jpg",
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-STD",
+        "title": "Tiêu chuẩn",
+        "price": 320000,
+        "originalPrice": 380000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SUPP-VITAMIN-BEROCCA-10TAB",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Viên Sủi Bổ Sung Vitamin Nhóm B, C & Khoáng Chất Berocca Performance Hộp 10 Viên",
+    "brand": "Berocca",
+    "description": "Bổ sung ngay tức thì năng lượng thể chất và sự tỉnh táo tinh thần với 8 vitamin nhóm B, Vitamin C, magie và kẽm dạng viên sủi vị cam sảng khoái.",
+    "category": "Thực phẩm chức năng",
+    "subCategory": "Vitamin tổng hợp",
+    "categoryPath": [
+      "supplements",
+      "multivitamin",
+      "berocca"
+    ],
+    "rating": 4.9,
+    "soldCount": 65000,
+    "reviewCount": 14800,
+    "price": 75000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Viên Sủi Tỉnh Táo",
+      "Bayer Pháp"
+    ],
+    "images": [
+      "/products/prod-supp-vitamin-berocca-10tab-real-1.jpg",
+      "/products/prod-supp-vitamin-berocca-10tab-real-2.jpg",
+      "/products/prod-supp-vitamin-berocca-10tab-real-3.jpg"
+    ],
+    "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-SUPP-VITAMIN-BEROCCA-10TAB-STD",
+        "title": "Tiêu chuẩn",
+        "price": 75000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-IPEK-150PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang 100% Cotton Tự Nhiên Ipek Klasik Cotton Pads 150 Miếng Thổ Nhĩ Kỳ",
+    "brand": "Ipek",
+    "description": "100% cotton tự nhiên dập viền chắc chắn không để lại xơ bông trên mặt, bề mặt mềm mịn êm dịu nâng niu làn da nhạy cảm nhất.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "ipek"
+    ],
+    "rating": 4.9,
+    "soldCount": 95000,
+    "reviewCount": 23000,
+    "price": 38000,
+    "originalPrice": 45000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "100% Cotton",
+      "Dập Viền Không Xơ"
+    ],
+    "images": [
+      "/products/prod-tool-cotton-ipek-150pcs-real-1.jpg",
+      "/products/prod-tool-cotton-ipek-150pcs-real-2.jpg",
+      "/products/prod-tool-cotton-ipek-150pcs-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-IPEK-150PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 38000,
+        "originalPrice": 45000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-MAYCREATE-222PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Dày Dặn 3 Lớp Maycreate Lameila Hộp 222 Miếng Tiết Kiệm",
+    "brand": "Maycreate",
+    "description": "Thiết kế 3 lớp nén chắc với 2 mặt ép viền thông minh, mặt vân dập nổi làm sạch sâu bã nhờn và mặt phẳng êm dịu vỗ toner.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "maycreate"
+    ],
+    "rating": 4.8,
+    "soldCount": 82000,
+    "reviewCount": 19500,
+    "price": 35000,
+    "originalPrice": 42000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "222 Miếng Siêu Rẻ",
+      "3 Lớp Dày Dặn"
+    ],
+    "images": [
+      "/products/prod-tool-cotton-maycreate-222pcs-real-1.jpg",
+      "/products/prod-tool-cotton-maycreate-222pcs-real-2.jpg",
+      "/products/prod-tool-cotton-maycreate-222pcs-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-MAYCREATE-222PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 35000,
+        "originalPrice": 42000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-JOMI-120PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Không Xơ Bông Jomi 100% Pure Cotton Nhật Bản 120 Miếng",
+    "brand": "Jomi",
+    "description": "Thương hiệu bông tẩy trang y tế hàng đầu Nhật Bản không chứa chất huỳnh quang tẩy trắng hóa học, thấm hút dung dịch tẩy trang tiết kiệm gấp 2 lần.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "jomi"
+    ],
+    "rating": 4.9,
+    "soldCount": 41000,
+    "reviewCount": 9800,
+    "price": 35000,
+    "originalPrice": 45000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nhật Bản Chuẩn Y Tế",
+      "Không Huỳnh Quang"
+    ],
+    "images": [
+      "/products/prod-tool-cotton-jomi-120pcs-real-1.jpg",
+      "/products/prod-tool-cotton-jomi-120pcs-real-2.jpg",
+      "/products/prod-tool-cotton-jomi-120pcs-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-JOMI-120PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 35000,
+        "originalPrice": 45000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-COTTON-MINISO-1000PCS",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Bông Tẩy Trang Mỏng Tiết Kiệm Nước Tẩy Trang Miniso Hộp 1000 Miếng Đa Năng",
+    "brand": "Miniso",
+    "description": "Miếng bông siêu mỏng dùng làm lotion mask hoặc lau nhẹ mặt, thiết kế hộp nhựa trong suốt bảo quản vệ sinh chống bụi bẩn tuyệt đối.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Bông tẩy trang",
+    "categoryPath": [
+      "beauty_tools",
+      "cotton_pad",
+      "miniso"
+    ],
+    "rating": 4.8,
+    "soldCount": 34000,
+    "reviewCount": 7800,
+    "price": 65000,
+    "originalPrice": 85000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "1000 Miếng Khổng Lồ",
+      "Lotion Mask"
+    ],
+    "images": [
+      "/products/prod-tool-cotton-miniso-1000pcs-real-1.jpg",
+      "/products/prod-tool-cotton-miniso-1000pcs-real-2.jpg",
+      "/products/prod-tool-cotton-miniso-1000pcs-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-COTTON-MINISO-1000PCS-STD",
+        "title": "Tiêu chuẩn",
+        "price": 65000,
+        "originalPrice": 85000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-HALIO",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Sóng Âm Làm Sạch Sâu Halio Facial Cleansing & Massaging Device Mỹ",
+    "brand": "Halio",
+    "description": "Công nghệ sóng âm T-Sonic với 11.000 rung động/phút và đầu gai silicone kháng khuẩn 0.6mm giúp đánh bật 99.5% bụi bẩn dầu thừa mà không làm xệ cơ mặt.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "halio"
+    ],
+    "rating": 4.9,
+    "soldCount": 24000,
+    "reviewCount": 5800,
+    "price": 650000,
+    "originalPrice": 810000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bảo Hành 1 Năm",
+      "11.000 Rung/Phút"
+    ],
+    "images": [
+      "/products/prod-tool-cleanser-device-halio-real-1.jpg",
+      "/products/prod-tool-cleanser-device-halio-real-2.jpg",
+      "/products/prod-tool-cleanser-device-halio-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-HALIO-STD",
+        "title": "Tiêu chuẩn",
+        "price": 650000,
+        "originalPrice": 810000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-EMMIE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Thông Minh Thế Hệ Mới Emmié by Happy Skin Premium Cleansing Device",
+    "brand": "Emmié by Happy Skin",
+    "description": "Silicone Food Grade đạt chuẩn FDA Hoa Kỳ mềm mại như bơ, thiết kế cong ôm sát cánh mũi và cằm, tích hợp 7 chế độ rung điều chỉnh thông minh.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "emmie"
+    ],
+    "rating": 4.9,
+    "soldCount": 18500,
+    "reviewCount": 4300,
+    "price": 750000,
+    "originalPrice": 900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chuẩn FDA Mỹ",
+      "Silicone Siêu Mềm"
+    ],
+    "images": [
+      "/products/prod-tool-cleanser-device-emmie-real-1.jpg",
+      "/products/prod-tool-cleanser-device-emmie-real-2.jpg",
+      "/products/prod-tool-cleanser-device-emmie-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-EMMIE-STD",
+        "title": "Tiêu chuẩn",
+        "price": 750000,
+        "originalPrice": 900000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Công Nghệ Sóng Siêu Âm Nóng Lạnh Maxcare Nhật Bản Đầu Mạ Vàng",
+    "brand": "Maxcare",
+    "description": "Chế độ chườm nhiệt 42°C làm giãn nở lỗ chân lông đẩy sạch cặn trang điểm và chế độ lạnh 10°C se khít lỗ chân lông và làm săn chắc da mặt.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "maxcare"
+    ],
+    "rating": 4.9,
+    "soldCount": 7800,
+    "reviewCount": 1950,
+    "price": 1100000,
+    "originalPrice": 1350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Nóng Lạnh 2 Đầu",
+      "Công Nghệ Nhật"
+    ],
+    "images": [
+      "/products/prod-tool-cleanser-device-maxcare-real-1.jpg",
+      "/products/prod-tool-cleanser-device-maxcare-real-2.jpg",
+      "/products/prod-tool-cleanser-device-maxcare-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1100000,
+        "originalPrice": 1350000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Rửa Mặt Silicon Hình Cá Hỗ Trợ Nâng Cơ Wellderma Cleansing Fish Hàn Quốc",
+    "brand": "Wellderma",
+    "description": "Thiết kế đuôi cá độc đáo bằng kim loại mát lạnh dùng để massage nâng cơ cằm V-line, phần thân bằng silicon mềm rung sóng âm làm sạch mụn cám.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy rửa mặt",
+    "categoryPath": [
+      "beauty_tools",
+      "facial_device",
+      "wellderma"
+    ],
+    "rating": 4.8,
+    "soldCount": 29000,
+    "reviewCount": 6800,
+    "price": 280000,
+    "originalPrice": 350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đuôi Cá V-Line",
+      "Giá Học Sinh"
+    ],
+    "images": [
+      "/products/prod-tool-cleanser-device-wellderma-real-1.jpg",
+      "/products/prod-tool-cleanser-device-wellderma-real-2.jpg",
+      "/products/prod-tool-cleanser-device-wellderma-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-STD",
+        "title": "Tiêu chuẩn",
+        "price": 280000,
+        "originalPrice": 350000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Cây Lăn Massage Nâng Cơ Mặt & Chống Chảy Xệ 3D Refa Carat Ray Nhật Bản",
+    "brand": "ReFa",
+    "description": "Tấm pin năng lượng mặt trời tạo dòng điện siêu vi mô Microcurrent kích thích tăng sinh ATP collagen, hai quả cầu cắt giác bạch kim xoay tròn mô phỏng bàn tay chuyên gia thẩm mỹ.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "refa"
+    ],
+    "rating": 4.9,
+    "soldCount": 6500,
+    "reviewCount": 1800,
+    "price": 4600000,
+    "originalPrice": 5200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bạch Kim Nguyên Khối",
+      "Đẳng Cấp Thẩm Mỹ"
+    ],
+    "images": [
+      "/products/prod-tool-massage-refa-carat-ray-real-1.jpg",
+      "/products/prod-tool-massage-refa-carat-ray-real-2.jpg",
+      "/products/prod-tool-massage-refa-carat-ray-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY-STD",
+        "title": "Tiêu chuẩn",
+        "price": 4600000,
+        "originalPrice": 5200000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-GUASHA-ROLLER",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Thanh Lăn Massage Mặt & Cổ Bằng Đá Thạch Anh Hồng Tự Nhiên Guasha Roller",
+    "brand": "Aura Spa Tool",
+    "description": "Chế tác từ đá thạch anh hồng 100% tự nhiên mang năng lượng làm dịu mát làn da, xua tan bọng mắt và thúc đẩy hệ bạch huyết đào thải độc tố dưới da.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "guasha"
+    ],
+    "rating": 4.8,
+    "soldCount": 31000,
+    "reviewCount": 7400,
+    "price": 160000,
+    "originalPrice": 200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Đá Thạch Anh 100%",
+      "Mát Lạnh Tự Nhiên"
+    ],
+    "images": [
+      "/products/prod-tool-massage-guasha-roller-real-1.jpg",
+      "/products/prod-tool-massage-guasha-roller-real-2.jpg",
+      "/products/prod-tool-massage-guasha-roller-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-GUASHA-ROLLER-STD",
+        "title": "Tiêu chuẩn",
+        "price": 160000,
+        "originalPrice": 200000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-FOREO-BEAR",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Thiết Bị Nâng Cơ Trẻ Hóa Da Vi Dòng Điện Microcurrent Foreo Bear Thụy Điển",
+    "brand": "Foreo",
+    "description": "Hệ thống Anti-Shock System độc quyền quét điện trở da đo lường an toàn tuyệt đối, sóng T-Sonic và dòng microcurrent giúp nâng cung chân mày và định hình đường viền hàm sắc sảo.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "foreo_bear"
+    ],
+    "rating": 4.9,
+    "soldCount": 5200,
+    "reviewCount": 1450,
+    "price": 6900000,
+    "originalPrice": 7900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Thụy Điển High-Tech",
+      "Chống Sốc Thông Minh"
+    ],
+    "images": [
+      "/products/prod-tool-massage-foreo-bear-real-1.jpg",
+      "/products/prod-tool-massage-foreo-bear-real-2.jpg",
+      "/products/prod-tool-massage-foreo-bear-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-FOREO-BEAR-STD",
+        "title": "Tiêu chuẩn",
+        "price": 6900000,
+        "originalPrice": 7900000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Máy Đẩy Tinh Chất Trắng Da & Nâng Cơ Nóng Lạnh Halio Ion Hot & Cool Beauty Device",
+    "brand": "Halio",
+    "description": "Công nghệ Ion Galvanic đẩy dưỡng chất thấm sâu gấp 3.5 lần vào tầng trung bì, chế độ ánh sáng sinh học đỏ và xanh hỗ trợ trẻ hóa da và kháng viêm mụn.",
+    "category": "Phụ kiện làm đẹp",
+    "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
+    "categoryPath": [
+      "beauty_tools",
+      "massage_device",
+      "halio_ion"
+    ],
+    "rating": 4.9,
+    "soldCount": 22000,
+    "reviewCount": 5300,
+    "price": 1450000,
+    "originalPrice": 1750000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Ion Galvanic 3.5x",
+      "Ánh Sáng Sinh Học"
+    ],
+    "images": [
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-1.jpg",
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-2.jpg",
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-3.jpg"
+    ],
+    "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
+    "variants": [
+      {
+        "skuCode": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-STD",
+        "title": "Tiêu chuẩn",
+        "price": 1450000,
+        "originalPrice": 1750000,
+        "inventory": 150,
+        "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg"
+      }
+    ],
+    "inciIngredients": [
+      {
+        "inciName": "AQUA (WATER)",
+        "function": "Dung môi làm sạch & hòa tan hoạt chất"
+      },
+      {
+        "inciName": "GLYCERIN",
+        "function": "Cấp ẩm sâu & hút ẩm giữ nước biểu bì"
+      },
+      {
+        "inciName": "NIACINAMIDE",
+        "function": "Kháng viêm & củng cố hàng rào da"
+      }
+    ]
+  },
+  {
+    "id": "PROD-SKII-FTE-230ML",
+    "shopId": "shop-skii-official",
+    "name": "Nước Thần SK-II Facial Treatment Essence 230ml Căng Bóng & Trẻ Hóa Da Đột Phá",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Toner & Nước Hoa Hồng",
+    "categoryPath": "Chăm sóc da mặt > Toner & Nước Hoa Hồng",
+    "price": 3850000,
+    "originalPrice": 4500000,
+    "rating": 4.95,
+    "reviewsCount": 1820,
+    "soldCount": 3400,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "NƯỚC THẦN NHẬT BẢN",
+      "PITERA ĐỘC QUYỀN"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Facial Treatment Essence 230ml bottle official packshot",
+    "images": [
+      "/products/prod-skii-fte-230ml-real-1.jpg",
+      "/products/prod-skii-fte-230ml-real-2.jpg",
+      "/products/prod-skii-fte-230ml-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-fte-230ml-real-1.jpg",
+    "imageUrl": "/products/prod-skii-fte-230ml-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-SKINPOWER-80G",
+    "shopId": "shop-skii-official",
+    "name": "Kem Dưỡng Chống Lão Hóa SK-II Skinpower Advanced Cream 80g Tái Tạo Đàn Hồi",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Dưỡng Ẩm",
+    "categoryPath": "Chăm sóc da mặt > Kem Dưỡng Ẩm",
+    "price": 3450000,
+    "originalPrice": 4100000,
+    "rating": 4.9,
+    "reviewsCount": 940,
+    "soldCount": 1950,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "CHỐNG LÃO HÓA",
+      "PITERA & HOA MẪU ĐƠN"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Skinpower Advanced Cream 80g red jar packshot",
+    "images": [
+      "/products/prod-skii-skinpower-80g-real-1.jpg",
+      "/products/prod-skii-skinpower-80g-real-2.jpg",
+      "/products/prod-skii-skinpower-80g-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-skinpower-80g-real-1.jpg",
+    "imageUrl": "/products/prod-skii-skinpower-80g-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-GENOPTICS-50ML",
+    "shopId": "shop-skii-official",
+    "name": "Serum Dưỡng Trắng & Mờ Nám SK-II GenOptics Aura Essence 50ml Bật Tông Rạng Rỡ",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Serum & Tinh Chất",
+    "categoryPath": "Chăm sóc da mặt > Serum & Tinh Chất",
+    "price": 4200000,
+    "originalPrice": 4900000,
+    "rating": 4.92,
+    "reviewsCount": 1120,
+    "soldCount": 2200,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "DƯỠNG TRẮNG AURA",
+      "MỜ NÁM ĐỈNH CAO"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II GenOptics Aura Essence 50ml bottle review",
+    "images": [
+      "/products/prod-skii-genoptics-50ml-real-1.jpg",
+      "/products/prod-skii-genoptics-50ml-real-2.jpg",
+      "/products/prod-skii-genoptics-50ml-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-genoptics-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-skii-genoptics-50ml-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-CLEANSER-120G",
+    "shopId": "shop-skii-official",
+    "name": "Sữa Rửa Mặt Dịu Nhẹ Giàu Pitera SK-II Facial Treatment Gentle Cleanser 120g",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Sữa Rửa Mặt",
+    "categoryPath": "Chăm sóc da mặt > Sữa Rửa Mặt",
+    "price": 1450000,
+    "originalPrice": 1750000,
+    "rating": 4.88,
+    "reviewsCount": 820,
+    "soldCount": 1600,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "LÀM SẠCH DỊU NHẸ",
+      "PITERA TINH KHIẾT"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Facial Treatment Gentle Cleanser 120g tube official",
+    "images": [
+      "/products/prod-skii-cleanser-120g-real-1.jpg",
+      "/products/prod-skii-cleanser-120g-real-2.jpg",
+      "/products/prod-skii-cleanser-120g-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-cleanser-120g-real-1.jpg",
+    "imageUrl": "/products/prod-skii-cleanser-120g-real-1.jpg"
+  },
+  {
+    "id": "PROD-ANESSA-GEL-90G",
+    "shopId": "shop-anessa-official",
+    "name": "Gel Chống Nắng Dưỡng Ẩm Anessa Perfect UV Sunscreen Skincare Gel SPF50+ PA++++ 90g",
+    "brand": "Anessa",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Chống Nắng",
+    "categoryPath": "Chăm sóc da mặt > Kem Chống Nắng",
+    "price": 485000,
+    "originalPrice": 585000,
+    "rating": 4.9,
+    "reviewsCount": 3100,
+    "soldCount": 8900,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "CHỐNG NẮNG QUANG PHỔ RỘNG",
+      "DƯỠNG ẨM CĂNG BÓNG"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "Anessa Perfect UV Sunscreen Skincare Gel SPF50+ 90g gold tube",
+    "images": [
+      "/products/prod-anessa-gel-90g-real-1.jpg",
+      "/products/prod-anessa-gel-90g-real-2.jpg",
+      "/products/prod-anessa-gel-90g-real-3.jpg"
+    ],
+    "image": "/products/prod-anessa-gel-90g-real-1.jpg",
+    "imageUrl": "/products/prod-anessa-gel-90g-real-1.jpg"
+  },
+  {
+    "id": "PROD-ANESSA-MILD-MILK-60ML",
+    "shopId": "shop-anessa-official",
+    "name": "Sữa Chống Nắng Dịu Lành Anessa Moisture UV Sunscreen Mild Milk SPF35 PA+++ 60ml Cho Da Nhạy Cảm",
+    "brand": "Anessa",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Chống Nắng",
+    "categoryPath": "Chăm sóc da mặt > Kem Chống Nắng",
+    "price": 520000,
+    "originalPrice": 620000,
+    "rating": 4.93,
+    "reviewsCount": 2400,
+    "soldCount": 6500,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "DA NHẠY CẢM & EM BÉ",
+      "KHÔNG CỒN KHÔNG MÀU"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "Anessa Moisture UV Sunscreen Mild Milk SPF35 60ml bottle packshot",
+    "images": [
+      "/products/prod-anessa-mild-milk-60ml-real-1.jpg",
+      "/products/prod-anessa-mild-milk-60ml-real-2.jpg",
+      "/products/prod-anessa-mild-milk-60ml-real-3.jpg"
+    ],
+    "image": "/products/prod-anessa-mild-milk-60ml-real-1.jpg",
+    "imageUrl": "/products/prod-anessa-mild-milk-60ml-real-1.jpg"
   }
 ]

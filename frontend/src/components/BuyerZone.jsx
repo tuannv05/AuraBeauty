@@ -303,6 +303,15 @@ export default function BuyerZone({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
+          onNavigateBrandStore={(brand) => {
+            if (navigateTo) {
+              navigateTo({ view: 'brand-store', brand: brand || 'Innisfree' });
+            } else {
+              setSelectedBrand(brand || 'Innisfree');
+              setActiveView('brand-store');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
           onNavigateCategory={(cat) => {
             if (navigateTo) {
               navigateTo({ view: 'catalog', category: cat, search: '' });
@@ -357,6 +366,7 @@ export default function BuyerZone({
             }
           }}
           initialCategory={categoryFilter}
+          initialBrand={selectedBrand}
           initialSearch={searchQuery}
           onSelectProduct={(p) => {
             if (navigateTo) {
@@ -600,6 +610,15 @@ export default function BuyerZone({
             }
           }}
           onAddToCart={handleAddToCart}
+          onNavigateCatalog={(brand) => {
+            if (navigateTo) {
+              navigateTo({ view: 'catalog', brand: brand || selectedBrand });
+            } else {
+              setSelectedBrand(brand || selectedBrand);
+              setActiveView('catalog');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
           onOpenChat={() => {
             onAddToast({ type: 'info', message: `Đang kết nối chat với chuyên viên tư vấn của ${selectedBrand}...` });
           }}

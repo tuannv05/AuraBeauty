@@ -8,6 +8,7 @@ import { MOCK_PRODUCTS } from '../api';
 import { getEnrichedCatalog, getSubmenuMetadata, searchAndFilterProducts } from '../lib/submenuCatalogMapper';
 import { searchCatalogProducts } from '../lib/searchEngine';
 import { AnimatedBadge, ProductImage } from './ui';
+import { isSameBrand } from '../lib/brandUtils';
 
 const QUICK_PRICES = [
   { label: 'Tất cả', min: 0, max: 99999999 },
@@ -238,7 +239,7 @@ export default function CatalogView({
 
     return pool.filter((p) => {
       // Brand Filter
-      if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) {
+      if (selectedBrands.length > 0 && !selectedBrands.some((sb) => isSameBrand(sb, p.brand))) {
         return false;
       }
 
@@ -638,10 +639,10 @@ export default function CatalogView({
                     <label key={b} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', cursor: 'pointer' }}>
                       <input
                         type="checkbox"
-                        checked={selectedBrands.includes(b)}
+                        checked={selectedBrands.some((sb) => isSameBrand(sb, b))}
                         onChange={(e) => {
                           if (e.target.checked) setSelectedBrands([...selectedBrands, b]);
-                          else setSelectedBrands(selectedBrands.filter((x) => x !== b));
+                          else setSelectedBrands(selectedBrands.filter((x) => !isSameBrand(x, b)));
                         }}
                         style={{ width: '15px', height: '15px' }}
                       />
@@ -1079,10 +1080,10 @@ export default function CatalogView({
                     <button
                       key={b}
                       onClick={() => {
-                        if (selectedBrands.includes(b)) setSelectedBrands(selectedBrands.filter((x) => x !== b));
+                        if (selectedBrands.some((sb) => isSameBrand(sb, b))) setSelectedBrands(selectedBrands.filter((x) => !isSameBrand(x, b)));
                         else setSelectedBrands([...selectedBrands, b]);
                       }}
-                      className={selectedBrands.includes(b) ? 'btn-pill-primary' : 'btn-pill-soft'}
+                      className={selectedBrands.some((sb) => isSameBrand(sb, b)) ? 'btn-pill-primary' : 'btn-pill-soft'}
                       style={{ fontSize: '12px', padding: '6px 12px' }}
                     >
                       {b}

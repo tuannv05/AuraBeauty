@@ -18,7 +18,7 @@ export function buildNavUrl(snapshot) {
   if (snapshot.search && view === 'catalog') {
     params.set('q', snapshot.search);
   }
-  if (snapshot.brand && view === 'brand-store') {
+  if (snapshot.brand && (view === 'brand-store' || view === 'catalog')) {
     params.set('brand', snapshot.brand);
   }
   if (view === 'seller' && snapshot.sellerTab && snapshot.sellerTab !== 'overview') {
@@ -47,7 +47,7 @@ export function parseNavUrl(search = window.location.search) {
   const productId = params.get('id') || null;
   const category = params.get('category') || '';
   const searchStr = params.get('q') || '';
-  const brand = params.get('brand') || 'Innisfree';
+  const brand = params.get('brand') || (view === 'brand-store' ? 'Innisfree' : '');
   let tab = params.get('tab') || null;
   if (isWholesaleChannel) {
     tab = 'wholesale';

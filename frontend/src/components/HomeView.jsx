@@ -16,6 +16,7 @@ import {
   StaggerItem,
   ProductImage
 } from './ui';
+import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 
 const HERO_SLIDES = [
   {
@@ -69,6 +70,7 @@ export default function HomeView({
   wishlistIds = [],
   onAddToCompare,
   onNavigateCatalog,
+  onNavigateBrandStore,
   onNavigateCategory,
   onNavigateCombos,
   onOpenQuiz,
@@ -1099,14 +1101,16 @@ export default function HomeView({
         </p>
         <div className="marquee-container">
           <div className="marquee-inner">
-            {[
-              'INNISFREE', 'LA ROCHE-POSAY', 'COSRX', 'CERAVE', "KIEHL'S",
-              'LANEIGE', 'THE ORDINARY', 'ANESSA', 'ROMAND', 'MAC COSMETICS',
-              'SK-II', 'SHISEIDO'
-            ].map((brand, idx) => (
+            {AUTHORIZED_PARTNERS.map((partner, idx) => (
               <div
                 key={idx}
-                onClick={() => onNavigateCatalog()}
+                onClick={() => {
+                  if (onNavigateBrandStore) {
+                    onNavigateBrandStore(partner.brand);
+                  } else if (onNavigateCatalog) {
+                    onNavigateCatalog();
+                  }
+                }}
                 style={{
                   fontSize: '18px',
                   fontWeight: 750,
@@ -1114,12 +1118,21 @@ export default function HomeView({
                   color: 'var(--ink)',
                   opacity: 0.65,
                   cursor: 'pointer',
-                  transition: 'opacity 150ms'
+                  transition: 'all 150ms ease',
+                  padding: '4px 8px',
+                  borderRadius: '6px'
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = 1)}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = 0.65)}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.opacity = '1';
+                  e.currentTarget.style.color = '#ec4899';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.opacity = '0.65';
+                  e.currentTarget.style.color = 'var(--ink)';
+                }}
+                title={`Xem gian hàng chính hãng ${partner.brand} (${partner.country})`}
               >
-                {brand}
+                {partner.label}
               </div>
             ))}
           </div>

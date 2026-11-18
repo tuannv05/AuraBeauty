@@ -40283,6 +40283,180 @@ export const MOCK_PRODUCTS = [
         "function": "Kháng viêm & củng cố hàng rào da"
       }
     ]
+  },
+  {
+    "id": "PROD-SKII-FTE-230ML",
+    "shopId": "shop-skii-official",
+    "name": "Nước Thần SK-II Facial Treatment Essence 230ml Căng Bóng & Trẻ Hóa Da Đột Phá",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Toner & Nước Hoa Hồng",
+    "categoryPath": "Chăm sóc da mặt > Toner & Nước Hoa Hồng",
+    "price": 3850000,
+    "originalPrice": 4500000,
+    "rating": 4.95,
+    "reviewsCount": 1820,
+    "soldCount": 3400,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "NƯỚC THẦN NHẬT BẢN",
+      "PITERA ĐỘC QUYỀN"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Facial Treatment Essence 230ml bottle official packshot",
+    "images": [
+      "/products/prod-skii-fte-230ml-real-1.jpg",
+      "/products/prod-skii-fte-230ml-real-2.jpg",
+      "/products/prod-skii-fte-230ml-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-fte-230ml-real-1.jpg",
+    "imageUrl": "/products/prod-skii-fte-230ml-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-SKINPOWER-80G",
+    "shopId": "shop-skii-official",
+    "name": "Kem Dưỡng Chống Lão Hóa SK-II Skinpower Advanced Cream 80g Tái Tạo Đàn Hồi",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Dưỡng Ẩm",
+    "categoryPath": "Chăm sóc da mặt > Kem Dưỡng Ẩm",
+    "price": 3450000,
+    "originalPrice": 4100000,
+    "rating": 4.9,
+    "reviewsCount": 940,
+    "soldCount": 1950,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "CHỐNG LÃO HÓA",
+      "PITERA & HOA MẪU ĐƠN"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Skinpower Advanced Cream 80g red jar packshot",
+    "images": [
+      "/products/prod-skii-skinpower-80g-real-1.jpg",
+      "/products/prod-skii-skinpower-80g-real-2.jpg",
+      "/products/prod-skii-skinpower-80g-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-skinpower-80g-real-1.jpg",
+    "imageUrl": "/products/prod-skii-skinpower-80g-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-GENOPTICS-50ML",
+    "shopId": "shop-skii-official",
+    "name": "Serum Dưỡng Trắng & Mờ Nám SK-II GenOptics Aura Essence 50ml Bật Tông Rạng Rỡ",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Serum & Tinh Chất",
+    "categoryPath": "Chăm sóc da mặt > Serum & Tinh Chất",
+    "price": 4200000,
+    "originalPrice": 4900000,
+    "rating": 4.92,
+    "reviewsCount": 1120,
+    "soldCount": 2200,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "DƯỠNG TRẮNG AURA",
+      "MỜ NÁM ĐỈNH CAO"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II GenOptics Aura Essence 50ml bottle review",
+    "images": [
+      "/products/prod-skii-genoptics-50ml-real-1.jpg",
+      "/products/prod-skii-genoptics-50ml-real-2.jpg",
+      "/products/prod-skii-genoptics-50ml-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-genoptics-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-skii-genoptics-50ml-real-1.jpg"
+  },
+  {
+    "id": "PROD-SKII-CLEANSER-120G",
+    "shopId": "shop-skii-official",
+    "name": "Sữa Rửa Mặt Dịu Nhẹ Giàu Pitera SK-II Facial Treatment Gentle Cleanser 120g",
+    "brand": "SK-II",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Sữa Rửa Mặt",
+    "categoryPath": "Chăm sóc da mặt > Sữa Rửa Mặt",
+    "price": 1450000,
+    "originalPrice": 1750000,
+    "rating": 4.88,
+    "reviewsCount": 820,
+    "soldCount": 1600,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "LÀM SẠCH DỊU NHẸ",
+      "PITERA TINH KHIẾT"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "SK-II Facial Treatment Gentle Cleanser 120g tube official",
+    "images": [
+      "/products/prod-skii-cleanser-120g-real-1.jpg",
+      "/products/prod-skii-cleanser-120g-real-2.jpg",
+      "/products/prod-skii-cleanser-120g-real-3.jpg"
+    ],
+    "image": "/products/prod-skii-cleanser-120g-real-1.jpg",
+    "imageUrl": "/products/prod-skii-cleanser-120g-real-1.jpg"
+  },
+  {
+    "id": "PROD-ANESSA-GEL-90G",
+    "shopId": "shop-anessa-official",
+    "name": "Gel Chống Nắng Dưỡng Ẩm Anessa Perfect UV Sunscreen Skincare Gel SPF50+ PA++++ 90g",
+    "brand": "Anessa",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Chống Nắng",
+    "categoryPath": "Chăm sóc da mặt > Kem Chống Nắng",
+    "price": 485000,
+    "originalPrice": 585000,
+    "rating": 4.9,
+    "reviewsCount": 3100,
+    "soldCount": 8900,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "CHỐNG NẮNG QUANG PHỔ RỘNG",
+      "DƯỠNG ẨM CĂNG BÓNG"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "Anessa Perfect UV Sunscreen Skincare Gel SPF50+ 90g gold tube",
+    "images": [
+      "/products/prod-anessa-gel-90g-real-1.jpg",
+      "/products/prod-anessa-gel-90g-real-2.jpg",
+      "/products/prod-anessa-gel-90g-real-3.jpg"
+    ],
+    "image": "/products/prod-anessa-gel-90g-real-1.jpg",
+    "imageUrl": "/products/prod-anessa-gel-90g-real-1.jpg"
+  },
+  {
+    "id": "PROD-ANESSA-MILD-MILK-60ML",
+    "shopId": "shop-anessa-official",
+    "name": "Sữa Chống Nắng Dịu Lành Anessa Moisture UV Sunscreen Mild Milk SPF35 PA+++ 60ml Cho Da Nhạy Cảm",
+    "brand": "Anessa",
+    "category": "Chăm sóc da mặt",
+    "subCategory": "Kem Chống Nắng",
+    "categoryPath": "Chăm sóc da mặt > Kem Chống Nắng",
+    "price": 520000,
+    "originalPrice": 620000,
+    "rating": 4.93,
+    "reviewsCount": 2400,
+    "soldCount": 6500,
+    "inStock": true,
+    "badges": [
+      "CHÍNH HÃNG 100%",
+      "DA NHẠY CẢM & EM BÉ",
+      "KHÔNG CỒN KHÔNG MÀU"
+    ],
+    "originCountry": "Nhật Bản",
+    "query": "Anessa Moisture UV Sunscreen Mild Milk SPF35 60ml bottle packshot",
+    "images": [
+      "/products/prod-anessa-mild-milk-60ml-real-1.jpg",
+      "/products/prod-anessa-mild-milk-60ml-real-2.jpg",
+      "/products/prod-anessa-mild-milk-60ml-real-3.jpg"
+    ],
+    "image": "/products/prod-anessa-mild-milk-60ml-real-1.jpg",
+    "imageUrl": "/products/prod-anessa-mild-milk-60ml-real-1.jpg"
   }
 ];
 

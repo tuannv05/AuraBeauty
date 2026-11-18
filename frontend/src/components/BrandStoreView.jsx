@@ -4,6 +4,7 @@ import {
   Ticket, ArrowLeft, Search, Filter, ShoppingBag, Sparkles, Check, Share2
 } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
+import { isSameBrand, BRAND_PROFILES } from '../lib/brandUtils';
 
 export default function BrandStoreView({
   brandName = 'Innisfree',
@@ -12,6 +13,7 @@ export default function BrandStoreView({
   onSelectProduct,
   onAddToCart,
   onOpenChat,
+  onNavigateCatalog,
   onAddToast
 }) {
   const [isFollowing, setIsFollowing] = useState(false);
@@ -139,7 +141,9 @@ export default function BrandStoreView({
     }
   };
 
-  const currentBrand = brandProfiles[brandName] || {
+  const allBrandProfiles = { ...brandProfiles, ...BRAND_PROFILES };
+  const matchedBrandKey = Object.keys(allBrandProfiles).find((k) => isSameBrand(k, brandName));
+  const currentBrand = (matchedBrandKey && allBrandProfiles[matchedBrandKey]) || {
     name: `${brandName} Official Store`,
     tagline: `Gian hàng chính hãng ${brandName} được chứng nhận bởi Aura Beauty Mall`,
     rating: 4.9,
@@ -152,11 +156,9 @@ export default function BrandStoreView({
     logo: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=150&auto=format&fit=crop&q=80'
   };
 
-  // Filter products by brand
-  const brandProducts = MOCK_PRODUCTS.filter(
-    (p) => p.brand.toLowerCase() === brandName.toLowerCase()
-  );
-  const productsToUse = brandProducts.length > 0 ? brandProducts : MOCK_PRODUCTS.slice(0, 4);
+  // Filter products strictly by brand (100% authentic brand match, zero dishonest fallbacks)
+  const brandProducts = MOCK_PRODUCTS.filter((p) => isSameBrand(p.brand, brandName));
+  const productsToUse = brandProducts;
 
   const displayedProducts = productsToUse.filter((p) => {
     if (searchQuery.trim() && !p.name.toLowerCase().includes(searchQuery.toLowerCase())) {
@@ -328,6 +330,30 @@ export default function BrandStoreView({
                 <MessageSquare size={16} style={{ color: '#38bdf8' }} />
                 <span>Chat ngay</span>
               </button>
+
+              {onNavigateCatalog && (
+                <button
+                  onClick={() => onNavigateCatalog(brandName)}
+                  style={{
+                    padding: '10px 18px',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(255,255,255,0.3)',
+                    background: 'rgba(255,255,255,0.15)',
+                    color: '#ffffff',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    transition: 'all 0.2s'
+                  }}
+                  title={`Xem toàn bộ sản phẩm ${brandName} trên trang tìm kiếm catalog`}
+                >
+                  <Store size={16} style={{ color: '#ec4899' }} />
+                  <span>Xem trên Catalog ({brandProducts.length} sp)</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -476,8 +502,31 @@ export default function BrandStoreView({
         </p>
 
         {displayedProducts.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '50px 20px', background: '#f8fafc', borderRadius: '12px' }}>
-            <p style={{ fontSize: '14px', color: '#64748b' }}>Không tìm thấy sản phẩm phù hợp trong gian hàng.</p>
+          <div style={{ textAlign: 'center', padding: '60px 20px', background: '#f8fafc', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
+            <Store size={44} style={{ color: '#94a3b8', margin: '0 auto 12px auto' }} />
+            <p style={{ fontSize: '15px', fontWeight: 700, color: '#334155', margin: '0 0 6px 0' }}>
+              {searchQuery ? `Không tìm thấy sản phẩm "${searchQuery}" trong gian hàng ${currentBrand.name}` : `Chưa có sản phẩm nào cho gian hàng ${currentBrand.name}`}
+            </p>
+            <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0' }}>
+              Sản phẩm chính hãng của thương hiệu đang được cập nhật thêm vào kho hàng Aura Mall.
+            </p>
+            {onNavigateCatalog && (
+              <button
+                onClick={() => onNavigateCatalog('')}
+                style={{
+                  padding: '10px 20px',
+                  background: '#0f172a',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 650,
+                  cursor: 'pointer'
+                }}
+              >
+                Khám phá toàn bộ sản phẩm trên Sàn
+              </button>
+            )}
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '16px' }}>
