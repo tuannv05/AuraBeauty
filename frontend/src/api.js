@@ -43,10 +43,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Nữ"
     ],
     "images": [
-      "/products/perfume-dior-jadore.jpg",
-      "/products/perfume-dior-jadore-angle.jpg",
-      "/products/perfume-dior-jadore-detail.jpg",
-      "/products/perfume-dior-jadore-texture.jpg"
+      "/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg",
+      "/products/prod-perfume-women-dior-jadore-50ml-real-2.jpg",
+      "/products/prod-perfume-women-dior-jadore-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -90,10 +89,9 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương 10H"
     ],
     "images": [
-      "/products/perfume-ysl-libre.jpg",
-      "/products/perfume-ysl-libre-detail.jpg",
-      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg",
-      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-2.jpg"
+      "/products/prod-perfume-women-ysl-libre-50ml-real-1.jpg",
+      "/products/prod-perfume-women-ysl-libre-50ml-real-2.jpg",
+      "/products/prod-perfume-women-ysl-libre-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -137,10 +135,9 @@ export const MOCK_PRODUCTS = [
       "Nữ Tính Tao Nhã"
     ],
     "images": [
-      "/products/perfume-gucci-bloom.jpg",
-      "/products/perfume-gucci-bloom-angle.jpg",
-      "/products/perfume-gucci-bloom-detail.jpg",
-      "/products/perfume-gucci-bloom-texture.jpg"
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-1.jpg",
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-2.jpg",
+      "/products/prod-perfume-women-gucci-bloom-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -184,10 +181,9 @@ export const MOCK_PRODUCTS = [
       "Gợi Cảm Bí Ẩn"
     ],
     "images": [
-      "/products/perfume-narciso-for-her.jpg",
-      "/products/perfume-narciso-for-her-angle.jpg",
-      "/products/perfume-narciso-for-her-detail.jpg",
-      "/products/perfume-narciso-for-her-texture.jpg"
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-1.jpg",
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-2.jpg",
+      "/products/prod-perfume-women-narciso-for-her-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -231,10 +227,9 @@ export const MOCK_PRODUCTS = [
       "Ngọt Ngào Quyến Rũ"
     ],
     "images": [
-      "/products/perfume-lancome-la-vie.jpg",
-      "/products/perfume-lancome-la-vie-angle.jpg",
-      "/products/perfume-lancome-la-vie-detail.jpg",
-      "/products/perfume-lancome-la-vie-texture.jpg"
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-1.jpg",
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-2.jpg",
+      "/products/prod-perfume-women-lancome-la-vie-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -278,10 +273,9 @@ export const MOCK_PRODUCTS = [
       "Phong Cách Tiểu Thư"
     ],
     "images": [
-      "/products/perfume-miss-dior-blooming.jpg",
-      "/products/perfume-miss-dior-blooming-angle.jpg",
-      "/products/perfume-miss-dior-blooming-detail.jpg",
-      "/products/perfume-miss-dior-blooming-texture.jpg"
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-1.jpg",
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-2.jpg",
+      "/products/prod-perfume-women-miss-dior-blooming-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -325,10 +319,9 @@ export const MOCK_PRODUCTS = [
       "Thanh Khiết Duyên Dáng"
     ],
     "images": [
-      "/products/perfume-chanel-chance.jpg",
-      "/products/perfume-chanel-chance-angle.jpg",
-      "/products/perfume-chanel-chance-detail.jpg",
-      "/products/perfume-chanel-chance-texture.jpg"
+      "/products/prod-perfume-women-chanel-chance-50ml-real-1.jpg",
+      "/products/prod-perfume-women-chanel-chance-50ml-real-2.jpg",
+      "/products/prod-perfume-women-chanel-chance-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -372,10 +365,9 @@ export const MOCK_PRODUCTS = [
       "Hoàng Gia Anh"
     ],
     "images": [
-      "/products/perfume-jomalone-pear.jpg",
-      "/products/perfume-jomalone-pear-angle.jpg",
-      "/products/perfume-jomalone-pear-detail.jpg",
-      "/products/perfume-jomalone-pear-texture.jpg"
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-1.jpg",
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-2.jpg",
+      "/products/prod-perfume-women-jo-malone-pear-30ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -420,10 +412,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Nam"
     ],
     "images": [
-      "/products/perfume-bleu-de-chanel.jpg",
-      "/products/perfume-bleu-de-chanel-angle.jpg",
-      "/products/perfume-bleu-de-chanel-detail.jpg",
-      "/products/perfume-bleu-de-chanel-texture.jpg"
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-1.jpg",
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-2.jpg",
+      "/products/prod-perfume-men-bleu-de-chanel-100ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -467,10 +458,9 @@ export const MOCK_PRODUCTS = [
       "Lôi Cuốn Hoang Dã"
     ],
     "images": [
-      "/products/perfume-dior-sauvage.jpg",
-      "/products/perfume-dior-sauvage-angle.jpg",
-      "/products/perfume-dior-sauvage-detail.jpg",
-      "/products/perfume-dior-sauvage-texture.jpg"
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-1.jpg",
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-2.jpg",
+      "/products/prod-perfume-men-dior-sauvage-100ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -514,9 +504,9 @@ export const MOCK_PRODUCTS = [
       "Thần Tình Yêu Eros"
     ],
     "images": [
-      "/products/perfume-versace-eros-detail.jpg",
-      "/products/perfume-versace-eros-texture.jpg",
-      "/products/perfume-versace-eros-angle.jpg"
+      "/products/prod-perfume-men-versace-eros-100ml-real-1.jpg",
+      "/products/prod-perfume-men-versace-eros-100ml-real-2.jpg",
+      "/products/prod-perfume-men-versace-eros-100ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -560,9 +550,9 @@ export const MOCK_PRODUCTS = [
       "Giò Trắng Kinh Điển"
     ],
     "images": [
-      "/products/perfume-armani-gio-detail.jpg",
-      "/products/perfume-armani-gio-texture.jpg",
-      "/products/perfume-armani-gio-angle.jpg"
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-1.jpg",
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-2.jpg",
+      "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -606,9 +596,9 @@ export const MOCK_PRODUCTS = [
       "Xa Xỉ Đẳng Cấp"
     ],
     "images": [
-      "/products/perfume-tomford-oudwood-detail.jpg",
-      "/products/perfume-tomford-oudwood-texture.jpg",
-      "/products/perfume-tomford-oudwood-angle.jpg"
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-1.jpg",
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-2.jpg",
+      "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -652,9 +642,9 @@ export const MOCK_PRODUCTS = [
       "Mùi Hương Biểu Tượng"
     ],
     "images": [
-      "/products/perfume-lelabo-santal33-detail.jpg",
-      "/products/perfume-lelabo-santal33-texture.jpg",
-      "/products/perfume-lelabo-santal33-angle.jpg"
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -698,9 +688,9 @@ export const MOCK_PRODUCTS = [
       "Ambroxan Tinh Khiết"
     ],
     "images": [
-      "/products/perfume-lelabo-another13-detail.jpg",
-      "/products/perfume-lelabo-another13-texture.jpg",
-      "/products/perfume-lelabo-another13-angle.jpg"
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -744,9 +734,9 @@ export const MOCK_PRODUCTS = [
       "Không Gian Quán Jazz"
     ],
     "images": [
-      "/products/perfume-replica-jazzclub-detail.jpg",
-      "/products/perfume-replica-jazzclub-texture.jpg",
-      "/products/perfume-replica-jazzclub-angle.jpg"
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-1.jpg",
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-2.jpg",
+      "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -790,9 +780,9 @@ export const MOCK_PRODUCTS = [
       "Thanh Tịnh Thiền Định"
     ],
     "images": [
-      "/products/perfume-diptyque-tamdao-detail.jpg",
-      "/products/perfume-diptyque-tamdao-texture.jpg",
-      "/products/perfume-diptyque-tamdao-angle.jpg"
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-1.jpg",
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-2.jpg",
+      "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -840,9 +830,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Bán Chạy"
     ],
     "images": [
-      "/products/innisfree-volcanic-clay-mask-detail.jpg",
-      "/products/innisfree-volcanic-clay-mask-texture.jpg",
-      "/products/innisfree-volcanic-clay-mask-angle.jpg"
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-1.jpg",
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-2.jpg",
+      "/products/prod-facial-mask-innisfree-clay-100ml-real-3.jpg"
     ],
     "image": "/products/innisfree-volcanic-clay-mask.jpg",
     "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
@@ -956,9 +946,9 @@ export const MOCK_PRODUCTS = [
       "Giảm mụn sưng"
     ],
     "images": [
-      "/products/naruko-tea-tree-mask-detail.jpg",
-      "/products/naruko-tea-tree-mask-texture.jpg",
-      "/products/naruko-tea-tree-mask-angle.jpg"
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-1.jpg",
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-2.jpg",
+      "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-3.jpg"
     ],
     "image": "/products/naruko-tea-tree-mask.jpg",
     "imageUrl": "/products/naruko-tea-tree-mask.jpg",
@@ -1070,9 +1060,9 @@ export const MOCK_PRODUCTS = [
       "Cấp ẩm sâu"
     ],
     "images": [
-      "/products/laneige-water-sleeping-mask-detail.jpg",
-      "/products/laneige-water-sleeping-mask-texture.jpg",
-      "/products/laneige-water-sleeping-mask-angle.jpg"
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-1.jpg",
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-2.jpg",
+      "/products/prod-facial-mask-laneige-sleeping-70ml-real-3.jpg"
     ],
     "image": "/products/laneige-water-sleeping-mask.jpg",
     "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
@@ -1178,9 +1168,9 @@ export const MOCK_PRODUCTS = [
       "Cấp nước tức thì"
     ],
     "images": [
-      "/products/banobagi-jelly-mask-detail.jpg",
-      "/products/banobagi-jelly-mask-texture.jpg",
-      "/products/banobagi-jelly-mask-angle.jpg"
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-1.jpg",
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-2.jpg",
+      "/products/prod-facial-mask-banobagi-jelly-hydrating-real-3.jpg"
     ],
     "image": "/products/banobagi-jelly-mask.jpg",
     "imageUrl": "/products/banobagi-jelly-mask.jpg",
@@ -1292,9 +1282,9 @@ export const MOCK_PRODUCTS = [
       "Phục hồi da"
     ],
     "images": [
-      "/products/mediheal-b5-mask-detail.jpg",
-      "/products/mediheal-b5-mask-texture.jpg",
-      "/products/mediheal-b5-mask-angle.jpg"
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-1.jpg",
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-2.jpg",
+      "/products/prod-facial-mask-mediheal-b5-ampoule-real-3.jpg"
     ],
     "image": "/products/mediheal-b5-mask.jpg",
     "imageUrl": "/products/mediheal-b5-mask.jpg",
@@ -1409,9 +1399,9 @@ export const MOCK_PRODUCTS = [
       "Sạch sâu lỗ chân lông"
     ],
     "images": [
-      "/products/kiehls-rare-earth-mask-detail.jpg",
-      "/products/kiehls-rare-earth-mask-texture.jpg",
-      "/products/kiehls-rare-earth-mask-angle.jpg"
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-1.jpg",
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-2.jpg",
+      "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-3.jpg"
     ],
     "image": "/products/kiehls-rare-earth-mask.jpg",
     "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
@@ -1519,10 +1509,9 @@ export const MOCK_PRODUCTS = [
       "Voucher Xtra"
     ],
     "images": [
-      "/products/dove-pomegranate-main.jpg",
-      "/products/dove-pomegranate-side-view.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-dove-exfoliating-pomegranate-real-1.jpg",
+      "/products/prod-dove-exfoliating-pomegranate-real-2.jpg",
+      "/products/prod-dove-exfoliating-pomegranate-real-3.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -7994,10 +7983,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-025-main.jpg",
-      "/products/PROD-CRW-025-detail.jpg",
-      "/products/PROD-CRW-025-swatch.jpg",
-      "/products/PROD-CRW-025-texture.jpg"
+      "/products/prod-crw-025-real-1.jpg",
+      "/products/prod-crw-025-real-2.jpg",
+      "/products/prod-crw-025-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8222,10 +8210,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-026-main.jpg",
-      "/products/PROD-CRW-026-detail.jpg",
-      "/products/PROD-CRW-026-swatch.jpg",
-      "/products/PROD-CRW-026-texture.jpg"
+      "/products/prod-crw-026-real-1.jpg",
+      "/products/prod-crw-026-real-2.jpg",
+      "/products/prod-crw-026-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8449,10 +8436,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-027-main.jpg",
-      "/products/PROD-CRW-027-detail.jpg",
-      "/products/PROD-CRW-027-swatch.jpg",
-      "/products/PROD-CRW-027-texture.jpg"
+      "/products/prod-crw-027-real-1.jpg",
+      "/products/prod-crw-027-real-2.jpg",
+      "/products/prod-crw-027-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -8677,10 +8663,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-028-main.jpg",
-      "/products/PROD-CRW-028-detail.jpg",
-      "/products/PROD-CRW-028-swatch.jpg",
-      "/products/PROD-CRW-028-texture.jpg"
+      "/products/prod-crw-028-real-1.jpg",
+      "/products/prod-crw-028-real-2.jpg",
+      "/products/prod-crw-028-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9124,10 +9109,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-030-main.jpg",
-      "/products/PROD-CRW-030-detail.jpg",
-      "/products/PROD-CRW-030-swatch.jpg",
-      "/products/PROD-CRW-030-texture.jpg"
+      "/products/prod-crw-030-real-1.jpg",
+      "/products/prod-crw-030-real-2.jpg",
+      "/products/prod-crw-030-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9353,10 +9337,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-031-main.jpg",
-      "/products/PROD-CRW-031-detail.jpg",
-      "/products/PROD-CRW-031-swatch.jpg",
-      "/products/PROD-CRW-031-texture.jpg"
+      "/products/prod-crw-031-real-1.jpg",
+      "/products/prod-crw-031-real-2.jpg",
+      "/products/prod-crw-031-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9587,10 +9570,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-032-main.jpg",
-      "/products/PROD-CRW-032-detail.jpg",
-      "/products/PROD-CRW-032-swatch.jpg",
-      "/products/PROD-CRW-032-texture.jpg"
+      "/products/prod-crw-032-real-1.jpg",
+      "/products/prod-crw-032-real-2.jpg",
+      "/products/prod-crw-032-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -9813,10 +9795,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-033-main.jpg",
-      "/products/PROD-CRW-033-detail.jpg",
-      "/products/PROD-CRW-033-swatch.jpg",
-      "/products/PROD-CRW-033-texture.jpg"
+      "/products/prod-crw-033-real-1.jpg",
+      "/products/prod-crw-033-real-2.jpg",
+      "/products/prod-crw-033-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10031,10 +10012,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-034-main.jpg",
-      "/products/PROD-CRW-034-detail.jpg",
-      "/products/PROD-CRW-034-swatch.jpg",
-      "/products/PROD-CRW-034-texture.jpg"
+      "/products/prod-crw-034-real-1.jpg",
+      "/products/prod-crw-034-real-2.jpg",
+      "/products/prod-crw-034-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -10249,10 +10229,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-035-main.jpg",
-      "/products/PROD-CRW-035-detail.jpg",
-      "/products/PROD-CRW-035-swatch.jpg",
-      "/products/PROD-CRW-035-texture.jpg"
+      "/products/prod-crw-035-real-1.jpg",
+      "/products/prod-crw-035-real-2.jpg",
+      "/products/prod-crw-035-real-3.jpg"
     ],
     "vtoConfig": {
       "supported": true,
@@ -23192,10 +23171,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-101-main.jpg",
-      "/products/PROD-CRW-101-detail.jpg",
-      "/products/PROD-CRW-101-swatch.jpg",
-      "/products/PROD-CRW-101-texture.jpg"
+      "/products/prod-crw-101-real-1.jpg",
+      "/products/prod-crw-101-real-2.jpg",
+      "/products/prod-crw-101-real-3.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -23805,10 +23783,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-105-main.jpg",
-      "/products/PROD-CRW-105-detail.jpg",
-      "/products/PROD-CRW-105-swatch.jpg",
-      "/products/PROD-CRW-105-texture.jpg"
+      "/products/prod-crw-105-real-1.jpg",
+      "/products/prod-crw-105-real-2.jpg",
+      "/products/prod-crw-105-real-3.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27175,10 +27152,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-127-main.jpg",
-      "/products/PROD-CRW-127-detail.jpg",
-      "/products/PROD-CRW-127-swatch.jpg",
-      "/products/PROD-CRW-127-texture.jpg"
+      "/products/prod-crw-127-real-1.jpg",
+      "/products/prod-crw-127-real-2.jpg",
+      "/products/prod-crw-127-real-3.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
@@ -27920,10 +27896,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-132-main.jpg",
-      "/products/PROD-CRW-132-detail.jpg",
-      "/products/PROD-CRW-132-swatch.jpg",
-      "/products/PROD-CRW-132-texture.jpg"
+      "/products/prod-crw-132-real-1.jpg",
+      "/products/prod-crw-132-real-2.jpg",
+      "/products/prod-crw-132-real-3.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
     "image": "/products/PROD-CRW-132-main.jpg",
@@ -28604,10 +28579,9 @@ export const MOCK_PRODUCTS = [
       }
     ],
     "images": [
-      "/products/PROD-CRW-137-main.jpg",
-      "/products/PROD-CRW-137-detail.jpg",
-      "/products/PROD-CRW-137-swatch.jpg",
-      "/products/PROD-CRW-137-texture.jpg"
+      "/products/prod-crw-137-real-1.jpg",
+      "/products/prod-crw-137-real-2.jpg",
+      "/products/prod-crw-137-real-3.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
     "image": "/products/PROD-CRW-137-main.jpg",
@@ -32914,10 +32888,9 @@ export const MOCK_PRODUCTS = [
       "Bóng Mượt Như Salon"
     ],
     "images": [
-      "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-1.jpg",
-      "/products/prod-crw-dxa-01-tsubaki-dau-xa-phuc-hoi-toc-hu-ton-cao-cap-ts-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-dxa-01-real-1.jpg",
+      "/products/prod-crw-dxa-01-real-2.jpg",
+      "/products/prod-crw-dxa-01-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32959,10 +32932,9 @@ export const MOCK_PRODUCTS = [
       "Mượt Tóc Nhẹ Tênh"
     ],
     "images": [
-      "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-1.jpg",
-      "/products/prod-crw-dxa-02-cocoon-dau-xa-buoi-phuc-hoi-giam-rung-toc-coc-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-dxa-02-real-1.jpg",
+      "/products/prod-crw-dxa-02-real-2.jpg",
+      "/products/prod-crw-dxa-02-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33048,10 +33020,9 @@ export const MOCK_PRODUCTS = [
       "Chuẩn Salon Tresemme"
     ],
     "images": [
-      "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--1.jpg",
-      "/products/prod-crw-dxa-04-tresemme-dau-xa-keratin-cho-toc-vao-nep-suon--2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-dxa-04-real-1.jpg",
+      "/products/prod-crw-dxa-04-real-2.jpg",
+      "/products/prod-crw-dxa-04-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33093,10 +33064,9 @@ export const MOCK_PRODUCTS = [
       "Giảm Chẻ Ngọn"
     ],
     "images": [
-      "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-1.jpg",
-      "/products/prod-crw-dxa-05-l-oreal-paris-dau-xa-phuc-hoi-toan-dien-5-tac-2.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-dxa-05-real-1.jpg",
+      "/products/prod-crw-dxa-05-real-2.jpg",
+      "/products/prod-crw-dxa-05-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33138,10 +33108,9 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương 12H+"
     ],
     "images": [
-      "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--1.jpg",
-      "/products/prod-crw-nht-01-le-labo-nuoc-hoa-chiet-le-labo-santal-33-edp--3.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-nht-01-real-1.jpg",
+      "/products/prod-crw-nht-01-real-2.jpg",
+      "/products/prod-crw-nht-01-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33183,10 +33152,9 @@ export const MOCK_PRODUCTS = [
       "Ấm Áp Quyến Rũ"
     ],
     "images": [
-      "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-1.jpg",
-      "/products/prod-crw-nht-02-maison-margiela-nuoc-hoa-chiet-maison-margiel-3.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-nht-02-real-1.jpg",
+      "/products/prod-crw-nht-02-real-2.jpg",
+      "/products/prod-crw-nht-02-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33228,10 +33196,9 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương Vượt Trội"
     ],
     "images": [
-      "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-1.jpg",
-      "/products/prod-crw-nht-03-chanel-nuoc-hoa-chiet-nam-chanel-bleu-de-chan-2.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-nht-03-real-1.jpg",
+      "/products/prod-crw-nht-03-real-2.jpg",
+      "/products/prod-crw-nht-03-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33273,10 +33240,9 @@ export const MOCK_PRODUCTS = [
       "Tỏa Hương Xa"
     ],
     "images": [
-      "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-1.jpg",
-      "/products/prod-crw-nht-04-dior-nuoc-hoa-chiet-nam-dior-sauvage-eau-de-p-2.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-nht-04-real-1.jpg",
+      "/products/prod-crw-nht-04-real-2.jpg",
+      "/products/prod-crw-nht-04-real-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -34061,9 +34027,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
     "images": [
-      "/products/niche-body-001-detail.jpg",
-      "/products/niche-body-001-texture.jpg",
-      "/products/niche-body-001-angle.jpg"
+      "/products/niche-body-001-real-1.jpg",
+      "/products/niche-body-001-real-2.jpg",
+      "/products/niche-body-001-real-3.jpg"
     ],
     "registrationNumber": "002145/22/CBMP-HCM",
     "rating": 4.9,
@@ -34129,9 +34095,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-002-detail.jpg",
-      "/products/niche-body-002-texture.jpg",
-      "/products/niche-body-002-angle.jpg"
+      "/products/niche-body-002-real-1.jpg",
+      "/products/niche-body-002-real-2.jpg",
+      "/products/niche-body-002-real-3.jpg"
     ],
     "registrationNumber": "003912/23/CBMP-QLD",
     "rating": 4.8,
@@ -34185,9 +34151,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem triệt lông dịu nhẹ",
     "images": [
-      "/products/niche-body-003-detail.jpg",
-      "/products/niche-body-003-texture.jpg",
-      "/products/niche-body-003-angle.jpg"
+      "/products/niche-body-003-real-1.jpg",
+      "/products/niche-body-003-real-2.jpg",
+      "/products/niche-body-003-real-3.jpg"
     ],
     "registrationNumber": "110293/21/CBMP-QLD",
     "rating": 4.7,
@@ -34239,9 +34205,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay & gót chân",
     "images": [
-      "/products/niche-body-004-detail.jpg",
-      "/products/niche-body-004-texture.jpg",
-      "/products/niche-body-004-angle.jpg"
+      "/products/niche-body-004-real-1.jpg",
+      "/products/niche-body-004-real-2.jpg",
+      "/products/niche-body-004-real-3.jpg"
     ],
     "registrationNumber": "19820/22/CBMP-QLD",
     "rating": 4.9,
@@ -34302,9 +34268,9 @@ export const MOCK_PRODUCTS = [
       "hair_fall"
     ],
     "images": [
-      "/products/cocoon-pomelo-shampoo-detail.jpg",
-      "/products/cocoon-pomelo-shampoo-texture.jpg",
-      "/products/cocoon-pomelo-shampoo-angle.jpg"
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-1.jpg",
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-2.jpg",
+      "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-3.jpg"
     ],
     "registrationNumber": "165432/22/CBMP-QLD",
     "rating": 4.9,
@@ -34374,9 +34340,9 @@ export const MOCK_PRODUCTS = [
       "damaged_hair"
     ],
     "images": [
-      "/products/tsubaki-repair-shampoo-detail.jpg",
-      "/products/tsubaki-repair-shampoo-texture.jpg",
-      "/products/tsubaki-repair-shampoo-angle.jpg"
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-1.jpg",
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-2.jpg",
+      "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-3.jpg"
     ],
     "registrationNumber": "198765/22/CBMP-QLD",
     "rating": 4.9,
@@ -34443,9 +34409,9 @@ export const MOCK_PRODUCTS = [
       "salon_smooth"
     ],
     "images": [
-      "/products/tresemme-keratin-detail.jpg",
-      "/products/tresemme-keratin-texture.jpg",
-      "/products/tresemme-keratin-angle.jpg"
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-1.jpg",
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-2.jpg",
+      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-3.jpg"
     ],
     "registrationNumber": "142389/21/CBMP-QLD",
     "rating": 4.8,
@@ -34511,9 +34477,9 @@ export const MOCK_PRODUCTS = [
       "anti_dandruff"
     ],
     "images": [
-      "/products/selsun-shampoo-detail.jpg",
-      "/products/selsun-shampoo-texture.jpg",
-      "/products/selsun-shampoo-angle.jpg"
+      "/products/prod-hair-shampoo-selsun-100ml-real-1.jpg",
+      "/products/prod-hair-shampoo-selsun-100ml-real-2.jpg",
+      "/products/prod-hair-shampoo-selsun-100ml-real-3.jpg"
     ],
     "registrationNumber": "112233/20/CBMP-QLD",
     "rating": 4.9,
@@ -34573,9 +34539,9 @@ export const MOCK_PRODUCTS = [
       "repair"
     ],
     "images": [
-      "/products/loreal-elseve-shampoo-detail.jpg",
-      "/products/loreal-elseve-shampoo-texture.jpg",
-      "/products/loreal-elseve-shampoo-angle.jpg"
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-1.jpg",
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-2.jpg",
+      "/products/prod-hair-shampoo-loreal-elseve-330ml-real-3.jpg"
     ],
     "registrationNumber": "178901/22/CBMP-QLD",
     "rating": 4.8,
@@ -34629,9 +34595,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Dầu gội khô tiện lợi",
     "images": [
-      "/products/niche-hair-001.webp",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/niche-hair-001-real-1.jpg",
+      "/products/niche-hair-001-real-2.jpg",
+      "/products/niche-hair-001-real-3.jpg"
     ],
     "registrationNumber": "189201/22/CBMP-QLD",
     "rating": 4.8,
@@ -34682,9 +34648,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc tóc & Da đầu",
     "subCategory": "Tinh dầu dưỡng bóng tóc",
     "images": [
-      "/products/niche-hair-002.png",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/niche-hair-002-real-1.jpg",
+      "/products/niche-hair-002-real-2.jpg",
+      "/products/niche-hair-002-real-3.jpg"
     ],
     "registrationNumber": "109823/21/CBMP-QLD",
     "rating": 5,
@@ -34742,9 +34708,9 @@ export const MOCK_PRODUCTS = [
       "hair_mask"
     ],
     "images": [
-      "/products/niche-hair-003-detail.jpg",
-      "/products/niche-hair-003-texture.jpg",
-      "/products/niche-hair-003-angle.jpg"
+      "/products/niche-hair-003-real-1.jpg",
+      "/products/niche-hair-003-real-2.jpg",
+      "/products/niche-hair-003-real-3.jpg"
     ],
     "registrationNumber": "154092/22/CBMP-QLD",
     "rating": 4.9,
@@ -34847,9 +34813,9 @@ export const MOCK_PRODUCTS = [
     "category": "Nước hoa",
     "subCategory": "Xịt thơm toàn thân (Body Mist)",
     "images": [
-      "/products/niche-frag-002-detail.jpg",
-      "/products/niche-frag-002-texture.jpg",
-      "/products/niche-frag-002-angle.jpg"
+      "/products/niche-frag-002-real-1.jpg",
+      "/products/niche-frag-002-real-2.jpg",
+      "/products/niche-frag-002-real-3.jpg"
     ],
     "registrationNumber": "142301/22/CBMP-QLD",
     "rating": 4.8,
@@ -34899,9 +34865,9 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Nước uống / Viên uống Collagen",
     "images": [
-      "/products/niche-supp-001-detail.jpg",
-      "/products/niche-supp-001-texture.jpg",
-      "/products/niche-supp-001-angle.jpg"
+      "/products/niche-supp-001-real-1.jpg",
+      "/products/niche-supp-001-real-2.jpg",
+      "/products/niche-supp-001-real-3.jpg"
     ],
     "registrationNumber": "4892/2020/ĐKSP-ATTP",
     "rating": 4.9,
@@ -34953,9 +34919,9 @@ export const MOCK_PRODUCTS = [
     "category": "Thực phẩm chức năng",
     "subCategory": "Viên uống trắng da",
     "images": [
-      "/products/niche-supp-002-detail.jpg",
-      "/products/niche-supp-002-texture.jpg",
-      "/products/niche-supp-002-angle.jpg"
+      "/products/niche-supp-002-real-1.jpg",
+      "/products/niche-supp-002-real-2.jpg",
+      "/products/niche-supp-002-real-3.jpg"
     ],
     "registrationNumber": "7821/2021/ĐKSP-ATTP",
     "rating": 4.9,
@@ -35007,9 +34973,9 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Bông tẩy trang",
     "images": [
-      "/products/niche-tool-001.webp",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cleanser-water.jpg"
+      "/products/niche-tool-001-real-1.jpg",
+      "/products/niche-tool-001-real-2.jpg",
+      "/products/niche-tool-001-real-3.jpg"
     ],
     "registrationNumber": "TCCS-0912/20",
     "rating": 5,
@@ -35063,9 +35029,9 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Máy rửa mặt sóng âm T-Sonic",
     "images": [
-      "/products/niche-tool-002.png",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg"
+      "/products/niche-tool-002-real-1.jpg",
+      "/products/niche-tool-002-real-2.jpg",
+      "/products/niche-tool-002-real-3.jpg"
     ],
     "registrationNumber": "TCCS-LUNA4-2023",
     "rating": 4.9,
@@ -35127,9 +35093,9 @@ export const MOCK_PRODUCTS = [
     "category": "Phụ kiện làm đẹp",
     "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
     "images": [
-      "/products/niche-tool-003-detail.jpg",
-      "/products/niche-tool-003-texture.jpg",
-      "/products/niche-tool-003-angle.jpg"
+      "/products/niche-tool-003-real-1.jpg",
+      "/products/niche-tool-003-real-2.jpg",
+      "/products/niche-tool-003-real-3.jpg"
     ],
     "registrationNumber": "TCCS-YAMAN-2023",
     "rating": 5,
@@ -35181,9 +35147,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Kem che khuyết điểm (Concealer)",
     "images": [
-      "/products/niche-makeup-001-detail.jpg",
-      "/products/niche-makeup-001-texture.jpg",
-      "/products/niche-makeup-001-angle.jpg"
+      "/products/niche-makeup-001-real-1.jpg",
+      "/products/niche-makeup-001-real-2.jpg",
+      "/products/niche-makeup-001-real-3.jpg"
     ],
     "registrationNumber": "CBMP-19342/22/CBMP-QLD",
     "rating": 4.8,
@@ -35251,9 +35217,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Phấn phủ kiềm dầu (Phấn nén / Phấn bột)",
     "images": [
-      "/products/niche-makeup-002-detail.jpg",
-      "/products/niche-makeup-002-texture.jpg",
-      "/products/niche-makeup-002-angle.jpg"
+      "/products/niche-makeup-002-real-1.jpg",
+      "/products/niche-makeup-002-real-2.jpg",
+      "/products/niche-makeup-002-real-3.jpg"
     ],
     "registrationNumber": "CBMP-18230/21/CBMP-QLD",
     "rating": 4.9,
@@ -35380,9 +35346,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Mascara làm dài và cong mi",
     "images": [
-      "/products/niche-makeup-004-detail.jpg",
-      "/products/niche-makeup-004-texture.jpg",
-      "/products/niche-makeup-004-angle.jpg"
+      "/products/niche-makeup-004-real-1.jpg",
+      "/products/niche-makeup-004-real-2.jpg",
+      "/products/niche-makeup-004-real-3.jpg"
     ],
     "registrationNumber": "CBMP-19945/22/CBMP-QLD",
     "rating": 4.8,
@@ -35506,9 +35472,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm dưỡng ẩm & Lưu hương",
     "images": [
-      "/products/niche-body-005-detail.jpg",
-      "/products/niche-body-005-texture.jpg",
-      "/products/niche-body-005-angle.jpg"
+      "/products/niche-body-005-real-1.jpg",
+      "/products/niche-body-005-real-2.jpg",
+      "/products/niche-body-005-real-3.jpg"
     ],
     "registrationNumber": "CBMP-15431/21/CBMP-QLD",
     "rating": 4.8,
@@ -35562,9 +35528,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-006-detail.jpg",
-      "/products/niche-body-006-texture.jpg",
-      "/products/niche-body-006-angle.jpg"
+      "/products/niche-body-006-real-1.jpg",
+      "/products/niche-body-006-real-2.jpg",
+      "/products/niche-body-006-real-3.jpg"
     ],
     "registrationNumber": "CBMP-16540/22/CBMP-QLD",
     "rating": 4.9,
@@ -35624,9 +35590,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-007-detail.jpg",
-      "/products/niche-body-007-texture.jpg",
-      "/products/niche-body-007-angle.jpg"
+      "/products/niche-body-007-real-1.jpg",
+      "/products/niche-body-007-real-2.jpg",
+      "/products/niche-body-007-real-3.jpg"
     ],
     "registrationNumber": "CBMP-19842/23/CBMP-QLD",
     "rating": 4.8,
@@ -35694,9 +35660,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa tắm",
     "images": [
-      "/products/niche-body-008-detail.jpg",
-      "/products/niche-body-008-texture.jpg",
-      "/products/niche-body-008-angle.jpg"
+      "/products/niche-body-008-real-1.jpg",
+      "/products/niche-body-008-real-2.jpg",
+      "/products/niche-body-008-real-3.jpg"
     ],
     "registrationNumber": "CBMP-22341/22/CBMP-QLD",
     "rating": 4.9,
@@ -35758,9 +35724,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-009-detail.jpg",
-      "/products/niche-body-009-texture.jpg",
-      "/products/niche-body-009-angle.jpg"
+      "/products/niche-body-009-real-1.jpg",
+      "/products/niche-body-009-real-2.jpg",
+      "/products/niche-body-009-real-3.jpg"
     ],
     "registrationNumber": "CBMP-18239/22/CBMP-QLD",
     "rating": 4.9,
@@ -35829,9 +35795,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Sữa dưỡng thể (Body Lotion)",
     "images": [
-      "/products/niche-body-010-detail.jpg",
-      "/products/niche-body-010-texture.jpg",
-      "/products/niche-body-010-angle.jpg"
+      "/products/niche-body-010-real-1.jpg",
+      "/products/niche-body-010-real-2.jpg",
+      "/products/niche-body-010-real-3.jpg"
     ],
     "registrationNumber": "CBMP-14920/21/CBMP-QLD",
     "rating": 4.9,
@@ -36020,9 +35986,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Muối tắm thư giãn",
     "images": [
-      "/products/niche-body-012-detail.jpg",
-      "/products/niche-body-012-texture.jpg",
-      "/products/niche-body-012-angle.jpg"
+      "/products/niche-body-012-real-1.jpg",
+      "/products/niche-body-012-real-2.jpg",
+      "/products/niche-body-012-real-3.jpg"
     ],
     "registrationNumber": "CBMP-10492/21/CBMP-QLD",
     "rating": 4.8,
@@ -36082,9 +36048,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Lăn / Xịt khử mùi",
     "images": [
-      "/products/niche-body-013-detail.jpg",
-      "/products/niche-body-013-texture.jpg",
-      "/products/niche-body-013-angle.jpg"
+      "/products/niche-body-013-real-1.jpg",
+      "/products/niche-body-013-real-2.jpg",
+      "/products/niche-body-013-real-3.jpg"
     ],
     "registrationNumber": "CBMP-12849/21/CBMP-QLD",
     "rating": 4.9,
@@ -36145,9 +36111,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Triệt lông",
     "images": [
-      "/products/niche-body-014-detail.jpg",
-      "/products/niche-body-014-texture.jpg",
-      "/products/niche-body-014-angle.jpg"
+      "/products/niche-body-014-real-1.jpg",
+      "/products/niche-body-014-real-2.jpg",
+      "/products/niche-body-014-real-3.jpg"
     ],
     "registrationNumber": "CBMP-09432/20/CBMP-QLD",
     "rating": 4.7,
@@ -36199,9 +36165,9 @@ export const MOCK_PRODUCTS = [
     "category": "Chăm sóc cơ thể",
     "subCategory": "Kem dưỡng da tay / chân",
     "images": [
-      "/products/niche-body-015-detail.jpg",
-      "/products/niche-body-015-texture.jpg",
-      "/products/niche-body-015-angle.jpg"
+      "/products/niche-body-015-real-1.jpg",
+      "/products/niche-body-015-real-2.jpg",
+      "/products/niche-body-015-real-3.jpg"
     ],
     "registrationNumber": "CBMP-14238/22/CBMP-QLD",
     "rating": 4.9,
@@ -36273,10 +36239,9 @@ export const MOCK_PRODUCTS = [
       "Ý Dĩ Tự Nhiên"
     ],
     "images": [
-      "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
-      "/products/PROD-BODY-WASH-HATOMUGI-800ML-detail.jpg",
-      "/products/PROD-BODY-WASH-HATOMUGI-800ML-texture.jpg",
-      "/products/PROD-BODY-WASH-HATOMUGI-800ML-angle.jpg"
+      "/products/prod-body-wash-hatomugi-800ml-real-1.jpg",
+      "/products/prod-body-wash-hatomugi-800ml-real-2.jpg",
+      "/products/prod-body-wash-hatomugi-800ml-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
     "variants": [
@@ -36329,10 +36294,9 @@ export const MOCK_PRODUCTS = [
       "Yến Mạch Mỹ"
     ],
     "images": [
-      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
-      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-detail.jpg",
-      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-texture.jpg",
-      "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-angle.jpg"
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-1.jpg",
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-2.jpg",
+      "/products/prod-body-wash-stives-oatmeal-650ml-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
     "variants": [
@@ -36385,10 +36349,9 @@ export const MOCK_PRODUCTS = [
       "Quế Hồi Nga"
     ],
     "images": [
-      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
-      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-detail.jpg",
-      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-texture.jpg",
-      "/products/PROD-BODY-SCRUB-QUE-HOI-380G-angle.jpg"
+      "/products/prod-body-scrub-que-hoi-380g-real-1.jpg",
+      "/products/prod-body-scrub-que-hoi-380g-real-2.jpg",
+      "/products/prod-body-scrub-que-hoi-380g-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
     "variants": [
@@ -36441,10 +36404,9 @@ export const MOCK_PRODUCTS = [
       "Hương Hoa Hồng"
     ],
     "images": [
-      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
-      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-detail.jpg",
-      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-texture.jpg",
-      "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-angle.jpg"
+      "/products/prod-body-scrub-treehut-shea-510g-real-1.jpg",
+      "/products/prod-body-scrub-treehut-shea-510g-real-2.jpg",
+      "/products/prod-body-scrub-treehut-shea-510g-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
     "variants": [
@@ -36497,10 +36459,9 @@ export const MOCK_PRODUCTS = [
       "Thái Lan"
     ],
     "images": [
-      "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
-      "/products/PROD-BATH-SALT-YOKO-MILK-300G-detail.jpg",
-      "/products/PROD-BATH-SALT-YOKO-MILK-300G-texture.jpg",
-      "/products/PROD-BATH-SALT-YOKO-MILK-300G-angle.jpg"
+      "/products/prod-bath-salt-yoko-milk-300g-real-1.jpg",
+      "/products/prod-bath-salt-yoko-milk-300g-real-2.jpg",
+      "/products/prod-bath-salt-yoko-milk-300g-real-3.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
     "variants": [
@@ -36553,10 +36514,9 @@ export const MOCK_PRODUCTS = [
       "Săn Chắc Da"
     ],
     "images": [
-      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
-      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-detail.jpg",
-      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-texture.jpg",
-      "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-angle.jpg"
+      "/products/prod-bath-salt-abonne-coffee-350g-real-1.jpg",
+      "/products/prod-bath-salt-abonne-coffee-350g-real-2.jpg",
+      "/products/prod-bath-salt-abonne-coffee-350g-real-3.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
     "variants": [
@@ -36609,10 +36569,9 @@ export const MOCK_PRODUCTS = [
       "Kháng Viêm"
     ],
     "images": [
-      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
-      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-detail.jpg",
-      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-texture.jpg",
-      "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-angle.jpg"
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-1.jpg",
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-2.jpg",
+      "/products/prod-bath-salt-ecolife-herbal-400g-real-3.jpg"
     ],
     "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
     "variants": [
@@ -36665,10 +36624,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Hatomugi"
     ],
     "images": [
-      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
-      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-detail.jpg",
-      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-texture.jpg",
-      "/products/PROD-BODY-LOTION-HATOMUGI-250ML-angle.jpg"
+      "/products/prod-body-lotion-hatomugi-250ml-real-1.jpg",
+      "/products/prod-body-lotion-hatomugi-250ml-real-2.jpg",
+      "/products/prod-body-lotion-hatomugi-250ml-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
     "variants": [
@@ -36721,10 +36679,9 @@ export const MOCK_PRODUCTS = [
       "SPF30 Chống Nắng"
     ],
     "images": [
-      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
-      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-detail.jpg",
-      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-texture.jpg",
-      "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-angle.jpg"
+      "/products/prod-body-lotion-nivea-repair-350ml-real-1.jpg",
+      "/products/prod-body-lotion-nivea-repair-350ml-real-2.jpg",
+      "/products/prod-body-lotion-nivea-repair-350ml-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
     "variants": [
@@ -36777,10 +36734,9 @@ export const MOCK_PRODUCTS = [
       "Bật Tông 14 Ngày"
     ],
     "images": [
-      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
-      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-detail.jpg",
-      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-texture.jpg",
-      "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-angle.jpg"
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-1.jpg",
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-2.jpg",
+      "/products/prod-body-lotion-olay-b3-retinol-250ml-real-3.jpg"
     ],
     "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
     "variants": [
@@ -36833,10 +36789,9 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nam Giới"
     ],
     "images": [
-      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
-      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-detail.jpg",
-      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-texture.jpg",
-      "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-angle.jpg"
+      "/products/prod-deo-old-spice-pure-sport-85g-real-1.jpg",
+      "/products/prod-deo-old-spice-pure-sport-85g-real-2.jpg",
+      "/products/prod-deo-old-spice-pure-sport-85g-real-3.jpg"
     ],
     "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
     "variants": [
@@ -36889,10 +36844,9 @@ export const MOCK_PRODUCTS = [
       "Dịu Nhẹ"
     ],
     "images": [
-      "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
-      "/products/PROD-DEO-SCION-NUSKIN-75ML-detail.jpg",
-      "/products/PROD-DEO-SCION-NUSKIN-75ML-texture.jpg",
-      "/products/PROD-DEO-SCION-NUSKIN-75ML-angle.jpg"
+      "/products/prod-deo-scion-nuskin-75ml-real-1.jpg",
+      "/products/prod-deo-scion-nuskin-75ml-real-2.jpg",
+      "/products/prod-deo-scion-nuskin-75ml-real-3.jpg"
     ],
     "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
     "variants": [
@@ -36945,10 +36899,9 @@ export const MOCK_PRODUCTS = [
       "Khô Thoáng"
     ],
     "images": [
-      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
-      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-detail.jpg",
-      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-texture.jpg",
-      "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-angle.jpg"
+      "/products/prod-deo-nivea-men-dry-150ml-real-1.jpg",
+      "/products/prod-deo-nivea-men-dry-150ml-real-2.jpg",
+      "/products/prod-deo-nivea-men-dry-150ml-real-3.jpg"
     ],
     "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
     "variants": [
@@ -37001,10 +36954,9 @@ export const MOCK_PRODUCTS = [
       "Hương Nước Hoa"
     ],
     "images": [
-      "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
-      "/products/PROD-HAND-CREAM-INNISFREE-30ML-detail.jpg",
-      "/products/PROD-HAND-CREAM-INNISFREE-30ML-texture.jpg",
-      "/products/PROD-HAND-CREAM-INNISFREE-30ML-angle.jpg"
+      "/products/prod-hand-cream-innisfree-30ml-real-1.jpg",
+      "/products/prod-hand-cream-innisfree-30ml-real-2.jpg",
+      "/products/prod-hand-cream-innisfree-30ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
     "variants": [
@@ -37057,10 +37009,9 @@ export const MOCK_PRODUCTS = [
       "Cúc La Mã"
     ],
     "images": [
-      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
-      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-detail.jpg",
-      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-texture.jpg",
-      "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-angle.jpg"
+      "/products/prod-hand-cream-kamill-classic-100ml-real-1.jpg",
+      "/products/prod-hand-cream-kamill-classic-100ml-real-2.jpg",
+      "/products/prod-hand-cream-kamill-classic-100ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
     "variants": [
@@ -37113,10 +37064,9 @@ export const MOCK_PRODUCTS = [
       "Cấp Ẩm Sâu"
     ],
     "images": [
-      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
-      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-detail.jpg",
-      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-texture.jpg",
-      "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-angle.jpg"
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-1.jpg",
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-2.jpg",
+      "/products/prod-hand-cream-vaseline-deep-60ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
     "variants": [
@@ -37169,10 +37119,9 @@ export const MOCK_PRODUCTS = [
       "Không Đau Rát"
     ],
     "images": [
-      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
-      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-detail.jpg",
-      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-texture.jpg",
-      "/products/PROD-HAIR-REMOVAL-EPILAT-150G-angle.jpg"
+      "/products/prod-hair-removal-epilat-150g-real-1.jpg",
+      "/products/prod-hair-removal-epilat-150g-real-2.jpg",
+      "/products/prod-hair-removal-epilat-150g-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
     "variants": [
@@ -37225,10 +37174,9 @@ export const MOCK_PRODUCTS = [
       "Trà Xanh Dịu Nhẹ"
     ],
     "images": [
-      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
-      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-detail.jpg",
-      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-texture.jpg",
-      "/products/PROD-HAIR-REMOVAL-VELVET-100ML-angle.jpg"
+      "/products/prod-hair-removal-velvet-100ml-real-1.jpg",
+      "/products/prod-hair-removal-velvet-100ml-real-2.jpg",
+      "/products/prod-hair-removal-velvet-100ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
     "variants": [
@@ -37281,10 +37229,9 @@ export const MOCK_PRODUCTS = [
       "Nhanh Chóng"
     ],
     "images": [
-      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
-      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-detail.jpg",
-      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-texture.jpg",
-      "/products/PROD-HAIR-REMOVAL-MOOM-150ML-angle.jpg"
+      "/products/prod-hair-removal-moom-150ml-real-1.jpg",
+      "/products/prod-hair-removal-moom-150ml-real-2.jpg",
+      "/products/prod-hair-removal-moom-150ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
     "variants": [
@@ -37337,10 +37284,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Cosme"
     ],
     "images": [
-      "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
-      "/products/PROD-FACE-SCRUB-ROSETTE-120G-detail.jpg",
-      "/products/PROD-FACE-SCRUB-ROSETTE-120G-texture.jpg",
-      "/products/PROD-FACE-SCRUB-ROSETTE-120G-angle.jpg"
+      "/products/prod-face-scrub-rosette-120g-real-1.jpg",
+      "/products/prod-face-scrub-rosette-120g-real-2.jpg",
+      "/products/prod-face-scrub-rosette-120g-real-3.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
     "variants": [
@@ -37393,10 +37339,9 @@ export const MOCK_PRODUCTS = [
       "Cà Phê Đắk Lắk"
     ],
     "images": [
-      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
-      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-detail.jpg",
-      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-texture.jpg",
-      "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-angle.jpg"
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-1.jpg",
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-2.jpg",
+      "/products/prod-face-scrub-cocoon-coffee-150ml-real-3.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
     "variants": [
@@ -37449,10 +37394,9 @@ export const MOCK_PRODUCTS = [
       "91% Nước"
     ],
     "images": [
-      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
-      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-detail.jpg",
-      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-texture.jpg",
-      "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-angle.jpg"
+      "/products/prod-face-scrub-cure-aqua-250g-real-1.jpg",
+      "/products/prod-face-scrub-cure-aqua-250g-real-2.jpg",
+      "/products/prod-face-scrub-cure-aqua-250g-real-3.jpg"
     ],
     "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
     "variants": [
@@ -37505,10 +37449,9 @@ export const MOCK_PRODUCTS = [
       "High-End"
     ],
     "images": [
-      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
-      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-detail.jpg",
-      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-texture.jpg",
-      "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-angle.jpg"
+      "/products/prod-toner-kiehls-calendula-250ml-real-1.jpg",
+      "/products/prod-toner-kiehls-calendula-250ml-real-2.jpg",
+      "/products/prod-toner-kiehls-calendula-250ml-real-3.jpg"
     ],
     "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
     "variants": [
@@ -37561,10 +37504,9 @@ export const MOCK_PRODUCTS = [
       "Kiềm Dầu 8H"
     ],
     "images": [
-      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
-      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-detail.jpg",
-      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-texture.jpg",
-      "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-angle.jpg"
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-1.jpg",
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-2.jpg",
+      "/products/prod-sunscreen-lrp-anthelios-50ml-real-3.jpg"
     ],
     "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
     "variants": [
@@ -37617,10 +37559,9 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
-      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-detail.jpg",
-      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-texture.jpg",
-      "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-angle.jpg"
+      "/products/prod-sunscreen-biore-aquarich-50g-real-1.jpg",
+      "/products/prod-sunscreen-biore-aquarich-50g-real-2.jpg",
+      "/products/prod-sunscreen-biore-aquarich-50g-real-3.jpg"
     ],
     "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
     "variants": [
@@ -37673,10 +37614,9 @@ export const MOCK_PRODUCTS = [
       "Không Bí Da"
     ],
     "images": [
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-detail.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-texture.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-angle.jpg"
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-1.jpg",
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-2.jpg",
+      "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
     "variants": [
@@ -37729,10 +37669,9 @@ export const MOCK_PRODUCTS = [
       "SPF28 Chống Nắng"
     ],
     "images": [
-      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-detail.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-texture.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-angle.jpg"
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-1.jpg",
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-2.jpg",
+      "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
     "variants": [
@@ -37785,10 +37724,9 @@ export const MOCK_PRODUCTS = [
       "Xóa Quầng Thâm"
     ],
     "images": [
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-detail.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-texture.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-angle.jpg"
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-1.jpg",
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-2.jpg",
+      "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
     "variants": [
@@ -37841,10 +37779,9 @@ export const MOCK_PRODUCTS = [
       "Chuẩn Makeup Artist"
     ],
     "images": [
-      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-detail.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-texture.jpg",
-      "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-angle.jpg"
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-1.jpg",
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-2.jpg",
+      "/products/prod-makeup-concealer-tfit-tri-15g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
     "variants": [
@@ -37897,10 +37834,9 @@ export const MOCK_PRODUCTS = [
       "Khoáng Jeju"
     ],
     "images": [
-      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
-      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-detail.jpg",
-      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-texture.jpg",
-      "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-angle.jpg"
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-1.jpg",
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-2.jpg",
+      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
     "variants": [
@@ -37953,10 +37889,9 @@ export const MOCK_PRODUCTS = [
       "Giữ Nền 16H"
     ],
     "images": [
-      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
-      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-detail.jpg",
-      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-texture.jpg",
-      "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-angle.jpg"
+      "/products/prod-makeup-powder-laura-mercier-29g-real-1.jpg",
+      "/products/prod-makeup-powder-laura-mercier-29g-real-2.jpg",
+      "/products/prod-makeup-powder-laura-mercier-29g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
     "variants": [
@@ -38009,10 +37944,9 @@ export const MOCK_PRODUCTS = [
       "Mịn Lì Khô Thoáng"
     ],
     "images": [
-      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
-      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-detail.jpg",
-      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-texture.jpg",
-      "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-angle.jpg"
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-1.jpg",
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-2.jpg",
+      "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
     "variants": [
@@ -38065,10 +37999,9 @@ export const MOCK_PRODUCTS = [
       "Chống Nước 24H"
     ],
     "images": [
-      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
-      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-detail.jpg",
-      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-texture.jpg",
-      "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-angle.jpg"
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-1.jpg",
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-2.jpg",
+      "/products/prod-makeup-mascara-skyhigh-7-2ml-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
     "variants": [
@@ -38121,10 +38054,9 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
-      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-detail.jpg",
-      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-texture.jpg",
-      "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-angle.jpg"
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-1.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-2.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
     "variants": [
@@ -38177,10 +38109,9 @@ export const MOCK_PRODUCTS = [
       "Kháng Nước"
     ],
     "images": [
-      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
-      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-detail.jpg",
-      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-texture.jpg",
-      "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-angle.jpg"
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-1.jpg",
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-2.jpg",
+      "/products/prod-makeup-mascara-kissme-curl-6g-real-3.jpg"
     ],
     "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
     "variants": [
@@ -38233,10 +38164,9 @@ export const MOCK_PRODUCTS = [
       "Anh Quốc"
     ],
     "images": [
-      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-detail.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-texture.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-angle.jpg"
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-colab-original-200ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
     "variants": [
@@ -38289,10 +38219,9 @@ export const MOCK_PRODUCTS = [
       "Giá Tốt"
     ],
     "images": [
-      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-detail.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-texture.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-angle.jpg"
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-girlzonly-200ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
     "variants": [
@@ -38345,10 +38274,9 @@ export const MOCK_PRODUCTS = [
       "Yến Mạch Hữu Cơ"
     ],
     "images": [
-      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-detail.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-texture.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-angle.jpg"
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
     "variants": [
@@ -38401,10 +38329,9 @@ export const MOCK_PRODUCTS = [
       "Tinh Dầu Argan"
     ],
     "images": [
-      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-detail.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-texture.jpg",
-      "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-angle.jpg"
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-1.jpg",
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-2.jpg",
+      "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
     "variants": [
@@ -38457,10 +38384,9 @@ export const MOCK_PRODUCTS = [
       "Số 1 Nhật Bản"
     ],
     "images": [
-      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
-      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-detail.jpg",
-      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-texture.jpg",
-      "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-angle.jpg"
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-1.jpg",
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-2.jpg",
+      "/products/prod-hair-mask-tsubaki-ex-180g-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
     "variants": [
@@ -38513,10 +38439,9 @@ export const MOCK_PRODUCTS = [
       "Vào Nếp 72H"
     ],
     "images": [
-      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
-      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-detail.jpg",
-      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-texture.jpg",
-      "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-angle.jpg"
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-1.jpg",
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-2.jpg",
+      "/products/prod-hair-mask-tresemme-keratin-180ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
     "variants": [
@@ -38569,10 +38494,9 @@ export const MOCK_PRODUCTS = [
       "Giảm Rụng Tóc"
     ],
     "images": [
-      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
-      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-detail.jpg",
-      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-texture.jpg",
-      "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-angle.jpg"
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-1.jpg",
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-2.jpg",
+      "/products/prod-hair-mask-cocoon-pomelo-200ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
     "variants": [
@@ -38625,10 +38549,9 @@ export const MOCK_PRODUCTS = [
       "Bóng Mượt Đỉnh Cao"
     ],
     "images": [
-      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
-      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-detail.jpg",
-      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-texture.jpg",
-      "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-angle.jpg"
+      "/products/prod-hair-mask-karseell-maca-500ml-real-1.jpg",
+      "/products/prod-hair-mask-karseell-maca-500ml-real-2.jpg",
+      "/products/prod-hair-mask-karseell-maca-500ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
     "variants": [
@@ -38681,10 +38604,9 @@ export const MOCK_PRODUCTS = [
       "Chống Nhiệt 230°C"
     ],
     "images": [
-      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
-      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-detail.jpg",
-      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-texture.jpg",
-      "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-angle.jpg"
+      "/products/prod-hair-oil-loreal-extra-100ml-real-1.jpg",
+      "/products/prod-hair-oil-loreal-extra-100ml-real-2.jpg",
+      "/products/prod-hair-oil-loreal-extra-100ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
     "variants": [
@@ -38737,10 +38659,9 @@ export const MOCK_PRODUCTS = [
       "7 Loại Tinh Dầu"
     ],
     "images": [
-      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
-      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-detail.jpg",
-      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-texture.jpg",
-      "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-angle.jpg"
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-1.jpg",
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-2.jpg",
+      "/products/prod-hair-oil-miseenscene-perfect-80ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
     "variants": [
@@ -38793,10 +38714,9 @@ export const MOCK_PRODUCTS = [
       "Không Bết Tóc"
     ],
     "images": [
-      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
-      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-detail.jpg",
-      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-texture.jpg",
-      "/products/PROD-HAIR-OIL-RAIP-R3-100ML-angle.jpg"
+      "/products/prod-hair-oil-raip-r3-100ml-real-1.jpg",
+      "/products/prod-hair-oil-raip-r3-100ml-real-2.jpg",
+      "/products/prod-hair-oil-raip-r3-100ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
     "variants": [
@@ -38849,10 +38769,9 @@ export const MOCK_PRODUCTS = [
       "Đẳng Cấp Salon"
     ],
     "images": [
-      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
-      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-detail.jpg",
-      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-texture.jpg",
-      "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-angle.jpg"
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-1.jpg",
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-2.jpg",
+      "/products/prod-hair-oil-olaplex-no7-30ml-real-3.jpg"
     ],
     "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
     "variants": [
@@ -38905,10 +38824,9 @@ export const MOCK_PRODUCTS = [
       "Hương Hoa Cam Ý"
     ],
     "images": [
-      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
-      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-detail.jpg",
-      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-texture.jpg",
-      "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-angle.jpg"
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-1.jpg",
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-2.jpg",
+      "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-3.jpg"
     ],
     "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
     "variants": [
@@ -38961,10 +38879,9 @@ export const MOCK_PRODUCTS = [
       "Top 1 Victoria Secret"
     ],
     "images": [
-      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-detail.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-texture.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-angle.jpg"
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-1.jpg",
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-2.jpg",
+      "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-3.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
     "variants": [
@@ -39017,10 +38934,9 @@ export const MOCK_PRODUCTS = [
       "Mỹ Chính Hãng"
     ],
     "images": [
-      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-detail.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-texture.jpg",
-      "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-angle.jpg"
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-1.jpg",
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-2.jpg",
+      "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-3.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
     "variants": [
@@ -39073,10 +38989,9 @@ export const MOCK_PRODUCTS = [
       "Lưu Hương Lâu"
     ],
     "images": [
-      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-detail.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-texture.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-angle.jpg"
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-1.jpg",
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-2.jpg",
+      "/products/prod-frag-bodymist-bbw-into-night-236ml-real-3.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
     "variants": [
@@ -39129,10 +39044,9 @@ export const MOCK_PRODUCTS = [
       "Bán Chạy Nhất BBW"
     ],
     "images": [
-      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-detail.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-texture.jpg",
-      "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-angle.jpg"
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-1.jpg",
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-2.jpg",
+      "/products/prod-frag-bodymist-bbw-cherry-236ml-real-3.jpg"
     ],
     "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
     "variants": [
@@ -39185,10 +39099,9 @@ export const MOCK_PRODUCTS = [
       "Căng Mịn Da"
     ],
     "images": [
-      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
-      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-detail.jpg",
-      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-texture.jpg",
-      "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-angle.jpg"
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-1.jpg",
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-2.jpg",
+      "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
     "variants": [
@@ -39241,10 +39154,9 @@ export const MOCK_PRODUCTS = [
       "Bật Tông Da"
     ],
     "images": [
-      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
-      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-detail.jpg",
-      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-texture.jpg",
-      "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-angle.jpg"
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-1.jpg",
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-2.jpg",
+      "/products/prod-supp-collagen-nucos-white-10x50ml-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
     "variants": [
@@ -39297,10 +39209,9 @@ export const MOCK_PRODUCTS = [
       "Vị Trái Cây Thơm"
     ],
     "images": [
-      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
-      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-detail.jpg",
-      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-texture.jpg",
-      "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-angle.jpg"
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-1.jpg",
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-2.jpg",
+      "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
     "variants": [
@@ -39353,10 +39264,9 @@ export const MOCK_PRODUCTS = [
       "Mờ Nám Mỹ"
     ],
     "images": [
-      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
-      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-detail.jpg",
-      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-texture.jpg",
-      "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-angle.jpg"
+      "/products/prod-supp-white-relumins-90cap-real-1.jpg",
+      "/products/prod-supp-white-relumins-90cap-real-2.jpg",
+      "/products/prod-supp-white-relumins-90cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
     "variants": [
@@ -39409,10 +39319,9 @@ export const MOCK_PRODUCTS = [
       "Số 1 DHC Nhật"
     ],
     "images": [
-      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
-      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-detail.jpg",
-      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-texture.jpg",
-      "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-angle.jpg"
+      "/products/prod-supp-white-dhc-coix-60cap-real-1.jpg",
+      "/products/prod-supp-white-dhc-coix-60cap-real-2.jpg",
+      "/products/prod-supp-white-dhc-coix-60cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
     "variants": [
@@ -39465,10 +39374,9 @@ export const MOCK_PRODUCTS = [
       "500mg OPITAC"
     ],
     "images": [
-      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
-      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-detail.jpg",
-      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-texture.jpg",
-      "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-angle.jpg"
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-1.jpg",
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-2.jpg",
+      "/products/prod-supp-white-jarrow-glutathione-60cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
     "variants": [
@@ -39521,10 +39429,9 @@ export const MOCK_PRODUCTS = [
       "Bán Chạy Nhất"
     ],
     "images": [
-      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
-      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-detail.jpg",
-      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-texture.jpg",
-      "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-angle.jpg"
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-1.jpg",
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-2.jpg",
+      "/products/prod-supp-vitamin-dhc-multi-60cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
     "variants": [
@@ -39577,10 +39484,9 @@ export const MOCK_PRODUCTS = [
       "Cho Phụ Nữ"
     ],
     "images": [
-      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
-      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-detail.jpg",
-      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-texture.jpg",
-      "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-angle.jpg"
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-1.jpg",
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-2.jpg",
+      "/products/prod-supp-vitamin-blackmores-women-50cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
     "variants": [
@@ -39633,10 +39539,9 @@ export const MOCK_PRODUCTS = [
       "Vị Quả Mọng"
     ],
     "images": [
-      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
-      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-detail.jpg",
-      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-texture.jpg",
-      "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-angle.jpg"
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-1.jpg",
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-2.jpg",
+      "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
     "variants": [
@@ -39689,10 +39594,9 @@ export const MOCK_PRODUCTS = [
       "Bayer Pháp"
     ],
     "images": [
-      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
-      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-detail.jpg",
-      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-texture.jpg",
-      "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-angle.jpg"
+      "/products/prod-supp-vitamin-berocca-10tab-real-1.jpg",
+      "/products/prod-supp-vitamin-berocca-10tab-real-2.jpg",
+      "/products/prod-supp-vitamin-berocca-10tab-real-3.jpg"
     ],
     "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
     "variants": [
@@ -39745,10 +39649,9 @@ export const MOCK_PRODUCTS = [
       "Dập Viền Không Xơ"
     ],
     "images": [
-      "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
-      "/products/PROD-TOOL-COTTON-IPEK-150PCS-detail.jpg",
-      "/products/PROD-TOOL-COTTON-IPEK-150PCS-texture.jpg",
-      "/products/PROD-TOOL-COTTON-IPEK-150PCS-angle.jpg"
+      "/products/prod-tool-cotton-ipek-150pcs-real-1.jpg",
+      "/products/prod-tool-cotton-ipek-150pcs-real-2.jpg",
+      "/products/prod-tool-cotton-ipek-150pcs-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
     "variants": [
@@ -39801,10 +39704,9 @@ export const MOCK_PRODUCTS = [
       "3 Lớp Dày Dặn"
     ],
     "images": [
-      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
-      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-detail.jpg",
-      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-texture.jpg",
-      "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-angle.jpg"
+      "/products/prod-tool-cotton-maycreate-222pcs-real-1.jpg",
+      "/products/prod-tool-cotton-maycreate-222pcs-real-2.jpg",
+      "/products/prod-tool-cotton-maycreate-222pcs-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
     "variants": [
@@ -39857,10 +39759,9 @@ export const MOCK_PRODUCTS = [
       "Không Huỳnh Quang"
     ],
     "images": [
-      "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
-      "/products/PROD-TOOL-COTTON-JOMI-120PCS-detail.jpg",
-      "/products/PROD-TOOL-COTTON-JOMI-120PCS-texture.jpg",
-      "/products/PROD-TOOL-COTTON-JOMI-120PCS-angle.jpg"
+      "/products/prod-tool-cotton-jomi-120pcs-real-1.jpg",
+      "/products/prod-tool-cotton-jomi-120pcs-real-2.jpg",
+      "/products/prod-tool-cotton-jomi-120pcs-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
     "variants": [
@@ -39913,10 +39814,9 @@ export const MOCK_PRODUCTS = [
       "Lotion Mask"
     ],
     "images": [
-      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
-      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-detail.jpg",
-      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-texture.jpg",
-      "/products/PROD-TOOL-COTTON-MINISO-1000PCS-angle.jpg"
+      "/products/prod-tool-cotton-miniso-1000pcs-real-1.jpg",
+      "/products/prod-tool-cotton-miniso-1000pcs-real-2.jpg",
+      "/products/prod-tool-cotton-miniso-1000pcs-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
     "variants": [
@@ -39969,10 +39869,9 @@ export const MOCK_PRODUCTS = [
       "11.000 Rung/Phút"
     ],
     "images": [
-      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-detail.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-texture.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-angle.jpg"
+      "/products/prod-tool-cleanser-device-halio-real-1.jpg",
+      "/products/prod-tool-cleanser-device-halio-real-2.jpg",
+      "/products/prod-tool-cleanser-device-halio-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
     "variants": [
@@ -40025,10 +39924,9 @@ export const MOCK_PRODUCTS = [
       "Silicone Siêu Mềm"
     ],
     "images": [
-      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-detail.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-texture.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-angle.jpg"
+      "/products/prod-tool-cleanser-device-emmie-real-1.jpg",
+      "/products/prod-tool-cleanser-device-emmie-real-2.jpg",
+      "/products/prod-tool-cleanser-device-emmie-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
     "variants": [
@@ -40081,10 +39979,9 @@ export const MOCK_PRODUCTS = [
       "Công Nghệ Nhật"
     ],
     "images": [
-      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-detail.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-texture.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-angle.jpg"
+      "/products/prod-tool-cleanser-device-maxcare-real-1.jpg",
+      "/products/prod-tool-cleanser-device-maxcare-real-2.jpg",
+      "/products/prod-tool-cleanser-device-maxcare-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
     "variants": [
@@ -40137,10 +40034,9 @@ export const MOCK_PRODUCTS = [
       "Giá Học Sinh"
     ],
     "images": [
-      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-detail.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-texture.jpg",
-      "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-angle.jpg"
+      "/products/prod-tool-cleanser-device-wellderma-real-1.jpg",
+      "/products/prod-tool-cleanser-device-wellderma-real-2.jpg",
+      "/products/prod-tool-cleanser-device-wellderma-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
     "variants": [
@@ -40193,10 +40089,9 @@ export const MOCK_PRODUCTS = [
       "Đẳng Cấp Thẩm Mỹ"
     ],
     "images": [
-      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
-      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-detail.jpg",
-      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-texture.jpg",
-      "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-angle.jpg"
+      "/products/prod-tool-massage-refa-carat-ray-real-1.jpg",
+      "/products/prod-tool-massage-refa-carat-ray-real-2.jpg",
+      "/products/prod-tool-massage-refa-carat-ray-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
     "variants": [
@@ -40249,10 +40144,9 @@ export const MOCK_PRODUCTS = [
       "Mát Lạnh Tự Nhiên"
     ],
     "images": [
-      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
-      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-detail.jpg",
-      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-texture.jpg",
-      "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-angle.jpg"
+      "/products/prod-tool-massage-guasha-roller-real-1.jpg",
+      "/products/prod-tool-massage-guasha-roller-real-2.jpg",
+      "/products/prod-tool-massage-guasha-roller-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
     "variants": [
@@ -40305,10 +40199,9 @@ export const MOCK_PRODUCTS = [
       "Chống Sốc Thông Minh"
     ],
     "images": [
-      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
-      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-detail.jpg",
-      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-texture.jpg",
-      "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-angle.jpg"
+      "/products/prod-tool-massage-foreo-bear-real-1.jpg",
+      "/products/prod-tool-massage-foreo-bear-real-2.jpg",
+      "/products/prod-tool-massage-foreo-bear-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
     "variants": [
@@ -40361,10 +40254,9 @@ export const MOCK_PRODUCTS = [
       "Ánh Sáng Sinh Học"
     ],
     "images": [
-      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
-      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-detail.jpg",
-      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-texture.jpg",
-      "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-angle.jpg"
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-1.jpg",
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-2.jpg",
+      "/products/prod-tool-massage-halio-ion-hot-cool-real-3.jpg"
     ],
     "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
     "variants": [
