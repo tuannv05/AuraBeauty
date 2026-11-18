@@ -103,25 +103,25 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            // Radiant, feminine luxury champagne rose & silk blush
-            background: 'radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF1F4 28%, #FFE1E8 60%, #FFB6C6 100%)',
-            color: '#1E1B22',
+            // Deep luxury noir velvet with radiant champagne rose ambient glow
+            background: 'radial-gradient(circle at 50% 45%, #220615 0%, #12020A 45%, #060003 100%)',
+            color: '#FFE4EC',
             overflow: 'hidden',
             userSelect: 'none',
             cursor: 'pointer'
           }}
         >
-          {/* 1. Luminous Rose Bloom & Soft Petal Aura Glows */}
+          {/* 1. Luminous Rose Bloom & Soft Cosmic Stardust Glows */}
           <div
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 182, 193, 0.35) 45%, rgba(244, 63, 94, 0.15) 85%)',
+              background: 'radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.18) 0%, rgba(200, 75, 107, 0.1) 40%, transparent 75%)',
               pointerEvents: 'none'
             }}
           />
 
-          {/* Floating Soft Silk Highlights */}
+          {/* Floating Luxury Rose Atmosphere Glows */}
           <div
             style={{
               position: 'absolute',
@@ -129,9 +129,9 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
               left: '-10%',
               width: '55vw',
               height: '55vw',
-              background: 'radial-gradient(circle, rgba(255, 192, 203, 0.45) 0%, transparent 65%)',
+              background: 'radial-gradient(circle, rgba(225, 29, 72, 0.15) 0%, transparent 65%)',
               pointerEvents: 'none',
-              filter: 'blur(50px)'
+              filter: 'blur(60px)'
             }}
           />
           <div
@@ -141,13 +141,13 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
               right: '-10%',
               width: '55vw',
               height: '55vw',
-              background: 'radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, transparent 65%)',
+              background: 'radial-gradient(circle, rgba(244, 63, 94, 0.12) 0%, transparent 65%)',
               pointerEvents: 'none',
-              filter: 'blur(50px)'
+              filter: 'blur(60px)'
             }}
           />
 
-          {/* Top Bar: Skip Button with Pink Luxury Glassmorphism */}
+          {/* Top Bar: Skip Button with Luxury Rose Frosted Glassmorphism */}
           <div
             style={{
               position: 'absolute',
@@ -166,27 +166,27 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '9px 20px',
-                background: 'rgba(255, 255, 255, 0.85)',
-                backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 182, 193, 0.8)',
+                background: 'rgba(255, 255, 255, 0.08)',
+                backdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 182, 193, 0.35)',
                 borderRadius: '9999px',
-                color: '#BE123C',
+                color: '#FFE4EC',
                 fontSize: '12.5px',
                 fontWeight: 700,
                 letterSpacing: '0.04em',
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 4px 16px rgba(244, 63, 94, 0.12)'
+                transition: 'all 0.25s ease',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.35)'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#FFFFFF';
-                e.currentTarget.style.borderColor = '#F43F5E';
-                e.currentTarget.style.boxShadow = '0 6px 22px rgba(244, 63, 94, 0.24)';
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.16)';
+                e.currentTarget.style.borderColor = '#FF8DA1';
+                e.currentTarget.style.boxShadow = '0 0 24px rgba(244, 63, 94, 0.45)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.85)';
-                e.currentTarget.style.borderColor = 'rgba(255, 182, 193, 0.8)';
-                e.currentTarget.style.boxShadow = '0 4px 16px rgba(244, 63, 94, 0.12)';
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+                e.currentTarget.style.borderColor = 'rgba(255, 182, 193, 0.35)';
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.35)';
               }}
             >
               <span>Bỏ qua</span>
@@ -225,7 +225,7 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
               />
             </div>
 
-            {/* 3. Three Quality Guarantee Badges in White & Rose Glassmorphism */}
+            {/* 3. Three Quality Guarantee Badges in Rose-Gold Translucent Glassmorphism */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -245,17 +245,18 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '7px 18px',
-                  background: 'rgba(255, 255, 255, 0.9)',
-                  border: '1px solid rgba(255, 182, 193, 0.8)',
-                  backdropFilter: 'blur(10px)',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 182, 193, 0.3)',
+                  backdropFilter: 'blur(16px)',
                   borderRadius: '9999px',
                   fontSize: '12px',
-                  color: '#4C1D2F',
-                  fontWeight: 700,
-                  boxShadow: '0 4px 16px rgba(244, 63, 94, 0.12)'
+                  color: '#FFE4EC',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
                 }}
               >
-                <Sparkles size={14} style={{ color: '#F43F5E' }} />
+                <Sparkles size={14} style={{ color: '#FF8DA1' }} />
                 <span>AR Try-On 60 FPS PBR</span>
               </div>
 
@@ -265,17 +266,18 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '7px 18px',
-                  background: 'rgba(255, 255, 255, 0.9)',
-                  border: '1px solid rgba(255, 182, 193, 0.8)',
-                  backdropFilter: 'blur(10px)',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 182, 193, 0.3)',
+                  backdropFilter: 'blur(16px)',
                   borderRadius: '9999px',
                   fontSize: '12px',
-                  color: '#4C1D2F',
-                  fontWeight: 700,
-                  boxShadow: '0 4px 16px rgba(244, 63, 94, 0.12)'
+                  color: '#FFE4EC',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
                 }}
               >
-                <Dna size={14} style={{ color: '#DB2777' }} />
+                <Dna size={14} style={{ color: '#FFABB9' }} />
                 <span>AI Da Liễu Phân Tích INCI</span>
               </div>
 
@@ -285,17 +287,18 @@ export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
                   alignItems: 'center',
                   gap: '6px',
                   padding: '7px 18px',
-                  background: 'rgba(255, 255, 255, 0.9)',
-                  border: '1px solid rgba(255, 182, 193, 0.8)',
-                  backdropFilter: 'blur(10px)',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: '1px solid rgba(255, 182, 193, 0.3)',
+                  backdropFilter: 'blur(16px)',
                   borderRadius: '9999px',
                   fontSize: '12px',
-                  color: '#4C1D2F',
-                  fontWeight: 700,
-                  boxShadow: '0 4px 16px rgba(244, 63, 94, 0.12)'
+                  color: '#FFE4EC',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
                 }}
               >
-                <ShieldCheck size={14} style={{ color: '#E11D48' }} />
+                <ShieldCheck size={14} style={{ color: '#D4AF37' }} />
                 <span>100% Chính Hãng Bộ Y Tế</span>
               </div>
             </motion.div>
