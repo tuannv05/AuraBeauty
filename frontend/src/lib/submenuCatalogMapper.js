@@ -1,3 +1,5 @@
+import { getProductMainCategory } from './searchEngine.js';
+
 // =========================================================================
 // SMART SUBMENU MAPPER & CURATED DATA ENRICHER
 // Đảm bảo 100% 51 Sub-menu con, Vấn đề da & Thương hiệu không bao giờ bị trắng màn hình
@@ -468,7 +470,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'nuoc-hoa-nu',
     name: 'Nước hoa Nữ (Hương hoa cỏ, ngọt ngào)',
     parent: 'Nước hoa',
-    keywords: ['nước hoa nữ', 'perfume nữ', 'floral', 'chanel', 'dior', 'gucci', 'hoa cỏ'],
+    keywords: ['nước hoa nữ', 'perfume nữ', 'eau de parfum nữ', 'edp nữ', 'edt nữ', 'nước hoa cho nữ', 'nước hoa floral'],
     banner: {
       title: 'Bộ Sưu Tập Nước Hoa Nữ Quyến Rũ & Thanh Lịch',
       desc: 'Nốt hương hoa hồng Centifolia, nhài Sambac và vani ngọt ngào khẳng định khí chất kiêu kỳ của phái đẹp.',
@@ -479,7 +481,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'nuoc-hoa-nam',
     name: 'Nước hoa Nam (Hương gỗ, trầm ấm, nam tính)',
     parent: 'Nước hoa',
-    keywords: ['nước hoa nam', 'cologne', 'woody', 'bleu', 'sauvage', 'hương gỗ'],
+    keywords: ['nước hoa nam', 'cologne nam', 'perfume nam', 'eau de parfum nam', 'edp nam', 'edt nam', 'nước hoa cho nam'],
     banner: {
       title: 'Nước Hoa Nam Lịch Lãm & Cuốn Hút Nốt Hương Gỗ Trầm',
       desc: 'Sự hòa quyện giữa cam Bergamot thanh khiết và gỗ tuyết tùng, hổ phách ấm áp tạo dấu ấn bản lĩnh phái mạnh.',
@@ -490,7 +492,7 @@ export const SUBMENU_DEFINITIONS = [
     slug: 'nuoc-hoa-unisex',
     name: 'Nước hoa Unisex (Thanh mát, cá tính)',
     parent: 'Nước hoa',
-    keywords: ['nước hoa unisex', 'niche perfume', 'le labo', 'santal 33', 'cá tính'],
+    keywords: ['nước hoa unisex', 'niche perfume', 'nước hoa phi giới tính', 'perfume unisex'],
     banner: {
       title: 'Nước Hoa Niche Đẳng Cấp Phi Giới Tính (Unisex)',
       desc: 'Mùi hương độc bản tôn vinh sự tự do, phá cách với các nốt hương trà đen, bạch đậu khấu và da thuộc sang trọng.',
@@ -4186,6 +4188,19 @@ export const CURATED_NICHE_PRODUCTS = [
 export function getSubmenuMetadata(query) {
   if (!query) return null;
   const clean = query.trim().toLowerCase();
+
+  // Danh mục cha không phải là một submenu đơn lẻ
+  const PARENT_NAMES = [
+    'chăm sóc da mặt', 'skincare',
+    'trang điểm', 'makeup',
+    'chăm sóc tóc & da đầu', 'chăm sóc tóc', 'haircare',
+    'chăm sóc cơ thể', 'bodycare',
+    'nước hoa', 'perfume',
+    'thực phẩm chức năng', 'supplement',
+    'phụ kiện làm đẹp', 'phụ kiện', 'beauty_tools'
+  ];
+  if (PARENT_NAMES.includes(clean)) return null;
+
   let bestDef = null;
   let bestScore = -1;
 
@@ -4193,6 +4208,12 @@ export function getSubmenuMetadata(query) {
     let score = 0;
     const defNameLow = def.name.toLowerCase();
     const slugLow = def.slug.toLowerCase();
+
+    // Compound word disambiguation (chống nhận nhầm nước hoa với nước hoa hồng, sữa rửa mặt với sữa tắm):
+    const isPerfumeQuery = (clean.includes('nuoc hoa') || clean.includes('nước hoa')) && !clean.includes('nuoc hoa hong') && !clean.includes('nước hoa hồng');
+    if (isPerfumeQuery && def.slug === 'toner-nuoc-hoa-hong') continue;
+    if (clean.includes('rửa mặt') && def.slug.includes('sua-tam')) continue;
+    if (clean.includes('sữa tắm') && def.slug.includes('sua-rua-mat')) continue;
 
     if (clean === slugLow) {
       score = 100;
@@ -4313,7 +4334,13 @@ export function resolveClientCategoryPath(p) {
   }
 
   // 7. Nước hoa (Perfume)
-  if (cat.includes('nước hoa') || cat.includes('perfume') || name.includes('nước hoa') || name.includes('body mist')) {
+  const isTonerProduct = name.includes('nước hoa hồng') || name.includes('toner') || cat.includes('toner');
+  const isShowerGelProduct = name.includes('sữa tắm') || cat.includes('sữa tắm');
+  if (
+    !isTonerProduct &&
+    !isShowerGelProduct &&
+    (cat.includes('nước hoa') || cat.includes('perfume') || name.includes('nước hoa') || name.includes('body mist'))
+  ) {
     if (name.includes('vùng kín')) return ['PERFUME', 'INTIMATE_PERFUME', 'SECRET_LOVE_OIL'];
     if (name.includes('body mist')) return ['PERFUME', 'BODY_MIST', 'FRAGRANCE_MIST'];
     if (name.includes('nam')) return ['PERFUME', 'MEN_PERFUME', 'EDP'];
@@ -4335,7 +4362,7 @@ export function resolveClientCategoryPath(p) {
   // 9. Chăm sóc da (Skincare)
   if (cat === 'cleanser' || name.includes('sữa rửa mặt') || name.includes('tẩy trang')) return ['SKINCARE', 'CLEANSER', 'GEL_CLEANSER'];
   if (name.includes('tẩy tế bào chết') || name.includes('bha') || name.includes('aha')) return ['SKINCARE', 'FACE_SCRUB', 'CHEMICAL_PEEL'];
-  if (cat === 'toner' || name.includes('toner')) return ['SKINCARE', 'TONER', 'HYDRATING_TONER'];
+  if (cat === 'toner' || name.includes('toner') || name.includes('nước hoa hồng')) return ['SKINCARE', 'TONER', 'HYDRATING_TONER'];
   if (cat === 'serum' || name.includes('serum') || name.includes('tinh chất')) return ['SKINCARE', 'SERUM', 'REPAIR_SERUM'];
   if (cat === 'cream' || name.includes('kem dưỡng')) return ['SKINCARE', 'MOISTURIZER', 'REPAIR_CREAM'];
   if (cat === 'sunscreen' || name.includes('chống nắng')) return ['SKINCARE', 'SUNSCREEN', 'FACIAL_SUNSCREEN'];
@@ -4368,6 +4395,64 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
   // 1. Tìm xem query có ứng với Submenu nào không
   const meta = getSubmenuMetadata(qClean || catClean);
 
+  let targetMainCategory = null;
+
+  // Xác định danh mục đích nghiêm ngặt (Category Isolation)
+  const resolveTarget = (str) => {
+    if (!str) return null;
+    const s = str.toLowerCase();
+    if ((s.includes('nước hoa') || s.includes('perfume')) && !s.includes('nước hoa hồng') && !s.includes('sữa tắm')) {
+      return 'PERFUME';
+    }
+    if (
+      s.includes('trang điểm') ||
+      s.includes('makeup') ||
+      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(s) ||
+      s.includes('blush') ||
+      s.includes('cushion') ||
+      s.includes('kem nền')
+    ) {
+      return 'MAKEUP';
+    }
+    if (s.includes('tóc') || s.includes('da đầu') || s.includes('hair') || s.includes('gội') || s.includes('xả')) {
+      return 'HAIRCARE';
+    }
+    if (s.includes('cơ thể') || s.includes('body') || s.includes('sữa tắm') || s.includes('dưỡng thể')) {
+      return 'BODYCARE';
+    }
+    if (s.includes('thực phẩm chức năng') || s.includes('supplement') || s.includes('collagen') || s.includes('viên uống')) {
+      return 'SUPPLEMENTS';
+    }
+    if (s.includes('phụ kiện') || s.includes('tools') || s.includes('bông tẩy trang') || s.includes('cọ trang điểm') || s.includes('mút tán')) {
+      return 'BEAUTY_TOOLS';
+    }
+    if (
+      s.includes('da mặt') ||
+      s.includes('skincare') ||
+      s.includes('mặt nạ') ||
+      s.includes('toner') ||
+      s.includes('nước hoa hồng') ||
+      s.includes('sữa rửa mặt') ||
+      s.includes('serum') ||
+      s.includes('kem dưỡng') ||
+      s.includes('chống nắng') ||
+      s.includes('tẩy trang')
+    ) {
+      return 'SKINCARE';
+    }
+    return null;
+  };
+
+  if (catClean) {
+    targetMainCategory = resolveTarget(catClean);
+  }
+  if (!targetMainCategory && meta && meta.parent) {
+    targetMainCategory = resolveTarget(meta.parent);
+  }
+  if (!targetMainCategory && qClean) {
+    targetMainCategory = resolveTarget(qClean);
+  }
+
   let results = merged.filter((p) => {
     if (!p) return false;
     const pName = (p.name || '').toLowerCase();
@@ -4376,6 +4461,13 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
     const pSubCat = (p.subCategory || '').toLowerCase();
     const pPaths = (p.categoryPath || resolveClientCategoryPath(p)).map((x) => String(x).toLowerCase());
 
+    const mainCat = getProductMainCategory(p);
+
+    // Strict Category Isolation: CÁCH LY TUYỆT ĐỐI - KHÔNG BAO GIỜ LỌT CHÉO NGÀNH HÀNG!
+    if (targetMainCategory && mainCat !== targetMainCategory) {
+      return false;
+    }
+
     // Helper lấy tên INCI an toàn
     const getInciText = (i) => {
       if (!i) return '';
@@ -4383,82 +4475,17 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
       return i.inciName || i.name || '';
     };
 
-    // Cách ly phân hệ chéo hai chiều (Bidirectional Cross-Category Guardrails)
-    const targetParent = (meta && meta.parent ? meta.parent.toLowerCase() : '') || catClean;
-    const isSkincareTarget = targetParent.includes('da mặt') || targetParent.includes('skincare');
-    const isHairTarget = targetParent.includes('tóc') || targetParent.includes('da đầu') || targetParent.includes('hair');
-    const isBodyTarget = targetParent.includes('cơ thể') || targetParent.includes('body');
-    const isMakeupTarget = targetParent.includes('trang điểm') || targetParent.includes('makeup');
-
-    // Chặn sản phẩm chéo phân hệ:
-    if (isSkincareTarget) {
-      const isHairProduct =
-        pPaths.some((cp) => cp.includes('hair')) ||
-        pCat.includes('tóc') ||
-        pCat.includes('da đầu') ||
-        pSubCat.includes('tóc') ||
-        pSubCat.includes('gội') ||
-        pSubCat.includes('xả') ||
-        pSubCat.includes('ủ tóc');
-      const isMakeupProduct =
-        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
-        pCat.includes('trang điểm') ||
-        pCat.includes('son') ||
-        pCat.includes('nền') ||
-        ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat);
-      const isBodyProduct =
-        pPaths.some((cp) => cp.includes('body')) ||
-        pCat.includes('cơ thể') ||
-        pSubCat.includes('body');
-
-      if (isHairProduct || isMakeupProduct || isBodyProduct) {
-        return false;
-      }
+    // Subcategory Isolation:
+    if ((meta && meta.slug === 'nuoc-hoa-nu') || qClean.includes('nuoc hoa nu') || qClean.includes('nước hoa nữ')) {
+      const isMenOnly = /(?:^|[\s_.,/-])(nam|men|homme|for him)(?:[\s_.,/-]|$)/i.test(pName + ' ' + pSubCat);
+      if (isMenOnly && !/(unisex|phi giới tính)/i.test(pName + ' ' + pSubCat)) return false;
     }
 
-    if (isHairTarget) {
-      const isSkincareProduct =
-        pPaths.some((cp) => cp.includes('skincare')) ||
-        pCat.includes('mặt') ||
-        pCat === 'skincare';
-      const isMakeupProduct =
-        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
-        pCat.includes('trang điểm') ||
-        pCat === 'lipstick';
-      if (isSkincareProduct || isMakeupProduct) {
-        return false;
-      }
+    if ((meta && meta.slug === 'nuoc-hoa-nam') || qClean.includes('nuoc hoa nam') || qClean.includes('nước hoa nam')) {
+      const isWomenOnly = /(?:^|[\s_.,/-])(nữ|nu|women|for her|pour femme)(?:[\s_.,/-]|$)/i.test(pName + ' ' + pSubCat);
+      if (isWomenOnly && !/(unisex|phi giới tính)/i.test(pName + ' ' + pSubCat)) return false;
     }
 
-    if (isBodyTarget) {
-      const isSkincareProduct =
-        pPaths.some((cp) => cp.includes('skincare')) ||
-        pCat.includes('mặt') ||
-        pCat === 'skincare';
-      const isMakeupProduct =
-        pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
-        pCat.includes('trang điểm') ||
-        pCat === 'lipstick';
-      if (isSkincareProduct || isMakeupProduct) {
-        return false;
-      }
-    }
-
-    if (isMakeupTarget) {
-      const isHairProduct =
-        pPaths.some((cp) => cp.includes('hair')) ||
-        pCat.includes('tóc') ||
-        pCat.includes('da đầu');
-      const isBodyProduct =
-        pPaths.some((cp) => cp.includes('body')) ||
-        pCat.includes('cơ thể');
-      if (isHairProduct || isBodyProduct) {
-        return false;
-      }
-    }
-
-    // Cách ly subcategory nghiêm ngặt (Strict Subcategory Isolation):
-    // Ngăn chặn chèn chéo các dòng sản phẩm khác khi đang lọc subcategory cụ thể
     if ((meta && meta.slug === 'mat-na') || qClean === 'mặt nạ') {
       const isMask =
         pPaths.some((cp) => cp.includes('mask')) ||
@@ -4466,9 +4493,64 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
         pSubCat.includes('mask') ||
         pName.includes('mặt nạ') ||
         pName.includes('mask');
-      if (!isMask) {
-        return false;
-      }
+      if (!isMask || mainCat === 'HAIRCARE') return false;
+    }
+
+    if ((meta && meta.slug === 'dau-goi') || qClean === 'dầu gội') {
+      const isShampoo =
+        pSubCat.includes('gội') ||
+        pName.includes('dầu gội') ||
+        pName.includes('shampoo') ||
+        pPaths.some((cp) => cp.includes('shampoo'));
+      if (!isShampoo) return false;
+    }
+
+    if ((meta && meta.slug === 'dau-xa') || qClean === 'dầu xả') {
+      const isConditioner =
+        pSubCat.includes('xả') ||
+        pName.includes('dầu xả') ||
+        pName.includes('conditioner') ||
+        pPaths.some((cp) => cp.includes('conditioner'));
+      if (!isConditioner) return false;
+    }
+
+    if (
+      (meta && (meta.slug === 'son-thoi' || meta.slug === 'son-kem' || meta.slug === 'son-duong')) ||
+      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(qClean)
+    ) {
+      const isLip =
+        pPaths.some((cp) => cp.includes('lip')) ||
+        /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(pName) ||
+        pName.includes('lip') ||
+        pSubCat.includes('son') ||
+        pSubCat.includes('lip');
+      if (!isLip) return false;
+    }
+
+    if ((meta && meta.slug === 'sua-rua-mat') || qClean === 'sữa rửa mặt') {
+      const isCleanser =
+        pPaths.some((cp) => cp.includes('cleanser')) ||
+        pSubCat.includes('rửa mặt') ||
+        pName.includes('sữa rửa mặt') ||
+        pName.includes('gel rửa mặt') ||
+        pName.includes('bọt rửa mặt') ||
+        pName.includes('cleanser');
+      if (!isCleanser) return false;
+    }
+
+    if ((meta && meta.slug === 'toner-nuoc-hoa-hong') || qClean === 'toner' || qClean === 'nước hoa hồng') {
+      const isToner =
+        pPaths.some((cp) => cp.includes('toner')) ||
+        pSubCat.includes('toner') ||
+        pSubCat.includes('nước hoa hồng') ||
+        pName.includes('toner') ||
+        pName.includes('nước hoa hồng');
+      if (!isToner) return false;
+    }
+
+    // Nếu chỉ có catClean (người dùng click vào danh mục chính bên sidebar)
+    if (catClean && !qClean) {
+      return true; // Đã vượt qua targetMainCategory isolation ở trên!
     }
 
     // Khớp categoryPath trực tiếp (Null-Safe)
@@ -4491,39 +4573,20 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
           (p.inciIngredients && p.inciIngredients.some((i) => getInciText(i).toLowerCase().includes(kwLow)))
         );
       });
-      if (matchKeyword) {
-        // Cách ly phân hệ chéo bổ sung
-        if (meta.parent && meta.parent.toLowerCase().includes('cơ thể')) {
-          if (pPaths.includes('skincare') || pPaths.includes('lip') || pCat.includes('mặt') || pCat === 'Lipstick' || pCat === 'Skincare') {
-            return false;
-          }
-        }
-        if (meta.parent && (meta.parent.toLowerCase().includes('tóc') || meta.parent.toLowerCase().includes('da đầu'))) {
-          if (pPaths.includes('skincare') || pPaths.includes('lip')) {
-            return false;
-          }
-        }
-        if (meta.parent && (meta.parent.toLowerCase().includes('da mặt') || meta.parent.toLowerCase().includes('skincare'))) {
-          if (
-            pPaths.some((cp) => cp.includes('hair')) ||
-            pCat.includes('tóc') ||
-            pCat.includes('da đầu') ||
-            pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
-            pCat.includes('trang điểm') ||
-            pCat.includes('son') ||
-            pCat.includes('nền') ||
-            ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat)
-          ) {
-            return false;
-          }
-        }
+      if (matchKeyword || pPaths.some((cp) => cp.includes(meta.slug))) {
         return true;
       }
     }
 
-    // Khớp thông thường
+    // Khớp thông thường theo query
     if (qClean) {
-      if (pPaths.some((cp) => cp.includes(qClean)) || pSubCat.includes(qClean) || pName.includes(qClean) || pBrand.includes(qClean) || pCat.includes(qClean)) {
+      if (
+        pPaths.some((cp) => cp.includes(qClean)) ||
+        pSubCat.includes(qClean) ||
+        pName.includes(qClean) ||
+        pBrand.includes(qClean) ||
+        pCat.includes(qClean)
+      ) {
         return true;
       }
       if (p.inciIngredients && p.inciIngredients.some((i) => getInciText(i).toLowerCase().includes(qClean))) {
@@ -4538,78 +4601,6 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
     return false;
   });
 
-  // BẢO ĐẢM ZERO-BLANK: Tự động bổ sung sản phẩm tương đồng cùng danh mục cha để không bao giờ bị rỗng
-  const PARENT_CATEGORY_MAP = {
-    'chăm sóc da mặt': ['skincare', 'cleanser', 'serum', 'cream', 'da mặt', 'chăm sóc da mặt'],
-    'trang điểm': ['makeup', 'trang điểm', 'lipstick', 'blush', 'foundation', 'eyeshadow', 'son', 'phấn', 'mắt', 'môi'],
-    'chăm sóc cơ thể': ['body', 'bodycare', 'chăm sóc cơ thể', 'dưỡng thể', 'triệt lông'],
-    'chăm sóc tóc & da đầu': ['hair', 'haircare', 'chăm sóc tóc', 'gội', 'xả', 'ủ tóc'],
-    'nước hoa': ['fragrance', 'perfume', 'nước hoa'],
-    'thực phẩm chức năng': ['supplement', 'thực phẩm chức năng', 'collagen', 'vitamin'],
-    'phụ kiện làm đẹp': ['tool', 'device', 'dụng cụ', 'phụ kiện', 'máy', 'beauty_tools', 'curler', 'sponge', 'bấm mi', 'mút tán']
-  };
-
-  // NGUYÊN TẮC CÁCH LY PHÂN HỆ & BẢO VỆ SUBCATEGORY THUẦN KHIẾT:
-  // 1. Khi query hoặc filter ứng với một subcategory cụ thể (meta tồn tại hoặc qClean cụ thể):
-  //    Tuyệt đối KHÔNG chèn sản phẩm ngoài subcategory (ví dụ: không trộn kem dưỡng/sữa rửa mặt vào "Mặt nạ").
-  // 2. Nếu đã tìm thấy kết quả phù hợp (results.length > 0), giữ nguyên kết quả, KHÔNG đệm chéo.
-  // 3. Loại bỏ hoàn toàn generalFiller đệm sản phẩm bừa bãi qua các ngành hàng!
-  const hasSpecificSubcategory = Boolean(meta || (qClean && qClean !== 'tất cả'));
-
-  if (!hasSpecificSubcategory && results.length < 6) {
-    const parentKey = catClean || 'chăm sóc da mặt';
-    const relatedTokens = PARENT_CATEGORY_MAP[parentKey] || [parentKey];
-
-    const filler = merged.filter((p) => {
-      if (results.some((r) => r.id === p.id)) return false;
-      const pCat = (p.category || '').toLowerCase();
-      const pSubCat = (p.subCategory || '').toLowerCase();
-      const pName = (p.name || '').toLowerCase();
-      const pPaths = (p.categoryPath || resolveClientCategoryPath(p)).map((x) => String(x).toLowerCase());
-
-      // Phụ kiện làm đẹp không bị lọt mỹ phẩm
-      if (parentKey.includes('phụ kiện')) {
-        return pPaths.includes('beauty_tools') || pCat.includes('phụ kiện') || pCat.includes('tool');
-      }
-      // Nước hoa không bị lọt toner
-      if (parentKey.includes('nước hoa')) {
-        return pPaths.includes('perfume') || (pCat.includes('nước hoa') && !pName.includes('nước hoa hồng') && !pName.includes('toner'));
-      }
-      // Chăm sóc da mặt không lọt tóc / trang điểm / cơ thể
-      if (parentKey.includes('da mặt') || parentKey.includes('skincare')) {
-        if (
-          pPaths.some((cp) => cp.includes('hair')) ||
-          pCat.includes('tóc') ||
-          pCat.includes('da đầu') ||
-          pPaths.some((cp) => cp.includes('makeup') || cp.includes('lip')) ||
-          pCat.includes('trang điểm') ||
-          pCat.includes('son') ||
-          pCat.includes('nền') ||
-          ['lipstick', 'blush', 'foundation', 'eyeshadow'].includes(pCat) ||
-          pPaths.some((cp) => cp.includes('body')) ||
-          pCat.includes('cơ thể')
-        ) {
-          return false;
-        }
-      }
-      // Chăm sóc tóc không lọt da mặt / môi
-      if (parentKey.includes('tóc') || parentKey.includes('da đầu')) {
-        if (pPaths.some((cp) => cp.includes('skincare')) || pPaths.some((cp) => cp.includes('lip')) || pCat.includes('mặt') || pCat === 'lipstick' || pCat === 'skincare') {
-          return false;
-        }
-      }
-      // Chăm sóc cơ thể không lọt da mặt / môi
-      if (parentKey.includes('cơ thể')) {
-        if (pPaths.some((cp) => cp.includes('skincare')) || pPaths.some((cp) => cp.includes('lip')) || pCat.includes('mặt') || pCat === 'lipstick' || pCat === 'skincare') {
-          return false;
-        }
-      }
-
-      return relatedTokens.some((tok) => pCat.includes(tok) || pSubCat.includes(tok) || pName.includes(tok) || pPaths.some((cp) => cp.includes(tok)));
-    });
-
-    results = [...results, ...filler];
-  }
-
+  // KHÔNG CÒN BẤT KỲ CƠ CHẾ ĐỆM CHÉO NÀO - KẾT QUẢ THUẦN KHIẾT 100%
   return results.slice(0, 24);
 }

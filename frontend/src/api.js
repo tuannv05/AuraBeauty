@@ -18,6 +18,739 @@ export function getAuthHeaders(user) {
 // Global Products Mock Catalog
 export const MOCK_PRODUCTS = [
   {
+    "id": "PROD-PERFUME-WOMEN-DIOR-JADORE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Dior J'adore Eau De Parfum 50ml Quý Phái Quyến Rũ",
+    "brand": "Dior",
+    "description": "Biểu tượng nước hoa nữ vượt thời gian của Dior với nốt hương hoa ngọc lan tây, hoa hồng Đan Mạch và hoa nhài Sambac cao quý, mang lại vẻ đẹp gợi cảm, nữ tính và quyền lực.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3200,
+    "reviewCount": 890,
+    "price": 3450000,
+    "originalPrice": 3850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Hoa Cỏ",
+      "Lưu Hương 8-12H",
+      "Top 1 Nữ"
+    ],
+    "images": [
+      "/products/perfume-dior-jadore.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIOR-JADORE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 3450000,
+        "originalPrice": 3850000,
+        "onHand": 45,
+        "image": "/products/perfume-dior-jadore.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-YSL-LIBRE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ YSL Yves Saint Laurent Libre Eau De Parfum 50ml Sang Trọng Đẳng Cấp",
+    "brand": "YSL",
+    "description": "Nước hoa nữ mang tuyên ngôn tự do của Yves Saint Laurent, kết hợp hoàn hảo giữa hoa oải hương Pháp nồng nàn và hoa cam Morocco rực rỡ, nhấn nhá xạ hương quyến rũ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 4500,
+    "reviewCount": 1200,
+    "price": 3200000,
+    "originalPrice": 3600000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Lavender & Hoa Cam",
+      "Lưu Hương 10H"
+    ],
+    "images": [
+      "/products/perfume-ysl-libre.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "YSL-LIBRE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 3200000,
+        "originalPrice": 3600000,
+        "onHand": 60,
+        "image": "/products/perfume-ysl-libre.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-GUCCI-BLOOM-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Gucci Bloom Eau De Parfum 50ml Hương Hoa Huệ & Nhài Tinh Khôi",
+    "brand": "Gucci",
+    "description": "Vườn hoa ngát hương thuần khiết với hoa huệ trắng tinh khôi, nụ hoa nhài và rễ hoa diên vĩ, tạo nên mùi hương nhẹ nhàng, thanh tao và lãng mạn cho phái đẹp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.8,
+    "soldCount": 2800,
+    "reviewCount": 750,
+    "price": 2950000,
+    "originalPrice": 3350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Huệ Trắng",
+      "Nữ Tính Tao Nhã"
+    ],
+    "images": [
+      "/products/perfume-gucci-bloom.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "GUCCI-BLOOM-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 2950000,
+        "originalPrice": 3350000,
+        "onHand": 40,
+        "image": "/products/perfume-gucci-bloom.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-NARCISO-FOR-HER-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Narciso Rodriguez For Her Eau De Parfum 50ml Xạ Hương Gợi Cảm",
+    "brand": "Narciso Rodriguez",
+    "description": "Vũ khí gợi cảm huyền bí với nốt hương xạ hương độc quyền hòa quyện cùng cánh hoa hồng và quả đào mọng, lưu lại dấu ấn khó phai trên làn da người phụ nữ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 5100,
+    "reviewCount": 1400,
+    "price": 2750000,
+    "originalPrice": 3100000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Xạ Hương Hồng",
+      "Gợi Cảm Bí Ẩn"
+    ],
+    "images": [
+      "/products/perfume-narciso-for-her.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "NARCISO-FOR-HER-50ML",
+        "title": "Chai 50ml EDP Hồng",
+        "price": 2750000,
+        "originalPrice": 3100000,
+        "onHand": 55,
+        "image": "/products/perfume-narciso-for-her.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-LANCOME-LA-VIE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Lancôme La Vie Est Belle L'Eau De Parfum 50ml Ngọt Ngào Thanh Lịch",
+    "brand": "Lancôme",
+    "description": "Hương thơm của nụ cười và hạnh phúc từ Lancôme với hoa diên vĩ Pallida, kẹo hạt dẻ Praline ngọt ngào và vani béo ngậy, mang đến nguồn năng lượng tích cực rạng rỡ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3900,
+    "reviewCount": 980,
+    "price": 2850000,
+    "originalPrice": 3200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Vani & Kẹo Hạt Dẻ",
+      "Ngọt Ngào Quyến Rũ"
+    ],
+    "images": [
+      "/products/perfume-lancome-la-vie.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "LANCOME-LA-VIE-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 2850000,
+        "originalPrice": 3200000,
+        "onHand": 38,
+        "image": "/products/perfume-lancome-la-vie.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-MISS-DIOR-BLOOMING-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Miss Dior Blooming Bouquet Eau De Toilette 50ml Tiểu Thư Ngọt Ngào",
+    "brand": "Dior",
+    "description": "Bản hòa ca của hoa mẫu đơn Damascus và hoa hồng tươi thắm, kết hợp vỏ cam Bergamot và xạ hương trắng, tôn vinh nét đẹp thanh xuân trong sáng của nàng tiểu thư Dior.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 4200,
+    "reviewCount": 1100,
+    "price": 3100000,
+    "originalPrice": 3500000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hoa Mẫu Đơn",
+      "Phong Cách Tiểu Thư"
+    ],
+    "images": [
+      "/products/perfume-miss-dior-blooming.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "MISS-DIOR-50ML",
+        "title": "Chai 50ml EDT",
+        "price": 3100000,
+        "originalPrice": 3500000,
+        "onHand": 42,
+        "image": "/products/perfume-miss-dior-blooming.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-CHANEL-CHANCE-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Chanel Chance Eau Tendre Eau De Toilette 50ml Tươi Trẻ Duyên Dáng",
+    "brand": "Chanel",
+    "description": "Chanel Chance màu hồng ngọt ngào với hương thơm dịu mát của bưởi, hoa mộc qua, hoa nhài và xạ hương trắng tinh khiết, mang lại cảm giác nữ tính, thanh lịch và tươi vui.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 3600,
+    "reviewCount": 950,
+    "price": 3600000,
+    "originalPrice": 4000000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Chanel Chance Hồng",
+      "Thanh Khiết Duyên Dáng"
+    ],
+    "images": [
+      "/products/perfume-chanel-chance.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "CHANEL-CHANCE-50ML",
+        "title": "Chai 50ml EDT",
+        "price": 3600000,
+        "originalPrice": 4000000,
+        "onHand": 35,
+        "image": "/products/perfume-chanel-chance.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-WOMEN-JO-MALONE-PEAR-30ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nữ Jo Malone London English Pear & Freesia Cologne 30ml Tao Nhã",
+    "brand": "Jo Malone",
+    "description": "Hương thơm tao nhã của quả lê chín mọng mùa thu bọc trong làn hương hoa lan Nam Phi trắng tinh khôi, làm dịu êm bởi hổ phách, hoắc hương và hương gỗ ấm áp.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nữ",
+    "categoryPath": [
+      "perfume",
+      "women_perfume",
+      "cologne"
+    ],
+    "rating": 4.8,
+    "soldCount": 2900,
+    "reviewCount": 680,
+    "price": 2150000,
+    "originalPrice": 2450000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Quả Lê & Lan Nam Phi",
+      "Hoàng Gia Anh"
+    ],
+    "images": [
+      "/products/perfume-jomalone-pear.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "UK",
+    "variants": [
+      {
+        "sku": "JOMALONE-PEAR-30ML",
+        "title": "Chai 30ml Cologne",
+        "price": 2150000,
+        "originalPrice": 2450000,
+        "onHand": 50,
+        "image": "/products/perfume-jomalone-pear.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-MEN-BLEU-DE-CHANEL-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Chanel Bleu De Chanel Eau De Parfum 100ml Bản Lĩnh Đẳng Cấp",
+    "brand": "Chanel",
+    "description": "Vua nước hoa nam thế giới kết hợp cam bưởi tươi mát, bạc hà sảng khoái cùng gỗ tuyết tùng và hổ phách trầm ấm, tôn vinh khí chất lịch lãm, tự do và kiên định của phái mạnh.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 6800,
+    "reviewCount": 1900,
+    "price": 4200000,
+    "originalPrice": 4600000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Tuyết Tùng",
+      "Lưu Hương 12H",
+      "Top 1 Nam"
+    ],
+    "images": [
+      "/products/perfume-bleu-de-chanel.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "BLEU-DE-CHANEL-100ML",
+        "title": "Chai 100ml EDP",
+        "price": 4200000,
+        "originalPrice": 4600000,
+        "onHand": 40,
+        "image": "/products/perfume-bleu-de-chanel.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-MEN-DIOR-SAUVAGE-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Dior Sauvage Eau De Parfum 100ml Hoang Dã Lôi Cuốn",
+    "brand": "Dior",
+    "description": "Hương thơm nam tính bùng nổ lấy cảm hứng từ sa mạc lúc hoàng hôn, phối hợp giữa cam Bergamot vùng Calabria tươi mát, tiêu Tứ Xuyên cay nồng và hương vani phương Đông mê hoặc.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 8200,
+    "reviewCount": 2400,
+    "price": 3950000,
+    "originalPrice": 4350000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Cam Bergamot & Tiêu Đen",
+      "Lôi Cuốn Hoang Dã"
+    ],
+    "images": [
+      "/products/perfume-dior-sauvage.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIOR-SAUVAGE-100ML",
+        "title": "Chai 100ml EDP",
+        "price": 3950000,
+        "originalPrice": 4350000,
+        "onHand": 55,
+        "image": "/products/perfume-dior-sauvage.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-MEN-VERSACE-EROS-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Versace Eros Eau De Toilette 100ml Quyến Rũ Quyền Lực",
+    "brand": "Versace",
+    "description": "Hiện thân của vị thần tình yêu Hy Lạp Eros với nốt hương bạc hà thanh mát, táo xanh giòn rụm kết hợp đậu Tonka ngọt ngào và gỗ tuyết tùng kiêu hãnh.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edt"
+    ],
+    "rating": 4.8,
+    "soldCount": 5400,
+    "reviewCount": 1350,
+    "price": 2350000,
+    "originalPrice": 2700000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Bạc Hà & Đậu Tonka",
+      "Thần Tình Yêu Eros"
+    ],
+    "images": [
+      "/products/perfume-versace-eros.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "VERSACE-EROS-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 2350000,
+        "originalPrice": 2700000,
+        "onHand": 60,
+        "image": "/products/perfume-versace-eros.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-MEN-ARMANI-ACQUA-DI-GIO-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Giorgio Armani Acqua Di Giò Pour Homme EDT 100ml Tươi Mát Biển Cả",
+    "brand": "Giorgio Armani",
+    "description": "Nước hoa nam kinh điển huyền thoại Giò Trắng, mang trọn hương vị gió biển Địa Trung Hải tươi mát, hương cam chanh thanh lọc và gỗ sồi nam tính phóng khoáng.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 4700,
+    "reviewCount": 1100,
+    "price": 2850000,
+    "originalPrice": 3200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Hương Biển Địa Trung Hải",
+      "Giò Trắng Kinh Điển"
+    ],
+    "images": [
+      "/products/perfume-armani-gio.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "ITALY",
+    "variants": [
+      {
+        "sku": "ARMANI-GIO-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 2850000,
+        "originalPrice": 3200000,
+        "onHand": 48,
+        "image": "/products/perfume-armani-gio.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-MEN-TOM-FORD-OUD-WOOD-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Nam Tom Ford Oud Wood Eau De Parfum 50ml Trầm Hương Quý Hiếm Đẳng Cấp",
+    "brand": "Tom Ford",
+    "description": "Kiệt tác nước hoa xa xỉ của Tom Ford khai thác vẻ đẹp kỳ bí của gỗ trầm hương Oud quý hiếm, gỗ hồng mộc và bạch đậu khấu, tỏa hương quyền lực và giàu sang tột bậc.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Nam",
+    "categoryPath": [
+      "perfume",
+      "men_perfume",
+      "edp"
+    ],
+    "rating": 5,
+    "soldCount": 1800,
+    "reviewCount": 520,
+    "price": 5600000,
+    "originalPrice": 6200000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Trầm Hương Oud",
+      "Xa Xỉ Đẳng Cấp"
+    ],
+    "images": [
+      "/products/perfume-tomford-oudwood.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "TOMFORD-OUDWOOD-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5600000,
+        "originalPrice": 6200000,
+        "onHand": 25,
+        "image": "/products/perfume-tomford-oudwood.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-LE-LABO-SANTAL-33-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Le Labo Santal 33 Eau De Parfum 50ml Gỗ Đàn Hương Độc Bản",
+    "brand": "Le Labo",
+    "description": "Mùi hương Niche biểu tượng toàn cầu với 33 thành phần xoay quanh gỗ đàn hương Úc, tuyết tùng Virginia, bạch đậu khấu và hoa tím, tạo nên khí chất độc bản phi giới tính.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 3400,
+    "reviewCount": 960,
+    "price": 5200000,
+    "originalPrice": 5800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Đàn Hương Úc",
+      "Mùi Hương Biểu Tượng"
+    ],
+    "images": [
+      "/products/perfume-lelabo-santal33.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "LELABO-SANTAL-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5200000,
+        "originalPrice": 5800000,
+        "onHand": 30,
+        "image": "/products/perfume-lelabo-santal33.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-LE-LABO-ANOTHER-13-50ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Le Labo Another 13 Eau De Parfum 50ml Trong Trẻo Tinh Tế",
+    "brand": "Le Labo",
+    "description": "Tuyệt phẩm mùi hương da thịt mê hoặc với hợp chất Iso E Super và Ambroxan long diên hương, hòa quyện cùng cánh hoa nhài và xạ hương tạo cảm giác trong veo, cuốn hút lạ kỳ.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 5,
+    "soldCount": 3100,
+    "reviewCount": 890,
+    "price": 5400000,
+    "originalPrice": 5900000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Mùi Da Thịt Cuốn Hút",
+      "Ambroxan Tinh Khiết"
+    ],
+    "images": [
+      "/products/perfume-lelabo-another13.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "LELABO-ANOTHER-50ML",
+        "title": "Chai 50ml EDP",
+        "price": 5400000,
+        "originalPrice": 5900000,
+        "onHand": 28,
+        "image": "/products/perfume-lelabo-another13.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-MAISON-MARGIELA-JAZZ-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Maison Margiela Replica Jazz Club EDT 100ml Rượu Rum & Vani Trầm Ấm",
+    "brand": "Maison Margiela",
+    "description": "Tái hiện không gian quán bar Jazz Brooklyn ấm áp với nốt hương nồng nàn của rượu Rum hảo hạng, lá thuốc lá thượng hạng và vani da thuộc béo ngậy ngọt ngào.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edt"
+    ],
+    "rating": 4.9,
+    "soldCount": 2600,
+    "reviewCount": 710,
+    "price": 3450000,
+    "originalPrice": 3850000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Rượu Rum & Lá Thuốc Lá",
+      "Không Gian Quán Jazz"
+    ],
+    "images": [
+      "/products/perfume-replica-jazzclub.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "REPLICA-JAZZ-100ML",
+        "title": "Chai 100ml EDT",
+        "price": 3450000,
+        "originalPrice": 3850000,
+        "onHand": 35,
+        "image": "/products/perfume-replica-jazzclub.jpg"
+      }
+    ]
+  },
+  {
+    "id": "PROD-PERFUME-UNISEX-DIPTYQUE-TAM-DAO-75ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Nước Hoa Unisex Diptyque Tam Dao Eau De Parfum 75ml Rừng Già Gỗ Đàn Hương Trầm Mặc",
+    "brand": "Diptyque",
+    "description": "Lấy cảm hứng từ rừng thiêng Tam Đảo Việt Nam, Diptyque khắc họa mùi hương gỗ đàn hương Goa thanh tịnh, gỗ bách và tuyết tùng mang lại sự tĩnh lặng, an yên cho tâm hồn.",
+    "category": "Nước hoa",
+    "subCategory": "Nước hoa Unisex",
+    "categoryPath": [
+      "perfume",
+      "unisex_perfume",
+      "edp"
+    ],
+    "rating": 4.9,
+    "soldCount": 1900,
+    "reviewCount": 540,
+    "price": 4350000,
+    "originalPrice": 4800000,
+    "inStock": true,
+    "badges": [
+      "Chính Hãng",
+      "Gỗ Đàn Hương Tam Đảo",
+      "Thanh Tịnh Thiền Định"
+    ],
+    "images": [
+      "/products/perfume-diptyque-tamdao.jpg"
+    ],
+    "safetyEthicsBadges": [
+      "PARABEN_FREE",
+      "CRUELTY_FREE"
+    ],
+    "originCountry": "FRANCE",
+    "variants": [
+      {
+        "sku": "DIPTYQUE-TAMDAO-75ML",
+        "title": "Chai 75ml EDP",
+        "price": 4350000,
+        "originalPrice": 4800000,
+        "onHand": 25,
+        "image": "/products/perfume-diptyque-tamdao.jpg"
+      }
+    ]
+  },
+  {
     "id": "PROD-FACIAL-MASK-INNISFREE-CLAY-100ML",
     "shopId": "00000000-0000-0000-0000-000000000010",
     "name": "Mặt Nạ Đất Sét Innisfree Super Volcanic Pore Clay Mask 2X 100ml",
@@ -23075,11 +23808,11 @@ export const MOCK_PRODUCTS = [
     "volumeLabel": "30ml - 50ml",
     "inStock": true,
     "categoryPath": [
-      "PERFUME",
-      "WOMEN_PERFUME",
-      "EDP"
+      "skincare",
+      "facial_care",
+      "toner"
     ],
-    "subCategory": "WOMEN_PERFUME"
+    "subCategory": "Toner / Nước hoa hồng"
   },
   {
     "id": "PROD-CRW-106",
@@ -23210,11 +23943,11 @@ export const MOCK_PRODUCTS = [
     "volumeLabel": "30ml - 50ml",
     "inStock": true,
     "categoryPath": [
-      "PERFUME",
-      "WOMEN_PERFUME",
-      "EDP"
+      "skincare",
+      "facial_care",
+      "toner"
     ],
-    "subCategory": "WOMEN_PERFUME"
+    "subCategory": "Toner / Nước hoa hồng"
   },
   {
     "id": "PROD-CRW-107",
@@ -27324,11 +28057,11 @@ export const MOCK_PRODUCTS = [
     "volumeLabel": "30ml - 50ml",
     "inStock": true,
     "categoryPath": [
-      "PERFUME",
-      "WOMEN_PERFUME",
-      "EDP"
+      "skincare",
+      "facial_care",
+      "toner"
     ],
-    "subCategory": "WOMEN_PERFUME"
+    "subCategory": "Toner / Nước hoa hồng"
   },
   {
     "id": "PROD-CRW-134",
@@ -33341,6 +34074,219 @@ export const MOCK_PRODUCTS = [
         "comedogenicRating": 0,
         "irritationRating": 0,
         "function": "20% Bơ hạt mỡ dưỡng ẩm sâu"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-COCOON-POMELO-310ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Bưởi Cocoon Giảm Gãy Rụng & Kích Thích Mọc Tóc 310ml",
+    "brand": "Cocoon",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": ["haircare", "shampoo", "hair_fall"],
+    "images": ["/products/cocoon-pomelo-shampoo.jpg"],
+    "registrationNumber": "165432/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 18500,
+    "price": 265000,
+    "originalPrice": 295000,
+    "inStock": true,
+    "badges": ["Chính Hãng", "Thuần Chay", "Kích Mọc Tóc"],
+    "targetSkinTypes": ["ALL", "OILY"],
+    "skinConcerns": ["HAIR_LOSS", "OIL_CONTROL"],
+    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
+    "safetyEthicsBadges": ["SULFATE_FREE", "PARABEN_FREE", "CRUELTY_FREE", "VEGAN"],
+    "formulationTexture": "GEL",
+    "originCountry": "Vietnam",
+    "variants": [
+      {
+        "sku": "COCOON-POMELO-310ML",
+        "title": "Chai 310ml",
+        "price": 265000,
+        "onHand": 500
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Citrus Grandis Peel Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Tinh dầu vỏ bưởi kích mọc nang tóc"
+      },
+      {
+        "name": "Panthenol",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Vitamin B5 phục hồi sợi tóc chắc khỏe"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-TSUBAKI-REPAIR-490ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Phục Hồi Tóc Hư Tổn Tsubaki Premium Moist & Repair Shampoo 490ml",
+    "brand": "Tsubaki",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": ["haircare", "shampoo", "damaged_hair"],
+    "images": ["/products/tsubaki-repair-shampoo.jpg"],
+    "registrationNumber": "198765/22/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 21000,
+    "price": 235000,
+    "originalPrice": 270000,
+    "inStock": true,
+    "badges": ["Chính Hãng", "Số 1 Nhật Bản", "Phục Hồi Sâu"],
+    "targetSkinTypes": ["DRY", "NORMAL"],
+    "skinConcerns": ["DAMAGED_HAIR", "DEHYDRATION"],
+    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
+    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "formulationTexture": "CREAM",
+    "originCountry": "Japan",
+    "variants": [
+      {
+        "sku": "TSUBAKI-MOIST-490ML",
+        "title": "Chai vòi nhấn 490ml",
+        "price": 235000,
+        "onHand": 420
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Camellia Japonica Seed Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Dầu hoa trà đỏ cấp ẩm bóng mượt"
+      },
+      {
+        "name": "Royal Jelly Extract",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Sữa ong chúa giàu protein nuôi dưỡng biểu bì tóc"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-TRESEMME-KERATIN-640G",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Giúp Tóc Vào Nếp Chuẩn Salon TRESemmé Keratin Smooth 640g",
+    "brand": "TRESemmé",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": ["haircare", "shampoo", "salon_smooth"],
+    "images": ["/products/tresemme-keratin.jpg"],
+    "registrationNumber": "142389/21/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 35000,
+    "price": 219000,
+    "originalPrice": 255000,
+    "inStock": true,
+    "badges": ["Chính Hãng", "Chuẩn Salon", "Suôn Mượt 72h"],
+    "targetSkinTypes": ["ALL"],
+    "skinConcerns": ["FRIZZY_HAIR", "FLYAWAY"],
+    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
+    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "formulationTexture": "CREAM",
+    "originCountry": "USA",
+    "variants": [
+      {
+        "sku": "TRESEMME-KERATIN-640G",
+        "title": "Chai 640g",
+        "price": 219000,
+        "onHand": 600
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Hydrolyzed Keratin",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Keratin thủy phân khóa ẩm và chống xơ rối"
+      },
+      {
+        "name": "Argania Spinosa Kernel Oil",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Dầu Argan Ma-rốc làm bóng mượt sợi tóc"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-SELSUN-100ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Chống Gàu & Ngứa Da Đầu Selsun Selenium Sulfide 1% 100ml",
+    "brand": "Selsun",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": ["haircare", "shampoo", "anti_dandruff"],
+    "images": ["/products/selsun-shampoo.jpg"],
+    "registrationNumber": "112233/20/CBMP-QLD",
+    "rating": 4.9,
+    "soldCount": 42000,
+    "price": 105000,
+    "originalPrice": 120000,
+    "inStock": true,
+    "badges": ["Chính Hãng", "Dược Liệu Trị Gàu", "Bác Sĩ Khuyên Dùng"],
+    "targetSkinTypes": ["OILY"],
+    "skinConcerns": ["DANDRUFF", "ITCHY_SCALP"],
+    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
+    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "formulationTexture": "LOTION",
+    "originCountry": "Japan",
+    "variants": [
+      {
+        "sku": "SELSUN-100ML",
+        "title": "Chai 100ml",
+        "price": 105000,
+        "onHand": 800
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Selenium Sulfide 1%",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Diệt vi nấm Malassezia gây gàu ngứa dai dẳng"
+      }
+    ]
+  },
+  {
+    "id": "PROD-HAIR-SHAMPOO-LOREAL-ELSEVE-330ML",
+    "shopId": "00000000-0000-0000-0000-000000000010",
+    "name": "Dầu Gội Phục Hồi Toàn Diện L'Oréal Paris Elseve Total Repair 5 330ml",
+    "brand": "L'Oréal",
+    "category": "Chăm sóc tóc & Da đầu",
+    "subCategory": "Dầu gội",
+    "categoryPath": ["haircare", "shampoo", "repair"],
+    "images": ["/products/loreal-elseve-shampoo.jpg"],
+    "registrationNumber": "178901/22/CBMP-QLD",
+    "rating": 4.8,
+    "soldCount": 28000,
+    "price": 149000,
+    "originalPrice": 175000,
+    "inStock": true,
+    "badges": ["Chính Hãng", "Phục Hồi 5 Dấu Hiệu Hư Tổn"],
+    "targetSkinTypes": ["ALL", "DRY"],
+    "skinConcerns": ["DAMAGED_HAIR", "SPLIT_ENDS"],
+    "keyActiveGroups": ["SOOTHING_BOTANICAL"],
+    "safetyEthicsBadges": ["PARABEN_FREE"],
+    "formulationTexture": "CREAM",
+    "originCountry": "France",
+    "variants": [
+      {
+        "sku": "LOREAL-ELSEVE-330ML",
+        "title": "Chai 330ml",
+        "price": 149000,
+        "onHand": 550
+      }
+    ],
+    "inciIngredients": [
+      {
+        "name": "Cement-Ceramide",
+        "comedogenicRating": 0,
+        "irritationRating": 0,
+        "function": "Mô phỏng chất xi măng tự nhiên hàn gắn vết nứt sợi tóc"
       }
     ]
   },

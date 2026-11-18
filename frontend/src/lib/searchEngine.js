@@ -105,6 +105,137 @@ export function getProductSearchHaystack(p) {
   return { raw, normalized, nameNorm, brandNorm };
 }
 
+// 5.1 Main Category Resolver for Category Isolation
+export function getProductMainCategory(p) {
+  if (!p) return 'UNKNOWN';
+  const name = (p.name || '').toLowerCase();
+  const cat = (p.category || '').toLowerCase();
+  const subCat = (p.subCategory || '').toLowerCase();
+  const paths = (p.categoryPath || []).map((x) => String(x).toLowerCase());
+
+  // 1. Phụ kiện làm đẹp (Beauty Tools)
+  if (
+    cat.includes('phụ kiện') ||
+    paths.includes('beauty_tools') ||
+    paths.includes('tools') ||
+    name.includes('bông tẩy trang') ||
+    name.includes('cọ trang điểm') ||
+    name.includes('mút tán') ||
+    name.includes('bấm mi') ||
+    name.includes('máy rửa mặt') ||
+    name.includes('máy massage')
+  ) {
+    return 'BEAUTY_TOOLS';
+  }
+
+  // 2. Trang điểm (Makeup & Son môi)
+  const isLipstick =
+    cat === 'lipstick' ||
+    paths.includes('lip') ||
+    /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(name) ||
+    name.includes('lipstick') ||
+    name.includes('lip tint') ||
+    name.includes('lip balm') ||
+    name.includes('lip gloss') ||
+    name.includes('son thỏi') ||
+    name.includes('son kem') ||
+    name.includes('son lì') ||
+    name.includes('son dưỡng') ||
+    name.includes('son bóng');
+
+  if (
+    cat.includes('trang điểm') ||
+    cat === 'makeup' ||
+    isLipstick ||
+    cat === 'blush' ||
+    cat === 'foundation' ||
+    cat === 'eyeshadow' ||
+    paths.includes('makeup') ||
+    name.includes('kem nền') ||
+    name.includes('cushion') ||
+    name.includes('che khuyết điểm') ||
+    name.includes('phấn phủ') ||
+    name.includes('má hồng') ||
+    name.includes('mascara') ||
+    name.includes('kẻ mắt') ||
+    name.includes('eyeliner') ||
+    name.includes('chì kẻ mày')
+  ) {
+    return 'MAKEUP';
+  }
+
+  // 3. Thực phẩm chức năng (Supplements)
+  if (
+    cat.includes('thực phẩm chức năng') ||
+    paths.includes('supplement') ||
+    subCat.includes('viên uống') ||
+    name.includes('viên uống') ||
+    name.includes('nước uống collagen') ||
+    name.includes('thực phẩm bảo vệ sức khỏe') ||
+    (name.includes('collagen') && (name.includes('uống') || name.includes('viên') || cat.includes('thực phẩm')))
+  ) {
+    return 'SUPPLEMENTS';
+  }
+
+  // 4. Chăm sóc tóc & Da đầu (Haircare)
+  if (
+    cat.includes('tóc') ||
+    cat.includes('da đầu') ||
+    paths.includes('hair') ||
+    subCat.includes('tóc') ||
+    subCat.includes('gội') ||
+    subCat.includes('xả') ||
+    name.includes('dầu gội') ||
+    name.includes('dầu xả') ||
+    name.includes('kem ủ tóc') ||
+    name.includes('mặt nạ tóc') ||
+    name.includes('xịt mọc tóc') ||
+    name.includes('thuốc nhuộm tóc') ||
+    name.includes('tinh dầu dưỡng tóc')
+  ) {
+    return 'HAIRCARE';
+  }
+
+  // 5. Chăm sóc cơ thể (Bodycare)
+  if (
+    cat.includes('cơ thể') ||
+    paths.includes('body') ||
+    subCat.includes('body') ||
+    name.includes('sữa tắm') ||
+    name.includes('dưỡng thể') ||
+    name.includes('tẩy da chết body') ||
+    name.includes('muối tắm') ||
+    name.includes('lăn khử mùi') ||
+    name.includes('xịt khử mùi') ||
+    name.includes('kem dưỡng da tay')
+  ) {
+    return 'BODYCARE';
+  }
+
+  // 6. Nước hoa (Perfume) - Loại trừ nước hoa hồng và sữa tắm hương nước hoa
+  const isToner = name.includes('nước hoa hồng') || name.includes('toner') || subCat.includes('toner');
+  const isShowerGel = name.includes('sữa tắm') || subCat.includes('sữa tắm');
+  if (
+    !isToner &&
+    !isShowerGel &&
+    (cat.includes('nước hoa') ||
+      cat.includes('perfume') ||
+      paths.includes('perfume') ||
+      subCat.includes('nước hoa') ||
+      name.includes('nước hoa') ||
+      name.includes('body mist') ||
+      name.includes('eau de parfum') ||
+      name.includes('eau de toilette') ||
+      name.includes('cologne') ||
+      name.includes('tinh dầu nước hoa'))
+  ) {
+    return 'PERFUME';
+  }
+
+  // 7. Chăm sóc da mặt (Skincare)
+  return 'SKINCARE';
+}
+
 // 6. Match Single Product Against Query (Exact, Subphrase & Token-Based)
 export function matchProduct(product, rawQuery) {
   if (!rawQuery || !rawQuery.trim()) return { matched: true, score: 0 };
@@ -112,9 +243,73 @@ export function matchProduct(product, rawQuery) {
   const qNorm = normalizeSearchText(query);
   if (!qNorm) return { matched: true, score: 0 };
 
+  const pCat = getProductMainCategory(product);
   const { normalized, nameNorm, brandNorm } = getProductSearchHaystack(product);
   const pSubCat = normalizeSearchText(product.subCategory || '');
-  const pCat = normalizeSearchText(product.category || '');
+
+  // 1. Semantic Category & Compound Phrase Disambiguation (Chống lẫn lộn thực thể)
+  // Query tìm Nước hoa (không phải nước hoa hồng, không phải sữa tắm)
+  const isPerfumeQuery = (qNorm.includes('nuoc hoa') || qNorm.includes('perfume')) && !qNorm.includes('nuoc hoa hong') && !qNorm.includes('sua tam');
+  if (isPerfumeQuery) {
+    if (pCat !== 'PERFUME') return { matched: false, score: 0 };
+    const isNuSearch = /(?:^|[\s_.,/-])(nữ|nu|women|for her)(?:[\s_.,/-]|$)/i.test(query);
+    const isNamSearch = /(?:^|[\s_.,/-])(nam|men|for him|homme)(?:[\s_.,/-]|$)/i.test(query);
+
+    if (isNuSearch && !isNamSearch) {
+      const isFemale =
+        /(?:^|[\s_.,/-])(nữ|nu|women|for her)(?:[\s_.,/-]|$)/i.test(product.name + ' ' + (product.subCategory || '')) ||
+        (product.categoryPath || []).includes('women_perfume');
+      if (!isFemale) return { matched: false, score: 0 };
+    }
+    if (isNamSearch && !isNuSearch) {
+      const isMale =
+        /(?:^|[\s_.,/-])(nam|men|for him|homme)(?:[\s_.,/-]|$)/i.test(product.name + ' ' + (product.subCategory || '')) ||
+        (product.categoryPath || []).includes('men_perfume');
+      if (!isMale) return { matched: false, score: 0 };
+    }
+    if (qNorm.includes('unisex')) {
+      const isUnisex = pSubCat.includes('unisex') || nameNorm.includes('unisex') || (product.categoryPath || []).includes('unisex_perfume');
+      if (!isUnisex) return { matched: false, score: 0 };
+    }
+  }
+
+  // Query tìm Son (Lipstick / Lip tint / Lip balm)
+  const isLipQuery = /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(query) || qNorm.includes('lipstick') || qNorm.includes('lip tint') || qNorm.includes('lip balm');
+  if (isLipQuery) {
+    const isLip =
+      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(product.name || '') ||
+      (product.category || '').toLowerCase() === 'lipstick' ||
+      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(product.subCategory || '') ||
+      (product.categoryPath || []).includes('lip');
+    if (!isLip || pCat !== 'MAKEUP') return { matched: false, score: 0 };
+  }
+
+  // Query tìm Mặt nạ (không phải mặt nạ tóc)
+  const isMaskQuery = qNorm.includes('mat na') || qNorm.includes('mask');
+  if (isMaskQuery && !qNorm.includes('toc') && !qNorm.includes('hair')) {
+    const isFaceMask = (nameNorm.includes('mat na') || pSubCat.includes('mat na')) && !nameNorm.includes('toc') && !pSubCat.includes('toc');
+    if (!isFaceMask) return { matched: false, score: 0 };
+  }
+
+  // Query tìm Dầu gội / Dầu xả
+  if (qNorm.includes('dau goi')) {
+    if (pCat !== 'HAIRCARE' || (!nameNorm.includes('dau goi') && !pSubCat.includes('dau goi') && !nameNorm.includes('shampoo'))) {
+      return { matched: false, score: 0 };
+    }
+  }
+  if (qNorm.includes('dau xa')) {
+    if (pCat !== 'HAIRCARE' || (!nameNorm.includes('dau xa') && !pSubCat.includes('dau xa') && !nameNorm.includes('conditioner'))) {
+      return { matched: false, score: 0 };
+    }
+  }
+
+  // Query tìm Sữa rửa mặt vs Sữa tắm
+  if (qNorm.includes('sua rua mat') || qNorm.includes('cleanser')) {
+    if (pCat === 'BODYCARE' || nameNorm.includes('sua tam')) return { matched: false, score: 0 };
+  }
+  if (qNorm.includes('sua tam') || qNorm.includes('shower gel') || qNorm.includes('body wash')) {
+    if (pCat === 'SKINCARE' || nameNorm.includes('sua rua mat')) return { matched: false, score: 0 };
+  }
 
   // Priority 1: Exact or Substring match
   const isExactName = nameNorm === qNorm;
@@ -138,11 +333,10 @@ export function matchProduct(product, rawQuery) {
   for (const phrase of subPhrases) {
     if (nameNorm.includes(phrase)) return { matched: true, score: 850 };
     if (pSubCat.includes(phrase)) return { matched: true, score: 800 };
-    if (pCat.includes(phrase)) return { matched: true, score: 400 };
     if (normalized.includes(phrase)) return { matched: true, score: 350 };
   }
 
-  // Priority 3: Clean alphanumeric word tokens (stripping all punctuation)
+  // Priority 3: Clean alphanumeric word tokens (ALL words must match for queries <= 3 words)
   const tokens = qNorm.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((t) => t.length > 0);
   if (tokens.length > 0) {
     const allInName = tokens.every((t) => nameNorm.includes(t));
@@ -150,10 +344,10 @@ export function matchProduct(product, rawQuery) {
     if (allInName) return { matched: true, score: 800 };
     if (allInHaystack) return { matched: true, score: 200 };
 
-    // Partial match for longer queries (e.g. 3+ words, match at least 65%)
-    if (tokens.length >= 3) {
+    // Cho phép khớp một phần chỉ với câu truy vấn dài (>= 4 từ, khớp >= 75%)
+    if (tokens.length >= 4) {
       const matchCount = tokens.filter((t) => normalized.includes(t)).length;
-      if (matchCount / tokens.length >= 0.65) {
+      if (matchCount / tokens.length >= 0.75) {
         return { matched: true, score: 150 };
       }
     }
