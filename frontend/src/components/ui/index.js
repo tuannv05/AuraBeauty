@@ -13,4 +13,5 @@ export { BorderBeam } from './border-beam';
 export { Marquee } from './marquee';
 export { BentoGrid, BentoCard } from './bento-grid';
 export { ShinyText } from './shiny-text';
+export { ModernDrawer } from './drawer';
 

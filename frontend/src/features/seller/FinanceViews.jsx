@@ -2,10 +2,23 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wallet, DollarSign, ArrowUpRight, CheckCircle2, Clock, Landmark,
-  Plus, AlertCircle, Download, FileText, Check, ShieldCheck, X
+  Plus, AlertCircle, Download, FileText, Check, ShieldCheck, X, TrendingUp
 } from 'lucide-react';
+import {
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, Legend
+} from 'recharts';
 import { crossZoneSync } from '../../lib/crossZoneSync';
 import { NumberTicker, AnimatedBadge, SpringButton } from '../../components/ui';
+
+const REVENUE_TREND_DATA = [
+  { day: 'T2 (10/11)', total: 4200000, sellerPayout: 3780000, platformFee: 420000 },
+  { day: 'T3 (11/11)', total: 8900000, sellerPayout: 8010000, platformFee: 890000 },
+  { day: 'T4 (12/11)', total: 6100000, sellerPayout: 5490000, platformFee: 610000 },
+  { day: 'T5 (13/11)', total: 5400000, sellerPayout: 4860000, platformFee: 540000 },
+  { day: 'T6 (14/11)', total: 7200000, sellerPayout: 6480000, platformFee: 720000 },
+  { day: 'T7 (15/11)', total: 11500000, sellerPayout: 10350000, platformFee: 1150000 },
+  { day: 'CN (16/11)', total: 9800000, sellerPayout: 8820000, platformFee: 980000 },
+];
 
 export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNavigateSubTab }) {
   const [finance, setFinance] = useState(() => crossZoneSync.getFinance());
@@ -118,6 +131,85 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
           </div>
         </div>
 
+        {/* Biểu Đồ Trực Quan Recharts: Doanh Thu & Tỷ Lệ Sổ Cái Kép 10% / 90% */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <TrendingUp size={16} className="text-emerald-600" />
+                Xu Hướng Dòng Tiền &amp; Doanh Thu Thực Nhận (7 Ngày Qua)
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Mô phỏng minh bạch luồng tiền hạch toán tự động theo tỷ lệ Sổ cái kép.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-emerald-600">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                Thực nhận Shop (90%)
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-amber-600">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                Phí sàn (10%)
+              </span>
+            </div>
+          </div>
+
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={REVENUE_TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="sellerPayoutGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                  </linearGradient>
+                  <linearGradient id="platformFeeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#d97706" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#d97706" stopOpacity={0.0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={{ stroke: '#e2e8f0' }} />
+                <YAxis
+                  tick={{ fontSize: 11, fill: '#64748b' }}
+                  axisLine={false}
+                  tickFormatter={(val) => `${(val / 1000000).toFixed(1)}M`}
+                />
+                <Tooltip
+                  formatter={(value, name) => [
+                    `${Number(value).toLocaleString('vi-VN')} ₫`,
+                    name === 'sellerPayout' ? 'Thực nhận (90%)' : 'Hoa hồng sàn (10%)'
+                  ]}
+                  contentStyle={{
+                    backgroundColor: '#0f172a',
+                    border: 'none',
+                    borderRadius: '12px',
+                    color: '#ffffff',
+                    fontSize: '12px',
+                    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.3)'
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="sellerPayout"
+                  stroke="#10b981"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#sellerPayoutGrad)"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="platformFee"
+                  stroke="#d97706"
+                  strokeWidth={2}
+                  fillOpacity={1}
+                  fill="url(#platformFeeGrad)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
         {/* 2 Tabs Quyết Toán */}
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
@@ -219,7 +311,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
           </div>
           <button
             onClick={() => setShowWithdrawModal(true)}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 hover:opacity-95 rounded-xl shadow-sm transition flex items-center gap-1.5"
+            className="px-5 py-2.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 hover:opacity-95 rounded-xl shadow-sm transition flex items-center gap-1.5"
           >
             <ArrowUpRight size={16} /> Yêu Cầu Rút Tiền
           </button>

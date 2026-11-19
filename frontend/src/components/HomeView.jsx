@@ -15,8 +15,12 @@ import {
   StaggerContainer,
   StaggerItem,
   ProductImage,
-  Marquee
+  Marquee,
+  BentoGrid,
+  BentoCard,
+  ShinyText
 } from './ui';
+import { HeroProductShowcaseSection } from '../features/hero3d';
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 
 const HERO_SLIDES = [
@@ -405,210 +409,86 @@ export default function HomeView({
         </StaggerContainer>
       </section>
 
-      {/* VÙNG B2: KHÔNG GIAN CÔNG NGHỆ LÀM ĐẸP BEAUTY-TECH QUỐC TẾ */}
-      <section style={{ marginBottom: '40px' }}>
-        <div
-          style={{
-            borderRadius: '24px',
-            padding: '24px',
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
-            color: '#ffffff',
-            boxShadow: '0 16px 36px -10px rgba(15,23,42,0.3)',
-            border: '1px solid rgba(255,255,255,0.1)'
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-            <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.2)', color: '#f472b6', padding: '3px 12px', borderRadius: '14px', fontSize: '12.5px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-                <Sparkles size={13} /> Aura Beauty-Tech™ Innovation Suite
-              </div>
-              <h3 style={{ fontSize: '20px', fontWeight: 850, margin: 0, color: '#ffffff' }}>
-                Trải Nghiệm Làm Đẹp Đột Phá Chuẩn Quốc Tế
-              </h3>
+      {/* VÙNG B1.5: KIỆT TÁC 3D SON THỎI HOÀNG GIA (THREE.JS PBR 360°) */}
+      <HeroProductShowcaseSection
+        onAddToCart={onAddToCart}
+        onOpenTryOn={onOpenTryOn}
+        onAddToast={onAddToast}
+      />
+
+      {/* VÙNG B2: BENTO GRID HỆ SINH THÁI CÔNG NGHỆ LÀM ĐẸP BEAUTY-TECH QUỐC TẾ */}
+      <section style={{ marginBottom: '48px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
+          <div>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.1)', color: '#db2777', padding: '4px 12px', borderRadius: '14px', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+              <Sparkles size={13} className="text-amber-500" /> Aura Beauty-Tech™ Innovation Suite
             </div>
-            <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-              Ứng dụng Trí tuệ Nhân tạo & Thực tế ảo AR 3D
-            </span>
+            <h3 style={{ fontSize: '24px', fontWeight: 850, margin: 0, color: 'var(--ink)' }}>
+              Trải Nghiệm Làm Đẹp Đột Phá Chuẩn Quốc Tế
+            </h3>
           </div>
-
-          <StaggerContainer
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}
-          >
-            {/* Card 1: AR Virtual Try-On */}
-            <StaggerItem>
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => {
-                  if (onOpenTryOn) onOpenTryOn();
-                }}
-                onKeyDown={(e) => {
-                  if ((e.key === 'Enter' || e.key === ' ') && onOpenTryOn) onOpenTryOn();
-                }}
-                style={{
-                  height: '100%',
-                  padding: '18px',
-                  borderRadius: '18px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px',
-                  userSelect: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(236,72,153,0.18)';
-                  e.currentTarget.style.borderColor = '#f472b6';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-                }}
-              >
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Sparkles size={20} style={{ color: '#ffffff' }} />
-                </div>
-                <h4 style={{ fontSize: '14.5px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                  AR Virtual Try-On
-                </h4>
-                <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                  Thử màu son Romand và cushion căng bóng 3D trực tiếp qua Webcam không cần đến showroom.
-                </p>
-                <span
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onOpenTryOn) onOpenTryOn();
-                  }}
-                  style={{ fontSize: '12.5px', fontWeight: 750, color: '#f472b6', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
-                >
-                  Thử màu son ngay →
-                </span>
-              </div>
-            </StaggerItem>
-
-            {/* Card 2: AI Skin Scanner */}
-            <StaggerItem>
-              <div
-                onClick={() => onOpenSkinScanner && onOpenSkinScanner()}
-                style={{
-                  height: '100%',
-                  padding: '18px',
-                  borderRadius: '18px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(16,185,129,0.15)';
-                  e.currentTarget.style.borderColor = '#34d399';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-                }}
-              >
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Camera size={20} style={{ color: '#ffffff' }} />
-                </div>
-                <h4 style={{ fontSize: '14.5px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                  AI Skin Scanner
-                </h4>
-                <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                  Chụp ảnh phân tích 5 chỉ số biểu bì da liễu: bã nhờn, mụn ẩn, thâm sạm và màng lipid.
-                </p>
-                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#34d399', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  Quét & chấm điểm da →
-                </span>
-              </div>
-            </StaggerItem>
-
-            {/* Card 3: 28-Day Skincare Routine & Conflict Detector */}
-            <StaggerItem>
-              <div
-                onClick={() => onNavigateRoutine && onNavigateRoutine()}
-                style={{
-                  height: '100%',
-                  padding: '18px',
-                  borderRadius: '18px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(59,130,246,0.15)';
-                  e.currentTarget.style.borderColor = '#60a5fa';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-                }}
-              >
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Calendar size={20} style={{ color: '#ffffff' }} />
-                </div>
-                <h4 style={{ fontSize: '14.5px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                  Routine 28 Ngày & Cảnh Báo Xung Đột
-                </h4>
-                <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                  Lập lịch bôi thoa Sáng/Tối chuẩn y khoa, phát hiện xung đột cấm kỵ giữa BHA & Retinol.
-                </p>
-                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#60a5fa', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  Xem chu trình bôi thoa →
-                </span>
-              </div>
-            </StaggerItem>
-
-            {/* Card 4: Beauty Pass Loyalty Tier */}
-            <StaggerItem>
-              <div
-                onClick={() => onOpenBeautyPass && onOpenBeautyPass()}
-                style={{
-                  height: '100%',
-                  padding: '18px',
-                  borderRadius: '18px',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'rgba(245,158,11,0.15)';
-                  e.currentTarget.style.borderColor = '#fde047';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-                }}
-              >
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Crown size={20} style={{ color: '#ffffff' }} />
-                </div>
-                <h4 style={{ fontSize: '14.5px', fontWeight: 800, margin: 0, color: '#ffffff' }}>
-                  Aura Beauty Pass™
-                </h4>
-                <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                  Hệ thống 4 hạng hội viên chuẩn Sephora, tích lũy điểm đổi voucher và quà sinh nhật độc quyền.
-                </p>
-                <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#fde047', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  Khám phá đặc quyền VIP →
-                </span>
-              </div>
-            </StaggerItem>
-          </StaggerContainer>
+          <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+            Bố cục Asymmetrical Bento Grid • MediaPipe 3D • AI Deep Learning
+          </span>
         </div>
+
+        <BentoGrid className="auto-rows-[19rem]">
+          {/* Card 1 (Col Span 2): AR Virtual Try-On 60 FPS */}
+          <BentoCard
+            name="Buồng Thử Son & Cushion AR 60 FPS"
+            description="Ứng dụng MediaPipe nhận diện 478 điểm lưới 3D khuôn mặt, tái hiện lớp son môi satin/lì và cushion căng bóng thời gian thực qua Webcam."
+            cta="Thử màu trực tiếp trên gương AR"
+            badge="Độc quyền 478 Mesh"
+            Icon={Sparkles}
+            onClick={() => onOpenTryOn && onOpenTryOn()}
+            className="md:col-span-2 bg-gradient-to-br from-slate-950 via-[#1C0715] to-[#0A0207] border-rose-500/30 text-white"
+            background={
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-600/25 via-transparent to-transparent opacity-80" />
+            }
+          />
+
+          {/* Card 2 (Col Span 1): AI Skin Scanner */}
+          <BentoCard
+            name="AI Face Skin Scanner"
+            description="Chụp ảnh phân tích 5 chỉ số biểu bì da liễu: bã nhờn, mụn ẩn, thâm sạm và hàng rào lipid chuẩn y khoa."
+            cta="Quét & chấm điểm da"
+            badge="AI Vision"
+            Icon={Camera}
+            onClick={() => onOpenSkinScanner && onOpenSkinScanner()}
+            className="md:col-span-1 bg-gradient-to-br from-slate-950 via-[#06281e] to-slate-950 border-emerald-500/30 text-white"
+            background={
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-emerald-600/25 via-transparent to-transparent opacity-80" />
+            }
+          />
+
+          {/* Card 3 (Col Span 1): Beauty Pass VIP */}
+          <BentoCard
+            name="Aura Beauty Pass™ VIP"
+            description="Hệ thống 4 hạng thẻ hội viên Silver, Gold, Platinum, Diamond. Hoàn tiền tích điểm và nhận hộp quà sinh nhật."
+            cta="Xem đặc quyền hạng thẻ"
+            badge="VIP Loyalty"
+            Icon={Crown}
+            onClick={() => onOpenBeautyPass && onOpenBeautyPass()}
+            className="md:col-span-1 bg-gradient-to-br from-slate-950 via-[#261604] to-slate-950 border-amber-500/30 text-white"
+            background={
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-amber-500/25 via-transparent to-transparent opacity-80" />
+            }
+          />
+
+          {/* Card 4 (Col Span 2): Routine 28 Ngày & Cảnh Báo Xung Đột */}
+          <BentoCard
+            name="Lịch Trình Routine 28 Ngày & Cảnh Báo Xung Đột Hoạt Chất"
+            description="Lập chu trình bôi thoa Sáng/Tối cá nhân hóa theo chu kỳ thay da sinh học, tự động phát hiện xung đột cấm kỵ giữa BHA, Retinol và Vitamin C."
+            cta="Xem phác đồ chu trình da liễu"
+            badge="Dermatology Science"
+            Icon={Calendar}
+            onClick={() => onNavigateRoutine && onNavigateRoutine()}
+            className="md:col-span-2 bg-gradient-to-br from-slate-950 via-[#0a1a36] to-slate-950 border-blue-500/30 text-white"
+            background={
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-blue-600/25 via-transparent to-transparent opacity-80" />
+            }
+          />
+        </BentoGrid>
       </section>
 
 
