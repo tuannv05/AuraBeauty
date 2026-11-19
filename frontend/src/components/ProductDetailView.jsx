@@ -25,9 +25,9 @@ export default function ProductDetailView({
 }) {
   if (!product) return null;
 
-  const images = product.images || [
-    'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop&q=80'
-  ];
+  const images = (product.images && product.images.length > 0)
+    ? product.images
+    : [product.image || product.imageUrl || '/brand/aura-logo-3d-full-transparent.png'];
 
   // Gallery States
   const [activeImgIdx, setActiveImgIdx] = useState(0);

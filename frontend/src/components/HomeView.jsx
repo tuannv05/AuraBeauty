@@ -607,12 +607,17 @@ export default function HomeView({
             name="Buồng Thử Son & Cushion AR 60 FPS"
             description="Ứng dụng MediaPipe nhận diện 478 điểm lưới 3D khuôn mặt, tái hiện lớp son môi satin/lì và cushion căng bóng thời gian thực qua Webcam."
             cta="Thử màu trực tiếp trên gương AR"
-            badge="Độc quyền 478 Mesh"
+            badge="✨ Độc Quyền 478 Mesh 3D"
+            badgeClassName="bg-rose-500/25 text-rose-100 border-rose-400/50 font-bold"
+            iconClassName="bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/40 border border-rose-300/40"
+            titleClassName="text-white group-hover:text-rose-200"
+            descriptionClassName="text-rose-50/90 font-normal"
+            ctaClassName="text-rose-300 group-hover:text-white font-bold tracking-wider"
             Icon={Sparkles}
             onClick={() => onOpenTryOn && onOpenTryOn()}
-            className="md:col-span-2 bg-gradient-to-br from-slate-950 via-[#1C0715] to-[#0A0207] border-rose-500/30 text-white"
+            className="md:col-span-2 bg-gradient-to-br from-[#1b0512] via-[#2f0820] to-[#12020b] border-rose-500/50 hover:border-rose-400 hover:shadow-2xl hover:shadow-rose-950/60"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-600/25 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-500/35 via-rose-900/10 to-transparent opacity-90" />
             }
           />
 
@@ -621,12 +626,17 @@ export default function HomeView({
             name="AI Face Skin Scanner"
             description="Chụp ảnh phân tích 5 chỉ số biểu bì da liễu: bã nhờn, mụn ẩn, thâm sạm và hàng rào lipid chuẩn y khoa."
             cta="Quét & chấm điểm da"
-            badge="AI Vision"
+            badge="🔍 AI Vision Scanner"
+            badgeClassName="bg-emerald-500/25 text-emerald-100 border-emerald-400/50 font-bold"
+            iconClassName="bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/40 border border-emerald-300/40"
+            titleClassName="text-white group-hover:text-emerald-200"
+            descriptionClassName="text-emerald-50/90 font-normal"
+            ctaClassName="text-emerald-300 group-hover:text-white font-bold tracking-wider"
             Icon={Camera}
             onClick={() => onOpenSkinScanner && onOpenSkinScanner()}
-            className="md:col-span-1 bg-gradient-to-br from-slate-950 via-[#06281e] to-slate-950 border-emerald-500/30 text-white"
+            className="md:col-span-1 bg-gradient-to-br from-[#021811] via-[#062c20] to-[#01100b] border-emerald-500/50 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-950/60"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-emerald-600/25 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-emerald-500/35 via-emerald-900/10 to-transparent opacity-90" />
             }
           />
 
@@ -635,12 +645,17 @@ export default function HomeView({
             name="Aura Beauty Pass™ VIP"
             description="Hệ thống 4 hạng thẻ hội viên Silver, Gold, Platinum, Diamond. Hoàn tiền tích điểm và nhận hộp quà sinh nhật."
             cta="Xem đặc quyền hạng thẻ"
-            badge="VIP Loyalty"
+            badge="👑 VIP Loyalty Club"
+            badgeClassName="bg-amber-500/25 text-amber-100 border-amber-400/50 font-bold"
+            iconClassName="bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-lg shadow-amber-500/40 border border-amber-300/40"
+            titleClassName="text-white group-hover:text-amber-200"
+            descriptionClassName="text-amber-50/90 font-normal"
+            ctaClassName="text-amber-300 group-hover:text-white font-bold tracking-wider"
             Icon={Crown}
             onClick={() => onOpenBeautyPass && onOpenBeautyPass()}
-            className="md:col-span-1 bg-gradient-to-br from-slate-950 via-[#261604] to-slate-950 border-amber-500/30 text-white"
+            className="md:col-span-1 bg-gradient-to-br from-[#1a1102] via-[#2d1e05] to-[#100a01] border-amber-500/50 hover:border-amber-400 hover:shadow-2xl hover:shadow-amber-950/60"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-amber-500/25 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-amber-500/35 via-amber-900/10 to-transparent opacity-90" />
             }
           />
 
@@ -649,12 +664,17 @@ export default function HomeView({
             name="Lịch Trình Routine 28 Ngày & Cảnh Báo Xung Đột Hoạt Chất"
             description="Lập chu trình bôi thoa Sáng/Tối cá nhân hóa theo chu kỳ thay da sinh học, tự động phát hiện xung đột cấm kỵ giữa BHA, Retinol và Vitamin C."
             cta="Xem phác đồ chu trình da liễu"
-            badge="Dermatology Science"
+            badge="🧬 Dermatology Science"
+            badgeClassName="bg-sky-500/25 text-sky-100 border-sky-400/50 font-bold"
+            iconClassName="bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/40 border border-sky-300/40"
+            titleClassName="text-white group-hover:text-sky-200"
+            descriptionClassName="text-sky-50/90 font-normal"
+            ctaClassName="text-sky-300 group-hover:text-white font-bold tracking-wider"
             Icon={Calendar}
             onClick={() => onNavigateRoutine && onNavigateRoutine()}
-            className="md:col-span-2 bg-gradient-to-br from-slate-950 via-[#0a1a36] to-slate-950 border-blue-500/30 text-white"
+            className="md:col-span-2 bg-gradient-to-br from-[#031229] via-[#08224d] to-[#020b18] border-sky-500/50 hover:border-sky-400 hover:shadow-2xl hover:shadow-sky-950/60"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-blue-600/25 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-sky-500/35 via-sky-900/10 to-transparent opacity-90" />
             }
           />
         </BentoGrid>

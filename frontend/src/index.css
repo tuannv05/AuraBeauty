@@ -497,57 +497,125 @@ input[type="number"] {
   animation: slideUp var(--transition-normal) forwards;
 }
 
-/* Toast Notification Styles */
+/* Toast Notification Styles — Luxury Haute Couture Top-Center */
 .toast-container {
   position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 2000;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999999 !important;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   pointer-events: none;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 16px;
 }
 
 @media (max-width: 768px) {
   .toast-container {
-    top: auto;
-    bottom: 80px;
-    left: 20px;
-    right: 20px;
-    align-items: center;
+    top: 20px;
+    max-width: 95vw;
   }
 }
 
 .toast-item {
-  background: var(--ink);
-  color: var(--canvas);
-  padding: 12px 18px;
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: var(--shadow-md);
+  background: rgba(18, 18, 24, 0.96);
+  color: #ffffff;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   pointer-events: auto;
-  animation: scaleUp 200ms ease;
-  max-width: 420px;
+  animation: toastSlideDown 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .toast-item.success {
-  background: #064e3b;
-  border: 1px solid #059669;
+  background: rgba(6, 78, 59, 0.96);
+  border: 1px solid #10b981;
+  color: #ecfdf5;
+  box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.5), 0 0 20px rgba(16, 185, 129, 0.25);
 }
 
 .toast-item.warning {
-  background: #78350f;
-  border: 1px solid #d97706;
+  background: rgba(69, 26, 3, 0.96);
+  border: 1px solid #f59e0b;
+  color: #fffbeb;
+  box-shadow: 0 25px 50px -12px rgba(69, 26, 3, 0.5), 0 0 20px rgba(245, 158, 11, 0.25);
 }
 
 .toast-item.error {
-  background: #7f1d1d;
-  border: 1px solid #dc2626;
+  background: rgba(76, 5, 25, 0.96);
+  border: 1px solid #f43f5e;
+  color: #fff1f2;
+  box-shadow: 0 25px 50px -12px rgba(76, 5, 25, 0.5), 0 0 20px rgba(244, 63, 94, 0.25);
+}
+
+.toast-item.info {
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid #38bdf8;
+  color: #f0f9ff;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5), 0 0 20px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes toastSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Sonner Toaster Overrides — Centered, prominent, easy to read */
+[data-sonner-toaster] {
+  top: 32px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  right: auto !important;
+  z-index: 999999 !important;
+}
+
+[data-sonner-toast] {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  padding: 16px 24px !important;
+  border-radius: 16px !important;
+  min-width: 400px !important;
+  max-width: 580px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.1) !important;
+  line-height: 1.5 !important;
+}
+
+[data-sonner-toast][data-type="warning"] {
+  background-color: #fffbeb !important;
+  color: #92400e !important;
+  border: 1.5px solid #f59e0b !important;
+}
+
+[data-sonner-toast][data-type="success"] {
+  background-color: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1.5px solid #10b981 !important;
+}
+
+[data-sonner-toast][data-type="error"] {
+  background-color: #fff1f2 !important;
+  color: #9f1239 !important;
+  border: 1.5px solid #f43f5e !important;
 }
 
 /* Product Card Interactions */

@@ -316,7 +316,7 @@ export default function App() {
       />
 
       {/* 1. Global Toast Containers (Sonner Luxury + Native Fallback) */}
-      <Toaster position="top-right" richColors theme="light" closeButton duration={3500} />
+      <Toaster position="top-center" richColors theme="system" closeButton duration={4000} />
       <ToastContainer toasts={toasts} onDismiss={removeToast} />
 
       {/* 1.1 Auth Modal */}

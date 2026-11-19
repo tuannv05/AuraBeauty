@@ -1627,8 +1627,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/PROD-WAKEMAKE-BLURRING.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg"
+      "/products/SKU-WAKEMAKE-01.jpg",
+      "/products/SKU-WAKEMAKE-02.jpg"
     ],
     "variants": [
       {
@@ -1899,9 +1899,9 @@ export const MOCK_PRODUCTS = [
       "Voucher Xtra"
     ],
     "images": [
+      "/products/PROD-LIPONLIP-STUDIO.jpg",
       "/products/PROD-LIPONLIP.jpg",
-      "/products/macro-lipstick-angle.jpg",
-      "/products/macro-lipstick-swatch.jpg"
+      "/products/SKU-LIPONLIP-01.jpg"
     ],
     "variants": [
       {
@@ -31261,8 +31261,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-2.jpg",
+      "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31310,8 +31310,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-2.jpg",
+      "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31358,8 +31358,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--2.jpg",
+      "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31407,8 +31407,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-2.jpg",
+      "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31452,8 +31452,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-2.jpg",
+      "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -31497,8 +31497,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-2.jpg",
+      "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31546,8 +31546,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-2.jpg",
+      "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31595,8 +31595,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-2.jpg",
+      "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31644,8 +31644,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-2.jpg",
+      "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31693,8 +31693,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-2.jpg",
+      "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31742,8 +31742,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg"
+      "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-2.jpg",
+      "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31794,8 +31794,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg"
+      "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--2.jpg",
+      "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31844,8 +31844,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg"
+      "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-2.jpg",
+      "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31893,8 +31893,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg"
+      "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-2.jpg",
+      "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31942,8 +31942,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-foundation-swatch.jpg"
+      "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-2.jpg",
+      "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -31991,8 +31991,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-2.jpg",
+      "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32035,8 +32035,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-2.jpg",
+      "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32079,8 +32079,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-2.jpg",
+      "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32123,8 +32123,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-2.jpg",
+      "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32167,8 +32167,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-2.jpg",
+      "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32211,8 +32211,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-2.jpg",
+      "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32255,8 +32255,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-2.jpg",
+      "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32299,8 +32299,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-2.jpg",
+      "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32343,8 +32343,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-2.jpg",
+      "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32387,8 +32387,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-2.jpg",
+      "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32431,8 +32431,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-2.jpg",
+      "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32486,8 +32486,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-2.jpg",
+      "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32530,8 +32530,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg"
+      "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-2.jpg",
+      "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32574,8 +32574,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg"
+      "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-2.jpg",
+      "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32625,8 +32625,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-serum-drop.jpg"
+      "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-2.jpg",
+      "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32669,8 +32669,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-2.jpg",
+      "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32713,8 +32713,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-2.jpg",
+      "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32757,8 +32757,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg",
-      "/products/macro-cream-jar.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-2.jpg",
+      "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32801,8 +32801,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-2.jpg",
+      "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32845,8 +32845,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-2.jpg",
+      "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -32977,8 +32977,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-hair-oil-drop.jpg"
+      "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--2.jpg",
+      "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33285,8 +33285,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-2.jpg",
+      "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33329,8 +33329,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-2.jpg",
+      "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33374,8 +33374,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-2.jpg",
+      "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33419,8 +33419,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-2.jpg",
+      "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33464,8 +33464,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-2.jpg",
+      "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33509,8 +33509,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-2.jpg",
+      "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33554,8 +33554,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-2.jpg",
+      "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -33607,8 +33607,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-2.jpg",
+      "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-3.jpg"
     ],
     "targetSkinTypes": [
       "OILY",
@@ -33656,8 +33656,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-2.jpg",
+      "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-3.jpg"
     ],
     "targetSkinTypes": [
       "ACNE_PRONE"
@@ -33703,8 +33703,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-2.jpg",
+      "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33750,8 +33750,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-2.jpg",
+      "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33794,8 +33794,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--2.jpg",
+      "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--3.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -33846,8 +33846,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--2.jpg",
+      "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--3.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -33894,8 +33894,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-2.jpg",
+      "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -33942,8 +33942,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg",
-      "/products/macro-serum-angle.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-2.jpg",
+      "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-3.jpg"
     ],
     "targetSkinTypes": [
       "DRY",
@@ -33991,8 +33991,8 @@ export const MOCK_PRODUCTS = [
     ],
     "images": [
       "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-powder-pan.jpg"
+      "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-2.jpg",
+      "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-3.jpg"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES"
@@ -34760,9 +34760,9 @@ export const MOCK_PRODUCTS = [
     "category": "Nước hoa",
     "subCategory": "Nước hoa Nữ",
     "images": [
-      "/products/niche-frag-001.webp",
-      "/products/macro-perfume-flacon.jpg",
-      "/products/macro-perfume-mist.jpg"
+      "/products/CHANEL-COCO-50ML.webp",
+      "/products/perfume-chanel-chance.jpg",
+      "/products/perfume-chanel-chance-angle.jpg"
     ],
     "registrationNumber": "198200/23/CBMP-QLD",
     "rating": 5,
@@ -35279,9 +35279,9 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Bút kẻ mắt (Eyeliner nước / chì)",
     "images": [
-      "/products/niche-makeup-003.webp",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-1.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-2.jpg",
+      "/products/prod-makeup-eyeliner-kissme-0-4ml-real-3.jpg"
     ],
     "registrationNumber": "CBMP-14221/20/CBMP-QLD",
     "rating": 4.9,
@@ -35405,9 +35405,8 @@ export const MOCK_PRODUCTS = [
     "category": "Trang điểm",
     "subCategory": "Chì kẻ mày & Gel định hình mày",
     "images": [
-      "/products/niche-makeup-005.webp",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-gel.jpg"
+      "/products/INNI-EYEBROW-04.webp",
+      "/products/INNI-EYEBROW-05.webp"
     ],
     "registrationNumber": "CBMP-17552/21/CBMP-QLD",
     "rating": 4.7,
@@ -35868,9 +35867,11 @@ export const MOCK_PRODUCTS = [
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
     "description": "Kem tắm tẩy tế bào chết toàn thân Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter chiết xuất hạt lựu đỏ và bơ hạt mỡ. Công thức giàu độ ẩm với 1/4 kem dưỡng ẩm của Dove tạo sự mềm mại tức thì, hạt tẩy tế bào chết kích thước cát mịn nhẹ nhàng loại bỏ lớp da chết xỉn màu và phục hồi dưỡng chất tự nhiên.",
     "images": [
-      "/products/dove-pomegranate-top-lid.jpg",
-      "/products/macro-luxury-box.jpg",
-      "/products/macro-cream-swirl.jpg"
+      "/products/prod-dove-exfoliating-pomegranate-real-1.jpg",
+      "/products/dove-pomegranate-main.jpg",
+      "/products/dove-pomegranate-cream-texture.jpg",
+      "/products/dove-pomegranate-swatch.jpg",
+      "/products/dove-pomegranate-back-label.jpg"
     ],
     "registrationNumber": "CBMP-19834/23/CBMP-QLD",
     "rating": 4.9,
@@ -35977,7 +35978,7 @@ export const MOCK_PRODUCTS = [
         "function": "Cồn béo dưỡng ẩm làm mềm da không gây khô căng"
       }
     ],
-    "image": "/products/dove-pomegranate-top-lid.jpg"
+    "image": "/products/prod-dove-exfoliating-pomegranate-real-1.jpg"
   },
   {
     "id": "niche-body-012",
