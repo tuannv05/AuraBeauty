@@ -26,33 +26,71 @@ import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 const HERO_SLIDES = [
   {
     id: 1,
-    title: 'Đánh Thức Làn Da Căng Bóng',
-    subtitle: 'Khám phá tinh chất trà xanh hữu cơ Jeju & 5 tầng Hyaluronic Acid đột phá.',
-    ctaText: 'Khám phá ngay',
-    category: 'Serum',
-    bgGradient: 'linear-gradient(135deg, #141414 0%, #2a2a2a 100%)',
-    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1200&auto=format&fit=crop&q=80',
-    badge: 'Bộ Sưu Tập Mùa Thu 2026'
+    productId: 'PROD-CRW-115',
+    brand: 'Estée Lauder',
+    title: 'Serum Phục Hồi Đêm Biểu Tượng Toàn Cầu',
+    subtitle: 'Công nghệ Chronolux™ độc quyền giúp tối ưu hóa chu kỳ phục hồi đêm tự nhiên, tăng sinh collagen và tái tạo làn da săn chắc rạng rỡ.',
+    ctaText: 'Khám phá sản phẩm',
+    action: 'product',
+    category: 'Serum & Tinh chất',
+    price: 2650000,
+    originalPrice: 2950000,
+    rating: 4.95,
+    reviewsCount: '2.8k',
+    bgGradient: 'linear-gradient(135deg, #18120b 0%, #2f2113 50%, #120e08 100%)',
+    image: '/products/PROD-CRW-115-main.jpg',
+    badge: 'Bestseller No. 1 Toàn Cầu'
   },
   {
     id: 2,
-    title: 'Giải Pháp Mụn Chuẩn Da Liễu',
-    subtitle: 'Ức chế vi khuẩn C.acnes, ngừa thâm mụn tái phát thấy rõ sau 8 giờ.',
-    ctaText: 'Xem sản phẩm',
-    category: 'Làm sạch',
-    bgGradient: 'linear-gradient(135deg, #092c48 0%, #174d75 100%)',
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=1200&auto=format&fit=crop&q=80',
-    badge: 'Số 1 Được Bác Sĩ Khuyên Dùng'
+    productId: 'PROD-PERFUME-WOMEN-DIOR-JADORE-50ML',
+    brand: 'Dior',
+    title: 'Dior J\'adore — Nốt Hương Hoàng Gia Pháp',
+    subtitle: 'Bản hòa ca tinh tế của hoa ngọc lan tây Comoros, hoa hồng Damascena và hoa nhài Sambac, biểu tượng quyến rũ vượt thời gian.',
+    ctaText: 'Khám phá hương thơm',
+    action: 'product',
+    category: 'Nước hoa Nữ',
+    price: 3450000,
+    originalPrice: 3850000,
+    rating: 5.0,
+    reviewsCount: '1.8k',
+    bgGradient: 'linear-gradient(135deg, #22190a 0%, #443213 50%, #151006 100%)',
+    image: '/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg',
+    badge: 'Kiệt Tác Nước Hoa Pháp'
   },
   {
     id: 3,
-    title: 'Son Kem Lì Mịn Như Bơ Tan',
-    subtitle: 'Bảng màu cam đất & hồng khô trendy, che phủ hoàn hảo rãnh môi suốt 8H.',
-    ctaText: 'Thử màu son',
-    category: 'Trang điểm',
-    bgGradient: 'linear-gradient(135deg, #4a121a 0%, #7d2634 100%)',
-    image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1200&auto=format&fit=crop&q=80',
-    badge: 'Hot Trend Châu Á'
+    productId: 'PROD-CRW-020',
+    brand: 'YSL Beaute',
+    title: 'YSL The Slim — Đẳng Cấp Thỏi Vàng Couture',
+    subtitle: 'Đầu son vuông vắn đột phá giúp viền môi sắc nét, chất son matte mịn như nhung bám màu lâu trôi suốt 16H với độ che phủ đỉnh cao.',
+    ctaText: 'Thử màu son AR 60 FPS',
+    action: 'tryOn',
+    category: 'Son thỏi lì',
+    price: 980000,
+    originalPrice: 1176000,
+    rating: 4.9,
+    reviewsCount: '3.2k',
+    bgGradient: 'linear-gradient(135deg, #2b0b12 0%, #541624 50%, #1a050b 100%)',
+    image: '/products/PROD-CRW-020-main.jpg',
+    badge: 'Biểu Tượng Son Lì Paris'
+  },
+  {
+    id: 4,
+    productId: 'PROD-CRW-102',
+    brand: 'Paula\'s Choice',
+    title: 'Paula\'s Choice Clinical 20% Niacinamide',
+    subtitle: 'Nồng độ 20% Niacinamide tinh khiết giúp siết chặt lỗ chân lông nở rộng, cải thiện bề mặt da thô sần và làm mờ thâm nám chuẩn y khoa.',
+    ctaText: 'Xem chi tiết & Hoạt chất',
+    action: 'product',
+    category: 'Dược mỹ phẩm',
+    price: 1550000,
+    originalPrice: 1750000,
+    rating: 4.85,
+    reviewsCount: '1.4k',
+    bgGradient: 'linear-gradient(135deg, #091724 0%, #122e48 50%, #061019 100%)',
+    image: '/products/PROD-CRW-102-main.jpg',
+    badge: 'Dược Mỹ Phẩm Chuẩn Y Khoa'
   }
 ];
 
@@ -220,10 +258,15 @@ export default function HomeView({
                       variant="rose"
                       size="md"
                       onClick={() => {
-                        if (slide.ctaText === 'Thử màu son' && onOpenTryOn) {
+                        if (slide.action === 'tryOn' && onOpenTryOn) {
                           onOpenTryOn();
                         } else {
-                          onNavigateCatalog();
+                          const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
+                          if (prod && onSelectProduct) {
+                            onSelectProduct(prod);
+                          } else {
+                            onNavigateCatalog();
+                          }
                         }
                       }}
                       className="shadow-md font-bold"
@@ -231,6 +274,30 @@ export default function HomeView({
                       <span>{slide.ctaText}</span>
                       <ArrowRight size={15} />
                     </SpringButton>
+
+                    {slide.action === 'tryOn' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
+                          if (prod && onSelectProduct) onSelectProduct(prod);
+                        }}
+                        style={{
+                          background: 'rgba(255, 255, 255, 0.12)',
+                          border: '1px solid rgba(255, 255, 255, 0.3)',
+                          color: '#FFFFFF',
+                          padding: '10px 18px',
+                          borderRadius: '999px',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                          transition: 'all 0.2s'
+                        }}
+                        className="hover:bg-white/20"
+                      >
+                        Xem chi tiết thỏi son
+                      </button>
+                    )}
                   </div>
 
                   {/* Trust Metrics Counter (Haute Couture Champagne Gold) */}
@@ -258,7 +325,7 @@ export default function HomeView({
                   </div>
                 </div>
 
-                {/* Hero Product Image */}
+                {/* Hero Product Showcase Pedestal Card */}
                 <div
                   style={{
                     flex: 1,
@@ -269,22 +336,122 @@ export default function HomeView({
                   }}
                   className="hero-image-wrap"
                 >
-                  <motion.img
-                    src={slide.image}
-                    alt={slide.title}
+                  <motion.div
                     key={slide.id}
-                    initial={{ scale: 1.05, opacity: 0.8 }}
+                    initial={{ scale: 0.95, opacity: 0.7 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
-                    style={{
-                      width: '340px',
-                      height: '340px',
-                      objectFit: 'cover',
-                      borderRadius: 'var(--radius-lg)',
-                      boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
-                      border: '4px solid rgba(255,255,255,0.1)'
+                    transition={{ duration: 0.6, ease: 'easeOut' }}
+                    onClick={() => {
+                      const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
+                      if (prod && onSelectProduct) onSelectProduct(prod);
+                      else onNavigateCatalog();
                     }}
-                  />
+                    style={{
+                      width: '350px',
+                      height: '350px',
+                      background: '#FFFFFF',
+                      borderRadius: '24px',
+                      padding: '22px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      position: 'relative',
+                      cursor: 'pointer',
+                      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(197, 160, 89, 0.35)'
+                    }}
+                    className="group/herocard hover:scale-[1.02] transition-transform duration-300"
+                    title={`Bấm xem chi tiết ${slide.title}`}
+                  >
+                    {/* Header inside Card: Brand & Rating */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '16px',
+                        left: '18px',
+                        right: '18px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        zIndex: 2
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          color: '#121212',
+                          background: 'rgba(242, 240, 235, 0.95)',
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          border: '1px solid rgba(0,0,0,0.06)'
+                        }}
+                      >
+                        {slide.brand}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '12px',
+                          fontWeight: 700,
+                          color: '#C5A059',
+                          background: '#121212',
+                          padding: '4px 10px',
+                          borderRadius: '999px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '3px'
+                        }}
+                      >
+                        ★ {slide.rating}
+                      </span>
+                    </div>
+
+                    {/* Centered Authentic Product Packshot */}
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      style={{
+                        width: '230px',
+                        height: '230px',
+                        objectFit: 'contain',
+                        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.12))',
+                        transition: 'transform 0.4s ease'
+                      }}
+                      className="group-hover/herocard:scale-105"
+                    />
+
+                    {/* Footer Price Pill at Bottom */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        bottom: '16px',
+                        background: 'linear-gradient(135deg, #121212 0%, #222222 100%)',
+                        color: '#FAF9F6',
+                        padding: '6px 16px',
+                        borderRadius: '999px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        boxShadow: '0 8px 16px rgba(0,0,0,0.25)',
+                        border: '1px solid rgba(197, 160, 89, 0.4)',
+                        zIndex: 2
+                      }}
+                    >
+                      <span style={{ fontSize: '13px', fontWeight: 800, color: '#E2C582' }}>
+                        {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(slide.price)}
+                      </span>
+                      {slide.originalPrice && (
+                        <span style={{ fontSize: '11px', textDecoration: 'line-through', opacity: 0.6 }}>
+                          {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(slide.originalPrice)}
+                        </span>
+                      )}
+                      <span style={{ fontSize: '11px', fontWeight: 600, color: '#FAF9F6', marginLeft: '2px' }}>
+                        Xem ngay →
+                      </span>
+                    </div>
+                  </motion.div>
                 </div>
               </div>
             );
