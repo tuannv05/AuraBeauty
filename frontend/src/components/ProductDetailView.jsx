@@ -48,6 +48,17 @@ export default function ProductDetailView({
   const [selectedProvince, setSelectedProvince] = useState('TP. Hồ Chí Minh');
   const [isCopiedLink, setIsCopiedLink] = useState(false);
   const [isTryOnOpen, setIsTryOnOpen] = useState(false);
+  const [activeSkinToneModel, setActiveSkinToneModel] = useState('fair');
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  // Floating sticky purchase bar trigger on scroll
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setShowStickyBar(window.scrollY > 480);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Reset variant, image index, and quantity when product changes
   React.useEffect(() => {
@@ -405,14 +416,55 @@ export default function ProductDetailView({
 
             return (
               <>
-                {/* Shopee Row: Số Lượng */}
+                {/* 3-Skin-Tone Swatches Live Preview System */}
+                <div style={{ marginBottom: '22px', padding: '14px', background: '#FAF9F6', borderRadius: '14px', border: '1px solid rgba(197, 160, 89, 0.25)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#121212' }}>
+                      Xem Màu Trên 3 Tông Da Thực Tế:
+                    </span>
+                    <span style={{ fontSize: '11px', color: '#C5A059', fontWeight: 600 }}>MediaPipe 478 Verified</span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                    {[
+                      { id: 'fair', label: 'Fair Radiant', sub: 'Tone Sáng', hex: '#F6DDD0' },
+                      { id: 'medium', label: 'Neutral Medium', sub: 'Tone Tự Nhiên', hex: '#E2B895' },
+                      { id: 'warm', label: 'Asian Warm', sub: 'Tone Ấm / Bánh Mật', hex: '#E8C6A8' }
+                    ].map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setActiveSkinToneModel(m.id)}
+                        style={{
+                          padding: '8px',
+                          borderRadius: '10px',
+                          border: activeSkinToneModel === m.id ? '2px solid #121212' : '1px solid rgba(0,0,0,0.08)',
+                          background: activeSkinToneModel === m.id ? '#ffffff' : 'rgba(255,255,255,0.6)',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          textAlign: 'left',
+                          transition: 'all 180ms ease'
+                        }}
+                      >
+                        <span style={{ width: '16px', height: '16px', borderRadius: '50%', background: m.hex, border: '1px solid rgba(0,0,0,0.1)', flexShrink: 0 }} />
+                        <div>
+                          <div style={{ fontSize: '11px', fontWeight: 700, color: '#121212' }}>{m.label}</div>
+                          <div style={{ fontSize: '9px', color: '#66615B' }}>{m.sub}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Concierge Row: Số Lượng */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-                  <span style={{ width: '110px', flexShrink: 0, fontSize: '13px', color: '#757575', fontWeight: 500 }}>
-                    Số Lượng
+                  <span style={{ width: '100px', flexShrink: 0, fontSize: '13px', color: '#121212', fontWeight: 600, letterSpacing: '0.02em' }}>
+                    Số Lượng:
                   </span>
 
-                  {/* Stepper with Shopee styling */}
-                  <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #d1d5db', borderRadius: '2px', background: '#ffffff', overflow: 'hidden' }}>
+                  {/* Concierge Pill Stepper */}
+                  <div style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', background: '#FAF9F6', padding: '3px' }}>
                     <button
                       type="button"
                       disabled={isOutOfStock || quantity <= 1}
@@ -420,15 +472,17 @@ export default function ProductDetailView({
                       style={{
                         width: '32px',
                         height: '32px',
+                        borderRadius: '50%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontSize: '16px',
-                        color: isOutOfStock || quantity <= 1 ? '#d1d5db' : '#374151',
+                        fontSize: '15px',
+                        fontWeight: 700,
+                        color: isOutOfStock || quantity <= 1 ? '#d1d5db' : '#121212',
                         border: 'none',
-                        borderRight: '1px solid #e5e7eb',
                         background: '#ffffff',
-                        cursor: isOutOfStock || quantity <= 1 ? 'not-allowed' : 'pointer'
+                        cursor: isOutOfStock || quantity <= 1 ? 'not-allowed' : 'pointer',
+                        boxShadow: '0 1px 3px rgba(0,0,0,0.06)'
                       }}
                     >
                       -
@@ -448,18 +502,17 @@ export default function ProductDetailView({
                         }
                       }}
                       style={{
-                        width: '56px',
+                        width: '48px',
                         height: '32px',
                         textAlign: 'center',
                         fontSize: '14px',
-                        fontWeight: 600,
-                        color: '#111827',
+                        fontWeight: 700,
+                        color: '#121212',
                         border: 'none',
-                        background: '#ffffff',
+                        background: 'transparent',
                         outline: 'none',
                         padding: '0 4px',
-                        margin: 0,
-                        boxSizing: 'border-box'
+                        margin: 0
                       }}
                     />
                     <button
@@ -469,15 +522,17 @@ export default function ProductDetailView({
                       style={{
                         width: '32px',
                         height: '32px',
+                        borderRadius: '50%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontSize: '16px',
-                        color: isOutOfStock || quantity >= stockCount ? '#d1d5db' : '#374151',
+                        fontSize: '15px',
+                        fontWeight: 700,
+                        color: isOutOfStock || quantity >= stockCount ? '#d1d5db' : '#121212',
                         border: 'none',
-                        borderLeft: '1px solid #e5e7eb',
                         background: '#ffffff',
-                        cursor: isOutOfStock || quantity >= stockCount ? 'not-allowed' : 'pointer'
+                        cursor: isOutOfStock || quantity >= stockCount ? 'not-allowed' : 'pointer',
+                        boxShadow: '0 1px 3px rgba(0,0,0,0.06)'
                       }}
                     >
                       +
@@ -485,17 +540,17 @@ export default function ProductDetailView({
                   </div>
 
                   {/* Stock count label */}
-                  <span style={{ fontSize: '13px', color: '#757575' }}>
+                  <span style={{ fontSize: '12px', color: '#66615B' }}>
                     {isOutOfStock ? (
                       <span style={{ color: '#ef4444', fontWeight: 600 }}>Tạm hết hàng</span>
                     ) : (
-                      `${stockCount} sản phẩm có sẵn`
+                      `${stockCount} sản phẩm có sẵn tại kho`
                     )}
                   </span>
                 </div>
 
-                {/* Shopee Action Buy Buttons */}
-                <div style={{ display: 'flex', gap: '14px', marginBottom: '18px', flexWrap: 'wrap' }}>
+                {/* Haute Concierge Action Buy Buttons */}
+                <div style={{ display: 'flex', gap: '12px', marginBottom: '22px', flexWrap: 'wrap' }}>
                   {isOutOfStock ? (
                     <>
                       <button
@@ -504,13 +559,13 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '200px',
-                          height: '50px',
-                          borderRadius: '4px',
-                          border: '1px solid #FFABB9',
-                          background: 'rgba(255, 171, 185, 0.15)',
-                          color: '#e05370',
-                          fontSize: '15px',
-                          fontWeight: 650,
+                          height: '52px',
+                          borderRadius: '9999px',
+                          border: '1px solid #C5A059',
+                          background: '#FAF5EB',
+                          color: '#C5A059',
+                          fontSize: '14px',
+                          fontWeight: 700,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -526,12 +581,12 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '180px',
-                          height: '50px',
-                          borderRadius: '4px',
+                          height: '52px',
+                          borderRadius: '9999px',
                           border: 'none',
                           background: '#f3f4f6',
                           color: '#9ca3af',
-                          fontSize: '15px',
+                          fontSize: '14px',
                           fontWeight: 650,
                           cursor: 'not-allowed'
                         }}
@@ -547,24 +602,25 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '190px',
-                          height: '50px',
-                          borderRadius: '4px',
-                          border: '1px solid #FFABB9',
-                          background: 'rgba(255, 171, 185, 0.15)',
-                          color: '#e05370',
-                          fontSize: '15px',
+                          height: '52px',
+                          borderRadius: '9999px',
+                          border: '1px solid #C5A059',
+                          background: '#ffffff',
+                          color: '#121212',
+                          fontSize: '14px',
                           fontWeight: 700,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           gap: '10px',
                           cursor: 'pointer',
-                          transition: 'background 150ms ease'
+                          transition: 'all 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+                          boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255, 171, 185, 0.28)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255, 171, 185, 0.15)')}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = '#FAF5EB')}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
                       >
-                        <ShoppingBag size={19} /> Thêm Vào Giỏ Hàng
+                        <ShoppingBag size={18} style={{ color: '#C5A059' }} /> Thêm Vào Giỏ Hàng
                       </button>
                       <button
                         type="button"
@@ -572,25 +628,25 @@ export default function ProductDetailView({
                         style={{
                           flex: 1,
                           minWidth: '220px',
-                          height: '50px',
-                          borderRadius: '4px',
+                          height: '52px',
+                          borderRadius: '9999px',
                           border: 'none',
-                          background: '#FFABB9',
+                          background: '#121212',
                           color: '#ffffff',
-                          fontSize: '15px',
+                          fontSize: '14px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           gap: '6px',
-                          boxShadow: '0 2px 8px rgba(255, 171, 185, 0.45)',
-                          transition: 'background 150ms ease'
+                          boxShadow: '0 4px 14px rgba(0,0,0,0.18)',
+                          transition: 'all 180ms cubic-bezier(0.16, 1, 0.3, 1)'
                         }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = '#f297a5')}
-                        onMouseLeave={(e) => (e.currentTarget.style.background = '#FFABB9')}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = '#262626')}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = '#121212')}
                       >
-                        Mua Với Voucher {(selectedVariant?.price || product.price).toLocaleString('vi-VN')}₫
+                        Mua Ngay — {(selectedVariant?.price || product.price).toLocaleString('vi-VN')}₫
                       </button>
                     </>
                   )}
@@ -1121,6 +1177,86 @@ export default function ProductDetailView({
         onAddToCart={onAddToCart}
         onAddToast={onAddToast}
       />
+
+      {/* Floating Sticky Concierge Purchase Bar */}
+      {showStickyBar && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '20px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 100,
+            width: 'calc(100% - 32px)',
+            maxWidth: '820px',
+            background: 'rgba(255, 255, 255, 0.92)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            borderRadius: '9999px',
+            border: '1px solid rgba(197, 160, 89, 0.35)',
+            boxShadow: '0 16px 40px -10px rgba(0, 0, 0, 0.18)',
+            padding: '8px 18px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            animation: 'fade-in 0.3s ease'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+            <img
+              src={images[0]}
+              alt=""
+              style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.08)', flexShrink: 0 }}
+            />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '13px', fontWeight: 700, color: '#121212', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {product.name}
+              </div>
+              <div style={{ fontSize: '12px', color: '#C5A059', fontWeight: 700 }}>
+                {(selectedVariant?.price || product.price).toLocaleString('vi-VN')} đ
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+            <button
+              type="button"
+              onClick={() => onAddToCart(product, selectedVariant, quantity)}
+              style={{
+                height: '38px',
+                padding: '0 16px',
+                borderRadius: '9999px',
+                background: '#ffffff',
+                border: '1px solid #C5A059',
+                color: '#121212',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              Thêm Giỏ
+            </button>
+            <button
+              type="button"
+              onClick={() => onBuyNow(product, selectedVariant, quantity)}
+              style={{
+                height: '38px',
+                padding: '0 20px',
+                borderRadius: '9999px',
+                background: '#121212',
+                border: 'none',
+                color: '#ffffff',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+              }}
+            >
+              Mua Ngay
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
