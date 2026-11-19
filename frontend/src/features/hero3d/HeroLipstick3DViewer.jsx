@@ -44,17 +44,23 @@ export default function HeroLipstick3DViewer({
 
       // Adjust physical roughness & clearcoat based on finish
       if (finishType === 'matte') {
-        bulletMaterialRef.current.roughness = 0.58;
-        bulletMaterialRef.current.clearcoat = 0.05;
-        bulletMaterialRef.current.clearcoatRoughness = 0.3;
+        bulletMaterialRef.current.roughness = 0.52;
+        bulletMaterialRef.current.clearcoat = 0.08;
+        bulletMaterialRef.current.clearcoatRoughness = 0.35;
+        bulletMaterialRef.current.sheen = 0.85;
       } else if (finishType === 'satin') {
-        bulletMaterialRef.current.roughness = 0.35;
-        bulletMaterialRef.current.clearcoat = 0.4;
+        bulletMaterialRef.current.roughness = 0.30;
+        bulletMaterialRef.current.clearcoat = 0.45;
         bulletMaterialRef.current.clearcoatRoughness = 0.15;
+        bulletMaterialRef.current.sheen = 0.65;
       } else if (finishType === 'gloss') {
-        bulletMaterialRef.current.roughness = 0.15;
-        bulletMaterialRef.current.clearcoat = 0.95;
+        bulletMaterialRef.current.roughness = 0.12;
+        bulletMaterialRef.current.clearcoat = 0.98;
         bulletMaterialRef.current.clearcoatRoughness = 0.05;
+        bulletMaterialRef.current.sheen = 0.35;
+      }
+      if (bulletMaterialRef.current.sheenColor) {
+        bulletMaterialRef.current.sheenColor.set(activeColorHex).lerp(new THREE.Color(0xffffff), 0.25);
       }
     }
   }, [activeColorHex, finishType]);
@@ -88,66 +94,69 @@ export default function HeroLipstick3DViewer({
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // --- Studio Three-Point Lighting ---
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 3.2);
+    // --- Studio Three-Point Lighting with Warm Carrara Bounce ---
+    const keyLight = new THREE.DirectionalLight(0xfff8ee, 3.2);
     keyLight.position.set(6, 8, 7);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffd5e5, 1.8);
+    const fillLight = new THREE.DirectionalLight(0xfcf2eb, 2.0);
     fillLight.position.set(-6, 3, 5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 3.6);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 3.4);
     rimLight.position.set(0, 8, -6);
     scene.add(rimLight);
 
-    const bottomGlow = new THREE.DirectionalLight(0xffa8be, 1.0);
+    const bottomGlow = new THREE.DirectionalLight(0xf5ebe1, 1.2);
     bottomGlow.position.set(0, -5, 4);
     scene.add(bottomGlow);
 
-    const pointSparkle = new THREE.PointLight(0xffeccc, 3.8, 14);
+    const pointSparkle = new THREE.PointLight(0xffecd2, 3.5, 14);
     pointSparkle.position.set(3, 2, 5);
     scene.add(pointSparkle);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+    const ambientLight = new THREE.AmbientLight(0xfffbf6, 1.1);
     scene.add(ambientLight);
 
     // --- Materials ---
-    // 1. Haute-Couture Mirror Gold Casing
+    // 1. Haute-Couture Brushed Champagne Gold Casing
     const goldCasingMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xffdc88,
-      emissive: 0x2a1d06,
+      color: 0xE2C582,
+      emissive: 0x1A1408,
+      metalness: 0.94,
+      roughness: 0.18,
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.08,
+      reflectivity: 0.95
+    });
+
+    // 2. Rose Gold / Champagne Accent Ring
+    const roseGoldCollarMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xE8B4B8,
+      emissive: 0x220D12,
       metalness: 0.95,
       roughness: 0.12,
       clearcoat: 0.9,
-      clearcoatRoughness: 0.05,
-      reflectivity: 1.0
-    });
-
-    // 2. Rose Gold Collar Ring
-    const roseGoldCollarMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xffa8bb,
-      emissive: 0x330d17,
-      metalness: 0.96,
-      roughness: 0.08,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04
+      clearcoatRoughness: 0.05
     });
 
     // 3. Inner Mechanism Silver/Black Chrome Sleeve
     const innerSleeveMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x1f191c,
-      metalness: 0.88,
-      roughness: 0.15
+      color: 0x181517,
+      metalness: 0.90,
+      roughness: 0.14
     });
 
-    // 4. Lipstick Bullet (PBR Wax Hue)
+    // 4. Lipstick Bullet (PBR Wax Sheen & Subsurface Scattering Simulation)
     const bulletMaterial = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(activeColorHex),
       metalness: 0.02,
-      roughness: finishType === 'matte' ? 0.58 : finishType === 'satin' ? 0.35 : 0.15,
-      clearcoat: finishType === 'matte' ? 0.05 : finishType === 'satin' ? 0.4 : 0.95,
-      clearcoatRoughness: 0.1
+      roughness: finishType === 'matte' ? 0.52 : finishType === 'satin' ? 0.30 : 0.12,
+      clearcoat: finishType === 'matte' ? 0.08 : finishType === 'satin' ? 0.45 : 0.98,
+      clearcoatRoughness: finishType === 'matte' ? 0.35 : 0.1,
+      sheen: finishType === 'matte' ? 0.85 : finishType === 'satin' ? 0.65 : 0.35,
+      sheenRoughness: 0.25,
+      sheenColor: new THREE.Color(activeColorHex).lerp(new THREE.Color(0xffffff), 0.25)
     });
     bulletMaterialRef.current = bulletMaterial;
 
@@ -157,52 +166,88 @@ export default function HeroLipstick3DViewer({
     rootGroupRef.current = rootGroup;
     scene.add(rootGroup);
 
-    // [0] Soft Contact Ground Shadow
-    const shadowGeo = new THREE.CircleGeometry(1.6, 36);
+    // [0] Soft Procedural Studio Radial Shadow on Carrara Surface
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 128;
+    shadowCanvas.height = 128;
+    const shadowCtx = shadowCanvas.getContext('2d');
+    const shadowGrad = shadowCtx.createRadialGradient(64, 64, 0, 64, 64, 62);
+    shadowGrad.addColorStop(0, 'rgba(35, 25, 18, 0.42)');
+    shadowGrad.addColorStop(0.3, 'rgba(35, 25, 18, 0.22)');
+    shadowGrad.addColorStop(0.7, 'rgba(35, 25, 18, 0.06)');
+    shadowGrad.addColorStop(1, 'rgba(35, 25, 18, 0)');
+    shadowCtx.fillStyle = shadowGrad;
+    shadowCtx.fillRect(0, 0, 128, 128);
+    const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+    const shadowGeo = new THREE.PlaneGeometry(3.6, 3.6);
     shadowGeo.rotateX(-Math.PI / 2);
     const shadowMat = new THREE.MeshBasicMaterial({
-      color: 0x000000,
+      map: shadowTex,
       transparent: true,
-      opacity: 0.32
+      depthWrite: false
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
     shadowMesh.position.y = -2.31;
     rootGroup.add(shadowMesh);
 
     // [A] Lower Base Casing (Hình trụ vuông vát cạnh sang trọng)
-    const baseCasingGeo = new THREE.CylinderGeometry(0.72, 0.72, 2.2, 36);
+    const baseCasingGeo = new THREE.CylinderGeometry(0.72, 0.72, 2.2, 48);
     const baseCasingMesh = new THREE.Mesh(baseCasingGeo, goldCasingMaterial);
     baseCasingMesh.position.y = -1.2;
     rootGroup.add(baseCasingMesh);
 
     // [B] Decorative Gold Band (Khuyên đai kim loại khắc thương hiệu)
-    const collarGeo = new THREE.CylinderGeometry(0.74, 0.74, 0.3, 36);
+    const collarGeo = new THREE.CylinderGeometry(0.74, 0.74, 0.3, 48);
     const collarMesh = new THREE.Mesh(collarGeo, roseGoldCollarMaterial);
     collarMesh.position.y = -0.05;
     rootGroup.add(collarMesh);
 
     // [C] Inner Sleeve (Cổ xoay dẫn lõi son)
-    const innerSleeveGeo = new THREE.CylinderGeometry(0.58, 0.58, 1.2, 36);
+    const innerSleeveGeo = new THREE.CylinderGeometry(0.58, 0.58, 1.2, 48);
     const innerSleeveMesh = new THREE.Mesh(innerSleeveGeo, innerSleeveMaterial);
     innerSleeveMesh.position.y = 0.55;
     rootGroup.add(innerSleeveMesh);
 
-    // [D] Lipstick Bullet (Thỏi son vát chéo 45 độ kinh điển)
+    // [D] Lipstick Bullet (Điêu khắc vát giọt nước Teardrop Bullet Cut elip 45 độ)
     const bulletGroup = new THREE.Group();
     bulletGroup.position.y = 0.95;
 
-    // Trụ thân son
-    const bulletBodyGeo = new THREE.CylinderGeometry(0.48, 0.48, 1.2, 36);
-    const bulletBodyMesh = new THREE.Mesh(bulletBodyGeo, bulletMaterial);
-    bulletBodyMesh.position.y = 0.4;
-    bulletGroup.add(bulletBodyMesh);
+    // Trụ thân son dưới
+    const bulletLowerGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.7, 48);
+    const bulletLowerMesh = new THREE.Mesh(bulletLowerGeo, bulletMaterial);
+    bulletLowerMesh.position.y = 0.2;
+    bulletGroup.add(bulletLowerMesh);
 
-    // Đầu son vát nhọn 45 độ (Tạo bằng hình nón nghiêng vát)
-    const bulletTipGeo = new THREE.ConeGeometry(0.48, 0.9, 36);
-    bulletTipGeo.rotateZ(0.26); // Góc vát elip chuẩn thỏi son thật
+    // Phần đầu vát giọt nước Teardrop Cut:
+    // Biến dạng các đỉnh hình trụ theo mặt phẳng cắt nghiêng 42 độ
+    const bulletTipGeo = new THREE.CylinderGeometry(0.48, 0.48, 1.3, 48, 32, false);
+    const posAttr = bulletTipGeo.attributes.position;
+    const vertex = new THREE.Vector3();
+    const slope = 0.92; // Góc nghiêng ~42°
+    const cutCenterY = 0.15;
+
+    for (let i = 0; i < posAttr.count; i++) {
+      vertex.fromBufferAttribute(posAttr, i);
+      const cutPlaneY = cutCenterY - slope * (vertex.z / 0.48) * 0.48;
+      if (vertex.y > cutPlaneY) {
+        vertex.y = cutPlaneY;
+      }
+      posAttr.setXYZ(i, vertex.x, vertex.y, vertex.z);
+    }
+    bulletTipGeo.computeVertexNormals();
+
     const bulletTipMesh = new THREE.Mesh(bulletTipGeo, bulletMaterial);
-    bulletTipMesh.position.set(-0.06, 1.25, 0);
+    bulletTipMesh.position.y = 0.95;
     bulletGroup.add(bulletTipMesh);
+
+    // Mặt nắp vát elip bọc đỉnh (Elliptical Beveled Facet)
+    const facetGeo = new THREE.CircleGeometry(0.47, 48);
+    facetGeo.rotateX(Math.atan(slope));
+    facetGeo.scale(1.0, Math.sqrt(1 + slope * slope) * 0.98, 1.0);
+    const facetMesh = new THREE.Mesh(facetGeo, bulletMaterial);
+    facetMesh.position.set(0, 0.95 + cutCenterY, 0);
+    facetMesh.rotation.y = Math.PI;
+    bulletGroup.add(facetMesh);
 
     rootGroup.add(bulletGroup);
 
