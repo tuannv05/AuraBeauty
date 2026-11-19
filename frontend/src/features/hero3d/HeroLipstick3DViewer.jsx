@@ -342,8 +342,9 @@ export default function HeroLipstick3DViewer({
       baseCasingGeo.dispose();
       collarGeo.dispose();
       innerSleeveGeo.dispose();
-      bulletBodyGeo.dispose();
+      bulletLowerGeo.dispose();
       bulletTipGeo.dispose();
+      facetGeo.dispose();
       capGeo.dispose();
       capTopGeo.dispose();
 
