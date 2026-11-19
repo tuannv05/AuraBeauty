@@ -9,18 +9,27 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'sans-serif'],
+      },
       colors: {
         canvas: 'var(--canvas)',
         'canvas-soft': 'var(--canvas-soft)',
         'canvas-muted': 'var(--canvas-muted)',
+        'canvas-carrara': '#FAF9F6',
         field: 'var(--field)',
         ink: 'var(--ink)',
         'ink-soft': 'var(--ink-soft)',
+        obsidian: '#121212',
         hairline: 'var(--hairline)',
         'hairline-soft': 'var(--hairline-soft)',
         accent: 'var(--accent)',
         'accent-rose': 'var(--accent-rose)',
         'accent-gold': 'var(--accent-gold)',
+        champagne: '#C5A059',
+        'champagne-light': '#F4EBD9',
+        cashmere: '#D98880',
       },
       borderRadius: {
         'lg': 'var(--radius-lg)',
