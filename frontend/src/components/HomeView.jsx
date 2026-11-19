@@ -190,10 +190,11 @@ export default function HomeView({
                   </div>
 
                   <h2
+                    className="font-serif-luxury"
                     style={{
-                      fontSize: '40px',
-                      fontWeight: 750,
-                      lineHeight: 1.18,
+                      fontSize: '42px',
+                      fontWeight: 700,
+                      lineHeight: 1.15,
                       letterSpacing: '-0.02em',
                       marginBottom: '14px'
                     }}
@@ -201,6 +202,7 @@ export default function HomeView({
                     {slide.title}
                   </h2>
                   <p
+                    className="font-sans-luxury"
                     style={{
                       fontSize: '15px',
                       color: 'rgba(255,255,255,0.85)',
@@ -231,27 +233,27 @@ export default function HomeView({
                     </SpringButton>
                   </div>
 
-                  {/* Trust Metrics Counter */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '20px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.15)', flexWrap: 'wrap' }}>
+                  {/* Trust Metrics Counter (Haute Couture Champagne Gold) */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '24px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.15)', flexWrap: 'wrap' }}>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '18px', fontWeight: 800, color: '#FFABB9' }}>
+                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
                         <NumberTicker value={154} suffix="+" />
                       </span>
-                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Sản phẩm chính hãng</span>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Sản phẩm chính hãng</span>
                     </div>
                     <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '18px', fontWeight: 800, color: '#38bdf8' }}>
+                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
                         <NumberTicker value={100} suffix="%" />
                       </span>
-                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Kiểm định CBMP Bộ Y Tế</span>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Kiểm định CBMP Bộ Y Tế</span>
                     </div>
                     <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '18px', fontWeight: 800, color: '#34d399' }}>
+                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
                         <NumberTicker value={200} suffix="%" />
                       </span>
-                      <span style={{ fontSize: '13px', fontWeight: 650, color: 'rgba(255,255,255,0.95)' }}>Cam kết hoàn tiền</span>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Cam kết hoàn tiền</span>
                     </div>
                   </div>
                 </div>
@@ -367,10 +369,10 @@ export default function HomeView({
           }}
         >
           {[
-            { icon: <ShieldCheck size={22} style={{ color: '#0066ff' }} />, title: 'Hàng Chính Hãng 100%', desc: 'Hoàn tiền 200% nếu phát hiện hàng giả' },
-            { icon: <Truck size={22} style={{ color: '#10b981' }} />, title: 'Giao Nhanh 2 Giờ', desc: 'Nội thành Hà Nội & TP. Hồ Chí Minh' },
-            { icon: <RefreshCw size={22} style={{ color: '#d97706' }} />, title: 'Đổi Trả Trong 7 Ngày', desc: 'Thủ tục nhanh chóng, miễn phí đổi lỗi' },
-            { icon: <Headphones size={22} style={{ color: '#f43f5e' }} />, title: 'Dược Sĩ Tư Vấn 8h–22h', desc: 'Hỗ trợ soi da & phân tích hoạt chất INCI' }
+            { icon: <ShieldCheck size={20} style={{ color: '#C5A059' }} />, title: 'Hàng Chính Hãng 100%', desc: 'Cam kết 200% kiểm định Bộ Y Tế' },
+            { icon: <Truck size={20} style={{ color: '#C5A059' }} />, title: 'Giao Nhanh Concierge 2H', desc: 'Đóng gói hộp quà thắt nơ lụa cao cấp' },
+            { icon: <RefreshCw size={20} style={{ color: '#C5A059' }} />, title: 'Đặc Quyền Đổi Trả 7 Ngày', desc: 'Thủ tục hoàn tiền bảo mật & nhanh chóng' },
+            { icon: <Headphones size={20} style={{ color: '#C5A059' }} />, title: 'Dược Sĩ Da Liễu Cao Cấp', desc: 'Phân tích hoạt chất INCI & Routine 28 ngày' }
           ].map((usp, idx) => (
             <StaggerItem key={idx}>
               <div
@@ -975,12 +977,12 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* VÙNG F: MARQUEE THƯƠNG HIỆU */}
-      <section style={{ marginBottom: '40px', padding: '24px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)' }}>
-        <p style={{ textAlign: 'center', fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '20px' }}>
-          Đối Tác Phân Phối Mỹ Phẩm Chính Hãng Được Uỷ Quyền
+      {/* VÙNG F: MARQUEE THƯƠNG HIỆU HAUTE COUTURE */}
+      <section style={{ marginBottom: '48px', padding: '28px 0', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)', background: '#FAF9F6' }}>
+        <p style={{ textAlign: 'center', fontSize: '11px', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '16px' }} className="font-sans-luxury">
+          HỆ THỐNG ĐỐI TÁC ỦY QUYỀN HAUTE BEAUTÉ PARIS & GLOBAL
         </p>
-        <Marquee pauseOnHover repeat={4} className="py-2 [--duration:32s]">
+        <Marquee pauseOnHover repeat={4} className="py-2 [--duration:35s]">
           {AUTHORIZED_PARTNERS.map((partner, idx) => (
             <div
               key={idx}
@@ -992,27 +994,30 @@ export default function HomeView({
                 }
               }}
               style={{
-                fontSize: '18px',
-                fontWeight: 750,
-                letterSpacing: '0.05em',
-                color: 'var(--ink)',
+                fontSize: '15px',
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#66615B',
                 opacity: 0.7,
                 cursor: 'pointer',
-                transition: 'all 180ms ease',
-                padding: '6px 14px',
-                borderRadius: '8px',
+                transition: 'all 240ms cubic-bezier(0.16, 1, 0.3, 1)',
+                padding: '6px 16px',
+                borderRadius: '9999px',
                 display: 'inline-flex',
                 alignItems: 'center'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.opacity = '1';
-                e.currentTarget.style.color = '#ec4899';
-                e.currentTarget.style.background = '#fdf2f8';
+                e.currentTarget.style.color = '#121212';
+                e.currentTarget.style.background = '#ffffff';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.opacity = '0.7';
-                e.currentTarget.style.color = 'var(--ink)';
+                e.currentTarget.style.color = '#66615B';
                 e.currentTarget.style.background = 'transparent';
+                e.currentTarget.style.boxShadow = 'none';
               }}
               title={`Xem gian hàng chính hãng ${partner.brand} (${partner.country})`}
             >
