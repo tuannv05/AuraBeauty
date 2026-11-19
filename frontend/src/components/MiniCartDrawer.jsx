@@ -221,7 +221,7 @@ export default function MiniCartDrawer({
                             {prod.name}
                           </p>
                           <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink)' }}>
-                            {prod.variants[0].price.toLocaleString('vi-VN')} đ
+                            {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
                           </span>
                         </div>
                       </div>
@@ -405,7 +405,7 @@ export default function MiniCartDrawer({
                               {prod.name}
                             </p>
                             <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                              {prod.variants[0].price.toLocaleString('vi-VN')} đ
+                              {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
                             </span>
                           </div>
                         </div>

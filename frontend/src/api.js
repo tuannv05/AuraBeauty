@@ -40460,6 +40460,46 @@ export const MOCK_PRODUCTS = [
   }
 ];
 
+// Self-healing data normalizer for 100% Zero Blank-Screen Guarantee across all categories & views
+MOCK_PRODUCTS.forEach((p) => {
+  if (!p.variants || !Array.isArray(p.variants) || p.variants.length === 0) {
+    p.variants = [
+      {
+        skuCode: `${p.id}-STD`,
+        sku: `${p.id}-STD`,
+        title: 'Tiêu chuẩn',
+        name: `${p.name} - Tiêu chuẩn`,
+        price: p.price ?? 150000,
+        originalPrice: p.originalPrice ?? Math.round((p.price ?? 150000) * 1.15),
+        attributes: { DungTich: 'Tiêu chuẩn' },
+        onHand: p.inStock !== false ? 120 : 0,
+        stock: p.inStock !== false ? 120 : 0,
+        inStock: p.inStock !== false,
+        image: (p.images && p.images[0]) || p.image || p.imageUrl || '/products/PROD-CRW-001.jpg'
+      }
+    ];
+  } else {
+    p.variants.forEach((v) => {
+      if (v.price === undefined && p.price !== undefined) v.price = p.price;
+      if (!v.skuCode) v.skuCode = v.sku || `${p.id}-STD`;
+      if (!v.title) v.title = v.name || 'Tiêu chuẩn';
+      if (!v.image) v.image = (p.images && p.images[0]) || p.image || p.imageUrl;
+    });
+  }
+  if (p.price === undefined && p.variants[0]?.price !== undefined) {
+    p.price = p.variants[0].price;
+  }
+  if (!p.images || !Array.isArray(p.images) || p.images.length === 0) {
+    p.images = [p.image || p.imageUrl || '/products/PROD-CRW-001.jpg'];
+  }
+  if (typeof p.categoryPath === 'string') {
+    p.categoryPath = p.categoryPath.split('>').map((s) => s.trim());
+  } else if (!Array.isArray(p.categoryPath)) {
+    p.categoryPath = [p.category || 'Chăm sóc da mặt'];
+  }
+  if (!p.badges) p.badges = [];
+});
+
 // Combos Mock Catalog
 export const MOCK_COMBOS = [
   {

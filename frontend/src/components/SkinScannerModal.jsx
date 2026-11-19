@@ -250,10 +250,10 @@ export default function SkinScannerModal({
         onAddToCart({
           id: prod.id,
           name: prod.name,
-          variantTitle: prod.variants[0].title,
-          variantSku: prod.variants[0].sku,
+          variantTitle: prod.variants?.[0]?.title || 'Tiêu chuẩn',
+          variantSku: prod.variants?.[0]?.sku || `${prod.id}-STD`,
           shopId: prod.shopId,
-          price: prod.variants[0].price,
+          price: prod.variants?.[0]?.price ?? prod.price ?? 0,
           quantity: 1,
           image: prod.images[0]
         });
@@ -904,7 +904,7 @@ export default function SkinScannerModal({
                         {prod.name}
                       </h5>
                       <div style={{ fontSize: '13px', fontWeight: 850, color: '#e11d48', marginTop: 'auto' }}>
-                        {prod.variants[0].price.toLocaleString('vi-VN')} ₫
+                        {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} ₫
                       </div>
 
                       <button

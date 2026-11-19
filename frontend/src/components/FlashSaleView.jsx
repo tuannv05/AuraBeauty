@@ -47,13 +47,13 @@ export function FlashSaleView({
   // Lấy các sản phẩm có giảm giá hoặc gán mức giảm Flash Sale
   const flashProducts = MOCK_PRODUCTS.slice(0, 16).map((p, idx) => {
     const discountPercent = idx % 3 === 0 ? 50 : idx % 2 === 0 ? 40 : 35;
-    const originalPrice = p.variants[0].originalPrice || Math.round(p.variants[0].price * (100 / (100 - discountPercent)));
+    const originalPrice = (p.variants?.[0]?.originalPrice || p.originalPrice) || Math.round((p.variants?.[0]?.price ?? p.price ?? 100000) * (100 / (100 - discountPercent)));
     const soldPercent = Math.min(95, 45 + ((idx * 13) % 50));
 
     return {
       ...p,
       discountPercent,
-      flashPrice: p.variants[0].price,
+      flashPrice: p.variants?.[0]?.price ?? p.price ?? 0,
       originalPrice,
       soldPercent,
       isNearSoldOut: soldPercent >= 80
@@ -252,7 +252,7 @@ export function FlashSaleView({
                 {/* Actions */}
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
-                    onClick={() => onAddToCart(p, p.variants[0])}
+                    onClick={() => onAddToCart(p, p.variants?.[0] || { price: p.price ?? 0, name: p.name })}
                     className="btn-pill-primary"
                     style={{ flex: 1, padding: '10px', fontSize: '12.5px', background: '#e11d48' }}
                   >

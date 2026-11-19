@@ -10,7 +10,7 @@ export default function CombosView({ onAddToCart, onAddToast, onNavigateHome }) 
     combo.products.forEach((cp) => {
       const fullProd = MOCK_PRODUCTS.find((p) => p.id === cp.id);
       if (fullProd) {
-        onAddToCart(fullProd, fullProd.variants[0], 1);
+        onAddToCart(fullProd, fullProd.variants?.[0] || { price: fullProd.price ?? 0, name: fullProd.name }, 1);
       }
     });
     onAddToast({ type: 'success', message: `Đã thêm toàn bộ [${combo.name}] vào giỏ hàng với giá ưu đãi!` });

@@ -203,10 +203,10 @@ export default function CompareDrawerAndModal({
                           {prod.name}
                         </h4>
                         <p style={{ fontSize: '14px', fontWeight: 750, color: 'var(--ink)', textAlign: 'center', marginBottom: '10px' }}>
-                          {prod.variants[0].price.toLocaleString('vi-VN')} đ
+                          {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
                         </p>
                         <button
-                          onClick={() => onAddToCart(prod, prod.variants[0])}
+                          onClick={() => onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name })}
                           className="btn-pill-primary"
                           style={{ width: '100%', padding: '6px 12px', fontSize: '12px' }}
                         >

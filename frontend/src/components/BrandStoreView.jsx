@@ -603,13 +603,13 @@ export default function BrandStoreView({
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '10px', borderTop: '1px solid #f1f5f9', paddingTop: '8px' }}>
                     <div>
                       <span style={{ fontSize: '14px', fontWeight: 800, color: '#ec4899' }}>
-                        {prod.variants[0].price.toLocaleString('vi-VN')}₫
+                        {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')}₫
                       </span>
                     </div>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        onAddToCart(prod, prod.variants[0]);
+                        onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name });
                       }}
                       style={{
                         background: '#fdf2f8',

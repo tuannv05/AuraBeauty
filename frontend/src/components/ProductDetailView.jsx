@@ -146,13 +146,13 @@ export default function ProductDetailView({
 
   const bundleTotal =
     selectedVariant.price +
-    upsellBundleItems.reduce((sum, item, idx) => (bundleChecked[idx] ? sum + item.variants[0].price : sum), 0);
+    upsellBundleItems.reduce((sum, item, idx) => (bundleChecked[idx] ? sum + (item.variants?.[0]?.price ?? item.price ?? 0) : sum), 0);
 
   const handleAddBundleToCart = () => {
     onAddToCart(product, selectedVariant, 1);
     upsellBundleItems.forEach((item, idx) => {
       if (bundleChecked[idx]) {
-        onAddToCart(item, item.variants[0], 1);
+        onAddToCart(item, item.variants?.[0] || { price: item.price ?? 0, name: item.name }, 1);
       }
     });
     onAddToast({ type: 'success', message: 'Đã thêm trọn bộ Routine vào giỏ hàng!' });
@@ -646,7 +646,7 @@ export default function ProductDetailView({
                         onMouseEnter={(e) => (e.currentTarget.style.background = '#262626')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = '#121212')}
                       >
-                        Mua Ngay — {(selectedVariant?.price || product.price).toLocaleString('vi-VN')}₫
+                        Mua Ngay — {(selectedVariant?.price ?? product.price ?? 0).toLocaleString('vi-VN')}₫
                       </button>
                     </>
                   )}
@@ -1082,7 +1082,7 @@ export default function ProductDetailView({
               <ProductImage src={images[0]} images={images} alt="" brand={product.brand} style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover' }} />
               <div>
                 <p style={{ fontSize: '12px', fontWeight: 650 }}>{product.name}</p>
-                <span style={{ fontSize: '13px', fontWeight: 750 }}>{selectedVariant.price.toLocaleString('vi-VN')} đ</span>
+                <span style={{ fontSize: '13px', fontWeight: 750 }}>{(selectedVariant?.price ?? product.price ?? 0).toLocaleString('vi-VN')} đ</span>
               </div>
             </div>
 
@@ -1117,7 +1117,7 @@ export default function ProductDetailView({
                   <ProductImage src={uItem.images?.[0] || uItem.image} images={uItem.images} alt="" brand={uItem.brand} style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover' }} />
                   <div>
                     <p style={{ fontSize: '12px', fontWeight: 650 }}>{uItem.name}</p>
-                    <span style={{ fontSize: '13px', fontWeight: 750 }}>{uItem.variants[0].price.toLocaleString('vi-VN')} đ</span>
+                    <span style={{ fontSize: '13px', fontWeight: 750 }}>{(uItem.variants?.[0]?.price ?? uItem.price ?? 0).toLocaleString('vi-VN')} đ</span>
                   </div>
                 </div>
                 {idx < upsellBundleItems.length - 1 && <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-muted)' }}>+</span>}
@@ -1214,7 +1214,7 @@ export default function ProductDetailView({
                 {product.name}
               </div>
               <div style={{ fontSize: '12px', color: '#C5A059', fontWeight: 700 }}>
-                {(selectedVariant?.price || product.price).toLocaleString('vi-VN')} đ
+                {(selectedVariant?.price ?? product.price ?? 0).toLocaleString('vi-VN')} đ
               </div>
             </div>
           </div>

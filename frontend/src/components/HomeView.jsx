@@ -852,7 +852,7 @@ export default function HomeView({
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      onAddToCart(prod, prod.variants[0]);
+                      onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name });
                     }}
                     disabled={isSoldOut}
                     className="btn-pill-primary"
@@ -1065,7 +1065,7 @@ export default function HomeView({
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        onAddToCart(prod, prod.variants[0]);
+                        onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name });
                       }}
                       className="btn-pill-primary"
                       style={{
@@ -1118,11 +1118,11 @@ export default function HomeView({
                   {/* Price */}
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                     <span style={{ fontSize: '16px', fontWeight: 750, color: 'var(--ink)' }}>
-                      {prod.variants[0].price.toLocaleString('vi-VN')} đ
+                      {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
                     </span>
-                    {prod.variants[0].originalPrice && (
+                    {(prod.variants?.[0]?.originalPrice || prod.originalPrice) && (
                       <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
-                        {prod.variants[0].originalPrice.toLocaleString('vi-VN')} đ
+                        {(prod.variants?.[0]?.originalPrice || prod.originalPrice).toLocaleString('vi-VN')} đ
                       </span>
                     )}
                   </div>

@@ -990,12 +990,12 @@ export default function CatalogView({
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
                         <span style={{ fontSize: '16px', fontWeight: 750, color: 'var(--ink)' }}>
                           {prod.variants && prod.variants.length > 1
-                            ? `Từ ${formatPrice(prod.variants[0]?.price ?? 0)}`
+                            ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
                             : formatPrice(prod.variants?.[0]?.price ?? 0)}
                         </span>
                         {prod.variants?.[0]?.originalPrice && (
                           <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
-                            {formatPrice(prod.variants[0].originalPrice)}
+                            {formatPrice(prod.variants?.[0]?.originalPrice || prod.originalPrice)}
                           </span>
                         )}
                       </div>

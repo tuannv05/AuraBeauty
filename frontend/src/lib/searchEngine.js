@@ -87,7 +87,7 @@ export function getProductSearchHaystack(p) {
     p.brand,
     p.category,
     p.subCategory,
-    ...(p.categoryPath || []),
+    ...(Array.isArray(p.categoryPath) ? p.categoryPath : typeof p.categoryPath === 'string' ? [p.categoryPath] : []),
     p.description,
     ...concernsTexts,
     ...(p.keyActiveGroups || []),
@@ -111,7 +111,12 @@ export function getProductMainCategory(p) {
   const name = (p.name || '').toLowerCase();
   const cat = (p.category || '').toLowerCase();
   const subCat = (p.subCategory || '').toLowerCase();
-  const paths = (p.categoryPath || []).map((x) => String(x).toLowerCase());
+  const rawPaths = Array.isArray(p.categoryPath)
+    ? p.categoryPath
+    : typeof p.categoryPath === 'string'
+    ? p.categoryPath.split('>').map((s) => s.trim())
+    : [];
+  const paths = rawPaths.map((x) => String(x).toLowerCase());
 
   // 1. Phụ kiện làm đẹp (Beauty Tools)
   if (
