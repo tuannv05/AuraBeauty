@@ -65,8 +65,8 @@ export default function BuyerZone({
   // Compare List (Max 4)
   const [compareList, setCompareList] = useState([]);
 
-  // Selected Brand Store
-  const [internalBrand, setInternalBrand] = useState('Innisfree');
+  // Selected Brand Store (Mặc định rỗng, không tự động pick sẵn thương hiệu khi vào danh mục)
+  const [internalBrand, setInternalBrand] = useState('');
   const selectedBrand = propBrand !== undefined ? propBrand : internalBrand;
   const setSelectedBrand = propSetBrand || setInternalBrand;
 
@@ -323,10 +323,11 @@ export default function BuyerZone({
           onAddToCompare={handleAddToCompare}
           onNavigateCatalog={() => {
             if (navigateTo) {
-              navigateTo({ view: 'catalog', category: '', search: '' });
+              navigateTo({ view: 'catalog', category: '', search: '', brand: '' });
             } else {
               setSearchQuery('');
               setCategoryFilter('');
+              setSelectedBrand('');
               setActiveView('catalog');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -342,10 +343,11 @@ export default function BuyerZone({
           }}
           onNavigateCategory={(cat) => {
             if (navigateTo) {
-              navigateTo({ view: 'catalog', category: cat, search: '' });
+              navigateTo({ view: 'catalog', category: cat, search: '', brand: '' });
             } else {
               setCategoryFilter(cat);
               setSearchQuery('');
+              setSelectedBrand('');
               setActiveView('catalog');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }

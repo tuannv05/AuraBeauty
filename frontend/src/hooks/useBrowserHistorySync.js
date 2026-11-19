@@ -123,7 +123,7 @@ export function useBrowserHistorySync() {
       productId: snapshot.productId || null,
       category: snapshot.category || '',
       search: snapshot.search || '',
-      brand: snapshot.brand || 'Innisfree',
+      brand: snapshot.brand || '',
       sellerTab: snapshot.sellerTab || 'overview',
       adminTab: snapshot.adminTab || 'merchants',
       modal: snapshot.modal || null
@@ -135,7 +135,7 @@ export function useBrowserHistorySync() {
     }
     setCategoryFilter(snapshot.category || '');
     setSearchQuery(snapshot.search || '');
-    if (snapshot.brand) setSelectedBrand(snapshot.brand);
+    setSelectedBrand(snapshot.brand || '');
     if (snapshot.sellerTab) setSellerTab(snapshot.sellerTab);
     if (snapshot.adminTab) setAdminTab(snapshot.adminTab);
 
@@ -161,7 +161,7 @@ export function useBrowserHistorySync() {
       productId: null,
       category: '',
       search: '',
-      brand: 'Innisfree',
+      brand: '',
       sellerTab: 'overview',
       adminTab: 'merchants',
       modal: null,
@@ -218,7 +218,17 @@ export function useBrowserHistorySync() {
     const nextProductId = nextProduct?.id || (nextView === 'product-detail' ? cur.productId : null);
     const nextCategory = next.category !== undefined ? next.category : (nextView === 'catalog' ? cur.category : '');
     const nextSearch = next.search !== undefined ? next.search : (nextView === 'catalog' ? cur.search : '');
-    const nextBrand = next.brand !== undefined ? next.brand : cur.brand;
+    // Khi điều hướng vào danh mục hoặc catalog hoặc tìm kiếm, KHÔNG pick sẵn thương hiệu cũ
+    let nextBrand = '';
+    if (next.brand !== undefined) {
+      nextBrand = next.brand;
+    } else if (nextView === 'brand-store') {
+      nextBrand = cur.brand || 'Innisfree';
+    } else if (nextView === 'catalog' || next.category !== undefined || next.search !== undefined) {
+      nextBrand = '';
+    } else {
+      nextBrand = cur.brand || '';
+    }
     const nextSellerTab = next.sellerTab !== undefined ? next.sellerTab : cur.sellerTab;
     const nextAdminTab = next.adminTab !== undefined ? next.adminTab : cur.adminTab;
     const nextModal = next.modal !== undefined ? next.modal : null;

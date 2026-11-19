@@ -145,8 +145,13 @@ export default function CatalogView({
   onOpenTryOn,
   onBack
 }) {
-  // Filter States
-  const [selectedBrands, setSelectedBrands] = useState(initialBrand ? [initialBrand] : []);
+  // Filter States: Khi vào danh mục hoặc tìm kiếm, KHÔNG bao giờ pick sẵn thương hiệu
+  const [selectedBrands, setSelectedBrands] = useState(() => {
+    if (!initialCategory && !initialSearch && initialBrand) {
+      return [initialBrand];
+    }
+    return [];
+  });
   const [selectedPriceRange, setSelectedPriceRange] = useState(QUICK_PRICES[0]);
   const [selectedSkinTypes, setSelectedSkinTypes] = useState([]);
   const [selectedConcerns, setSelectedConcerns] = useState([]);
@@ -196,7 +201,13 @@ export default function CatalogView({
   // Reset all filters and sub-chip when navigating to a new category or search
   React.useEffect(() => {
     setActiveSubChip('Tất cả');
-    setSelectedBrands(initialBrand ? [initialBrand] : []);
+    // Tuyệt đối không pick sẵn bất kỳ thương hiệu/nhãn hàng nào khi vào một danh mục
+    // Tránh trường hợp sản phẩm biến mất do thương hiệu đó không có sản phẩm trong danh mục
+    if (!initialCategory && !initialSearch && initialBrand) {
+      setSelectedBrands([initialBrand]);
+    } else {
+      setSelectedBrands([]);
+    }
     setSelectedPriceRange(QUICK_PRICES[0]);
     setSelectedSkinTypes([]);
     setSelectedConcerns([]);
@@ -207,23 +218,12 @@ export default function CatalogView({
     setMinRating(0);
     setOnlyInStock(false);
     setOnlyDiscount(false);
+    setBrandSearch('');
     setCurrentPage(1);
   }, [initialCategory, initialSearch, initialBrand]);
 
-  const allBrands = useMemo(() => Array.from(new Set(baseCatalog.map((p) => p.brand))), [baseCatalog]);
-  const filteredBrands = allBrands.filter((b) => b.toLowerCase().includes(brandSearch.toLowerCase()));
-
-  const currentCurrency = typeof window !== 'undefined' ? (localStorage.getItem('aura_currency') || 'VND') : 'VND';
-  const formatPrice = (amount) => {
-    if (!amount) return '0 đ';
-    if (currentCurrency === 'USD') {
-      return '$' + (amount / 25000).toFixed(2);
-    }
-    return amount.toLocaleString('vi-VN') + ' đ';
-  };
-
-  // Multi-facet filtering logic
-  const filteredProducts = useMemo(() => {
+  // Lấy toàn bộ sản phẩm thuộc danh mục / nhóm con / từ khóa tìm kiếm hiện tại
+  const categoryPool = useMemo(() => {
     let pool = baseCatalog;
 
     if (activeSubChip && activeSubChip !== 'Tất cả') {
@@ -237,7 +237,42 @@ export default function CatalogView({
       pool = searchAndFilterProducts(baseCatalog, '', initialCategory);
     }
 
-    return pool.filter((p) => {
+    return pool;
+  }, [baseCatalog, activeSubChip, currentSubmenuMeta, initialSearch, currentCategory, initialCategory]);
+
+  // Đếm số lượng sản phẩm thực tế theo từng thương hiệu trong danh mục đang xem
+  const brandCounts = useMemo(() => {
+    const counts = {};
+    categoryPool.forEach((p) => {
+      if (p.brand) {
+        counts[p.brand] = (counts[p.brand] || 0) + 1;
+      }
+    });
+    return counts;
+  }, [categoryPool]);
+
+  // Danh sách thương hiệu: ưu tiên các hãng có sản phẩm trong danh mục hiện tại lên trước
+  const allBrands = useMemo(() => {
+    const brandsWithProducts = Object.keys(brandCounts).sort((a, b) => (brandCounts[b] || 0) - (brandCounts[a] || 0));
+    const allUnique = Array.from(new Set(baseCatalog.map((p) => p.brand)));
+    const otherBrands = allUnique.filter((b) => !brandCounts[b]).sort();
+    return brandsWithProducts.length > 0 ? [...brandsWithProducts, ...otherBrands] : allUnique.sort();
+  }, [brandCounts, baseCatalog]);
+
+  const filteredBrands = allBrands.filter((b) => b.toLowerCase().includes(brandSearch.toLowerCase()));
+
+  const currentCurrency = typeof window !== 'undefined' ? (localStorage.getItem('aura_currency') || 'VND') : 'VND';
+  const formatPrice = (amount) => {
+    if (!amount) return '0 đ';
+    if (currentCurrency === 'USD') {
+      return '$' + (amount / 25000).toFixed(2);
+    }
+    return amount.toLocaleString('vi-VN') + ' đ';
+  };
+
+  // Multi-facet filtering logic dựa trên categoryPool
+  const filteredProducts = useMemo(() => {
+    return categoryPool.filter((p) => {
       // Brand Filter
       if (selectedBrands.length > 0 && !selectedBrands.some((sb) => isSameBrand(sb, p.brand))) {
         return false;
@@ -318,10 +353,10 @@ export default function CatalogView({
       return 0; // Default popular
     });
   }, [
-    baseCatalog, initialCategory, initialSearch, selectedBrands, selectedPriceRange,
+    categoryPool, selectedBrands, selectedPriceRange,
     selectedSkinTypes, selectedConcerns, selectedOrigins,
     selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating,
-    onlyInStock, onlyDiscount, sortBy, activeSubChip
+    onlyInStock, onlyDiscount, sortBy
   ]);
 
   // Reset page to 1 when filters change
@@ -442,7 +477,19 @@ export default function CatalogView({
         {subCategoryChips.map((chip, idx) => (
           <button
             key={idx}
-            onClick={() => setActiveSubChip(chip)}
+            onClick={() => {
+              setActiveSubChip(chip);
+              setCurrentPage(1);
+              if (selectedBrands.length > 0) {
+                const subPool = chip === 'Tất cả'
+                  ? searchAndFilterProducts(baseCatalog, '', currentCategory)
+                  : searchAndFilterProducts(baseCatalog, chip, currentCategory);
+                const validBrands = selectedBrands.filter((sb) => subPool.some((p) => isSameBrand(sb, p.brand)));
+                if (validBrands.length !== selectedBrands.length) {
+                  setSelectedBrands(validBrands);
+                }
+              }
+            }}
             className={activeSubChip === chip ? 'btn-pill-primary' : 'btn-pill-outline'}
             style={{ fontSize: '12px', padding: '6px 16px', flexShrink: 0 }}
           >
@@ -634,9 +681,20 @@ export default function CatalogView({
               />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '160px', overflowY: 'auto' }}>
                 {filteredBrands.map((b) => {
-                  const count = MOCK_PRODUCTS.filter((p) => p.brand === b).length;
+                  const count = brandCounts[b] || 0;
                   return (
-                    <label key={b} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', cursor: 'pointer' }}>
+                    <label
+                      key={b}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        fontSize: '13px',
+                        cursor: 'pointer',
+                        color: count > 0 ? 'var(--text-main)' : 'var(--text-muted)',
+                        opacity: count > 0 ? 1 : 0.5
+                      }}
+                    >
                       <input
                         type="checkbox"
                         checked={selectedBrands.some((sb) => isSameBrand(sb, b))}
@@ -1076,19 +1134,22 @@ export default function CatalogView({
               <div style={{ marginBottom: '18px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 650, marginBottom: '8px' }}>Thương hiệu</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {allBrands.map((b) => (
-                    <button
-                      key={b}
-                      onClick={() => {
-                        if (selectedBrands.some((sb) => isSameBrand(sb, b))) setSelectedBrands(selectedBrands.filter((x) => !isSameBrand(x, b)));
-                        else setSelectedBrands([...selectedBrands, b]);
-                      }}
-                      className={selectedBrands.some((sb) => isSameBrand(sb, b)) ? 'btn-pill-primary' : 'btn-pill-soft'}
-                      style={{ fontSize: '12px', padding: '6px 12px' }}
-                    >
-                      {b}
-                    </button>
-                  ))}
+                  {allBrands.map((b) => {
+                    const count = brandCounts[b] || 0;
+                    return (
+                      <button
+                        key={b}
+                        onClick={() => {
+                          if (selectedBrands.some((sb) => isSameBrand(sb, b))) setSelectedBrands(selectedBrands.filter((x) => !isSameBrand(x, b)));
+                          else setSelectedBrands([...selectedBrands, b]);
+                        }}
+                        className={selectedBrands.some((sb) => isSameBrand(sb, b)) ? 'btn-pill-primary' : 'btn-pill-soft'}
+                        style={{ fontSize: '12px', padding: '6px 12px', opacity: count > 0 ? 1 : 0.5 }}
+                      >
+                        {b} ({count})
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

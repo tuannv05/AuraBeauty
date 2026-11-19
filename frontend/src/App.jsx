@@ -361,9 +361,9 @@ export default function App() {
             openModal('auth');
           }}
           onLogout={handleLogout}
-          onNavigateHome={() => navigateTo({ view: 'home', category: '', search: '' })}
-          onNavigateCatalog={() => navigateTo({ view: 'catalog', category: '', search: '' })}
-          onNavigateCategory={(cat) => navigateTo({ view: 'catalog', category: cat, search: '' })}
+          onNavigateHome={() => navigateTo({ view: 'home', category: '', search: '', brand: '' })}
+          onNavigateCatalog={() => navigateTo({ view: 'catalog', category: '', search: '', brand: '' })}
+          onNavigateCategory={(cat) => navigateTo({ view: 'catalog', category: cat, search: '', brand: '' })}
           onNavigateTracking={() => {
             if (!currentUser) {
               setPendingIntent({ type: 'navigate', view: 'order-tracking' });
@@ -395,7 +395,7 @@ export default function App() {
             }
             openModal('try-on', { product: p });
           }}
-          onSearchSubmit={(query) => navigateTo({ view: 'catalog', search: query, category: '' })}
+          onSearchSubmit={(query) => navigateTo({ view: 'catalog', search: query, category: '', brand: '' })}
           onOpenTopBarModal={(k) => setActiveTopBarModal(k)}
           onNavigateFlashSale={() => navigateTo({ view: 'flash-sale' })}
           onNavigateAdmin={() => {
