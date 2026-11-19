@@ -43,13 +43,38 @@ export default {
         'pulse-subtle': {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.6' },
-        }
+        },
+        'border-beam': {
+          '100%': {
+            'offset-distance': '100%',
+          },
+        },
+        'marquee': {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(calc(-100% - var(--gap, 1.5rem)))' },
+        },
+        'marquee-vertical': {
+          from: { transform: 'translateY(0)' },
+          to: { transform: 'translateY(calc(-100% - var(--gap, 1.5rem)))' },
+        },
+        'shiny-text': {
+          '0%, 90%, 100%': {
+            'background-position': 'calc(-100% - var(--shiny-width, 100px)) 0',
+          },
+          '30%, 60%': {
+            'background-position': 'calc(100% + var(--shiny-width, 100px)) 0',
+          },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         'scale-in': 'scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
         'shimmer': 'shimmer 2s infinite',
         'pulse-subtle': 'pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'border-beam': 'border-beam calc(var(--duration)*1s) infinite linear',
+        'marquee': 'marquee var(--duration, 35s) linear infinite',
+        'marquee-vertical': 'marquee-vertical var(--duration, 35s) linear infinite',
+        'shiny-text': 'shiny-text 6s infinite',
       }
     },
   },

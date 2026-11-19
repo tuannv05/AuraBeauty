@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import Lenis from 'lenis';
+import { Toaster, toast as sonnerToast } from 'sonner';
 import { ShieldAlert, Store, ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar';
 import BuyerZone from './components/BuyerZone';
@@ -107,10 +109,43 @@ export default function App() {
     return [];
   });
 
-  // Global Toasts
+  // Global Toasts with Sonner Luxury Stacking Integration
   const [toasts, setToasts] = useState([]);
 
+  // Initialize Lenis Smooth Scroll for silk-smooth momentum scrolling
+  useEffect(() => {
+    let lenis;
+    try {
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+      });
+
+      function raf(time) {
+        lenis?.raf(time);
+        requestAnimationFrame(raf);
+      }
+
+      const rafId = requestAnimationFrame(raf);
+      return () => {
+        cancelAnimationFrame(rafId);
+        lenis?.destroy();
+      };
+    } catch (e) {
+      console.warn('Lenis init skipped:', e);
+    }
+  }, []);
+
   const addToast = ({ type = 'info', message, action }) => {
+    try {
+      if (type === 'success') sonnerToast.success(message);
+      else if (type === 'warning') sonnerToast.warning(message);
+      else if (type === 'error') sonnerToast.error(message);
+      else sonnerToast.info(message);
+    } catch (e) {}
+
     const id = 'toast-' + Date.now() + Math.random();
     setToasts((prev) => [...prev.slice(-2), { id, type, message, action }]);
     setTimeout(() => {
@@ -280,7 +315,8 @@ export default function App() {
         }}
       />
 
-      {/* 1. Global Toast Container */}
+      {/* 1. Global Toast Containers (Sonner Luxury + Native Fallback) */}
+      <Toaster position="top-right" richColors theme="light" closeButton duration={3500} />
       <ToastContainer toasts={toasts} onDismiss={removeToast} />
 
       {/* 1.1 Auth Modal */}

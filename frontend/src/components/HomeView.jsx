@@ -14,7 +14,8 @@ import {
   SpringButton,
   StaggerContainer,
   StaggerItem,
-  ProductImage
+  ProductImage,
+  Marquee
 } from './ui';
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 
@@ -1099,44 +1100,46 @@ export default function HomeView({
         <p style={{ textAlign: 'center', fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '20px' }}>
           Đối Tác Phân Phối Mỹ Phẩm Chính Hãng Được Uỷ Quyền
         </p>
-        <div className="marquee-container">
-          <div className="marquee-inner">
-            {AUTHORIZED_PARTNERS.map((partner, idx) => (
-              <div
-                key={idx}
-                onClick={() => {
-                  if (onNavigateBrandStore) {
-                    onNavigateBrandStore(partner.brand);
-                  } else if (onNavigateCatalog) {
-                    onNavigateCatalog();
-                  }
-                }}
-                style={{
-                  fontSize: '18px',
-                  fontWeight: 750,
-                  letterSpacing: '0.05em',
-                  color: 'var(--ink)',
-                  opacity: 0.65,
-                  cursor: 'pointer',
-                  transition: 'all 150ms ease',
-                  padding: '4px 8px',
-                  borderRadius: '6px'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.opacity = '1';
-                  e.currentTarget.style.color = '#ec4899';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.opacity = '0.65';
-                  e.currentTarget.style.color = 'var(--ink)';
-                }}
-                title={`Xem gian hàng chính hãng ${partner.brand} (${partner.country})`}
-              >
-                {partner.label}
-              </div>
-            ))}
-          </div>
-        </div>
+        <Marquee pauseOnHover repeat={4} className="py-2 [--duration:32s]">
+          {AUTHORIZED_PARTNERS.map((partner, idx) => (
+            <div
+              key={idx}
+              onClick={() => {
+                if (onNavigateBrandStore) {
+                  onNavigateBrandStore(partner.brand);
+                } else if (onNavigateCatalog) {
+                  onNavigateCatalog();
+                }
+              }}
+              style={{
+                fontSize: '18px',
+                fontWeight: 750,
+                letterSpacing: '0.05em',
+                color: 'var(--ink)',
+                opacity: 0.7,
+                cursor: 'pointer',
+                transition: 'all 180ms ease',
+                padding: '6px 14px',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.opacity = '1';
+                e.currentTarget.style.color = '#ec4899';
+                e.currentTarget.style.background = '#fdf2f8';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.opacity = '0.7';
+                e.currentTarget.style.color = 'var(--ink)';
+                e.currentTarget.style.background = 'transparent';
+              }}
+              title={`Xem gian hàng chính hãng ${partner.brand} (${partner.country})`}
+            >
+              {partner.label}
+            </div>
+          ))}
+        </Marquee>
       </section>
 
       {/* VÙNG G: BANNER QUIZ TƯ VẤN DA */}

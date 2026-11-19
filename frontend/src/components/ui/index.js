@@ -9,4 +9,8 @@ export { default as AuraIntroOverlay } from './AuraIntroOverlay';
 export { default as AuraBrandLogo } from './AuraBrandLogo';
 export { default as AuraBrandLogo3D } from './AuraBrandLogo3D';
 export { ProductImage } from './ProductImage';
+export { BorderBeam } from './border-beam';
+export { Marquee } from './marquee';
+export { BentoGrid, BentoCard } from './bento-grid';
+export { ShinyText } from './shiny-text';
 

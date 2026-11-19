@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, ShoppingBag, Eye, Camera, Check, ShieldCheck, Truck, RefreshCw, Star, Flame } from 'lucide-react';
 import HeroLipstick3DViewer from './HeroLipstick3DViewer';
+import { BorderBeam } from '../../components/ui/border-beam';
 
 /**
  * Danh sách 5 Shade màu Son Thỏi Haute-Couture Masterpiece
@@ -156,6 +157,9 @@ export default function HeroProductShowcaseSection({
         {/* CỘT TRÁI: BUỒNG TRÌNH CHIẾU 3D THREE.JS (7 COLS) */}
         {/* ========================================================================= */}
         <div className="lg:col-span-7 relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-[#1C0715] to-[#0A0207] border border-rose-400/25 p-2 sm:p-4 min-h-[460px] lg:min-h-[520px] shadow-2xl overflow-hidden group">
+          
+          {/* MagicUI Border Beam - Viền sáng vàng kim / hồng thạch anh lướt quanh buồng 3D */}
+          <BorderBeam size={260} duration={10} colorFrom="#f59e0b" colorTo="#ec4899" borderWidth={1.5} />
           
           {/* Subtle Ambient Radial Lighting in Canvas Background */}
           <div
