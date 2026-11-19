@@ -150,7 +150,7 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
                   <div
                     className={`max-w-[80%] p-3 rounded-2xl ${
                       m.sender === 'SELLER'
-                        ? 'bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-tr-none shadow-sm'
+                        ? 'bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-tr-none shadow-sm'
                         : 'bg-white border border-slate-200 text-slate-800 rounded-tl-none shadow-sm'
                     }`}
                   >

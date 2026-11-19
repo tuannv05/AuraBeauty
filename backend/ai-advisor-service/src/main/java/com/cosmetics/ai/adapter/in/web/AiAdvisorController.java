@@ -102,8 +102,8 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChat(convId, q, skinType, allergyList, vtoContext)
-        ).map(token -> sse.newEventBuilder().name("message").data(token).build());
+                advisorService.streamAdvisorChatEvents(convId, q, skinType, allergyList, vtoContext)
+        ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
     @POST
@@ -126,8 +126,8 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChat(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
-        ).map(token -> sse.newEventBuilder().name("message").data(token).build());
+                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+        ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
     @POST
@@ -136,50 +136,6 @@ public class AiAdvisorController {
     @Produces(MediaType.SERVER_SENT_EVENTS)
     public Multi<OutboundSseEvent> streamMultiStageChat(ChatRequest request) {
         UUID convId = request.getConversationId() != null ? request.getConversationId() : UUID.randomUUID();
-        String skinType = request.getSkinType() != null ? request.getSkinType() : "NORMAL";
-        String undertone = request.getDetectedUndertone() != null ? request.getDetectedUndertone() : "NEUTRAL";
-
-        // Stage 1: Skin Analysis Payload
-        String skinJson;
-        try {
-            skinJson = objectMapper.writeValueAsString(java.util.Map.of(
-                "skinType", skinType,
-                "detectedUndertone", undertone,
-                "itaAngle", 42.5,
-                "melaninIndex", 18.2,
-                "status", "ANALYZED_OK"
-            ));
-        } catch (JsonProcessingException e) {
-            skinJson = "{}";
-        }
-        OutboundSseEvent sseStage1 = sse.newEventBuilder().name("skin_analysis").data(skinJson).build();
-
-        // Stage 2: INCI Conflict & Safety Matrix
-        var sampleActives = List.of("Retinol 0.5%", "Hyaluronic Acid", "Niacinamide 2%");
-        var conflicts = DeterministicInciConflictEngine.checkConflicts(sampleActives, skinType);
-        String matrixJson;
-        try {
-            matrixJson = objectMapper.writeValueAsString(java.util.Map.of(
-                "conflicts", conflicts,
-                "safetyScore", conflicts.isEmpty() ? 98 : 75,
-                "bannedDetected", List.of()
-            ));
-        } catch (JsonProcessingException e) {
-            matrixJson = "{}";
-        }
-        OutboundSseEvent sseStage2 = sse.newEventBuilder().name("inci_safety_matrix").data(matrixJson).build();
-
-        // Stage 3: 28-Day Skin Cycling Routine
-        var routine = SkinCyclingRoutineEngine.generate28DaySchedule(skinType);
-        String routineJson;
-        try {
-            routineJson = objectMapper.writeValueAsString(routine);
-        } catch (JsonProcessingException e) {
-            routineJson = "{}";
-        }
-        OutboundSseEvent sseStage3 = sse.newEventBuilder().name("routine_28_days").data(routineJson).build();
-
-        // Stage 4: Token stream
         VtoChatContext vtoContext = null;
         if (request.getVtoHexColor() != null || request.getVtoShadeName() != null) {
             vtoContext = new VtoChatContext(
@@ -192,34 +148,10 @@ public class AiAdvisorController {
             );
         }
 
-        // Graphify Knowledge Graph Insights Event
-        String targetProdId = request.getProductId() != null ? request.getProductId() : "PROD-CRW-001";
-        Uni<OutboundSseEvent> sseGraphInsight = Uni.createFrom().converter(
-                UniReactorConverters.fromMono(),
-                advisorService.getProductEgoGraph(targetProdId)
-        ).map(graph -> {
-            try {
-                return sse.newEventBuilder().name("graph_insight").data(objectMapper.writeValueAsString(graph)).build();
-            } catch (JsonProcessingException e) {
-                return sse.newEventBuilder().name("graph_insight").data("{}").build();
-            }
-        });
-
-        Multi<OutboundSseEvent> tokenMulti = Multi.createFrom().converter(
+        return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChat(convId, request.getQuery(), skinType, request.getAllergies(), vtoContext)
-        ).map(token -> sse.newEventBuilder().name("token").data(token).build());
-
-        // Stage 5: Recommended SKUs
-        String recJson = "{\"recommendedSkus\":[{\"skuCode\":\"SKU-B5-LAROCHE\",\"name\":\"Serum Hyalu B5 La Roche-Posay\",\"undertoneMatch\":\"HARMONIC\"}]}";
-        OutboundSseEvent sseStage5 = sse.newEventBuilder().name("recommended_skus").data(recJson).build();
-
-        return Multi.createBy().concatenating().streams(
-                Multi.createFrom().items(sseStage1, sseStage2, sseStage3),
-                sseGraphInsight.toMulti(),
-                tokenMulti,
-                Multi.createFrom().item(sseStage5)
-        );
+                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+        ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
     public static class RoutineCheckRequest {

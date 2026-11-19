@@ -8,6 +8,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+.agents/
 
 # Build & Dependencies
 target/
@@ -26,3 +27,8 @@ logs/
 
 # Test reports
 test-output/
+
+# Temporary Scratch Files & Test scripts
+scratch/
+frontend/test-*.mjs
+.superpowers/sdd/test-*.mjs

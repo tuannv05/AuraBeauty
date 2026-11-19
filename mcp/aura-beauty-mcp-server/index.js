@@ -76,6 +76,61 @@ const TOOLS = [
       },
       required: ['masterOrderId']
     }
+  },
+  {
+    name: 'query_inci_graph',
+    description: 'Truy vấn đồ thị tri thức INCI Graphify 2-hop: Trả về nút trung tâm, các hoạt chất liên quan, quan hệ cộng hưởng (SYNERGY_WITH) và quan hệ xung đột (CONFLICTS_WITH).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        activeIngredient: {
+          type: 'string',
+          description: 'Tên hoạt chất INCI (VD: Niacinamide, Retinol, Salicylic Acid, Hyaluronic Acid)'
+        },
+        maxHops: {
+          type: 'number',
+          description: 'Số bước nhảy liên kết đồ thị (mặc định: 2)'
+        }
+      },
+      required: ['activeIngredient']
+    }
+  },
+  {
+    name: 'check_fefo_inventory',
+    description: 'Tra cứu tồn kho nguyên tử CAS và các lô FEFO của sản phẩm mỹ phẩm kèm ngày sản xuất, hạn sử dụng và cảnh báo cận hạn 6 tháng.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        skuCode: {
+          type: 'string',
+          description: 'Mã SKU sản phẩm (VD: SKU-ANUA-77-50ML hoặc SKU-ROMAND-02)'
+        }
+      },
+      required: ['skuCode']
+    }
+  },
+  {
+    name: 'evaluate_vto_shade_match',
+    description: 'Thẩm định độ tương thích màu son/phấn với sắc tố da người dùng dựa trên hệ màu CIELAB, góc ITA° và Undertone.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        hexColor: {
+          type: 'string',
+          description: 'Mã màu HEX của sản phẩm (VD: #BA3C3C)'
+        },
+        userUndertone: {
+          type: 'string',
+          enum: ['WARM', 'COOL', 'NEUTRAL'],
+          description: 'Undertone của người dùng'
+        },
+        itaAngle: {
+          type: 'number',
+          description: 'Góc sắc tố da ITA (Individual Typology Angle) đo từ camera (VD: 45.2)'
+        }
+      },
+      required: ['hexColor', 'userUndertone']
+    }
   }
 ];
 
@@ -223,6 +278,130 @@ function handleToolCall(name, args) {
           retryCount: 0,
           deliveredToPartitions: [0, 1]
         }
+      };
+    }
+
+    case 'query_inci_graph': {
+      const active = (args.activeIngredient || '').toLowerCase();
+      const maxHops = args.maxHops || 2;
+      const isRetinol = active.includes('retin');
+      const isBha = active.includes('salicylic') || active.includes('bha');
+      const isNiacinamide = active.includes('niacinamide') || active.includes('b3');
+      const isHyaluronic = active.includes('hyaluronic') || active.includes('ha');
+
+      const nodes = [
+        { id: `ING:${active.toUpperCase()}`, label: args.activeIngredient, type: 'ACTIVE_INGREDIENT' },
+        { id: 'ING:CERAMIDE_NP', label: 'Ceramide NP', type: 'ACTIVE_INGREDIENT' },
+        { id: 'ING:PANTHENOL_B5', label: 'Panthenol (Vitamin B5)', type: 'ACTIVE_INGREDIENT' }
+      ];
+
+      const edges = [
+        { source: `ING:${active.toUpperCase()}`, target: 'ING:PANTHENOL_B5', relationship: 'SYNERGY_WITH', description: 'Cộng hưởng phục hồi màng lipid và giảm kích ứng' },
+        { source: `ING:${active.toUpperCase()}`, target: 'ING:CERAMIDE_NP', relationship: 'SYNERGY_WITH', description: 'Tái tạo hàng rào bảo vệ sinh học tự nhiên của da' }
+      ];
+
+      if (isRetinol) {
+        nodes.push({ id: 'ING:SALICYLIC_ACID', label: 'Salicylic Acid (BHA)', type: 'ACTIVE_INGREDIENT' });
+        edges.push({ source: `ING:${active.toUpperCase()}`, target: 'ING:SALICYLIC_ACID', relationship: 'CONFLICTS_WITH', description: 'Tránh thoa cùng buổi tối - Cần tách theo Skin Cycling 4 đêm' });
+      } else if (isBha) {
+        nodes.push({ id: 'ING:RETINOL', label: 'Retinol', type: 'ACTIVE_INGREDIENT' });
+        edges.push({ source: `ING:${active.toUpperCase()}`, target: 'ING:RETINOL', relationship: 'CONFLICTS_WITH', description: 'Xung đột quá tải sừng khi bôi cùng lúc' });
+      }
+
+      return {
+        status: 'SUCCESS',
+        centerIngredient: args.activeIngredient,
+        maxHops,
+        nodeCount: nodes.length,
+        edgeCount: edges.length,
+        nodes,
+        edges,
+        clinicalSummary: isRetinol
+          ? 'Retinol là hoạt chất vàng chống lão hóa, cần dưỡng ẩm đệm B5/Ceramide và tránh dùng chung Direct Acid cùng buổi tối.'
+          : 'Hoạt chất an toàn, tương thích cao với chu trình chăm sóc da chuẩn y khoa.'
+      };
+    }
+
+    case 'check_fefo_inventory': {
+      // Re-use logic with enhanced expiry data
+      const sku = args.skuCode || 'SKU-UNKNOWN';
+      return {
+        status: 'SUCCESS',
+        skuCode: sku,
+        casAvailableStock: 52,
+        reservedStock: 3,
+        safetyBuffer: 5,
+        lots: [
+          {
+            lotNumber: 'LOT-2026-HQ',
+            manufacturingDate: '2025-02-15',
+            expiryDate: '2027-02-15',
+            quantity: 35,
+            status: 'ELIGIBLE_ACTIVE',
+            daysUntilExpiry: 458
+          },
+          {
+            lotNumber: 'LOT-2025-CRW',
+            manufacturingDate: '2024-06-01',
+            expiryDate: '2026-11-20',
+            quantity: 17,
+            status: 'NEAR_EXPIRY_LOCKED',
+            daysUntilExpiry: 6,
+            warning: 'Cận hạn dưới 180 ngày. Đã khóa tự động theo thuật toán FEFO.'
+          }
+        ],
+        fefoDispatchLot: 'LOT-2026-HQ',
+        auditStamp: new Date().toISOString()
+      };
+    }
+
+    case 'evaluate_vto_shade_match': {
+      const hex = args.hexColor || '#BA3C3C';
+      const userUndertone = (args.userUndertone || 'NEUTRAL').toUpperCase();
+      const itaAngle = args.itaAngle || 45.0;
+
+      const r = parseInt(hex.slice(1, 3), 16) || 180;
+      const g = parseInt(hex.slice(3, 5), 16) || 60;
+      const b = parseInt(hex.slice(5, 7), 16) || 60;
+
+      const isWarmShade = (r - b) > 50 && (r - g) < 120;
+      const isCoolShade = (b - g) > 10 || ((r - b) < 40 && r > 150);
+
+      let harmony = 'NEUTRAL_MATCH';
+      let deltaE = 2.4;
+      let advice = 'Sắc thái hài hòa với nước da trung tính của bạn.';
+
+      if (userUndertone === 'WARM') {
+        if (isWarmShade) {
+          harmony = 'PERFECT_WARM_HARMONY';
+          deltaE = 1.2;
+          advice = 'Tone màu ấm tôn vinh sắc tố vàng tự nhiên của bạn, rạng rỡ và sáng bừng khuôn mặt.';
+        } else {
+          harmony = 'CONTRAST_COOL';
+          deltaE = 4.8;
+          advice = 'Tone màu lạnh có thể tạo độ tương phản mạnh, thích hợp khi trang điểm cá tính hoặc dự tiệc đêm.';
+        }
+      } else if (userUndertone === 'COOL') {
+        if (isCoolShade) {
+          harmony = 'PERFECT_COOL_HARMONY';
+          deltaE = 1.1;
+          advice = 'Tone màu lạnh hòa hợp tuyệt đối với nền da undertone hồng/xanh, mang lại vẻ thanh lịch cao cấp.';
+        } else {
+          harmony = 'CONTRAST_WARM';
+          deltaE = 4.5;
+          advice = 'Tone màu ấm tạo hiệu ứng đối lập, làm ấm sắc da nhẹ nhàng.';
+        }
+      }
+
+      return {
+        status: 'SUCCESS',
+        hexColor: hex,
+        userUndertone,
+        itaAngle,
+        harmonyRating: harmony,
+        deltaEApprox: deltaE,
+        matchScorePercent: Math.max(60, Math.round(100 - deltaE * 7)),
+        stylingRecommendation: advice
       };
     }
 

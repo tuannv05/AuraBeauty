@@ -13,6 +13,11 @@
     <artifactId>ai-advisor-service</artifactId>
     <name>AI Advisor RAG and Chat Service</name>
 
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>com.cosmetics</groupId>

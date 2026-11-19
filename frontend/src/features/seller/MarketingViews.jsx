@@ -66,7 +66,7 @@ export function MarketingViews({ subTab = 'center', currentShop, onAddToast, onN
           </div>
           <button
             onClick={() => onNavigateSubTab?.('vouchers')}
-            className="px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition"
+            className="px-4 py-2.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition"
           >
             + Tạo Khuyến Mãi Mới
           </button>
@@ -124,7 +124,7 @@ export function MarketingViews({ subTab = 'center', currentShop, onAddToast, onN
           </div>
           <button
             onClick={() => setShowVoucherModal(true)}
-            className="px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-1.5"
+            className="px-4 py-2.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-1.5"
           >
             <Plus size={16} /> + Tạo Voucher Mới
           </button>

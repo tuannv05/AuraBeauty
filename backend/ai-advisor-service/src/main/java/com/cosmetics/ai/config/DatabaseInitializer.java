@@ -1,17 +1,32 @@
 package com.cosmetics.ai.config;
 
+import com.cosmetics.ai.adapter.out.persistence.VectorStoreRepository;
+import com.cosmetics.ai.application.EmbeddingModelService;
+import com.cosmetics.ai.domain.AuraPolicyKnowledge;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.mutiny.pgclient.PgPool;
+import io.vertx.mutiny.sqlclient.Tuple;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
+import java.util.UUID;
+
 @ApplicationScoped
 public class DatabaseInitializer {
     private static final Logger log = LoggerFactory.getLogger(DatabaseInitializer.class);
 
-    void onStart(@Observes StartupEvent ev, PgPool pgPool) {
+    private final PgPool pgPool;
+    private final EmbeddingModelService embeddingModelService;
+
+    public DatabaseInitializer(PgPool pgPool, EmbeddingModelService embeddingModelService) {
+        this.pgPool = pgPool;
+        this.embeddingModelService = embeddingModelService;
+    }
+
+    void onStart(@Observes StartupEvent ev) {
         log.info("Initializing ai_db pgvector schema with Quarkus Reactive PgPool...");
         pgPool.query("""
             CREATE EXTENSION IF NOT EXISTS vector;
@@ -37,8 +52,44 @@ public class DatabaseInitializer {
 
             CREATE INDEX IF NOT EXISTS idx_chunks_hnsw ON knowledge_chunks USING hnsw (embedding vector_cosine_ops);
         """).execute().subscribe().with(
-            rows -> log.info("ai_db pgvector schema initialized successfully via Quarkus!"),
+            rows -> {
+                log.info("ai_db pgvector schema initialized successfully via Quarkus!");
+                seedPolicyKnowledge();
+            },
             err -> log.error("Failed to initialize ai_db schema: ", err)
         );
+    }
+
+    public void seedPolicyKnowledge() {
+        log.info("Seeding AuraPolicyKnowledge chunks into knowledge_chunks table (384-dim, 0đ API cost)...");
+        UUID platformShopId = UUID.fromString("00000000-0000-0000-0000-000000000001");
+        String insertSql = """
+            INSERT INTO knowledge_chunks (id, product_id, shop_id, title, content, metadata, embedding)
+            VALUES ($1, $2, $3, $4, $5, $6, $7::vector)
+            ON CONFLICT (id) DO UPDATE
+            SET title = EXCLUDED.title,
+                content = EXCLUDED.content,
+                metadata = EXCLUDED.metadata,
+                embedding = EXCLUDED.embedding
+        """;
+
+        for (AuraPolicyKnowledge.PolicyChunk chunk : AuraPolicyKnowledge.getAllChunks()) {
+            float[] embedding = embeddingModelService.generateEmbedding(chunk.content());
+            String vecStr = VectorStoreRepository.formatVector(embedding);
+            pgPool.preparedQuery(insertSql)
+                .execute(Tuple.wrap(Arrays.asList(
+                    chunk.id(),
+                    chunk.policyKey(),
+                    platformShopId,
+                    chunk.title(),
+                    chunk.content(),
+                    chunk.metadataJson(),
+                    vecStr
+                )))
+                .subscribe().with(
+                    r -> log.info("Successfully seeded policy chunk: {} ({})", chunk.title(), chunk.policyKey()),
+                    err -> log.warn("Policy chunk seeding notice for {}: {}", chunk.policyKey(), err.getMessage())
+                );
+        }
     }
 }

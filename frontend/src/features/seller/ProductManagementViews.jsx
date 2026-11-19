@@ -180,7 +180,7 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => onNavigateSubTab?.('add')}
-              className="px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-1.5"
+              className="px-4 py-2.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 rounded-xl shadow-sm hover:opacity-95 transition flex items-center gap-1.5"
             >
               <Plus size={16} /> + Thêm Sản Phẩm Mới
             </button>
@@ -553,7 +553,7 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 text-xs font-bold text-white bg-gradient-to-r from-pink-600 to-rose-600 hover:opacity-95 rounded-2xl shadow-md transition disabled:opacity-50"
+              className="w-full py-3.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 hover:opacity-95 rounded-2xl shadow-md transition disabled:opacity-50"
             >
               {isSubmitting ? 'Đang gửi hồ sơ lên Admin...' : '🚀 Hoàn Tất & Gửi Duyệt Sản Phẩm'}
             </button>
