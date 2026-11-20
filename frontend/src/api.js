@@ -1535,7 +1535,7 @@ export const MOCK_PRODUCTS = [
         "price": 249000,
         "originalPrice": 285000,
         "onHand": 140,
-        "image": "/products/dove-pomegranate-cream-texture.jpg"
+        "image": "/products/dove-macadamia-main.jpg"
       }
     ],
     "inciIngredients": [
@@ -35861,26 +35861,24 @@ export const MOCK_PRODUCTS = [
   },
   {
     "id": "niche-body-011",
-    "name": "Tẩy Tế Bào Chết Cơ Thể Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter 298g",
+    "name": "Tẩy Tế Bào Chết Cơ Thể Dove Exfoliating Body Polish Crushed Macadamia & Rice Milk 298g",
     "brand": "Dove",
     "category": "Chăm sóc cơ thể",
     "subCategory": "Tẩy da chết toàn thân (Body Scrub)",
-    "description": "Kem tắm tẩy tế bào chết toàn thân Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter chiết xuất hạt lựu đỏ và bơ hạt mỡ. Công thức giàu độ ẩm với 1/4 kem dưỡng ẩm của Dove tạo sự mềm mại tức thì, hạt tẩy tế bào chết kích thước cát mịn nhẹ nhàng loại bỏ lớp da chết xỉn màu và phục hồi dưỡng chất tự nhiên.",
+    "description": "Kem tắm tẩy tế bào chết toàn thân Dove Exfoliating Body Polish Crushed Macadamia & Rice Milk chiết xuất hạt Mắc-ca nghiền và sữa gạo. Công thức giàu dưỡng chất với 1/4 kem dưỡng ẩm của Dove nhẹ nhàng làm sạch tế bào chết, nuôi dưỡng làn da sáng mịn và mềm mượt tự nhiên.",
     "images": [
-      "/products/prod-dove-exfoliating-pomegranate-real-1.jpg",
-      "/products/dove-pomegranate-main.jpg",
+      "/products/dove-macadamia-main.jpg",
       "/products/dove-pomegranate-cream-texture.jpg",
-      "/products/dove-pomegranate-swatch.jpg",
-      "/products/dove-pomegranate-back-label.jpg"
+      "/products/dove-pomegranate-side-view.jpg"
     ],
     "registrationNumber": "CBMP-19834/23/CBMP-QLD",
     "rating": 4.9,
     "soldCount": 14500,
     "inStock": true,
     "badges": [
-      "Hạt Lựu Đỏ Mỹ",
+      "Hạt Mắc-ca & Sữa Gạo",
       "1/4 Kem Dưỡng Dove",
-      "Mịn Màng Tức Thì"
+      "Mịn Màng Ẩm Mượt"
     ],
     "targetSkinTypes": [
       "ALL_SKIN_TYPES",
@@ -35978,7 +35976,7 @@ export const MOCK_PRODUCTS = [
         "function": "Cồn béo dưỡng ẩm làm mềm da không gây khô căng"
       }
     ],
-    "image": "/products/prod-dove-exfoliating-pomegranate-real-1.jpg"
+    "image": "/products/dove-macadamia-main.jpg"
   },
   {
     "id": "niche-body-012",
