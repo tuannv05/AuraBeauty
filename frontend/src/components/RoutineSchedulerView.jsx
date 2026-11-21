@@ -78,430 +78,393 @@ export default function RoutineSchedulerView({
   };
 
   return (
-    <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '24px 16px' }}>
-      {/* Top Banner */}
-      <div
-        style={{
-          borderRadius: '24px',
-          padding: '28px',
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-          color: '#ffffff',
-          marginBottom: '24px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '24px',
-          boxShadow: '0 12px 30px -5px rgba(15,23,42,0.25)'
-        }}
-      >
-        <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.2)', color: '#f472b6', padding: '3px 12px', borderRadius: '16px', fontSize: '11.5px', fontWeight: 750, marginBottom: '8px' }}>
-            <Sparkles size={13} /> Chu Trình Dưỡng Da Chu Kỳ 28 Ngày Y Khoa
-          </div>
-          <h2 style={{ fontSize: '24px', fontWeight: 850, margin: '0 0 8px 0', letterSpacing: '-0.01em' }}>
-            Routine Cá Nhân Hóa & Bộ Kiểm Soát Xung Đột Hoạt Chất
-          </h2>
-          <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, lineHeight: 1.5, maxWidth: '600px' }}>
-            Hệ thống tự động sắp xếp thứ tự bôi thoa Sáng/Tối, ngăn ngừa xung đột giữa BHA, Retinol, Vitamin C và Niacinamide để bảo vệ hàng rào màng lipid da của bạn.
-          </p>
-        </div>
-
-        {/* 28-day streak circle */}
-        <div
+    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '24px clamp(16px, 3vw, 40px)' }}>
+      {/* Editorial Title */}
+      <div style={{ marginBottom: '24px' }}>
+        <h1
           style={{
-            background: 'rgba(255,255,255,0.08)',
-            border: '1px solid rgba(255,255,255,0.15)',
-            borderRadius: '20px',
-            padding: '16px 20px',
-            textAlign: 'center',
-            flexShrink: 0
+            fontFamily: 'var(--font-serif)',
+            fontSize: 'clamp(26px, 3vw, 34px)',
+            fontWeight: 800,
+            color: '#141416',
+            letterSpacing: '-0.02em',
+            margin: '0 0 6px 0'
           }}
         >
-          <div style={{ fontSize: '11px', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>
-            Tiến độ chu kỳ thay da
-          </div>
-          <div style={{ fontSize: '32px', fontWeight: 900, color: '#f472b6', margin: '4px 0' }}>
-            {currentDay} <span style={{ fontSize: '16px', fontWeight: 650, color: '#cbd5e1' }}>/ 28 ngày</span>
-          </div>
-          <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>
-            🔥 Chuỗi 14 ngày kiên trì
-          </div>
-        </div>
+          TRUNG TÂM AI DA LIỄU & CHU TRÌNH 28 NGÀY
+        </h1>
+        <p style={{ fontSize: '13.5px', color: '#64748B', margin: 0 }}>
+          Trợ lý da liễu AI Dermatology Copilot kết hợp đồ thị tri thức INCI và chu trình dưỡng da cá nhân hóa.
+        </p>
       </div>
 
-      {/* Navigation Tabs */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '24px', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
-        <button
-          type="button"
-          onClick={() => setActiveTab('morning')}
-          style={{
-            padding: '10px 20px',
-            borderRadius: '14px',
-            border: 'none',
-            background: activeTab === 'morning' ? '#fef3c7' : '#f8fafc',
-            color: activeTab === 'morning' ? '#b45309' : '#64748b',
-            fontSize: '13px',
-            fontWeight: 750,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <Sun size={17} style={{ color: '#f59e0b' }} /> Chu Trình Sáng (Bảo Vệ)
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('evening')}
-          style={{
-            padding: '10px 20px',
-            borderRadius: '14px',
-            border: 'none',
-            background: activeTab === 'evening' ? '#eff6ff' : '#f8fafc',
-            color: activeTab === 'evening' ? '#1d4ed8' : '#64748b',
-            fontSize: '13px',
-            fontWeight: 750,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <Moon size={17} style={{ color: '#3b82f6' }} /> Chu Trình Tối (Đặc Trị & Phục Hồi)
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('conflicts')}
-          style={{
-            padding: '10px 20px',
-            borderRadius: '14px',
-            border: 'none',
-            background: activeTab === 'conflicts' ? '#fff1f2' : '#f8fafc',
-            color: activeTab === 'conflicts' ? '#e11d48' : '#64748b',
-            fontSize: '13px',
-            fontWeight: 750,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}
-        >
-          <AlertTriangle size={17} style={{ color: '#e11d48' }} /> Cảnh Báo Xung Đột Hoạt Chất ({INCI_CONFLICTS.length})
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setIsGraphModalOpen(true)}
-          style={{
-            marginLeft: 'auto',
-            padding: '10px 18px',
-            borderRadius: '14px',
-            border: '1px solid #c7d2fe',
-            background: 'linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%)',
-            color: '#4338ca',
-            fontSize: '13px',
-            fontWeight: 750,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            boxShadow: '0 2px 6px rgba(99, 102, 241, 0.12)'
-          }}
-        >
-          <Network size={16} /> 🕸️ Bản Đồ Tri Thức Hoạt Chất (Graphify)
-        </button>
-      </div>
-
-      {/* Tab: MORNING ROUTINE */}
-      {activeTab === 'morning' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ padding: '12px 18px', background: '#fefce8', border: '1px solid #fef08a', borderRadius: '14px', fontSize: '12.5px', color: '#854d0e', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Info size={16} style={{ flexShrink: 0 }} />
-            <span>
-              <strong>Nguyên tắc buổi sáng:</strong> Tập trung vào Làm sạch nhẹ dịu → Cấp ẩm mỏng nhẹ → Chống nắng phổ rộng bảo vệ da trước tia UV và ánh sáng xanh màn hình.
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {DEFAULT_MORNING_STEPS.map((s) => {
-              const isDone = !!completedSteps[s.id];
-              return (
-                <div
-                  key={s.id}
-                  style={{
-                    padding: '16px 20px',
-                    borderRadius: '18px',
-                    border: isDone ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
-                    background: isDone ? '#f0fdf4' : '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '16px',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <button
-                      type="button"
-                      onClick={() => toggleStepDone(s.id)}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        border: isDone ? 'none' : '2px solid #cbd5e1',
-                        background: isDone ? '#10b981' : '#ffffff',
-                        color: '#ffffff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        flexShrink: 0
-                      }}
-                    >
-                      {isDone && <CheckCircle2 size={18} />}
-                    </button>
-
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 800, background: '#fef3c7', color: '#b45309', padding: '1px 7px', borderRadius: '8px' }}>
-                          Bước {s.stepNum}
-                        </span>
-                        <span style={{ fontSize: '11.5px', color: '#64748b' }}>
-                          <Clock size={11} style={{ display: 'inline', verticalAlign: '-1px' }} /> {s.time} ({s.duration})
-                        </span>
-                      </div>
-                      <h4 style={{ fontSize: '14.5px', fontWeight: 750, color: '#0f172a', margin: '4px 0 2px 0' }}>
-                        {s.name}
-                      </h4>
-                      <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>
-                        {s.product ? s.product.name : s.customText}
-                      </p>
-                    </div>
-                  </div>
-
-                  {s.product ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <img
-                        src={s.product.images[0]}
-                        alt={s.product.name}
-                        style={{ width: '48px', height: '48px', borderRadius: '10px', objectFit: 'contain', background: '#f8fafc', padding: '2px', border: '1px solid #e2e8f0' }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onSelectProduct) onSelectProduct(s.product);
-                        }}
-                        style={{
-                          background: '#f8fafc',
-                          border: '1px solid #cbd5e1',
-                          padding: '6px 12px',
-                          borderRadius: '10px',
-                          fontSize: '11.5px',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        Chi tiết →
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (onAddToast) onAddToast({ type: 'info', message: 'Bạn có thể chọn sản phẩm từ danh mục để gán vào bước này!' });
-                      }}
-                      style={{
-                        background: '#fdf2f8',
-                        color: '#db2777',
-                        border: '1px solid #fbcfe8',
-                        padding: '6px 12px',
-                        borderRadius: '10px',
-                        fontSize: '11.5px',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      + Gán sản phẩm
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Tab: EVENING ROUTINE */}
-      {activeTab === 'evening' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ padding: '12px 18px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '14px', fontSize: '12.5px', color: '#1e40af', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Info size={16} style={{ flexShrink: 0 }} />
-            <span>
-              <strong>Nguyên tắc buổi tối:</strong> Làm sạch kép (Double Cleansing) → Cân bằng → Đặc trị hoạt chất bạt sừng/tái tạo (BHA/Retinol/Niacinamide) → Khóa ẩm nuôi dưỡng màng Ceramide qua đêm.
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {DEFAULT_EVENING_STEPS.map((s) => {
-              const isDone = !!completedSteps[s.id];
-              return (
-                <div
-                  key={s.id}
-                  style={{
-                    padding: '16px 20px',
-                    borderRadius: '18px',
-                    border: isDone ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
-                    background: isDone ? '#f0fdf4' : '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '16px',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <button
-                      type="button"
-                      onClick={() => toggleStepDone(s.id)}
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        border: isDone ? 'none' : '2px solid #cbd5e1',
-                        background: isDone ? '#10b981' : '#ffffff',
-                        color: '#ffffff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        flexShrink: 0
-                      }}
-                    >
-                      {isDone && <CheckCircle2 size={18} />}
-                    </button>
-
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 800, background: '#dbeafe', color: '#1e40af', padding: '1px 7px', borderRadius: '8px' }}>
-                          Bước {s.stepNum}
-                        </span>
-                        <span style={{ fontSize: '11.5px', color: '#64748b' }}>
-                          <Clock size={11} style={{ display: 'inline', verticalAlign: '-1px' }} /> {s.time} ({s.duration})
-                        </span>
-                      </div>
-                      <h4 style={{ fontSize: '14.5px', fontWeight: 750, color: '#0f172a', margin: '4px 0 2px 0' }}>
-                        {s.name}
-                      </h4>
-                      <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>
-                        {s.product ? s.product.name : s.customText}
-                      </p>
-                    </div>
-                  </div>
-
-                  {s.product ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <img
-                        src={s.product.images[0]}
-                        alt={s.product.name}
-                        style={{ width: '48px', height: '48px', borderRadius: '10px', objectFit: 'contain', background: '#f8fafc', padding: '2px', border: '1px solid #e2e8f0' }}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onSelectProduct) onSelectProduct(s.product);
-                        }}
-                        style={{
-                          background: '#f8fafc',
-                          border: '1px solid #cbd5e1',
-                          padding: '6px 12px',
-                          borderRadius: '10px',
-                          fontSize: '11.5px',
-                          fontWeight: 700,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        Chi tiết →
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (onAddToast) onAddToast({ type: 'info', message: 'Bạn có thể chọn sản phẩm từ danh mục để gán vào bước này!' });
-                      }}
-                      style={{
-                        background: '#fdf2f8',
-                        color: '#db2777',
-                        border: '1px solid #fbcfe8',
-                        padding: '6px 12px',
-                        borderRadius: '10px',
-                        fontSize: '11.5px',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      + Gán sản phẩm
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Tab: CONFLICT DETECTOR */}
-      {activeTab === 'conflicts' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-          <div style={{ padding: '14px 20px', background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '16px', color: '#9f1239' }}>
-            <h4 style={{ fontSize: '14px', fontWeight: 800, margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={18} /> Hệ Thống Kiểm Tra Xung Đột Hoạt Chất Tự Động
-            </h4>
-            <p style={{ fontSize: '12.5px', margin: 0, lineHeight: 1.5 }}>
-              Aura Beauty Mall áp dụng ma trận đối chiếu bảng thành phần INCI chuẩn Y khoa để cảnh báo người dùng không kết hợp các thành phần kỵ nhau, bảo vệ tối đa sức khỏe làn da.
-            </p>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            {INCI_CONFLICTS.map((cf, idx) => (
-              <div
-                key={idx}
+      {/* Main Two-Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        {/* =====================================================================
+            CỘT TRÁI (Col-span-5 hoặc 6): AI DERMATOLOGY COPILOT & ĐỒ THỊ INCI
+            ===================================================================== */}
+        <div className="lg:col-span-6 flex flex-col gap-6">
+          
+          {/* Card 1: AI Dermatology Copilot Chat */}
+          <div
+            style={{
+              background: 'rgba(255, 255, 255, 0.90)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              border: '1px solid rgba(246, 216, 223, 0.8)',
+              borderRadius: '24px',
+              padding: '24px',
+              boxShadow: '0 16px 36px rgba(229,107,133,0.10)'
+            }}
+          >
+            {/* Header with Skin Tone Badge */}
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+              <span style={{ fontSize: '14px', fontWeight: 800, color: '#141416' }}>
+                AI Dermatology Copilot
+              </span>
+              <span
                 style={{
-                  padding: '20px',
-                  borderRadius: '18px',
-                  border: '1px solid #fecdd3',
-                  background: '#ffffff',
-                  boxShadow: '0 4px 12px rgba(239,68,68,0.06)'
+                  background: '#FEF3C7',
+                  color: '#92400E',
+                  border: '1px solid rgba(212, 175, 55, 0.35)',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  padding: '3px 10px',
+                  borderRadius: '999px',
+                  letterSpacing: '0.04em'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ background: '#e11d48', color: '#fff', fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '10px' }}>
-                      Cảnh báo: {cf.actives.join(' ⚡ ')}
-                    </span>
-                    <h4 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                      {cf.title}
-                    </h4>
-                  </div>
-                  <span style={{ fontSize: '11.5px', color: '#e11d48', fontWeight: 700 }}>
-                    Mức độ: {cf.severity === 'high' ? 'Nghiêm trọng (High)' : 'Lưu ý (Moderate)'}
-                  </span>
-                </div>
+                Tông da: WARM • ITA 38°
+              </span>
+            </div>
 
-                <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5, margin: '0 0 10px 0' }}>
-                  {cf.warning}
-                </p>
-
-                <div style={{ padding: '10px 14px', background: '#f0fdf4', borderRadius: '12px', border: '1px solid #bbf7d0', fontSize: '12px', color: '#065f46', lineHeight: 1.5 }}>
-                  <strong>💡 Giải pháp khoa học từ Dược sĩ:</strong> {cf.recommendation}
+            {/* Chat Bubbles */}
+            <div className="space-y-3 mb-4" style={{ minHeight: '180px' }}>
+              <div className="flex justify-end">
+                <div style={{ background: '#FCE8EC', color: '#141416', borderRadius: '16px 16px 4px 16px', padding: '10px 14px', fontSize: '12.5px', maxWidth: '80%' }}>
+                  Hãy tìm da dầu có thể dùng gì với nồng độ an toàn?
                 </div>
               </div>
-            ))}
+              <div className="flex justify-end">
+                <div style={{ background: '#FCE8EC', color: '#141416', borderRadius: '16px 16px 4px 16px', padding: '10px 14px', fontSize: '12.5px', maxWidth: '80%' }}>
+                  Khi tôi dùng Retinol có cần thoa kem chống nắng kỹ không?
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#E56B85', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', flexShrink: 0 }}>
+                  ✨
+                </div>
+                <div style={{ background: '#F8FAFC', color: '#334155', border: '1px solid #E2E8F0', borderRadius: '16px 16px 16px 4px', padding: '10px 14px', fontSize: '12.5px', maxWidth: '85%', lineHeight: 1.45 }}>
+                  Với làn da dầu nhạy cảm, bạn nên kết hợp <strong>Niacinamide 10%</strong> buổi sáng kèm kem chống nắng kiềm dầu, và <strong>Retinol 0.5%</strong> xen kẽ buổi tối để phục hồi cấu trúc biểu bì mà không làm bí tắc lỗ chân lông.
+                </div>
+              </div>
+            </div>
+
+            {/* Chat Input */}
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <input
+                type="text"
+                placeholder="Nhập câu hỏi về hoạt chất hoặc chu trình da..."
+                style={{
+                  flex: 1,
+                  background: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '999px',
+                  padding: '10px 16px',
+                  fontSize: '12.5px',
+                  outline: 'none'
+                }}
+              />
+              <button
+                type="button"
+                style={{
+                  background: '#141416',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '999px',
+                  padding: '10px 18px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Gửi
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: ĐỒ THỊ HOẠT CHẤT INCI (Molecular Knowledge Graph) */}
+          <div
+            style={{
+              background: 'rgba(255, 255, 255, 0.90)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              border: '1px solid rgba(246, 216, 223, 0.8)',
+              borderRadius: '24px',
+              padding: '24px',
+              boxShadow: '0 16px 36px rgba(229,107,133,0.10)',
+              position: 'relative'
+            }}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <span style={{ fontSize: '14px', fontWeight: 800, color: '#141416', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                ĐỒ THỊ HOẠT CHẤT INCI
+              </span>
+              <button
+                onClick={() => setIsGraphModalOpen(true)}
+                style={{ background: 'none', border: 'none', color: '#E56B85', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
+              >
+                Mở rộng đồ thị ↗
+              </button>
+            </div>
+
+            {/* SVG Molecular Graph Canvas */}
+            <div style={{ position: 'relative', width: '100%', height: '220px', background: '#FAF9F8', borderRadius: '18px', overflow: 'hidden', border: '1px solid #F1EFEA' }}>
+              <svg width="100%" height="100%" viewBox="0 0 460 220" style={{ position: 'absolute', inset: 0 }}>
+                {/* Green Synergy Lines */}
+                <line x1="80" y1="110" x2="160" y2="70" stroke="#22C55E" strokeWidth="2.5" />
+                <line x1="160" y1="70" x2="260" y2="70" stroke="#22C55E" strokeWidth="2.5" />
+                <line x1="80" y1="110" x2="140" y2="160" stroke="#22C55E" strokeWidth="2" strokeDasharray="4 2" />
+                <line x1="140" y1="160" x2="220" y2="150" stroke="#22C55E" strokeWidth="2" />
+                
+                {/* Red Conflict Lines */}
+                <line x1="260" y1="70" x2="360" y2="150" stroke="#EF4444" strokeWidth="3" />
+                <line x1="220" y1="150" x2="360" y2="150" stroke="#EF4444" strokeWidth="3" />
+
+                {/* Nodes */}
+                {/* Node 1: Niacinamide */}
+                <circle cx="80" cy="110" r="16" fill="#DCFCE7" stroke="#22C55E" strokeWidth="2" />
+                <text x="80" y="114" textAnchor="middle" fontSize="9" fontWeight="700" fill="#15803D">B3</text>
+                
+                {/* Node 2: Vitamin C */}
+                <circle cx="160" cy="70" r="18" fill="#DCFCE7" stroke="#22C55E" strokeWidth="2" />
+                <text x="160" y="74" textAnchor="middle" fontSize="9" fontWeight="700" fill="#15803D">Vit C</text>
+
+                {/* Node 3: Kem chống nắng */}
+                <circle cx="260" cy="70" r="20" fill="#DCFCE7" stroke="#22C55E" strokeWidth="2" />
+                <text x="260" y="74" textAnchor="middle" fontSize="9" fontWeight="700" fill="#15803D">SPF</text>
+
+                {/* Node 4: Hyaluronic */}
+                <circle cx="140" cy="160" r="15" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+                <text x="140" y="164" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0369A1">HA</text>
+
+                {/* Node 5: AHA/BHA */}
+                <circle cx="220" cy="150" r="17" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2" />
+                <text x="220" y="154" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B91C1C">BHA</text>
+
+                {/* Node 6: Retinol (Conflict) */}
+                <circle cx="360" cy="150" r="20" fill="#FEE2E2" stroke="#EF4444" strokeWidth="2.5" />
+                <text x="360" y="154" textAnchor="middle" fontSize="9" fontWeight="700" fill="#B91C1C">Retinol</text>
+              </svg>
+
+              {/* Legends Overlay */}
+              <div style={{ position: 'absolute', top: '10px', right: '12px', background: 'rgba(255,255,255,0.85)', padding: '6px 10px', borderRadius: '8px', fontSize: '10.5px' }}>
+                <div className="flex items-center gap-1.5 text-emerald-700 font-bold mb-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+                  Synergy: Vit C + Kem chống nắng
+                </div>
+                <div className="flex items-center gap-1.5 text-red-700 font-bold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />
+                  Xung đột: Retinol × AHA/BHA
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      )}
+
+        {/* =====================================================================
+            CỘT PHẢI (Col-span-6): CHU TRÌNH DƯỠNG DA 28 NGÀY (AM & PM TABLE)
+            ===================================================================== */}
+        <div className="lg:col-span-6">
+          <div
+            style={{
+              background: 'rgba(255, 255, 255, 0.92)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              border: '1px solid rgba(246, 216, 223, 0.85)',
+              borderRadius: '24px',
+              padding: '24px',
+              boxShadow: '0 18px 40px rgba(229,107,133,0.10)'
+            }}
+          >
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+              <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#141416', letterSpacing: '-0.01em', margin: 0 }}>
+                CHU TRÌNH DƯỠNG DA 28 NGÀY
+              </h2>
+              <span style={{ fontSize: '11.5px', color: '#166534', fontWeight: 750, background: '#DCFCE7', padding: '2px 8px', borderRadius: '6px' }}>
+                ✓ Chu kỳ ngày 14/28
+              </span>
+            </div>
+
+            {/* BẢNG BUỔI SÁNG (AM) */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Sun size={16} style={{ color: '#F59E0B' }} />
+                <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141416' }}>
+                  Buổi Sáng (AM)
+                </span>
+              </div>
+
+              <div className="bg-[#FAF9F8] rounded-xl p-3 border border-[#F1EFEA]">
+                <div className="grid grid-cols-12 text-[11px] font-bold text-slate-400 pb-2 border-b border-slate-200 uppercase">
+                  <div className="col-span-2">Thời gian</div>
+                  <div className="col-span-5">Sản phẩm khuyến nghị</div>
+                  <div className="col-span-3">Ghi chú lâm sàng</div>
+                  <div className="col-span-2 text-right">Nhãn</div>
+                </div>
+
+                {/* Morning Steps */}
+                <div className="divide-y divide-slate-100">
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">08:00</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-001.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Sữa rửa mặt Cleanser</div>
+                        <span className="text-[10.5px] text-slate-400">pH 5.5 dịu nhẹ</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Làm sạch dịu nhẹ màng lipid</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-rose-50 text-rose-700 font-bold px-2 py-0.5 rounded">Sáng khỏe</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">08:05</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-102-main.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Serum Vitamin C 15%</div>
+                        <span className="text-[10.5px] text-slate-400">Chống oxy hóa</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Tăng hiệu quả kem chống nắng</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded">Mờ thâm</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">08:10</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-115-main.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Kem Chống Nắng SPF50+</div>
+                        <span className="text-[10.5px] text-slate-400">Quang phổ rộng</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Bảo vệ tia UV 8 tiếng</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-sky-50 text-sky-700 font-bold px-2 py-0.5 rounded">Bảo vệ</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* BẢNG BUỔI TỐI (PM) */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Moon size={16} style={{ color: '#3B82F6' }} />
+                <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#141416' }}>
+                  Buổi Tối (PM)
+                </span>
+              </div>
+
+              <div className="bg-[#FAF9F8] rounded-xl p-3 border border-[#F1EFEA]">
+                <div className="grid grid-cols-12 text-[11px] font-bold text-slate-400 pb-2 border-b border-slate-200 uppercase">
+                  <div className="col-span-2">Thời gian</div>
+                  <div className="col-span-5">Sản phẩm khuyến nghị</div>
+                  <div className="col-span-3">Ghi chú lâm sàng</div>
+                  <div className="col-span-2 text-right">Nhãn</div>
+                </div>
+
+                <div className="divide-y divide-slate-100">
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">20:00</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-001.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Nước Tẩy Trang & Rửa Mặt</div>
+                        <span className="text-[10.5px] text-slate-400">Double cleansing</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Làm sạch bụi mịn & bã nhờn</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded">Deep Clean</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">20:15</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-020-main.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Retinol Tái Tạo Tế Bào</div>
+                        <span className="text-[10.5px] text-slate-400">Tăng sinh Collagen</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Tránh dùng chung AHA/BHA</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded">Tái sinh</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-12 text-xs py-3 items-center">
+                    <div className="col-span-2 font-bold text-slate-700">20:25</div>
+                    <div className="col-span-5 flex items-center gap-2">
+                      <img src="/products/PROD-CRW-115-main.jpg" alt="" className="w-8 h-8 object-contain rounded bg-white p-0.5" />
+                      <div>
+                        <div className="font-bold text-slate-900">Kem Dưỡng Khóa Ẩm Ceramide</div>
+                        <span className="text-[10.5px] text-slate-400">Màng bảo vệ</span>
+                      </div>
+                    </div>
+                    <div className="col-span-3 text-[11px] text-slate-500">Khóa ẩm & làm dịu da qua đêm</div>
+                    <div className="col-span-2 text-right">
+                      <span className="text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded">Phục hồi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* GOLDEN CTA: THÊM TRỌN BỘ VÀO GIỎ */}
+            <button
+              onClick={() => {
+                if (onAddToCart) {
+                  onAddToCart(MOCK_PRODUCTS[0], MOCK_PRODUCTS[0].variants?.[0], 1);
+                  onAddToCart(MOCK_PRODUCTS[1], MOCK_PRODUCTS[1].variants?.[0], 1);
+                }
+                if (onAddToast) onAddToast({ type: 'success', message: '✨ Đã thêm trọn bộ Routine 28 ngày vào giỏ hàng!' });
+              }}
+              style={{
+                width: '100%',
+                background: 'linear-gradient(135deg, #D4AF37 0%, #C5A059 100%)',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '999px',
+                padding: '14px',
+                fontSize: '13.5px',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                boxShadow: '0 8px 20px rgba(212, 175, 55, 0.35)',
+                transition: 'transform 150ms ease'
+              }}
+              className="hover:scale-[1.01]"
+            >
+              <Sparkles size={16} />
+              <span>THÊM TRỌN BỘ VÀO GIỎ</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* Cosmetic Knowledge Graph Modal (Graphify Integration) */}
       <CosmeticKnowledgeGraphModal

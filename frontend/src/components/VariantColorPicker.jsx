@@ -126,9 +126,9 @@ export default function VariantColorPicker({
     if (product.variantAxisName) return product.variantAxisName;
     const catLow = (product.category || '').toLowerCase();
     if (hasColors || catLow.includes('lipstick') || catLow.includes('son') || catLow.includes('blush') || catLow.includes('cushion') || catLow.includes('foundation') || catLow.includes('eyeshadow')) {
-      return 'Phân Loại Màu';
+      return 'Phân Loại Sắc Thái';
     }
-    return 'Phân Loại Hàng';
+    return 'Phân Loại Sản Phẩm';
   }, [product, hasColors]);
 
   // Active selected normalized variant
@@ -151,12 +151,12 @@ export default function VariantColorPicker({
   if (normalizedVariants.length === 0) return null;
 
   return (
-    <div className={cn('shopee-variant-selector-root', className)} style={{ marginBottom: '18px' }}>
-      {/* Container: Cột nhãn bên trái + Lưới nút phân loại bên phải chuẩn Shopee */}
+    <div className={cn('aura-jewelry-variant-selector', className)} style={{ marginBottom: '20px' }}>
+      {/* Container: Cột nhãn bên trái + Lưới nút phân loại bên phải chuẩn Haute Horlogerie / Jewelry */}
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
-        {/* Nhãn trục (Phân Loại Màu) - đồng bộ chuẩn xác 110px với hàng Số Lượng */}
-        <div style={{ width: '110px', minWidth: '110px', flexShrink: 0, height: '38px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '13px', color: '#757575', fontWeight: 400, userSelect: 'none' }}>
+        {/* Nhãn trục */}
+        <div style={{ width: '120px', minWidth: '120px', flexShrink: 0, height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: '12.5px', color: '#121212', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', userSelect: 'none' }}>
             {axisLabel}
           </span>
           {/* Nút thử AR trên mobile */}
@@ -164,19 +164,30 @@ export default function VariantColorPicker({
             <button
               type="button"
               onClick={() => onOpenTryOn(activeNormalized?.raw || activeNormalized)}
-              className="sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium text-[#e05370] bg-[#fff0f3] border border-[#FFABB9]/50"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '3px 8px',
+                borderRadius: '9999px',
+                fontSize: '11px',
+                fontWeight: 650,
+                color: '#C5A059',
+                background: '#FAF5EB',
+                border: '1px solid rgba(197, 160, 89, 0.4)'
+              }}
+              className="sm:hidden"
             >
-              <Sparkles className="w-3 h-3 text-[#e05370]" />
-              <span>Thử AR</span>
+              <Sparkles size={11} style={{ color: '#C5A059' }} />
+              <span>AR</span>
             </button>
           )}
         </div>
 
-        {/* Danh sách các nút phân loại chuẩn Shopee Mall */}
+        {/* Danh sách các nút phân loại chuẩn Haute Joaillerie */}
         <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           {normalizedVariants.map((norm) => {
             const isSelected = activeNormalized?.skuCode === norm.skuCode;
-            // Clean up title (ví dụ: '#4 Đỏ Ruby' -> 'Đỏ Ruby') để chuẩn xác như ảnh mẫu
             const cleanTitle = norm.title ? norm.title.replace(/^#\d+\s*/, '') : '';
 
             return (
@@ -189,38 +200,47 @@ export default function VariantColorPicker({
                   position: 'relative',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  height: '38px',
-                  minHeight: '38px',
-                  padding: '0 12px',
-                  borderRadius: '2px',
-                  border: isSelected ? '1px solid #FFABB9' : '1px solid #e5e7eb',
-                  background: isSelected ? 'rgba(255, 171, 185, 0.08)' : '#ffffff',
-                  color: isSelected ? '#e05370' : !norm.isAvailable ? '#d1d5db' : '#222222',
+                  gap: '10px',
+                  height: '40px',
+                  minHeight: '40px',
+                  padding: '0 14px',
+                  borderRadius: '10px',
+                  border: isSelected
+                    ? '1.5px solid #121212'
+                    : '1px solid rgba(0, 0, 0, 0.12)',
+                  background: isSelected
+                    ? '#FAF9F6'
+                    : '#ffffff',
+                  color: isSelected ? '#121212' : !norm.isAvailable ? '#a1a1aa' : '#27272a',
                   fontSize: '13px',
-                  fontWeight: 400,
+                  fontWeight: isSelected ? 700 : 500,
                   cursor: !norm.isAvailable ? 'not-allowed' : 'pointer',
-                  opacity: !norm.isAvailable ? 0.6 : 1,
+                  opacity: !norm.isAvailable ? 0.5 : 1,
                   userSelect: 'none',
                   overflow: 'hidden',
                   boxSizing: 'border-box',
-                  transition: 'border-color 120ms ease, color 120ms ease'
+                  boxShadow: isSelected
+                    ? '0 2px 8px rgba(197, 160, 89, 0.2), inset 0 0 0 1px rgba(197, 160, 89, 0.35)'
+                    : 'none',
+                  transition: 'all 160ms cubic-bezier(0.16, 1, 0.3, 1)'
                 }}
                 onMouseEnter={(e) => {
                   if (norm.isAvailable && !isSelected) {
-                    e.currentTarget.style.borderColor = '#FFABB9';
-                    e.currentTarget.style.color = '#e05370';
+                    e.currentTarget.style.borderColor = '#C5A059';
+                    e.currentTarget.style.color = '#121212';
+                    e.currentTarget.style.background = '#FDFCF9';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (norm.isAvailable && !isSelected) {
-                    e.currentTarget.style.borderColor = '#e5e7eb';
-                    e.currentTarget.style.color = '#222222';
+                    e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.12)';
+                    e.currentTarget.style.color = '#27272a';
+                    e.currentTarget.style.background = '#ffffff';
                   }
                 }}
                 title={!norm.isAvailable ? `${cleanTitle} (Tạm hết hàng)` : `${cleanTitle} - ${norm.price.toLocaleString('vi-VN')} đ`}
               >
-                {/* Miniature Thumbnail Swatch chuẩn Shopee: cố định kích thước 24x24px không bao giờ vỡ layout */}
+                {/* Miniature Jewelry Swatch Bezel */}
                 <div
                   style={{
                     width: '24px',
@@ -230,11 +250,14 @@ export default function VariantColorPicker({
                     maxWidth: '24px',
                     maxHeight: '24px',
                     flexShrink: 0,
+                    borderRadius: norm.hexColor ? '50%' : '6px',
                     overflow: 'hidden',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: '#ffffff'
+                    background: '#ffffff',
+                    border: '1px solid rgba(197, 160, 89, 0.35)',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.08)'
                   }}
                 >
                   {norm.thumbImg ? (
@@ -264,10 +287,11 @@ export default function VariantColorPicker({
                       style={{
                         width: '18px',
                         height: '18px',
-                        borderRadius: '2px',
-                        border: '1px solid rgba(0,0,0,0.1)',
+                        borderRadius: '50%',
+                        border: '1px solid rgba(255,255,255,0.8)',
                         display: norm.thumbImg ? 'none' : 'block',
                         backgroundColor: norm.hexColor,
+                        boxShadow: 'inset 0 0 4px rgba(0,0,0,0.2)',
                         opacity: !norm.isAvailable ? 0.35 : 1
                       }}
                     />
@@ -279,15 +303,15 @@ export default function VariantColorPicker({
                   {cleanTitle}
                 </span>
 
-                {/* Shopee Signature Corner Triangle with Checkmark khi được chọn */}
+                {/* Aura Jewelry Diamond Notch khi được chọn */}
                 {isSelected && (
                   <div
                     style={{
                       position: 'absolute',
-                      bottom: 0,
+                      top: 0,
                       right: 0,
-                      width: '12px',
-                      height: '12px',
+                      width: '16px',
+                      height: '16px',
                       overflow: 'hidden',
                       pointerEvents: 'none'
                     }}
@@ -295,25 +319,27 @@ export default function VariantColorPicker({
                     <div
                       style={{
                         position: 'absolute',
-                        bottom: 0,
+                        top: 0,
                         right: 0,
                         width: 0,
                         height: 0,
-                        borderBottom: '12px solid #FFABB9',
-                        borderLeft: '12px solid transparent'
+                        borderTop: '16px solid #121212',
+                        borderLeft: '16px solid transparent'
                       }}
                     />
-                    <Check
-                      size={9}
-                      strokeWidth={3.5}
+                    <span
                       style={{
                         position: 'absolute',
-                        bottom: 0,
-                        right: 0,
-                        color: '#ffffff',
-                        transform: 'translate(-0.5px, -0.5px)'
+                        top: '1px',
+                        right: '2px',
+                        color: '#C5A059',
+                        fontSize: '8px',
+                        lineHeight: 1,
+                        fontWeight: 900
                       }}
-                    />
+                    >
+                      ❖
+                    </span>
                   </div>
                 )}
               </button>
@@ -329,20 +355,22 @@ export default function VariantColorPicker({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                height: '38px',
-                padding: '0 12px',
-                borderRadius: '2px',
-                fontSize: '12px',
-                fontWeight: 600,
-                color: '#e05370',
-                background: '#fff0f3',
-                border: '1px solid rgba(255, 171, 185, 0.5)',
-                cursor: 'pointer'
+                height: '40px',
+                padding: '0 14px',
+                borderRadius: '10px',
+                fontSize: '12.5px',
+                fontWeight: 650,
+                color: '#121212',
+                background: '#FAF5EB',
+                border: '1px solid rgba(197, 160, 89, 0.5)',
+                cursor: 'pointer',
+                boxShadow: '0 2px 6px rgba(197, 160, 89, 0.12)',
+                transition: 'all 150ms ease'
               }}
               title="Thử trực tiếp màu này trên gương AR MediaPipe 3D"
             >
-              <Sparkles size={14} style={{ color: '#e05370' }} />
-              <span>Thử Màu AR</span>
+              <Sparkles size={14} style={{ color: '#C5A059' }} />
+              <span>Thử Màu AR 60 FPS</span>
             </button>
           )}
         </div>

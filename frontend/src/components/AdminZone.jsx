@@ -6,13 +6,13 @@ import {
   TrendingUp, CheckCircle2, XCircle, AlertTriangle, FileText,
   Search, Lock, Unlock, Eye, Award, Check, X, ArrowUpRight,
   RefreshCw, BarChart2, ShieldAlert, Sparkles, Sliders,
-  Activity, Server, Home
+  Activity, Server, Home, LayoutDashboard
 } from 'lucide-react';
 import { AdminGraphifyExplorer } from '../features/graphify';
 import { crossZoneSync } from '../lib/crossZoneSync';
 
 export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabChange }) {
-  const [internalTab, setInternalTab] = useState('merchants'); 
+  const [internalTab, setInternalTab] = useState('overview'); 
   const activeTab = propTab !== undefined ? propTab : internalTab;
   const setActiveTab = (tab) => {
     if (onTabChange) {
@@ -242,130 +242,370 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', minHeight: '80vh', paddingBottom: '60px' }}>
+    <div className="w-full min-h-[85vh] pb-16">
       {/* =========================================================================
-          LEFT NAVIGATION SIDEBAR (7 Phân hệ Quản trị viên Sàn)
+          TOP COMMAND CENTER BAR (Matching Editorial Blush Spec & Image 5)
           ========================================================================= */}
-      <aside
-        style={{
-          background: '#ffffff',
-          borderRadius: '16px',
-          border: '1px solid #e2e8f0',
-          padding: '16px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '6px',
-          height: 'fit-content'
-        }}
-      >
-        <div style={{ padding: '10px 12px', borderBottom: '1px solid #f1f5f9', marginBottom: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <AuraBrandLogo3D compact={true} className="h-9 w-9" onClick={onNavigateHome} />
-              <div>
-                <h3 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: '#0f172a' }}>Admin Console</h3>
-                <span style={{ fontSize: '12.5px', color: '#d97706', fontWeight: 700 }}>● Ban Quản Trị Sàn</span>
-              </div>
-            </div>
-            {onNavigateHome && (
-              <button
-                onClick={onNavigateHome}
-                title="Quay lại Trang Chủ Mua Sắm Sàn"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  background: '#f8fafc',
-                  border: '1px solid #cbd5e1',
-                  borderRadius: '6px',
-                  padding: '6px 10px',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: '#0f172a',
-                  cursor: 'pointer'
-                }}
-              >
-                <Home size={12} /> Về Sàn
-              </button>
-            )}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-6 border-b border-[#F6D8DF] gap-4">
+        <div className="flex items-center gap-3.5">
+          <AuraBrandLogo3D compact={true} className="w-10 h-10 cursor-pointer shadow-sm hover:scale-105 transition-transform" onClick={onNavigateHome} />
+          <div>
+            <span className="font-serif text-2xl font-bold tracking-widest text-[#141416]">AURA™</span>
           </div>
         </div>
+        <div className="text-left sm:text-right">
+          <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-[#141416] uppercase">
+            ADMIN COMMAND CENTER
+          </h1>
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8A7968] uppercase mt-0.5">
+            BAN ĐIỀU HÀNH ADMIN AURA
+          </p>
+        </div>
+      </div>
 
-        {[
-          { id: 'merchants', label: '1. Kiểm duyệt Gian hàng', icon: Store, badge: shops.filter(s => s.status === 'PENDING').length },
-          { id: 'products', label: '2. Duyệt Sản phẩm & Chất cấm', icon: Package, badge: pendingProducts.filter(p => p.status === 'PENDING_APPROVAL').length },
-          { id: 'users', label: '3. Người dùng & Phân quyền', icon: Users },
-          { id: 'campaigns', label: '4. Chiến dịch Marketing Sàn', icon: Tag },
-          { id: 'disputes', label: '5. Trọng tài Khiếu nại / Đổi trả', icon: Scale, badge: disputes.filter(d => d.status === 'UNDER_REVIEW').length },
-          { id: 'finance', label: '6. Tài chính, Escrow & Sổ cái', icon: DollarSign, badge: platformFinance.pendingWithdrawRequests.length },
-          { id: 'analytics', label: '7. Báo cáo GMV & Thống kê', icon: TrendingUp },
-          { id: 'antifraud', label: '8. Phòng Chống Gian Lận (Anti-Fraud)', icon: ShieldAlert, badge: fraudAlerts.length },
-          { id: 'system', label: '9. Giám Sát Cụm Microservices', icon: Activity }
-        ].map(item => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '11px 14px',
-                borderRadius: '10px',
-                border: 'none',
-                background: 'transparent',
-                color: isActive ? '#b45309' : '#334155',
-                fontSize: '12.5px',
-                fontWeight: isActive ? 750 : 600,
-                cursor: 'pointer',
-                textAlign: 'left',
-                transition: 'all 0.15s'
-              }}
+      <div style={{ display: 'grid', gridTemplateColumns: '270px 1fr', gap: '24px' }}>
+        {/* =========================================================================
+            LEFT NAVIGATION SIDEBAR (Editorial Blush Glass Panel)
+            ========================================================================= */}
+        <aside
+          className="aura-glass-panel"
+          style={{
+            background: 'rgba(255, 255, 255, 0.78)',
+            backdropFilter: 'blur(16px)',
+            borderRadius: '20px',
+            border: '1px solid #F6D8DF',
+            padding: '16px',
+            boxShadow: '0 8px 24px rgba(229,107,133,0.06)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+            height: 'fit-content'
+          }}
+        >
+          {[
+            { id: 'overview', label: '0. Bàn Điều Hành (Overview)', icon: LayoutDashboard },
+            { id: 'merchants', label: '1. Thẩm Định Mall & CBMP', icon: Store, badge: shops.filter(s => s.status === 'PENDING').length },
+            { id: 'products', label: '2. Duyệt Chất Cấm INCI', icon: Package, badge: pendingProducts.filter(p => p.status === 'PENDING_APPROVAL').length },
+            { id: 'users', label: '3. Phân Quyền RBAC', icon: Users },
+            { id: 'disputes', label: '4. Trọng Tài & Escrow', icon: Scale, badge: disputes.filter(d => d.status === 'UNDER_REVIEW').length },
+            { id: 'finance', label: '5. Tài Chính & Sổ Cái Kép', icon: DollarSign, badge: platformFinance.pendingWithdrawRequests.length },
+            { id: 'antifraud', label: '6. Chống Gian Lận AI', icon: ShieldAlert, badge: fraudAlerts.length },
+            { id: 'system', label: '7. Giám Sát Microservices', icon: Activity },
+            { id: 'campaigns', label: '8. Chiến Dịch Marketing', icon: Tag },
+            { id: 'analytics', label: '9. Báo Cáo GMV Chi Tiết', icon: TrendingUp }
+          ].map(item => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '10px 14px',
+                  borderRadius: '12px',
+                  border: isActive ? '1px solid #F6D8DF' : '1px solid transparent',
+                  background: isActive ? '#FCE8EC' : 'transparent',
+                  color: isActive ? '#E56B85' : '#334155',
+                  fontSize: '12.5px',
+                  fontWeight: isActive ? 750 : 600,
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  transition: 'all 0.18s ease'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Icon size={16} style={{ color: isActive ? '#E56B85' : '#64748b' }} />
+                  <span>{item.label}</span>
+                </div>
+                {item.badge !== undefined && item.badge > 0 && (
+                  <span style={{ fontSize: '11px', background: '#E56B85', color: '#fff', padding: '2px 7px', borderRadius: '9999px', fontWeight: 800 }}>
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+
+          {onNavigateHome && (
+            <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #F6D8DF' }}>
+              <button
+                onClick={onNavigateHome}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  background: '#FCF9F8',
+                  border: '1px solid #F6D8DF',
+                  borderRadius: '10px',
+                  padding: '9px 12px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  color: '#141416',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s'
+                }}
+              >
+                <Home size={14} /> Về Sàn Mua Sắm
+              </button>
+            </div>
+          )}
+        </aside>
+
+        {/* =========================================================================
+            MAIN ADMIN WORKSPACE
+            ========================================================================= */}
+        <main style={{ minWidth: 0 }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="admin-sidebar-active-pill"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: '#fef3c7',
-                    borderRadius: '10px',
-                    border: '1px solid #fde68a',
-                    zIndex: 0
-                  }}
-                />
-              )}
-              <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Icon size={17} style={{ color: isActive ? '#b45309' : '#64748b' }} />
-                <span>{item.label}</span>
-              </div>
-              {item.badge !== undefined && item.badge > 0 && (
-                <span style={{ position: 'relative', zIndex: 1, fontSize: '12px', background: '#ef4444', color: '#fff', padding: '2px 8px', borderRadius: '9999px', fontWeight: 800 }}>
-                  {item.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </aside>
+              {/* =========================================================================
+                  TAB 0: OVERVIEW COMMAND CENTER (Image 5 - Exact 4-Card & Floating System Status)
+                  ========================================================================= */}
+              {activeTab === 'overview' && (
+                <div className="relative space-y-6">
+                  {/* 2x2 Bento Grid */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* CARD 1: DOANH SỐ (GMV) & KÝ QUỸ ESCROW */}
+                    <div className="bg-gradient-to-br from-[#FFF9F9] to-[#FCE8EC] border border-[#F6D8DF] rounded-[22px] p-6 shadow-[0_8px_30px_rgba(229,107,133,0.08)] flex flex-col justify-between min-h-[300px]">
+                      <div>
+                        <h3 className="font-serif text-sm font-bold tracking-wider text-[#141416] uppercase mb-2">
+                          DOANH SỐ (GMV) & KÝ QUỸ ESCROW
+                        </h3>
+                        <div className="flex items-center gap-6 text-xs font-semibold mb-4">
+                          <div className="flex items-center gap-2">
+                            <span className="w-3 h-3 rounded-sm bg-[#D4AF37]" />
+                            <span className="text-[#141416]">10% Phí sàn</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="w-3 h-3 rounded-sm bg-[#E56B85]" />
+                            <span className="text-[#141416]">90% Người bán</span>
+                          </div>
+                        </div>
+                      </div>
 
-      {/* =========================================================================
-          MAIN ADMIN WORKSPACE
-          ========================================================================= */}
-      <main style={{ minWidth: 0 }}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          >
+                      {/* SVG Area Curve Chart */}
+                      <div className="relative w-full h-44 my-2">
+                        <svg viewBox="0 0 500 180" className="w-full h-full overflow-visible">
+                          <defs>
+                            <linearGradient id="goldGmvGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.4" />
+                              <stop offset="100%" stopColor="#D4AF37" stopOpacity="0.03" />
+                            </linearGradient>
+                            <linearGradient id="roseGmvGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#E56B85" stopOpacity="0.45" />
+                              <stop offset="100%" stopColor="#E56B85" stopOpacity="0.03" />
+                            </linearGradient>
+                          </defs>
+
+                          {/* Gridlines */}
+                          <line x1="20" y1="35" x2="480" y2="35" stroke="#F6D8DF" strokeDasharray="3 3" />
+                          <line x1="20" y1="80" x2="480" y2="80" stroke="#F6D8DF" strokeDasharray="3 3" />
+                          <line x1="20" y1="125" x2="480" y2="125" stroke="#F6D8DF" strokeDasharray="3 3" />
+
+                          {/* Area 1: 10% Platform fee */}
+                          <path
+                            d="M 20 150 C 90 145, 160 135, 230 120 C 300 100, 370 70, 430 75 C 460 78, 475 60, 480 55 L 480 165 L 20 165 Z"
+                            fill="url(#goldGmvGrad)"
+                          />
+                          <path
+                            d="M 20 150 C 90 145, 160 135, 230 120 C 300 100, 370 70, 430 75 C 460 78, 475 60, 480 55"
+                            fill="none"
+                            stroke="#D4AF37"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                          />
+
+                          {/* Area 2: 90% Seller earnings */}
+                          <path
+                            d="M 20 160 C 90 155, 160 148, 230 135 C 300 115, 370 95, 430 100 C 460 103, 475 80, 480 75 L 480 165 L 20 165 Z"
+                            fill="url(#roseGmvGrad)"
+                          />
+                          <path
+                            d="M 20 160 C 90 155, 160 148, 230 135 C 300 115, 370 95, 430 100 C 460 103, 475 80, 480 75"
+                            fill="none"
+                            stroke="#E56B85"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </div>
+
+                      {/* X-axis months */}
+                      <div className="flex justify-between items-center text-[11px] font-semibold text-[#8A7968] pt-2 border-t border-[#F6D8DF] px-2">
+                        <span>Jan</span>
+                        <span>Feb</span>
+                        <span>Mar</span>
+                        <span>Apr</span>
+                        <span>May</span>
+                        <span>Jun</span>
+                        <span>July</span>
+                        <span>Jul</span>
+                      </div>
+                    </div>
+
+                    {/* CARD 2: SỔ CÁI KÉP KẾ TOÁN */}
+                    <div className="bg-gradient-to-br from-[#FFFDF9] to-[#FCE8EC] border border-[#F6D8DF] rounded-[22px] p-6 shadow-[0_8px_30px_rgba(229,107,133,0.08)] flex flex-col justify-between min-h-[300px]">
+                      <div>
+                        <h3 className="font-serif text-sm font-bold tracking-wider text-[#141416] uppercase mb-4">
+                          SỔ CÁI KÉP KẾ TOÁN
+                        </h3>
+                        <div className="grid grid-cols-2 text-xs font-bold text-[#8A7968] border-b border-[#F6D8DF] pb-2.5">
+                          <div>Tổng Nợ (Debit)</div>
+                          <div className="text-right">Tổng Có (Credit)</div>
+                        </div>
+                        <div className="divide-y divide-[#F6D8DF]/60 text-xs">
+                          <div className="grid grid-cols-2 py-2.5 font-bold text-[#141416]">
+                            <span>2,660,000</span>
+                            <span className="text-right">1,838,000</span>
+                          </div>
+                          <div className="grid grid-cols-2 py-2 text-[#475569] font-medium">
+                            <span>422,000</span>
+                            <span className="text-right">232,000</span>
+                          </div>
+                          <div className="grid grid-cols-2 py-2 text-[#475569] font-medium">
+                            <span>190,000</span>
+                            <span className="text-right">148,000</span>
+                          </div>
+                          <div className="grid grid-cols-2 py-2 text-[#475569] font-medium">
+                            <span>50,000</span>
+                            <span className="text-right">50,000</span>
+                          </div>
+                          <div className="grid grid-cols-2 py-2 text-[#475569] font-medium">
+                            <span>0</span>
+                            <span className="text-right">0</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-[#F6D8DF] text-[11px] text-[#8A7968] font-medium">
+                        Quy tắc bất biến kép: Tổng Nợ = Tổng Có (Quarkus Ledger Engine).
+                      </div>
+                    </div>
+
+                    {/* CARD 3: AI QUÉT CHẤT CẤM INCI (Left View) */}
+                    <div className="bg-gradient-to-br from-[#FFF9F9] to-[#FCE8EC] border border-[#F6D8DF] rounded-[22px] p-6 shadow-[0_8px_30px_rgba(229,107,133,0.08)]">
+                      <h3 className="font-serif text-sm font-bold tracking-wider text-[#141416] uppercase mb-4">
+                        AI QUÉT CHẤT CẤM INCI
+                      </h3>
+                      <table className="w-full text-xs">
+                        <thead>
+                          <tr className="border-b border-[#F6D8DF] text-[#8A7968] font-semibold text-left">
+                            <th className="pb-2">Hoạt chất</th>
+                            <th className="pb-2 text-center">Phát hiện</th>
+                            <th className="pb-2 text-right">Trạng thái</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F6D8DF]/60">
+                          <tr>
+                            <td className="py-2.5 font-bold text-[#141416]">1. Corticoid</td>
+                            <td className="py-2.5 text-center text-[#E56B85] font-semibold">Có (Yes)</td>
+                            <td className="py-2.5 text-right">
+                              <span className="bg-[#E56B85] text-white px-3 py-1 rounded-full font-bold text-[11px]">
+                                Cảnh báo
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-bold text-[#141416]">2. Thủy ngân</td>
+                            <td className="py-2.5 text-center text-[#991B1B] font-semibold">Có (Yes)</td>
+                            <td className="py-2.5 text-right">
+                              <span className="bg-[#991B1B] text-white px-3 py-1 rounded-full font-bold text-[11px]">
+                                Nguy hiểm
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* CARD 4: AI QUÉT CHẤT CẤM INCI (Right View) */}
+                    <div className="bg-gradient-to-br from-[#FFF9F9] to-[#FCE8EC] border border-[#F6D8DF] rounded-[22px] p-6 shadow-[0_8px_30px_rgba(229,107,133,0.08)]">
+                      <h3 className="font-serif text-sm font-bold tracking-wider text-[#141416] uppercase mb-4">
+                        AI QUÉT CHẤT CẤM INCI
+                      </h3>
+                      <table className="w-full text-xs">
+                        <thead>
+                          <tr className="border-b border-[#F6D8DF] text-[#8A7968] font-semibold text-left">
+                            <th className="pb-2">Hoạt chất</th>
+                            <th className="pb-2 text-center">Phát hiện</th>
+                            <th className="pb-2 text-right">Trạng thái</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#F6D8DF]/60">
+                          <tr>
+                            <td className="py-2.5 font-bold text-[#141416]">Thủy ngân</td>
+                            <td className="py-2.5 text-center text-[#991B1B] font-semibold">Có (Yes)</td>
+                            <td className="py-2.5 text-right">
+                              <span className="bg-[#991B1B] text-white px-3 py-1 rounded-full font-bold text-[11px]">
+                                Nguy hiểm
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-2.5 font-bold text-[#141416]">Trắng da cấp tốc</td>
+                            <td className="py-2.5 text-center text-[#991B1B] font-semibold">Có (Yes)</td>
+                            <td className="py-2.5 text-right">
+                              <span className="bg-[#991B1B] text-white px-3 py-1 rounded-full font-bold text-[11px]">
+                                Đình chỉ
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* FLOATING CARD: TRẠNG THÁI HỆ THỐNG (Bottom Right) */}
+                  <div className="mt-4 lg:mt-0 lg:absolute lg:right-3 lg:bottom-2 w-full lg:w-64 bg-white/85 backdrop-blur-xl border border-white/90 rounded-[20px] p-4 shadow-[0_16px_36px_rgba(229,107,133,0.22)] z-10">
+                    <div className="flex items-center justify-between mb-2.5 border-b border-[#F6D8DF] pb-1.5">
+                      <span className="text-[11px] font-bold tracking-wider text-[#141416] uppercase">
+                        TRẠNG THÁI HỆ THỐNG
+                      </span>
+                      <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse" />
+                    </div>
+                    <div className="space-y-1.5 text-xs font-mono text-[#334155]">
+                      <div className="flex items-center justify-between">
+                        <span>1. account-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>2. catalog-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>3. inventory-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>4. order-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>5. payment-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>6. ai-advisor-service</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>7. api-gateway</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_8px_#10b981]" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
         {/* =========================================================================
             TAB 1: QUẢN LÝ & KIỂM DUYỆT THƯƠNG HIỆU (Official Mall & Legal)
             ========================================================================= */}
@@ -989,5 +1229,6 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
         </AnimatePresence>
       </main>
     </div>
-  );
+  </div>
+);
 }

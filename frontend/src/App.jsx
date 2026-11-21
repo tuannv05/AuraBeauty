@@ -121,6 +121,12 @@ export default function App() {
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 0.9,
+        prevent: (node) => {
+          return (
+            node?.hasAttribute?.('data-lenis-prevent') ||
+            Boolean(node?.closest?.('.modal-dialog, .modal-backdrop, [data-lenis-prevent], .drawer-right, .drawer-left, [role="dialog"]'))
+          );
+        }
       });
 
       function raf(time) {
@@ -269,7 +275,7 @@ export default function App() {
       }, 350);
     } else {
       if (userObj.role === 'ADMIN') {
-        navigateTo({ view: 'admin', adminTab: 'merchants' });
+        navigateTo({ view: 'admin', adminTab: 'overview' });
       } else if (userObj.role === 'SELLER') {
         navigateTo({ view: 'seller', sellerTab: 'overview' });
       } else {
@@ -348,13 +354,18 @@ export default function App() {
             openModal('cart');
           }}
           onOpenSkinProfile={() => {
-            if (!currentUser) {
-              setAuthContextMessage('Vui lòng đăng nhập để lưu và theo dõi hồ sơ da liễu cá nhân.');
-              openModal('auth');
-              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để xem hồ sơ da liễu.' });
-              return;
+            if (activeView === 'seller' || activeView === 'admin' || activeView === 'profile' || activeView === 'checkout') {
+              navigateTo({ view: 'home', modal: 'skin-scanner' });
+            } else {
+              openModal('skin-scanner');
             }
-            addToast({ type: 'info', message: 'Hồ sơ da liễu: ' + skinProfile.skinType });
+          }}
+          onOpenSkinScanner={() => {
+            if (activeView === 'seller' || activeView === 'admin' || activeView === 'profile' || activeView === 'checkout') {
+              navigateTo({ view: 'home', modal: 'skin-scanner' });
+            } else {
+              openModal('skin-scanner');
+            }
           }}
           onOpenAuthModal={() => {
             setAuthContextMessage(null);
@@ -410,7 +421,7 @@ export default function App() {
               addToast({ type: 'warning', message: 'Chỉ Quản Trị Viên Sàn (ADMIN) mới có quyền truy cập.' });
               return;
             }
-            navigateTo({ view: 'admin', adminTab: 'merchants' });
+            navigateTo({ view: 'admin', adminTab: 'overview' });
           }}
           onNavigateSeller={(tab) => {
             if (!currentUser) {
@@ -430,25 +441,7 @@ export default function App() {
         />
       )}
 
-      {/* 2.5 Floating Skyscraper Side Banners (Chỉ hiển thị tại trang chủ khi không mở modal/intro) */}
-      {activeView === 'home' &&
-        !showIntro &&
-        !isTryOnOpen &&
-        !isSkinScannerOpen &&
-        !isQuizOpen &&
-        !isBeautyPassOpen &&
-        !isCartOpen &&
-        !isAuthModalOpen &&
-        !quickViewProduct && (
-          <FloatingSideBanners
-            activeView={activeView}
-            onOpenTryOn={() => openModal('try-on')}
-            onOpenSkinScanner={() => openModal('skin-scanner')}
-            onNavigateCatalog={() => navigateTo({ view: 'catalog' })}
-            onSelectProduct={(p) => navigateTo({ view: 'product-detail', productId: p.id, product: p })}
-            onAddToast={addToast}
-          />
-      )}
+      {/* 2.5 Floating Skyscraper Side Banners - KHAI TỬ VĨNH VIỄN THEO TIÊU CHUẨN THẨM MỸ QUỐC TẾ */}
 
       {/* 3. Main Content Area */}
       <main className="container" style={{ flex: 1, paddingBottom: '40px' }}>

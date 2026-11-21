@@ -5,7 +5,7 @@ import {
   Sparkles, ShieldCheck, Tag, Zap, TrendingUp, Users, Video, Gift,
   MessageSquare, Bot, Star, DollarSign, Wallet, Landmark, BarChart2,
   Award, Store, Palette, Moon, ShieldAlert, ChevronDown, ChevronRight,
-  Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle
+  Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle, Search
 } from 'lucide-react';
 import { DEMO_SHOPS, crossZoneSync } from '../lib/crossZoneSync';
 import {
@@ -199,39 +199,64 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
     ? activeRouteKey.split('/')
     : [activeRouteKey, 'all'];
 
+  // Auto-expand section when active route changes
+  useEffect(() => {
+    if (secPrefix && expandedSections[secPrefix] === false) {
+      setExpandedSections((prev) => ({ ...prev, [secPrefix]: true }));
+    }
+  }, [secPrefix]);
+
   return (
-    <div className="min-h-screen bg-[#F6F6F9] text-slate-800 -mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
+    <div className="min-h-screen bg-[#FAF9F8] text-slate-800 -mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
       {/* =====================================================================
           1. TOP NAVIGATION BAR (HEADER KÊNH NGƯỜI BÁN)
           ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm px-4 lg:px-8 py-3 flex items-center justify-between">
-        {/* Left: Brand + Kênh Người Bán + Dynamic Breadcrumb */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#F3E8EB] shadow-[0_2px_10px_rgba(0,0,0,0.03)] px-4 lg:px-8 py-3 flex items-center justify-between">
+        {/* Left: Brand Lotus 3D + AURA™ SELLER CENTER + Dynamic Breadcrumb */}
         <div className="flex items-center gap-4">
           <div
             onClick={onNavigateHome}
-            className="flex items-center gap-2 cursor-pointer group"
+            className="flex items-center gap-2.5 cursor-pointer group"
           >
             <AuraBrandLogo3D compact={true} className="h-7 w-7" />
-            <span className="font-extrabold text-sm tracking-tight text-slate-900 group-hover:text-pink-600 transition">
-              AURA BEAUTY MALL
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span
+                style={{
+                  fontFamily: "'Cinzel', serif",
+                  fontSize: '17px',
+                  fontWeight: 800,
+                  letterSpacing: '0.04em',
+                  color: '#141416'
+                }}
+                className="group-hover:text-[#E56B85] transition"
+              >
+                AURA™
+              </span>
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider bg-rose-50 text-rose-700 border border-rose-200/80">
+                SELLER CENTER
+              </span>
+            </div>
           </div>
 
-          <div className="h-5 w-px bg-slate-300 hidden sm:block" />
+          <div className="h-5 w-px bg-[#F3E8EB] hidden sm:block" />
 
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 text-white shadow-sm">
-              Kênh Người Bán
-            </span>
+          {/* Dynamic Breadcrumb with Luxury Typography */}
+          <div className="hidden md:flex items-center text-xs text-slate-400 gap-1.5">
+            <span className="hover:text-slate-700 cursor-pointer transition" onClick={onNavigateHome}>Trang chủ</span>
+            <span>›</span>
+            <span className="text-slate-600 font-semibold">{currentSectionTitle}</span>
+            <span>›</span>
+            <span className="text-rose-600 font-bold">{currentSubmenuLabel}</span>
+          </div>
 
-            {/* Dynamic Breadcrumb */}
-            <div className="hidden md:flex items-center text-xs text-slate-400 gap-1.5 ml-1">
-              <span>Trang chủ</span>
-              <span>›</span>
-              <span className="text-slate-600 font-semibold">{currentSectionTitle}</span>
-              <span>›</span>
-              <span className="text-pink-600 font-bold">{currentSubmenuLabel}</span>
-            </div>
+          {/* Search Pill */}
+          <div className="hidden xl:flex items-center bg-[#FAF9F8] border border-[#F3E8EB] rounded-full px-3.5 py-1.5 w-60 text-xs">
+            <Search size={13} className="text-slate-400 mr-2 shrink-0" />
+            <input
+              type="text"
+              placeholder="Tìm nhanh đơn, SKU, tính năng..."
+              className="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400"
+            />
           </div>
         </div>
 

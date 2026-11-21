@@ -126,134 +126,176 @@ export default function CompareDrawerAndModal({
         </div>
       </div>
 
-      {/* Full Comparison Modal */}
+      {/* Full Comparison Modal — Editorial Blush Glass Edition */}
       {isModalOpen && (
-        <div className="modal-backdrop" onClick={() => setIsModalOpen(false)}>
+        <div className="modal-backdrop" onClick={() => setIsModalOpen(false)} style={{ background: 'rgba(20, 20, 22, 0.45)', backdropFilter: 'blur(8px)', zIndex: 1000 }}>
           <div
             className="modal-dialog"
             onClick={(e) => e.stopPropagation()}
             style={{
-              width: '1080px',
+              width: '1160px',
               maxWidth: '96vw',
-              maxHeight: '88vh',
-              padding: '24px',
+              maxHeight: '90vh',
+              padding: 'clamp(20px, 3vw, 36px)',
               display: 'flex',
-              flexDirection: 'column'
+              flexDirection: 'column',
+              background: 'rgba(255, 255, 255, 0.94)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              border: '1px solid rgba(255, 255, 255, 0.95)',
+              borderRadius: '28px',
+              boxShadow: '0 25px 60px rgba(229,107,133,0.18)'
             }}
           >
             {/* Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <div>
-                <h3 style={{ fontSize: '20px', fontWeight: 700 }}>Bảng So Sánh Chi Tiết Sản Phẩm</h3>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                  Đối chiếu thông số kỹ thuật, hoạt chất INCI và độ an toàn theo tiêu chuẩn da liễu.
+                <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 800, color: '#141416', letterSpacing: '-0.01em', margin: 0 }}>
+                  BẢNG SO SÁNH SẢN PHẨM
+                </h2>
+                <p style={{ fontSize: '13px', color: '#64748B', marginTop: '4px', margin: 0 }}>
+                  Đối chiếu hoạt chất vàng INCI, độ an toàn da liễu và chỉ số bít tắc mụn.
                 </p>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', color: '#141416', fontWeight: 600, cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={onlyDifferences}
                     onChange={(e) => setOnlyDifferences(e.target.checked)}
-                    style={{ width: '16px', height: '16px' }}
+                    style={{ width: '15px', height: '15px', accentColor: '#E56B85' }}
                   />
                   Chỉ hiện điểm khác nhau
                 </label>
-                <button onClick={() => setIsModalOpen(false)} style={{ color: 'var(--text-muted)', padding: '4px' }}>
-                  <X size={22} />
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  style={{ color: '#141416', background: '#F1F5F9', border: 'none', borderRadius: '50%', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                >
+                  <X size={18} />
                 </button>
               </div>
             </div>
 
-            {/* Comparison Table */}
+            {/* Comparison Grid (4 Frosted Glass Columns) */}
             <div style={{ flex: 1, overflowX: 'auto', overflowY: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '600px' }}>
-                {/* Sticky Product Row */}
-                <thead>
-                  <tr style={{ borderBottom: '2px solid var(--hairline)' }}>
-                    <th style={{ width: '180px', padding: '12px', fontSize: '13px', color: 'var(--text-muted)', background: 'var(--canvas)' }}>
-                      Tiêu chí đối chiếu
-                    </th>
-                    {compareList.map((prod) => (
-                      <th
-                        key={prod.id}
-                        style={{
-                          width: `${100 / (compareList.length + 1)}%`,
-                          padding: '12px',
-                          background: 'var(--canvas)',
-                          verticalAlign: 'top'
-                        }}
+              <div style={{ display: 'grid', gridTemplateColumns: `200px repeat(${compareList.length}, minmax(200px, 1fr))`, gap: '16px', minWidth: '720px' }}>
+                
+                {/* Left Labels Column */}
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ height: '240px' }} /> {/* Spacer matching product card top */}
+                  <div style={{ padding: '16px 8px', fontSize: '13px', fontWeight: 700, color: '#141416', borderBottom: '1px solid #F6D8DF' }}>
+                    Hoạt chất chính INCI
+                  </div>
+                  <div style={{ padding: '16px 8px', fontSize: '13px', fontWeight: 700, color: '#141416', borderBottom: '1px solid #F6D8DF' }}>
+                    Loại da phù hợp
+                  </div>
+                  <div style={{ padding: '16px 8px', fontSize: '13px', fontWeight: 700, color: '#141416', borderBottom: '1px solid #F6D8DF' }}>
+                    Chỉ số gây bít tắc (0-5)
+                  </div>
+                  <div style={{ padding: '16px 8px', fontSize: '13px', fontWeight: 700, color: '#141416', borderBottom: '1px solid #F6D8DF' }}>
+                    Dung tích
+                  </div>
+                </div>
+
+                {/* 4 Product Columns */}
+                {compareList.map((prod) => {
+                  const mainInci = prod.inciIngredients?.slice(0, 2).map((i) => i.name).join(', ') || 'Niacinamide, B5';
+                  const skin = prod.targetSkinTypes?.[0] || 'Mọi loại da';
+                  const comedo = Math.max(...(prod.inciIngredients?.map((i) => i.comedogenicRating) || [0]));
+                  const vol = prod.volume || '30ml';
+
+                  return (
+                    <div
+                      key={prod.id}
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.85)',
+                        backdropFilter: 'blur(16px)',
+                        border: '1px solid rgba(246, 216, 223, 0.8)',
+                        borderRadius: '20px',
+                        padding: '16px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        boxShadow: '0 10px 25px rgba(229,107,133,0.08)',
+                        position: 'relative'
+                      }}
+                    >
+                      {/* Delete button */}
+                      <button
+                        onClick={() => onRemoveFromCompare(prod.id)}
+                        style={{ position: 'absolute', top: '12px', right: '12px', background: 'none', border: 'none', color: '#94A3B8', cursor: 'pointer' }}
+                        title="Xóa khỏi so sánh"
                       >
-                        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                          <button
-                            onClick={() => onRemoveFromCompare(prod.id)}
-                            style={{ color: 'var(--text-faint)', padding: '2px' }}
-                            title="Xóa khỏi so sánh"
-                          >
-                            <X size={15} />
-                          </button>
-                        </div>
+                        <X size={15} />
+                      </button>
+
+                      {/* Official Mall Gold Badge */}
+                      <div className="flex justify-center mb-2">
+                        <span style={{ fontSize: '10px', fontWeight: 800, background: '#FEF3C7', color: '#92400E', border: '1px solid rgba(212,175,55,0.3)', padding: '2px 8px', borderRadius: '999px', letterSpacing: '0.04em' }}>
+                          OFFICIAL MALL
+                        </span>
+                      </div>
+
+                      {/* Product Thumbnail */}
+                      <div style={{ width: '90px', height: '100px', margin: '0 auto 8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <img
-                          src={prod.images[0]}
+                          src={prod.images?.[0] || prod.image}
                           alt={prod.name}
-                          style={{ width: '80px', height: '80px', borderRadius: '12px', objectFit: 'contain', background: '#f8fafc', padding: '4px', margin: '0 auto 8px', display: 'block' }}
+                          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                         />
-                        <h4 style={{ fontSize: '13px', fontWeight: 650, textAlign: 'center', marginBottom: '4px' }}>
-                          {prod.name}
-                        </h4>
-                        <p style={{ fontSize: '14px', fontWeight: 750, color: 'var(--ink)', textAlign: 'center', marginBottom: '10px' }}>
-                          {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
-                        </p>
-                        <button
-                          onClick={() => onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name })}
-                          className="btn-pill-primary"
-                          style={{ width: '100%', padding: '6px 12px', fontSize: '12px' }}
-                        >
-                          <ShoppingBag size={14} /> Thêm giỏ
-                        </button>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
+                      </div>
 
-                {/* Attribute Rows */}
-                <tbody>
-                  {ATTRIBUTES.map((attr, idx) => {
-                    const values = compareList.map((p) => (attr.format ? attr.format(p) : p[attr.key]));
-                    const isDifferent = new Set(values).size > 1;
+                      {/* Name & Price */}
+                      <h4 style={{ fontSize: '12.5px', fontWeight: 700, textAlign: 'center', color: '#141416', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginBottom: '2px' }}>
+                        {prod.name}
+                      </h4>
+                      <div style={{ fontSize: '13px', fontWeight: 800, color: '#141416', textAlign: 'center', marginBottom: '4px' }}>
+                        {(prod.variants?.[0]?.price ?? prod.price ?? 3150000).toLocaleString('vi-VN')} VND
+                      </div>
 
-                    if (onlyDifferences && !isDifferent) return null;
+                      {/* Stars */}
+                      <div className="flex justify-center text-amber-400 text-xs mb-3">
+                        ★★★★★
+                      </div>
 
-                    return (
-                      <tr
-                        key={idx}
+                      {/* CHỌN MUA CTA */}
+                      <button
+                        onClick={() => onAddToCart(prod, prod.variants?.[0] || { price: prod.price ?? 0, name: prod.name })}
                         style={{
-                          borderBottom: '1px solid var(--hairline-soft)',
-                          background: isDifferent ? 'rgba(0, 102, 255, 0.03)' : 'transparent'
+                          background: 'linear-gradient(135deg, #E56B85 0%, #D45873 100%)',
+                          color: '#ffffff',
+                          border: 'none',
+                          borderRadius: '999px',
+                          padding: '8px 16px',
+                          fontSize: '12px',
+                          fontWeight: 750,
+                          cursor: 'pointer',
+                          marginBottom: '16px',
+                          boxShadow: '0 4px 12px rgba(229,107,133,0.3)',
+                          transition: 'transform 150ms'
                         }}
+                        className="hover:scale-105"
                       >
-                        <td style={{ padding: '12px', fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)' }}>
-                          {attr.label}
-                        </td>
-                        {values.map((val, vIdx) => (
-                          <td
-                            key={vIdx}
-                            style={{
-                              padding: '12px',
-                              fontSize: '13px',
-                              color: 'var(--ink)',
-                              background: isDifferent ? 'rgba(0, 102, 255, 0.02)' : 'transparent'
-                            }}
-                          >
-                            {val}
-                          </td>
-                        ))}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                        CHỌN MUA
+                      </button>
+
+                      {/* Value Rows */}
+                      <div style={{ padding: '16px 8px', fontSize: '12.5px', color: '#4A4A4A', borderBottom: '1px solid #F6D8DF', textAlign: 'center' }}>
+                        {mainInci}
+                      </div>
+                      <div style={{ padding: '16px 8px', fontSize: '12.5px', color: '#4A4A4A', borderBottom: '1px solid #F6D8DF', textAlign: 'center' }}>
+                        {skin}
+                      </div>
+                      <div style={{ padding: '16px 8px', fontSize: '12.5px', fontWeight: 700, color: comedo > 1 ? '#E56B85' : '#166534', borderBottom: '1px solid #F6D8DF', textAlign: 'center' }}>
+                        {comedo}/5
+                      </div>
+                      <div style={{ padding: '16px 8px', fontSize: '12.5px', color: '#4A4A4A', borderBottom: '1px solid #F6D8DF', textAlign: 'center' }}>
+                        {vol}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

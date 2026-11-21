@@ -97,7 +97,9 @@ export function useBrowserHistorySync() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(initialRef.current.modal === 'auth');
   const [isTryOnOpen, setIsTryOnOpen] = useState(initialRef.current.modal === 'try-on');
   const [isQuizOpen, setIsQuizOpen] = useState(initialRef.current.modal === 'quiz');
-  const [isSkinScannerOpen, setIsSkinScannerOpen] = useState(initialRef.current.modal === 'skin-scanner');
+  const [isSkinScannerOpen, setIsSkinScannerOpen] = useState(
+    initialRef.current.modal === 'skin-scanner' || initialRef.current.modal === 'skinScanner'
+  );
   const [isBeautyPassOpen, setIsBeautyPassOpen] = useState(initialRef.current.modal === 'beauty-pass');
   const [quickViewProduct, setQuickViewProduct] = useState(() =>
     initialRef.current.modal === 'quick-view' ? findProductById(initialRef.current.productId) : null
@@ -144,7 +146,7 @@ export function useBrowserHistorySync() {
     setIsAuthModalOpen(snapshot.modal === 'auth');
     setIsTryOnOpen(snapshot.modal === 'try-on');
     setIsQuizOpen(snapshot.modal === 'quiz');
-    setIsSkinScannerOpen(snapshot.modal === 'skin-scanner');
+    setIsSkinScannerOpen(snapshot.modal === 'skin-scanner' || snapshot.modal === 'skinScanner');
     setIsBeautyPassOpen(snapshot.modal === 'beauty-pass');
     if (snapshot.modal === 'quick-view' && snapshot.productId) {
       setQuickViewProduct(findProductById(snapshot.productId));
@@ -283,7 +285,7 @@ export function useBrowserHistorySync() {
     setIsAuthModalOpen(nextModal === 'auth');
     setIsTryOnOpen(nextModal === 'try-on');
     setIsQuizOpen(nextModal === 'quiz');
-    setIsSkinScannerOpen(nextModal === 'skin-scanner');
+    setIsSkinScannerOpen(nextModal === 'skin-scanner' || nextModal === 'skinScanner');
     setIsBeautyPassOpen(nextModal === 'beauty-pass');
     if (nextModal === 'quick-view' && nextProduct) {
       setQuickViewProduct(nextProduct);

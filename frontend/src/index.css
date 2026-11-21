@@ -11,35 +11,41 @@
 }
 
 :root {
-  /* Brand Monochrome & Quiet Luxury Colors */
-  --canvas: #ffffff;
-  --canvas-carrara: #faf9f6;
-  --canvas-soft: #faf9f6;
-  --canvas-muted: #f4f3ef;
-  --field: #f5f4f0;
-  --field-focus: #ffffff;
+  /* Warm Cashmere Silk & French Champagne Palette (Luxury Beauty Mall) */
+  --canvas: #F5EFE6;
+  --canvas-carrara: #F8F4ED;
+  --canvas-soft: #EDE5D8;
+  --canvas-muted: #E2D7C7;
+  --canvas-surface: #FCFAF6;
+  --canvas-card: #FFFFFF;
+  --blush-soft: #FDE8ED;
+  --blush-border: #F7D0D9;
+  --editorial-cream: #F5EFE6;
+  --field: #FCFAF6;
+  --field-focus: #FFFFFF;
   
-  --hairline-soft: #f2efe9;
-  --hairline: #e8e4dc;
-  --hairline-strong: #d3cdbf;
-  --hairline-gold: rgba(197, 160, 89, 0.22);
+  --hairline-soft: rgba(197, 160, 89, 0.16);
+  --hairline: rgba(197, 160, 89, 0.28);
+  --hairline-strong: rgba(197, 160, 89, 0.50);
+  --hairline-gold: rgba(197, 160, 89, 0.38);
   
-  --ink: #121212;
-  --ink-obsidian: #121212;
-  --ink-soft: #262626;
-  --text-muted: #66615b;
-  --text-faint: #9c9689;
+  --ink: #1C1815;
+  --ink-obsidian: #120F0D;
+  --ink-soft: #3D352F;
+  --text-muted: #756B61;
+  --text-faint: #A39688;
   
   /* Haute Couture Accent Palette */
-  --accent: #121212;
-  --accent-soft: #faf9f6;
-  --accent-gold: #c5a059;
-  --accent-gold-soft: #faf5eb;
-  --accent-champagne: #c5a059;
-  --accent-champagne-light: #f4ebd9;
-  --accent-rose: #d98880;
-  --accent-rose-soft: #fcf4f4;
-  --accent-burgundy: #7c2235;
+  --accent: #C5A059;
+  --accent-soft: #EDE5D8;
+  --accent-gold: #C5A059;
+  --accent-gold-soft: #F2EADB;
+  --accent-champagne: #D4AF37;
+  --accent-champagne-light: #F7F1E6;
+  --accent-rose: #E56B85;
+  --accent-rose-soft: #FDE8ED;
+  --accent-burgundy: #7C2235;
+  --hot-deal: #E56B85;
   
   --success: #10b981;
   --success-soft: #ecfdf5;
@@ -73,7 +79,7 @@
   --transition-silk: 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Haute Couture Utility Classes */
+/* Haute Couture & Editorial Blush Utility Classes */
 .font-serif-luxury {
   font-family: var(--font-serif);
 }
@@ -81,10 +87,36 @@
   font-family: var(--font-sans);
 }
 .glass-studio-luxury {
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(252, 250, 246, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 160, 89, 0.18);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+}
+.aura-glass-panel {
+  background: rgba(252, 250, 246, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  box-shadow: 0 18px 40px rgba(180, 160, 140, 0.10);
+  border-radius: 24px;
+}
+.aura-glass-subtle {
+  background: rgba(252, 250, 246, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(197, 160, 89, 0.22);
+}
+.aura-card-blush {
+  background: #FDE8ED;
+  border: 1px solid #F7D0D9;
+  border-radius: 20px;
+  color: #1C1815;
+}
+.aura-card-cream {
+  background: #EDE5D8;
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  border-radius: 24px;
+  color: #1C1815;
 }
 .border-hairline-luxury {
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -203,18 +235,18 @@ input[type="number"] {
 
 /* Stadium Pill Buttons */
 .btn-pill-primary {
-  background-color: var(--ink);
-  color: #ffffff;
+  background: linear-gradient(135deg, #1C1815 0%, #2D2520 100%);
+  color: #FCFAF6;
   padding: 11px 22px;
   border-radius: var(--radius-full);
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 750;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 4px 14px rgba(28, 24, 21, 0.16);
   transition: all var(--transition-fast);
 }
 
@@ -224,9 +256,9 @@ input[type="number"] {
 }
 
 .btn-pill-outline {
-  background-color: var(--canvas);
-  color: var(--ink);
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid rgba(197, 160, 89, 0.38);
+  background: #FCFAF6;
+  color: #1C1815;
   padding: 10px 22px;
   border-radius: var(--radius-full);
   font-size: 14px;
@@ -235,19 +267,19 @@ input[type="number"] {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  white-space: nowrap;
   transition: all var(--transition-fast);
 }
 
 .btn-pill-outline:hover {
-  border-color: var(--ink);
-  background-color: #f8fafc;
+  border-color: #C5A059;
+  background-color: #EDE5D8;
+  color: #1C1815;
 }
 
 .btn-pill-soft {
-  background-color: #f1f5f9;
-  color: var(--ink);
-  border: 1.5px solid #e2e8f0;
+  background-color: #EDE5D8;
+  color: #1C1815;
+  border: 1.5px solid rgba(197, 160, 89, 0.3);
   padding: 9px 18px;
   border-radius: var(--radius-full);
   font-size: 13.5px;
@@ -260,8 +292,9 @@ input[type="number"] {
 }
 
 .btn-pill-soft:hover {
-  background-color: #e2e8f0;
-  border-color: #cbd5e1;
+  background-color: #E2D7C7;
+  border-color: #C5A059;
+  color: #1C1815;
 }
 
 .btn-pill-rose {
@@ -285,18 +318,20 @@ input[type="number"] {
 
 /* Squircle Cards */
 .squircle-card {
-  background: var(--canvas);
-  border: 1px solid var(--hairline-soft);
+  background: #FCFAF6;
+  border: 1px solid rgba(197, 160, 89, 0.22);
   border-radius: var(--radius-md);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
   position: relative;
+  color: #1C1815;
+  box-shadow: 0 4px 16px rgba(180, 160, 140, 0.05);
 }
 
 .squircle-card:hover {
-  border-color: rgba(244, 63, 94, 0.35);
+  border-color: rgba(229, 107, 133, 0.45);
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.08), 0 6px 16px -4px rgba(244, 63, 94, 0.08);
+  box-shadow: 0 16px 36px -10px rgba(180, 160, 140, 0.15), 0 6px 16px -4px rgba(229, 107, 133, 0.10);
 }
 
 /* Badges */
@@ -443,15 +478,37 @@ input[type="number"] {
   justify-content: center;
   z-index: 1000;
   animation: fadeIn var(--transition-fast) forwards;
+  overscroll-behavior: contain;
 }
 
 .modal-dialog {
   background: var(--canvas);
   border-radius: var(--radius-lg);
-  max-height: 90vh;
+  max-height: 88vh;
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
   animation: scaleUp var(--transition-normal) forwards;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 107, 133, 0.4) transparent;
+}
+
+.modal-dialog::-webkit-scrollbar {
+  width: 7px;
+}
+
+.modal-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  background: rgba(229, 107, 133, 0.35);
+  border-radius: 9999px;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 107, 133, 0.65);
 }
 
 .drawer-right {

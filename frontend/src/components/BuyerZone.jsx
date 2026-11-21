@@ -790,29 +790,31 @@ export default function BuyerZone({
       />
 
       {/* AI Skin Scanner Modal */}
-      <SkinScannerModal
-        isOpen={isSkinScannerOpen}
-        onClose={closeModal || (() => setIsSkinScannerOpen(false))}
-        onUpdateSkinProfile={(newProfile) => {
-          setSkinProfile({ ...skinProfile, ...newProfile });
-        }}
-        onAddToCart={(item) => {
-          handleAddToCart(
-            { id: item.id, name: item.name, shopId: item.shopId, images: [item.image] },
-            { skuCode: item.variantSku || item.skuCode, sku: item.variantSku, title: item.variantTitle, price: item.price },
-            item.quantity
-          );
-        }}
-        onAddToast={onAddToast}
-        onSelectProduct={(p) => {
-          if (navigateTo) navigateTo({ view: 'product-detail', productId: p.id, product: p });
-          else {
-            setSelectedProduct(p);
-            setActiveView('product-detail');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-      />
+      {isSkinScannerOpen && (
+        <SkinScannerModal
+          isOpen={isSkinScannerOpen}
+          onClose={closeModal || (() => setIsSkinScannerOpen(false))}
+          onUpdateSkinProfile={(newProfile) => {
+            setSkinProfile({ ...skinProfile, ...newProfile });
+          }}
+          onAddToCart={(item) => {
+            handleAddToCart(
+              { id: item.id, name: item.name, shopId: item.shopId, images: [item.image] },
+              { skuCode: item.variantSku || item.skuCode, sku: item.variantSku, title: item.variantTitle, price: item.price },
+              item.quantity
+            );
+          }}
+          onAddToast={onAddToast}
+          onSelectProduct={(p) => {
+            if (navigateTo) navigateTo({ view: 'product-detail', productId: p.id, product: p });
+            else {
+              setSelectedProduct(p);
+              setActiveView('product-detail');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+        />
+      )}
 
       {/* Beauty Pass Loyalty Modal */}
       <BeautyPassModal

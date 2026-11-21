@@ -53,12 +53,12 @@ export default class ErrorBoundary extends React.Component {
             justifyContent: 'center',
             textAlign: 'center',
             padding: '48px 24px',
-            background: 'var(--canvas)',
+            background: '#FCFAF6',
             borderRadius: 'var(--radius-lg, 20px)',
-            border: '1px solid var(--hairline)',
+            border: '1px solid rgba(197, 160, 89, 0.28)',
             margin: '32px auto',
             maxWidth: '680px',
-            boxShadow: 'var(--shadow-sm)'
+            boxShadow: '0 20px 45px rgba(180, 160, 140, 0.12)'
           }}
         >
           <div
@@ -81,7 +81,7 @@ export default class ErrorBoundary extends React.Component {
             style={{
               fontSize: '20px',
               fontWeight: 750,
-              color: 'var(--ink)',
+              color: '#1C1815',
               marginBottom: '8px'
             }}
           >
@@ -91,7 +91,7 @@ export default class ErrorBoundary extends React.Component {
           <p
             style={{
               fontSize: '13.5px',
-              color: 'var(--text-muted)',
+              color: '#756B61',
               lineHeight: 1.6,
               maxWidth: '480px',
               marginBottom: '24px'

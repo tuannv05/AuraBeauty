@@ -18,10 +18,12 @@ import {
   Marquee,
   BentoGrid,
   BentoCard,
-  ShinyText
+  ShinyText,
+  PresentationStage
 } from './ui';
-import { HeroProductShowcaseSection } from '../features/hero3d';
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
+import AuraSignatureShowcase from './AuraSignatureShowcase';
+import ErrorBoundary from './ErrorBoundary';
 
 const HERO_SLIDES = [
   {
@@ -72,7 +74,7 @@ const HERO_SLIDES = [
     rating: 4.9,
     reviewsCount: '3.2k',
     bgGradient: 'linear-gradient(135deg, #2b0b12 0%, #541624 50%, #1a050b 100%)',
-    image: '/products/PROD-CRW-020-main.jpg',
+    image: '/products/PROD-CRW-020-transparent.png',
     badge: 'Biểu Tượng Son Lì Paris'
   },
   {
@@ -94,15 +96,83 @@ const HERO_SLIDES = [
   }
 ];
 
+const HERO_EDITORIAL_SLIDES = [
+  {
+    id: 'slide-ysl-libre',
+    productId: 'niche-frag-001',
+    brand: 'Yves Saint Laurent',
+    title: 'NƯỚC HOA YSL LIBRE',
+    subtitle: 'Eau De Parfum',
+    price: '3.150.000 đ',
+    rating: '4.9 ★',
+    badge: 'HOT DEAL',
+    image: '/products/perfume-ysl-libre-transparent.png',
+    bgCream: 'linear-gradient(135deg, #FAF3E8 0%, #F3E7D3 100%)',
+    hasAr: true
+  },
+  {
+    id: 'slide-dior-jadore',
+    productId: 'niche-frag-002',
+    brand: 'Dior Beauté Paris',
+    title: "NƯỚC HOA DIOR J'ADORE",
+    subtitle: 'Eau De Parfum Infinissime',
+    price: '3.590.000 đ',
+    rating: '4.98 ★',
+    badge: 'BEST SELLER',
+    image: '/products/perfume-dior-jadore-transparent.png',
+    bgCream: 'linear-gradient(135deg, #FDF7ED 0%, #F5EADB 100%)',
+    hasAr: false
+  },
+  {
+    id: 'slide-ysl-rouge',
+    productId: 'PROD-CRW-020',
+    brand: 'Yves Saint Laurent Paris',
+    title: 'SON THỎI ROUGE PUR COUTURE',
+    subtitle: 'The Slim Velvet Radical Luxury Gold',
+    price: '950.000 đ',
+    rating: '4.95 ★',
+    badge: 'HOT TREND',
+    image: '/products/PROD-CRW-020-transparent.png',
+    bgCream: 'linear-gradient(135deg, #FDF0F3 0%, #F7DFE4 100%)',
+    hasAr: true
+  },
+  {
+    id: 'slide-romand-tint',
+    productId: 'PROD-CRW-002',
+    brand: 'Romand Korea',
+    title: 'SON BÓNG JUICY LASTING TINT',
+    subtitle: '01 Ruby & FigFig Glowing Finish',
+    price: '199.000 đ',
+    rating: '4.9 ★',
+    badge: 'THỬ AR 60FPS',
+    image: '/products/PROD-CRW-002-main.jpg',
+    bgCream: 'linear-gradient(135deg, #F5ECEB 0%, #FCE8EC 100%)',
+    hasAr: true
+  },
+  {
+    id: 'slide-chanel-coco',
+    productId: 'niche-frag-001',
+    brand: 'Chanel Parfumeur Paris',
+    title: 'NƯỚC HOA COCO MADEMOISELLE',
+    subtitle: 'Eau De Parfum Intense 50ml',
+    price: '3.850.000 đ',
+    rating: '4.99 ★',
+    badge: 'OFFICIAL MALL',
+    image: '/products/CHANEL-COCO-50ML.webp',
+    bgCream: 'linear-gradient(135deg, #EFE7DE 0%, #F7EFE6 100%)',
+    hasAr: false
+  }
+];
+
 const FEATURED_CATS = [
-  { name: 'Serum & Tinh chất', icon: '💧', count: '124 sp', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Sữa rửa mặt', icon: '🫧', count: '96 sp', img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Chống nắng', icon: '☀️', count: '82 sp', img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Son môi lì', icon: '💄', count: '145 sp', img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Kem dưỡng ẩm', icon: '🧴', count: '110 sp', img: 'https://images.unsplash.com/photo-1608248597359-33568c07d30f?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Trị mụn & Thâm', icon: '🌿', count: '78 sp', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=200&auto=format&fit=crop&q=80' },
-  { name: 'Nước hoa Pháp', icon: '🌸', count: '65 sp', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200&auto=format&fit=crop&q=80' },
-  { name: 'TPCN Collagen', icon: '💊', count: '48 sp', img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=200&auto=format&fit=crop&q=80' }
+  { name: 'Serum & Tinh chất', icon: '💧', count: '124 sp', img: '/products/PROD-CRW-115-transparent.png' },
+  { name: 'Sữa rửa mặt', icon: '🫧', count: '96 sp', img: '/products/SKU-SENKA-WHIP-120G.jpg' },
+  { name: 'Chống nắng', icon: '☀️', count: '82 sp', img: '/products/SKU-ANESSA-MILK-60ML.jpg' },
+  { name: 'Son môi lì', icon: '💄', count: '145 sp', img: '/products/PROD-CRW-020-transparent.png' },
+  { name: 'Kem dưỡng ẩm', icon: '🧴', count: '110 sp', img: '/products/laneige-water-sleeping-mask.jpg' },
+  { name: 'Trị mụn & Thâm', icon: '🌿', count: '78 sp', img: '/products/SKU-PC-BHA-118ML.jpg' },
+  { name: 'Nước hoa Pháp', icon: '🌸', count: '65 sp', img: '/products/perfume-dior-jadore-transparent.png' },
+  { name: 'TPCN Collagen', icon: '💊', count: '48 sp', img: '/products/DHC-COLLAGEN-360V.jpg' }
 ];
 
 export default function HomeView({
@@ -126,6 +196,16 @@ export default function HomeView({
 }) {
   // Hero Slider
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
+  const [isHeroHovered, setIsHeroHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHeroHovered) return;
+    const timer = setInterval(() => {
+      setHeroSlideIndex((prev) => (prev + 1) % HERO_EDITORIAL_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isHeroHovered]);
   const [isSlidePaused, setIsSlidePaused] = useState(false);
 
   // Flash Sale Countdown
@@ -178,353 +258,604 @@ export default function HomeView({
 
   return (
     <div style={{ marginTop: '16px' }}>
-      {/* VÙNG A: HERO SLIDER (Staggered Reveal & Ken Burns Scale) */}
-      <motion.section
-        initial={{ opacity: 0, scale: 1.02 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        onMouseEnter={() => setIsSlidePaused(true)}
-        onMouseLeave={() => setIsSlidePaused(false)}
-        style={{
-          position: 'relative',
-          borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden',
-          marginBottom: '36px',
-          boxShadow: 'var(--shadow-md)'
-        }}
+      <PresentationStage
+        id="act-01"
+        actNumber="01"
+        totalActs="05"
+        actTag="HAUTE EDITORIAL & SIGNATURE MASTERPIECES"
+        actTitle="Không Gian Haute Parfumerie & Kiệt Tác Biểu Tượng"
+        actSubtitle="Hào quang tự do bất tận từ tinh hoa hương thơm Paris và nghệ thuật làm đẹp đương đại"
+        theme="light"
+        bgImage="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1920&auto=format&fit=crop&q=85"
+        bgFallback="/products/perfume-ysl-libre.jpg"
+        accentGlow="rgba(212, 175, 55, 0.28)"
       >
-        <div style={{ position: 'relative', minHeight: '460px', display: 'flex', alignItems: 'center' }}>
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = currentSlide === idx;
-            return (
-              <div
-                key={slide.id}
-                style={{
-                  position: isActive ? 'relative' : 'absolute',
-                  inset: 0,
-                  opacity: isActive ? 1 : 0,
-                  pointerEvents: isActive ? 'auto' : 'none',
-                  transition: 'opacity 500ms ease',
-                  background: slide.bgGradient,
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '44px 56px',
-                  width: '100%'
-                }}
-              >
-                <div style={{ flex: 1, zIndex: 2, maxWidth: '580px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
-                    <span
-                      className="badge-pill badge-neutral"
-                      style={{
-                        background: 'rgba(255,255,255,0.15)',
-                        color: '#ffffff',
-                        border: 'none'
-                      }}
-                    >
-                      ✨ {slide.badge}
-                    </span>
-                  </div>
+        {/* =========================================================================
+          ACT I: EDITORIAL BENTO HERO (12 CỘT CHUẨN ẢNH MẪU AURA BEAUTY MALL)
+          - Cột trái 8/12: Banner Tạp chí Yves Saint Laurent Libre + 2 nút MUA NGAY & THỬ MÀU AR
+          - Cột phải 4/12: Ưu Đãi Đặc Biệt / Sản Phẩm Đăng Ký & CHỌN PHÂN LOẠI Swatches
+          - 2 Cửa sổ kính nổi: GƯƠNG THỬ MÀU AR 60 FPS & AI SKIN SCANNER
+         ========================================================================= */}
+      <section className="mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          
+          {/* CỘT TRÁI (Col-span-8): HERO EDITORIAL BANNER KEM LỤA (Multi-Product Auto-Carousel với Hover-to-Pause) */}
+          <div
+            onMouseEnter={() => setIsHeroHovered(true)}
+            onMouseLeave={() => setIsHeroHovered(false)}
+            style={{
+              background: HERO_EDITORIAL_SLIDES[heroSlideIndex].bgCream,
+              border: '1px solid rgba(197, 160, 89, 0.20)',
+              borderRadius: '24px',
+              position: 'relative',
+              overflow: 'hidden',
+              minHeight: '450px',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              padding: 'clamp(24px, 4vw, 48px)',
+              boxShadow: '0 18px 40px rgba(0,0,0,0.04)',
+              transition: 'background 600ms ease'
+            }}
+            className="lg:col-span-8 group cursor-default"
+          >
+            {/* Background luxury watermarks / floral glow */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '-20%',
+                right: '15%',
+                width: '320px',
+                height: '320px',
+                background: 'radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, transparent 70%)',
+                filter: 'blur(30px)',
+                pointerEvents: 'none'
+              }}
+            />
 
-                  <h2
-                    className="font-serif-luxury"
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={HERO_EDITORIAL_SLIDES[heroSlideIndex].id}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 w-full"
+              >
+                <div className="max-w-[420px]">
+                  <span
                     style={{
-                      fontSize: '42px',
-                      fontWeight: 700,
-                      lineHeight: 1.15,
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '18px',
+                      fontStyle: 'italic',
+                      color: '#141416',
+                      display: 'block',
+                      marginBottom: '6px'
+                    }}
+                  >
+                    {HERO_EDITORIAL_SLIDES[heroSlideIndex].brand}
+                  </span>
+                  <h1
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: 'clamp(28px, 3.2vw, 42px)',
+                      fontWeight: 800,
+                      lineHeight: 1.1,
+                      color: '#141416',
                       letterSpacing: '-0.02em',
-                      marginBottom: '14px'
+                      marginBottom: '10px'
                     }}
                   >
-                    {slide.title}
-                  </h2>
+                    {HERO_EDITORIAL_SLIDES[heroSlideIndex].title}
+                  </h1>
                   <p
-                    className="font-sans-luxury"
                     style={{
-                      fontSize: '15px',
-                      color: 'rgba(255,255,255,0.85)',
-                      lineHeight: 1.5,
-                      marginBottom: '22px',
-                      fontWeight: 300
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: 'clamp(17px, 1.9vw, 24px)',
+                      fontStyle: 'italic',
+                      color: '#524339',
+                      marginBottom: '26px'
                     }}
                   >
-                    {slide.subtitle}
+                    {HERO_EDITORIAL_SLIDES[heroSlideIndex].subtitle}
                   </p>
 
-                  {/* CTA */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '22px' }}>
-                    <SpringButton
-                      variant="rose"
-                      size="md"
+                  {/* Action Buttons: MUA NGAY + THỬ MÀU AR ONLINE */}
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <button
                       onClick={() => {
-                        if (slide.action === 'tryOn' && onOpenTryOn) {
-                          onOpenTryOn();
-                        } else {
-                          const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
-                          if (prod && onSelectProduct) {
-                            onSelectProduct(prod);
-                          } else {
-                            onNavigateCatalog();
-                          }
-                        }
+                        const targetId = HERO_EDITORIAL_SLIDES[heroSlideIndex].productId;
+                        const prod = MOCK_PRODUCTS.find((p) => p.id === targetId || p.name?.includes(HERO_EDITORIAL_SLIDES[heroSlideIndex].brand)) || MOCK_PRODUCTS[0];
+                        if (onSelectProduct) onSelectProduct(prod);
                       }}
-                      className="shadow-md font-bold"
+                      style={{
+                        background: '#141416',
+                        color: '#ffffff',
+                        padding: '12px 28px',
+                        borderRadius: '9999px',
+                        fontSize: '12.5px',
+                        fontWeight: 750,
+                        letterSpacing: '0.04em',
+                        border: 'none',
+                        cursor: 'pointer',
+                        transition: 'all 200ms ease'
+                      }}
+                      className="hover:scale-105 hover:bg-black shadow-md"
                     >
-                      <span>{slide.ctaText}</span>
-                      <ArrowRight size={15} />
-                    </SpringButton>
+                      MUA NGAY
+                    </button>
 
-                    {slide.action === 'tryOn' && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
-                          if (prod && onSelectProduct) onSelectProduct(prod);
-                        }}
-                        style={{
-                          background: 'rgba(255, 255, 255, 0.12)',
-                          border: '1px solid rgba(255, 255, 255, 0.3)',
-                          color: '#FFFFFF',
-                          padding: '10px 18px',
-                          borderRadius: '999px',
-                          fontSize: '13px',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          transition: 'all 0.2s'
-                        }}
-                        className="hover:bg-white/20"
-                      >
-                        Xem chi tiết thỏi son
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Trust Metrics Counter (Haute Couture Champagne Gold) */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '24px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.15)', flexWrap: 'wrap' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
-                        <NumberTicker value={154} suffix="+" />
-                      </span>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Sản phẩm chính hãng</span>
-                    </div>
-                    <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
-                        <NumberTicker value={100} suffix="%" />
-                      </span>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Kiểm định CBMP Bộ Y Tế</span>
-                    </div>
-                    <div style={{ width: '1px', height: '24px', background: 'rgba(255,255,255,0.15)' }} />
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '20px', fontWeight: 800, color: '#C5A059' }}>
-                        <NumberTicker value={200} suffix="%" />
-                      </span>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'rgba(255,255,255,0.95)', letterSpacing: '0.02em' }}>Cam kết hoàn tiền</span>
-                    </div>
+                    <button
+                      onClick={() => {
+                        const targetId = HERO_EDITORIAL_SLIDES[heroSlideIndex].productId;
+                        const prod = MOCK_PRODUCTS.find((p) => p.id === targetId) || MOCK_PRODUCTS[0];
+                        if (onOpenTryOn) onOpenTryOn(prod);
+                      }}
+                      style={{
+                        background: '#E56B85',
+                        color: '#ffffff',
+                        padding: '12px 26px',
+                        borderRadius: '9999px',
+                        fontSize: '12.5px',
+                        fontWeight: 750,
+                        letterSpacing: '0.04em',
+                        border: 'none',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        transition: 'all 200ms ease'
+                      }}
+                      className="hover:scale-105 hover:bg-[#d45873] shadow-md"
+                    >
+                      <Sparkles size={14} />
+                      <span>THỬ MÀU AR ONLINE</span>
+                    </button>
                   </div>
                 </div>
 
-                {/* Hero Product Showcase Pedestal Card */}
+                {/* Right Product Image with Elegant Drop Shadow */}
                 <div
                   style={{
-                    flex: 1,
+                    position: 'absolute',
+                    right: '0',
+                    top: '-30px',
+                    bottom: '-30px',
+                    width: '50%',
                     display: 'flex',
-                    justifyContent: 'center',
                     alignItems: 'center',
-                    position: 'relative'
+                    justifyContent: 'flex-end',
+                    pointerEvents: 'none'
                   }}
-                  className="hero-image-wrap"
+                  className="hidden sm:flex"
                 >
-                  <motion.div
-                    key={slide.id}
-                    initial={{ scale: 0.95, opacity: 0.7 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.6, ease: 'easeOut' }}
+                  <img
+                    src={HERO_EDITORIAL_SLIDES[heroSlideIndex].image}
+                    alt={HERO_EDITORIAL_SLIDES[heroSlideIndex].title}
+                    style={{
+                      height: '84%',
+                      maxHeight: '380px',
+                      objectFit: 'contain',
+                      filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.18))',
+                      marginRight: 'clamp(16px, 3vw, 40px)',
+                      transform: 'scale(1.08)'
+                    }}
+                  />
+                </div>
+
+                {/* Floating Glass Pricing Card on the bottom-right */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '4px',
+                    right: '16px',
+                    background: 'rgba(252, 250, 246, 0.92)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(197, 160, 89, 0.28)',
+                    borderRadius: '16px',
+                    padding: '10px 16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    boxShadow: '0 12px 30px rgba(0,0,0,0.08)',
+                    zIndex: 20
+                  }}
+                >
+                  <div>
+                    <span style={{ fontSize: '14px', fontWeight: 800, color: '#141416', display: 'block' }}>
+                      {HERO_EDITORIAL_SLIDES[heroSlideIndex].price}
+                    </span>
+                    <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>
+                      ĐÁNH GIÁ ({HERO_EDITORIAL_SLIDES[heroSlideIndex].rating})
+                    </span>
+                  </div>
+                  <span
+                    style={{
+                      background: '#F7D560',
+                      color: '#141416',
+                      fontSize: '10.5px',
+                      fontWeight: 800,
+                      padding: '3px 8px',
+                      borderRadius: '6px',
+                      letterSpacing: '0.04em'
+                    }}
+                  >
+                    {HERO_EDITORIAL_SLIDES[heroSlideIndex].badge}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Slide Navigation Dots & Hover Pause Status */}
+            <div className="absolute bottom-5 left-10 flex items-center gap-2 z-20">
+              {HERO_EDITORIAL_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setHeroSlideIndex(idx);
+                  }}
+                  style={{
+                    width: heroSlideIndex === idx ? '26px' : '8px',
+                    height: '7px',
+                    borderRadius: '9999px',
+                    background: heroSlideIndex === idx ? '#141416' : 'rgba(20, 20, 22, 0.25)',
+                    border: 'none',
+                    cursor: 'pointer',
+                    transition: 'all 300ms cubic-bezier(0.16, 1, 0.3, 1)'
+                  }}
+                  title={slide.title}
+                />
+              ))}
+              {isHeroHovered && (
+                <span className="text-[10px] font-semibold text-[#8A7968] ml-2 tracking-wider uppercase bg-white/70 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                  ⏸ Tạm dừng
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* CỘT PHẢI (Col-span-4): ƯU ĐÃI ĐẶC BIỆT & CHỌN PHÂN LOẠI SWATCHES */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            
+            {/* Box 1: Ưu Đãi Đặc Biệt / Sản Phẩm Đăng Ký */}
+            <div
+              style={{
+                background: '#FCFAF6', border: '1px solid rgba(197, 160, 89, 0.25)', borderRadius: '24px', padding: '20px',
+                boxShadow: '0 10px 25px rgba(180, 160, 140, 0.08)'
+              }}
+            >
+              <h3 style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '14px' }}>
+                Ưu Đãi Đặc Biệt / Sản Phẩm Đăng Ký
+              </h3>
+              
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  { id: 'PROD-CRW-020', name: 'YSL The Slim', image: '/products/PROD-CRW-020-transparent.png', badge: 'BÁN CHẠY' },
+                  { id: 'PROD-CRW-001', name: 'CeraVe Hydrating', image: '/products/PROD-CRW-001.jpg', badge: 'BÁN CHẠY' },
+                  { id: 'PROD-CRW-022', name: 'Romand Juicy Tint', image: '/products/PROD-CRW-022-main.jpg', badge: 'ĐÃ ĐĂNG KÝ' }
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
                     onClick={() => {
-                      const prod = MOCK_PRODUCTS.find((p) => p.id === slide.productId);
-                      if (prod && onSelectProduct) onSelectProduct(prod);
-                      else onNavigateCatalog();
+                      const prod = MOCK_PRODUCTS.find((p) => p.id === item.id) || MOCK_PRODUCTS[idx];
+                      if (onSelectProduct) onSelectProduct(prod);
                     }}
                     style={{
-                      width: '350px',
-                      height: '350px',
-                      background: '#FFFFFF',
-                      borderRadius: '24px',
-                      padding: '22px',
+                      background: '#F5EFE6', borderRadius: '16px',
+                      padding: '10px 8px',
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      position: 'relative',
+                      textAlign: 'center',
                       cursor: 'pointer',
-                      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(197, 160, 89, 0.35)'
+                      border: '1px solid rgba(197, 160, 89, 0.20)',
+                      transition: 'transform 200ms ease'
                     }}
-                    className="group/herocard hover:scale-[1.02] transition-transform duration-300"
-                    title={`Bấm xem chi tiết ${slide.title}`}
+                    className="hover:scale-105 shadow-sm"
                   >
-                    {/* Header inside Card: Brand & Rating */}
-                    <div
+                    <span
                       style={{
-                        position: 'absolute',
-                        top: '16px',
-                        left: '18px',
-                        right: '18px',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        zIndex: 2
+                        fontSize: '9.5px',
+                        fontWeight: 800,
+                        background: item.badge === 'ĐÃ ĐĂNG KÝ' ? '#E0E7FF' : '#FEF3C7',
+                        color: item.badge === 'ĐÃ ĐĂNG KÝ' ? '#3730A3' : '#92400E',
+                        padding: '2px 6px',
+                        borderRadius: '4px',
+                        marginBottom: '6px'
                       }}
                     >
-                      <span
-                        style={{
-                          fontSize: '11px',
-                          fontWeight: 800,
-                          letterSpacing: '0.08em',
-                          textTransform: 'uppercase',
-                          color: '#121212',
-                          background: 'rgba(242, 240, 235, 0.95)',
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          border: '1px solid rgba(0,0,0,0.06)'
-                        }}
-                      >
-                        {slide.brand}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '12px',
-                          fontWeight: 700,
-                          color: '#C5A059',
-                          background: '#121212',
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px'
-                        }}
-                      >
-                        ★ {slide.rating}
-                      </span>
-                    </div>
-
-                    {/* Centered Authentic Product Packshot */}
+                      {item.badge}
+                    </span>
                     <img
-                      src={slide.image}
-                      alt={slide.title}
-                      style={{
-                        width: '230px',
-                        height: '230px',
-                        objectFit: 'contain',
-                        filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.12))',
-                        transition: 'transform 0.4s ease'
-                      }}
-                      className="group-hover/herocard:scale-105"
+                      src={item.image}
+                      alt={item.name}
+                      style={{ width: '48px', height: '52px', objectFit: 'contain', margin: '4px 0' }}
                     />
+                    <span style={{ fontSize: '11px', fontWeight: 650, color: '#1C1815', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>
+                      {item.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-                    {/* Footer Price Pill at Bottom */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: '16px',
-                        background: 'linear-gradient(135deg, #121212 0%, #222222 100%)',
-                        color: '#FAF9F6',
-                        padding: '6px 16px',
-                        borderRadius: '999px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        boxShadow: '0 8px 16px rgba(0,0,0,0.25)',
-                        border: '1px solid rgba(197, 160, 89, 0.4)',
-                        zIndex: 2
-                      }}
-                    >
-                      <span style={{ fontSize: '13px', fontWeight: 800, color: '#E2C582' }}>
-                        {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(slide.price)}
-                      </span>
-                      {slide.originalPrice && (
-                        <span style={{ fontSize: '11px', textDecoration: 'line-through', opacity: 0.6 }}>
-                          {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(slide.originalPrice)}
-                        </span>
-                      )}
-                      <span style={{ fontSize: '11px', fontWeight: 600, color: '#FAF9F6', marginLeft: '2px' }}>
-                        Xem ngay →
-                      </span>
-                    </div>
-                  </motion.div>
+            {/* Box 2: CHỌN PHÂN LOẠI (Color Swatches) */}
+            <div
+              style={{
+                background: 'rgba(255, 255, 255, 0.85)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 255, 255, 0.9)',
+                borderRadius: '24px',
+                padding: '20px',
+                boxShadow: '0 10px 25px rgba(0,0,0,0.04)'
+              }}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: '#1C1815' }}>CHỌN PHÂN LOẠI</span>
+                <span style={{ fontSize: '11px', color: '#64748B' }}>5 màu có sẵn</span>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 mb-3">
+                {[
+                  { code: '01', name: '01 Đỏ Ruby', color: '#C8102E', img: '/products/PROD-CRW-020-main.jpg' },
+                  { code: '02', name: '02 Đỏ Gạch', color: '#A03A2B', img: '/products/PROD-CRW-022-main.jpg' },
+                  { code: '03', name: '03 Cam Đào', color: '#D96B43', img: '/products/PROD-CRW-020-main.jpg' },
+                  { code: '...', name: 'Customize...', color: '#141416', isCustom: true }
+                ].map((sw, idx) => (
+                  <div
+                    key={idx}
+                    onClick={() => {
+                      if (onOpenTryOn) onOpenTryOn();
+                    }}
+                    style={{
+                      background: '#F5EFE6', border: idx === 0 ? '1.5px solid #E56B85' : '1px solid rgba(197, 160, 89, 0.22)',
+                      borderRadius: '12px',
+                      padding: '6px 4px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      cursor: 'pointer',
+                      transition: 'all 150ms'
+                    }}
+                    className="hover:border-rose-400"
+                  >
+                    {sw.img ? (
+                      <img src={sw.img} alt="" style={{ width: '28px', height: '34px', objectFit: 'contain' }} />
+                    ) : (
+                      <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: sw.color, margin: '5px 0' }} />
+                    )}
+                    <span style={{ fontSize: '10px', fontWeight: 650, color: '#1C1815', textAlign: 'center', marginTop: '2px' }}>
+                      {sw.code}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Swatch dots */}
+              <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                {['#C8102E', '#A03A2B', '#D96B43', '#8B263E', '#B84A39'].map((hex, i) => (
+                  <div
+                    key={i}
+                    onClick={() => onOpenTryOn && onOpenTryOn()}
+                    style={{
+                      width: '20px',
+                      height: '20px',
+                      borderRadius: '50%',
+                      background: hex,
+                      cursor: 'pointer',
+                      border: i === 0 ? '2px solid #141416' : '1px solid rgba(0,0,0,0.1)'
+                    }}
+                    title="Bấm để thử màu trên Gương AR"
+                  />
+                ))}
+                <span style={{ fontSize: '11px', color: '#64748B', marginLeft: 'auto' }}>
+                  + Thử AR ngay
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* =====================================================================
+            2 CỬA SỔ KÍNH NỔI TIÊU BIỂU (FLOATING BEAUTY-TECH WIDGETS):
+            1. GƯƠNG THỬ MÀU AR 60 FPS (Góc phải dưới)
+            2. AI SKIN SCANNER (Góc giữa/trái dưới)
+            ===================================================================== */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          
+          {/* Widget 1: AI SKIN SCANNER */}
+          <div
+            style={{
+              background: 'rgba(252, 250, 246, 0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(197, 160, 89, 0.25)', boxShadow: '0 15px 35px rgba(180, 160, 140, 0.08)',
+              borderRadius: '24px',
+              padding: '20px 24px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '20px'
+            }}
+          >
+            {/* Model Face Scan Thumbnail */}
+            <div
+              style={{
+                width: '100px',
+                height: '115px',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                position: 'relative',
+                flexShrink: 0,
+                border: '1.5px solid #F6D8DF'
+              }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80"
+                alt="AI Skin Scan"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to bottom, transparent 40%, rgba(229,107,133,0.4) 100%)'
+                }}
+              />
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '6px',
+                  left: '6px',
+                  background: 'rgba(0,0,0,0.6)',
+                  color: '#ffffff',
+                  fontSize: '9.5px',
+                  padding: '2px 5px',
+                  borderRadius: '4px',
+                  fontWeight: 700
+                }}
+              >
+                Scan AI
+              </span>
+            </div>
+
+            {/* Diagnostic Bars */}
+            <div style={{ flex: 1 }}>
+              <div className="flex items-center justify-between mb-2">
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>AI SKIN SCANNER</span>
+                <span style={{ fontSize: '11px', color: '#64748B' }}>Chẩn Đoán Da AI</span>
+              </div>
+
+              {/* Bar 1: Chỉ số bã nhờn */}
+              <div className="mb-2">
+                <div className="flex justify-between text-xs mb-1">
+                  <span style={{ color: '#756B61' }}>Chỉ số bã nhờn:</span>
+                  <span style={{ fontWeight: 700, color: '#E56B85' }}>82%</span>
+                </div>
+                <div style={{ height: '6px', background: '#EDE5D8', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '82%', height: '100%', background: '#E56B85', borderRadius: '999px' }} />
                 </div>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Controls */}
-        <button
-          onClick={() => setCurrentSlide((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1))}
-          style={{
-            position: 'absolute',
-            top: '50%',
-            left: '20px',
-            transform: 'translateY(-50%)',
-            background: 'rgba(255, 255, 255, 0.25)',
-            backdropFilter: 'blur(4px)',
-            color: '#ffffff',
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 10,
-            border: 'none',
-            cursor: 'pointer'
-          }}
-        >
-          <ChevronLeft size={22} />
-        </button>
+              {/* Bar 2: Độ ẩm */}
+              <div className="mb-2">
+                <div className="flex justify-between text-xs mb-1">
+                  <span style={{ color: '#756B61' }}>Độ ẩm biểu bì:</span>
+                  <span style={{ fontWeight: 700, color: '#0284C7' }}>68%</span>
+                </div>
+                <div style={{ height: '6px', background: '#EDE5D8', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '68%', height: '100%', background: '#0284C7', borderRadius: '999px' }} />
+                </div>
+              </div>
 
-        <button
-          onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
-          style={{
-            position: 'absolute',
-            top: '50%',
-            right: '20px',
-            transform: 'translateY(-50%)',
-            background: 'rgba(255, 255, 255, 0.25)',
-            backdropFilter: 'blur(4px)',
-            color: '#ffffff',
-            width: '40px',
-            height: '40px',
-            borderRadius: '50%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 10,
-            border: 'none',
-            cursor: 'pointer'
-          }}
-        >
-          <ChevronRight size={22} />
-        </button>
+              {/* Status pill: Màng lipid */}
+              <div className="flex items-center justify-between mt-3 pt-2 border-t border-slate-100">
+                <span style={{ fontSize: '11.5px', color: '#64748B' }}>Màng lipid tự nhiên:</span>
+                <span style={{ fontSize: '11px', fontWeight: 750, background: '#DCFCE7', color: '#166534', padding: '2px 8px', borderRadius: '999px' }}>
+                  ✓ Khỏe & Đàn hồi tốt
+                </span>
+              </div>
+            </div>
+          </div>
 
-        {/* Dots */}
-        <div style={{ position: 'absolute', bottom: '18px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '8px', zIndex: 10 }}>
-          {HERO_SLIDES.map((_, i) => (
+          {/* Widget 2: GƯƠNG THỬ MÀU AR 60 FPS */}
+          <div
+            onClick={() => onOpenTryOn && onOpenTryOn()}
+            style={{
+              background: 'rgba(252, 250, 246, 0.92)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(197, 160, 89, 0.25)',
+              borderRadius: '24px',
+              padding: '20px 24px',
+              boxShadow: '0 18px 40px rgba(180, 160, 140, 0.12)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '20px',
+              cursor: 'pointer'
+            }}
+            className="hover:scale-[1.01] transition-transform"
+          >
+            {/* Live Camera Face Mesh Thumbnail */}
             <div
-              key={i}
-              onClick={() => setCurrentSlide(i)}
               style={{
-                width: currentSlide === i ? '24px' : '8px',
-                height: '8px',
-                borderRadius: '9999px',
-                background: currentSlide === i ? '#ffffff' : 'rgba(255,255,255,0.4)',
-                cursor: 'pointer',
-                transition: 'all 200ms ease'
+                width: '100px',
+                height: '115px',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                position: 'relative',
+                flexShrink: 0,
+                border: '1.5px solid #F6D8DF'
               }}
-            />
-          ))}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
+                alt="AR Virtual Try-On"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '6px',
+                  left: '6px',
+                  background: '#E56B85',
+                  color: '#ffffff',
+                  fontSize: '9.5px',
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  fontWeight: 750,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                Live Camera
+              </span>
+            </div>
+
+            <div style={{ flex: 1 }}>
+              <div className="flex items-center justify-between mb-2">
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>GƯƠNG THỬ MÀU AR 60 FPS</span>
+                <span style={{ fontSize: '11px', color: '#E56B85', fontWeight: 700 }}>Bấm để mở</span>
+              </div>
+
+              {/* Shade Active Pill */}
+              <div style={{ background: '#F5EFE6', border: '1px solid rgba(197, 160, 89, 0.22)', borderRadius: '10px', padding: '6px 12px', display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#C8102E' }} />
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#1C1815' }}>Romand Juicy 01 Ruby</span>
+              </div>
+
+              {/* Shade dots selection */}
+              <div className="flex items-center gap-1.5">
+                <span style={{ fontSize: '11px', color: '#64748B', marginRight: '4px' }}>Chọn màu:</span>
+                {['#C8102E', '#A03A2B', '#D96B43', '#8B263E'].map((c, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '50%',
+                      background: c,
+                      border: i === 0 ? '2px solid #141416' : 'none'
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </motion.section>
+      </section>
+
+      {/* =========================================================================
+          ACT I.5: DÒNG SẢN PHẨM NỔI BẬT & KIỆT TÁC BIỂU TƯỢNG (AURA SIGNATURE SHOWCASE)
+          - Hiệu ứng Ensō Spinning Halo 3D lấy cảm hứng từ Shi Thai (https://shithai.com/)
+          - Trình diễn 4 kiệt tác đinh (YSL Libre, Dior J'adore, YSL The Slim, Estée Lauder)
+          - Đầy đủ tương tác: cuộn chuột lăn bánh xe, nút Next/Prev, đổi kiệt tác mượt mà
+         ========================================================================= */}
+      <ErrorBoundary>
+        <AuraSignatureShowcase
+          onSelectProduct={onSelectProduct}
+          onAddToCart={onAddToCart}
+          onOpenQuickView={onOpenQuickView}
+          onOpenTryOn={onOpenTryOn}
+          onToggleWishlist={onToggleWishlist}
+          wishlistIds={wishlistIds}
+        />
+      </ErrorBoundary>
 
       {/* VÙNG B: DẢI CAM KẾT (USP BAR) */}
       <section style={{ marginBottom: '40px' }}>
@@ -553,12 +884,7 @@ export default function HomeView({
                   border: '1px solid var(--hairline-soft)'
                 }}
               >
-                <div
-                  style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '50%',
-                    background: '#ffffff',
+                <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#241A13', border: '1px solid rgba(212, 175, 55, 0.3)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -577,20 +903,38 @@ export default function HomeView({
           ))}
         </StaggerContainer>
       </section>
+      </PresentationStage>
 
-      {/* VÙNG B1.5: KIỆT TÁC 3D SON THỎI HOÀNG GIA (THREE.JS PBR 360°) */}
-      <HeroProductShowcaseSection
-        onAddToCart={onAddToCart}
-        onOpenTryOn={onOpenTryOn}
-        onAddToast={onAddToast}
-      />
+      <PresentationStage
+        id="act-02"
+        actNumber="02"
+        totalActs="05"
+        actTag="BEAUTY-TECH INNOVATION CAPSULE"
+        actTitle="Hệ Sinh Thái Beauty-Tech Đột Phá Chuẩn Quốc Tế"
+        actSubtitle="Trải nghiệm thử son AR 60 FPS, AI Skin Scanner & Phác đồ Routine 28 ngày da liễu"
+        theme="light"
+        bgImage="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&auto=format&fit=crop&q=85"
+        bgFallback="/products/PROD-CRW-102-main.jpg"
+        accentGlow="rgba(2, 132, 199, 0.22)"
+      >
+        {/* =========================================================================
+          ACT II: THE CURATED CAPSULE — BỘ SƯU TẬP GIỚI HẠN & BEAUTY-TECH
+          ========================================================================= */}
+      <div style={{ textAlign: 'center', marginBottom: '28px', marginTop: '48px' }}>
+        <span style={{ fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C5A059', fontWeight: 700 }}>
+          ACT II ❖ THE CURATED CAPSULE
+        </span>
+        <h2 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.02em', marginTop: '6px' }}>
+          Hệ Sinh Thái Beauty-Tech & Tuyển Tập Độc Bản
+        </h2>
+      </div>
 
       {/* VÙNG B2: BENTO GRID HỆ SINH THÁI CÔNG NGHỆ LÀM ĐẸP BEAUTY-TECH QUỐC TẾ */}
       <section style={{ marginBottom: '48px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(236,72,153,0.1)', color: '#db2777', padding: '4px 12px', borderRadius: '14px', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-              <Sparkles size={13} className="text-amber-500" /> Aura Beauty-Tech™ Innovation Suite
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#FAF5EB', color: '#C5A059', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '4px 12px', borderRadius: '14px', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+              <Sparkles size={13} style={{ color: '#C5A059' }} /> Aura Beauty-Tech™ Innovation Suite
             </div>
             <h3 style={{ fontSize: '24px', fontWeight: 850, margin: 0, color: 'var(--ink)' }}>
               Trải Nghiệm Làm Đẹp Đột Phá Chuẩn Quốc Tế
@@ -679,13 +1023,14 @@ export default function HomeView({
           />
         </BentoGrid>
       </section>
+      </PresentationStage>
 
 
       <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
           <div>
-            <h3 style={{ fontSize: '20px', fontWeight: 700 }}>Danh Mục Nổi Bật</h3>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Khám phá các dòng mỹ phẩm chăm sóc toàn diện</p>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#1C1815' }}>Danh Mục Nổi Bật</h3>
+            <p style={{ fontSize: '13px', color: '#756B61' }}>Khám phá các dòng mỹ phẩm chăm sóc toàn diện</p>
           </div>
           <button onClick={() => onNavigateCatalog()} className="btn-pill-soft">
             Tất cả danh mục →
@@ -704,30 +1049,28 @@ export default function HomeView({
             <div
               key={idx}
               onClick={() => onNavigateCategory(cat.name)}
-              className="squircle-card"
-              style={{
-                padding: '18px 12px',
-                textAlign: 'center',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '10px',
-                background: 'var(--canvas)'
-              }}
+              className="squircle-card" style={{ padding: '18px 12px', textAlign: 'center', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', background: '#FCFAF6', border: '1px solid rgba(197, 160, 89, 0.22)', boxShadow: '0 4px 16px rgba(180, 160, 140, 0.06)' }}
             >
               <div
                 style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                  background: 'var(--canvas-soft)',
-                  border: '1px solid var(--hairline-soft)'
+                  width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden', background: '#FFFFFF',
+                  border: '1.5px solid rgba(197, 160, 89, 0.35)', boxShadow: '0 4px 12px rgba(180, 160, 140, 0.12)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '6px',
+                  flexShrink: 0
                 }}
               >
-                <img src={cat.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img
+                  src={cat.img}
+                  alt={cat.name}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.src = '/products/PROD-CRW-001-main.jpg';
+                  }}
+                />
               </div>
               <div>
                 <h4 style={{ fontSize: '13px', fontWeight: 650, lineHeight: 1.3 }}>{cat.name}</h4>
@@ -738,14 +1081,39 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* VÙNG D: FLASH SALE GIỜ VÀNG */}
+      <PresentationStage
+        id="act-03"
+        actNumber="03"
+        totalActs="05"
+        actTag="THE PRIVATE COLLECTION GALA"
+        actTitle="Dạ Tiệc Độc Bản The Private Collection"
+        actSubtitle="Phiên bản giới hạn mùa lễ hội với đặc quyền ký quỹ và ưu đãi độc quyền 24K"
+        theme="light"
+        bgImage="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1920&auto=format&fit=crop&q=85"
+        bgFallback="/products/PROD-CRW-020-main.jpg"
+        accentGlow="rgba(247, 213, 96, 0.35)"
+      >
+        {/* =========================================================================
+          ACT III: THE CLINICAL CEREMONY — NGHI THỨC CHĂM SÓC & BỘ SƯU TẬP
+          ========================================================================= */}
+      <div style={{ textAlign: 'center', marginBottom: '28px', marginTop: '48px' }}>
+        <span style={{ fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C5A059', fontWeight: 700 }}>
+          ACT III ❖ THE CLINICAL CEREMONY
+        </span>
+        <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#FAF8F5', letterSpacing: '-0.02em', marginTop: '6px' }}>
+          Tuyển Tập Độc Bản & Nghi Thức Làm Đẹp Chuẩn Y Khoa
+        </h2>
+      </div>
+
+      {/* VÙNG D: THE PRIVATE COLLECTION — TUYỂN TẬP ĐỘC BẢN GIỚI HẠN */}
       <section
         style={{
           background: 'var(--canvas-soft)',
-          border: '1px solid var(--hairline)',
+          border: '1px solid var(--hairline-gold)',
           borderRadius: 'var(--radius-lg)',
-          padding: '28px',
-          marginBottom: '40px'
+          padding: '32px',
+          marginBottom: '48px',
+          boxShadow: '0 10px 30px -15px rgba(197, 160, 89, 0.08)'
         }}
       >
         <div
@@ -755,41 +1123,41 @@ export default function HomeView({
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '16px',
-            marginBottom: '20px'
+            marginBottom: '24px'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '24px' }}>⚡</span>
-              <h3 style={{ fontSize: '22px', fontWeight: 750, letterSpacing: '-0.01em' }}>
-                FLASH SALE GIỜ VÀNG
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ color: '#C5A059', fontSize: '20px' }}>✦</span>
+              <h3 style={{ fontSize: '24px', fontWeight: 600, letterSpacing: '0.04em', fontFamily: "'Cormorant Garamond', 'Playfair Display', serif" }}>
+                THE PRIVATE COLLECTION
               </h3>
             </div>
-            <span className="badge-pill badge-neutral" style={{ background: '#ffffff', color: 'var(--ink)' }}>
-              Khung giờ: 12:00 – 14:00
+            <span className="badge-pill" style={{ background: '#FAF5EB', color: '#C5A059', border: '1px solid rgba(197, 160, 89, 0.3)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em' }}>
+              Phiên Bản Giới Hạn Mùa Này
             </span>
 
-            {/* Live Countdown Clock */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Clock size={16} style={{ color: '#f43f5e' }} />
-              <div style={{ display: 'flex', gap: '4px', fontSize: '13px', fontWeight: 700 }}>
-                <span style={{ background: 'var(--ink)', color: '#ffffff', padding: '3px 8px', borderRadius: '6px' }}>
+            {/* Serene Luxury Countdown */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Clock size={15} style={{ color: '#C5A059' }} />
+              <div style={{ display: 'flex', gap: '4px', fontSize: '12px', fontWeight: 600, fontFamily: 'monospace' }}>
+                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
                   {String(timeLeft.hours).padStart(2, '0')}
                 </span>
-                <span>:</span>
-                <span style={{ background: 'var(--ink)', color: '#ffffff', padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ color: '#C5A059' }}>:</span>
+                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
                   {String(timeLeft.minutes).padStart(2, '0')}
                 </span>
-                <span>:</span>
-                <span style={{ background: 'var(--ink)', color: '#ffffff', padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ color: '#C5A059' }}>:</span>
+                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
                   {String(timeLeft.seconds).padStart(2, '0')}
                 </span>
               </div>
             </div>
           </div>
 
-          <button onClick={() => onNavigateCatalog()} className="btn-pill-soft" style={{ background: '#ffffff' }}>
-            Xem tất cả ưu đãi →
+          <button onClick={() => onNavigateCatalog()} className="btn-pill-soft" style={{ background: '#EDE5D8', border: '1px solid rgba(197, 160, 89, 0.35)', letterSpacing: '0.02em', fontSize: '12.5px' }}>
+            Khám phá trọn bộ sưu tập →
           </button>
         </div>
 
@@ -808,10 +1176,7 @@ export default function HomeView({
             return (
               <StaggerItem key={prod.id}>
                 <div
-                  className="squircle-card"
-                  onClick={() => onSelectProduct(prod)}
-                  style={{
-                    background: '#ffffff',
+                  className="squircle-card" onClick={() => onSelectProduct(prod)} style={{ background: '#FCFAF6', border: '1px solid rgba(197, 160, 89, 0.22)',
                     opacity: isSoldOut ? 0.6 : 1,
                     cursor: 'pointer'
                   }}
@@ -829,7 +1194,7 @@ export default function HomeView({
                 </div>
 
                 <div style={{ padding: '16px' }}>
-                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>
+                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#756B61', textTransform: 'uppercase' }}>
                     {prod.brand}
                   </p>
                   <h4
@@ -849,8 +1214,8 @@ export default function HomeView({
                     {prod.name}
                   </h4>
 
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '10px' }}>
-                    <span style={{ fontSize: '16px', fontWeight: 750, color: '#f43f5e' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '8px' }}>
+                    <span style={{ fontSize: '16px', fontWeight: 700, color: '#822437' }}>
                       {prod.flashSalePrice.toLocaleString('vi-VN')} đ
                     </span>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
@@ -858,14 +1223,14 @@ export default function HomeView({
                     </span>
                   </div>
 
-                  {/* Progress bar */}
-                  <div style={{ marginBottom: '12px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                      <span>Đã bán {prod.flashSaleSold}/{prod.flashSaleTotal}</span>
-                      <span>{soldPercent}%</span>
+                  {/* Curated Availability Pill */}
+                  <div style={{ marginBottom: '14px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11.5px', color: '#66615B', marginBottom: '4px' }}>
+                      <span>Hạn ngạch đặc quyền</span>
+                      <span style={{ fontWeight: 600, color: '#C5A059' }}>Còn {Math.max(1, prod.flashSaleTotal - prod.flashSaleSold)} suất</span>
                     </div>
-                    <div style={{ width: '100%', height: '6px', background: '#e5e7eb', borderRadius: '9999px', overflow: 'hidden' }}>
-                      <div style={{ width: `${soldPercent}%`, height: '100%', background: '#f43f5e' }} />
+                    <div style={{ width: '100%', height: '3px', background: '#EDE5D8', borderRadius: '9999px', overflow: 'hidden' }}>
+                      <div style={{ width: `${soldPercent}%`, height: '100%', background: '#C5A059' }} />
                     </div>
                   </div>
 
@@ -876,9 +1241,9 @@ export default function HomeView({
                     }}
                     disabled={isSoldOut}
                     className="btn-pill-primary"
-                    style={{ width: '100%', padding: '8px', fontSize: '12px' }}
+                    style={{ width: '100%', padding: '8px', fontSize: '12px', letterSpacing: '0.02em' }}
                   >
-                    {isSoldOut ? 'Hết hàng' : 'Mua ngay'}
+                    {isSoldOut ? 'Hết hạn ngạch' : 'Sở hữu ngay'}
                   </button>
                 </div>
               </div>
@@ -887,8 +1252,21 @@ export default function HomeView({
         })}
       </StaggerContainer>
     </section>
+    </PresentationStage>
 
-      {/* VÙNG E: SẢN PHẨM THEO TAB */}
+      <PresentationStage
+        id="act-04"
+        actNumber="04"
+        totalActs="05"
+        actTag="CURATED CATALOG & BESPOKE COLLECTION"
+        actTitle="Tuyển Tập Danh Mục & Bộ Sưu Tập Tuyển Chọn"
+        actSubtitle="Hơn 120 dòng mỹ phẩm chính hãng 100% có tem vàng kiểm định Bộ Y Tế CBMP"
+        theme="light"
+        bgImage="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1920&auto=format&fit=crop&q=85"
+        bgFallback="/products/PROD-CRW-115-main.jpg"
+        accentGlow="rgba(229, 107, 133, 0.25)"
+      >
+        {/* VÙNG E: SẢN PHẨM THEO TAB */}
       <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px', marginBottom: '22px' }}>
           <div>
@@ -902,10 +1280,7 @@ export default function HomeView({
               display: 'flex',
               alignItems: 'center',
               position: 'relative',
-              background: '#f1f5f9',
-              padding: '4px',
-              borderRadius: '9999px',
-              border: '1px solid #e2e8f0'
+              background: '#EDE5D8', padding: '4px', borderRadius: '9999px', border: '1px solid rgba(197, 160, 89, 0.25)'
             }}
           >
             {[
@@ -929,7 +1304,7 @@ export default function HomeView({
                     cursor: 'pointer',
                     userSelect: 'none',
                     outline: 'none',
-                    color: isActive ? '#ffffff' : '#475569',
+                    color: isActive ? '#FCFAF6' : '#756B61',
                     zIndex: 2,
                     transition: 'color 150ms ease'
                   }}
@@ -941,7 +1316,7 @@ export default function HomeView({
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        backgroundColor: '#0f172a',
+                        backgroundColor: '#1C1815',
                         borderRadius: '9999px',
                         boxShadow: '0 2px 8px rgba(15, 23, 42, 0.25)',
                         zIndex: -1
@@ -980,10 +1355,7 @@ export default function HomeView({
                   whileHover={{ y: -5, scale: 1.01 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                   style={{
-                    position: 'relative',
-                    background: '#ffffff',
-                    borderRadius: '16px',
-                    border: '1px solid #e2e8f0',
+                    position: 'relative', background: '#18120D', borderRadius: '16px', border: '1px solid rgba(197, 160, 89, 0.20)',
                     overflow: 'hidden',
                     display: 'flex',
                     flexDirection: 'column',
@@ -1103,7 +1475,7 @@ export default function HomeView({
                 </div>
 
                 <div style={{ padding: '16px' }}>
-                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#756B61', textTransform: 'uppercase', marginBottom: '4px' }}>
                     {prod.brand}
                   </p>
                   <h4
@@ -1165,7 +1537,7 @@ export default function HomeView({
       </section>
 
       {/* VÙNG F: MARQUEE THƯƠNG HIỆU HAUTE COUTURE */}
-      <section style={{ marginBottom: '48px', padding: '28px 0', borderTop: '1px solid rgba(0,0,0,0.06)', borderBottom: '1px solid rgba(0,0,0,0.06)', background: '#FAF9F6' }}>
+      <section style={{ marginBottom: '48px', padding: '28px 0', borderTop: '1px solid rgba(197, 160, 89, 0.25)', borderBottom: '1px solid rgba(197, 160, 89, 0.25)', background: '#EDE5D8' }}>
         <p style={{ textAlign: 'center', fontSize: '11px', fontWeight: 600, color: '#C5A059', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '16px' }} className="font-sans-luxury">
           HỆ THỐNG ĐỐI TÁC ỦY QUYỀN HAUTE BEAUTÉ PARIS & GLOBAL
         </p>
@@ -1264,6 +1636,18 @@ export default function HomeView({
         </div>
       </section>
 
+      {/* =========================================================================
+          ACT IV: THE MAISON HERITAGE & PATRONS — DI SẢN KHOA HỌC & ĐÁNH GIÁ
+          ========================================================================= */}
+      <div style={{ textAlign: 'center', marginBottom: '28px', marginTop: '48px' }}>
+        <span style={{ fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C5A059', fontWeight: 700 }}>
+          ACT IV ❖ THE MAISON HERITAGE & PATRONS
+        </span>
+        <h2 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.02em', marginTop: '6px' }}>
+          Di Sản Y Khoa & Cảm Nhận Từ Giới Mộ Điệu
+        </h2>
+      </div>
+
       {/* VÙNG H: BỘ SƯU TẬP / COMBO ROUTINE */}
       <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -1284,7 +1668,14 @@ export default function HomeView({
               style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
             >
               <div style={{ position: 'relative', height: '200px' }}>
-                <img src={combo.image} alt={combo.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img
+                  src={combo.image}
+                  alt={combo.name}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => {
+                    e.currentTarget.src = '/products/PROD-CRW-001.jpg';
+                  }}
+                />
                 <span className="badge-pill badge-sale" style={{ position: 'absolute', top: '12px', left: '12px' }}>
                   {combo.badge}
                 </span>
@@ -1329,8 +1720,21 @@ export default function HomeView({
           ))}
         </div>
       </section>
+      </PresentationStage>
 
-      {/* VÙNG I: BÀI VIẾT LÀM ĐẸP & CHIA SẺ CHUYÊN GIA */}
+      <PresentationStage
+        id="act-05"
+        actNumber="05"
+        totalActs="05"
+        actTag="DERMO-SCIENCE JOURNAL & REAL COMMUNITY"
+        actTitle="Cẩm Nang Skincare Khoa Học & Góc Khách Hàng"
+        actSubtitle="Kho tàng kiến thức da liễu từ hội đồng chuyên gia và tiếng nói của hơn 50.000 tín đồ làm đẹp"
+        theme="light"
+        bgImage="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1920&auto=format&fit=crop&q=85"
+        bgFallback="/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg"
+        accentGlow="rgba(245, 158, 11, 0.22)"
+      >
+        {/* VÙNG I: BÀI VIẾT LÀM ĐẸP & CHIA SẺ CHUYÊN GIA */}
       <section style={{ marginBottom: '40px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div>
@@ -1358,7 +1762,14 @@ export default function HomeView({
               }}
             >
               <div style={{ height: '170px', overflow: 'hidden', position: 'relative' }}>
-                <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => {
+                    e.currentTarget.src = '/products/PROD-CRW-102-main.jpg';
+                  }}
+                />
                 <span
                   style={{
                     position: 'absolute',
@@ -1431,17 +1842,25 @@ export default function HomeView({
               </p>
 
               <div style={{ height: '140px', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
-                <img src={rev.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img
+                  src={rev.photo}
+                  alt=""
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => {
+                    e.currentTarget.src = '/products/PROD-CRW-115-main.jpg';
+                  }}
+                />
               </div>
             </div>
           ))}
         </div>
       </section>
+      </PresentationStage>
 
       {/* FEED DETAIL MODAL */}
       {activeFeedItem && (
-        <div className="modal-backdrop" onClick={() => setActiveFeedItem(null)}>
-          <div className="modal-dialog" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px', width: '92%', padding: '24px' }}>
+        <div className="modal-backdrop" data-lenis-prevent="true" onClick={() => setActiveFeedItem(null)}>
+          <div className="modal-dialog" data-lenis-prevent="true" onWheel={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px', width: '92%', padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img src={activeFeedItem.avatar} alt="" style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover' }} />
@@ -1476,9 +1895,11 @@ export default function HomeView({
 
       {/* CẨM NANG SKINCARE KHOA HỌC: MODAL ĐỌC BÀI VIẾT CHI TIẾT */}
       {selectedBlogPost && (
-        <div className="modal-backdrop" onClick={() => setSelectedBlogPost(null)} style={{ zIndex: 1100 }}>
+        <div className="modal-backdrop" data-lenis-prevent="true" onClick={() => setSelectedBlogPost(null)} style={{ zIndex: 1100 }}>
           <div
             className="modal-dialog"
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             style={{
               maxWidth: '760px',
@@ -1703,9 +2124,11 @@ export default function HomeView({
 
       {/* CẨM NANG SKINCARE KHOA HỌC: MODAL TẤT CẢ BÀI VIẾT */}
       {isAllPostsOpen && (
-        <div className="modal-backdrop" onClick={() => setIsAllPostsOpen(false)} style={{ zIndex: 1100 }}>
+        <div className="modal-backdrop" data-lenis-prevent="true" onClick={() => setIsAllPostsOpen(false)} style={{ zIndex: 1100 }}>
           <div
             className="modal-dialog"
+            data-lenis-prevent="true"
+            onWheel={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             style={{
               maxWidth: '920px',

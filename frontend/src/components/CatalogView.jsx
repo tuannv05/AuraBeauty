@@ -2,7 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Filter, SlidersHorizontal, Grid, List, ChevronDown, X, Star, Heart,
-  ShoppingBag, Eye, Check, ArrowRight, RotateCcw, ShieldCheck, Sparkles, ArrowLeft
+  ShoppingBag, Eye, Check, ArrowRight, RotateCcw, ShieldCheck, Sparkles, ArrowLeft,
+  FlaskConical, Layers
 } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
 import { getEnrichedCatalog, getSubmenuMetadata, searchAndFilterProducts } from '../lib/submenuCatalogMapper';
@@ -170,10 +171,47 @@ export default function CatalogView({
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 24;
 
-  // Toolbar States
+  // Toolbar States: Triple-Curation (Lookbook Runway | Apothecary Lab | Haute Minimal)
+  const [curationMode, setCurationMode] = useState('lookbook'); // 'lookbook' | 'apothecary' | 'minimal'
   const [sortBy, setSortBy] = useState('popular'); // 'popular' | 'newest' | 'priceAsc' | 'priceDesc' | 'rating'
   const [gridCols, setGridCols] = useState(4); // 4 | 3 | 1 (list)
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
+  // Helper trích xuất hoạt chất khoa học cho Apothecary Lab mode
+  const getApothecaryBioActives = (prod) => {
+    if (prod.inciIngredients && Array.isArray(prod.inciIngredients) && prod.inciIngredients.length > 0) {
+      return prod.inciIngredients.slice(0, 3).map((item) => typeof item === 'string' ? item : item.inciName || item.name);
+    }
+    if (prod.keyActives && Array.isArray(prod.keyActives) && prod.keyActives.length > 0) {
+      return prod.keyActives.slice(0, 3);
+    }
+    const nameDesc = `${prod.name || ''} ${prod.description || ''} ${(prod.badges || []).join(' ')}`.toLowerCase();
+    const found = [];
+    const candidates = [
+      { label: 'BHA 2% Salicylic', test: /bha|salicylic/i },
+      { label: 'Niacinamide 10%', test: /niacinamide|vitamin b3/i },
+      { label: 'Panthenol Pro-B5', test: /b5|panthenol/i },
+      { label: 'Multi-Hyaluronic Acid', test: /hyaluronic|ha\b/i },
+      { label: 'Retinol 0.5%', test: /retinol|retinoid/i },
+      { label: 'Triple Ceramide', test: /ceramide/i },
+      { label: 'Centella Asiatica 70%', test: /centella|rau m[aá]/i },
+      { label: 'Pure Vitamin C 15%', test: /vitamin c|ascorbic/i },
+      { label: 'Heartleaf 77%', test: /di[eế]p c[aá]|heartleaf/i },
+      { label: 'Squalane & Peptides', test: /peptide|squalane/i },
+      { label: 'Green Tea EGCG', test: /tr[aà] xanh|green tea/i },
+      { label: 'Jeju Volcanic Ash', test: /volcanic|tro n[uú]i l[uử]a/i }
+    ];
+    for (const c of candidates) {
+      if (c.test.test(nameDesc)) {
+        found.push(c.label);
+        if (found.length >= 3) break;
+      }
+    }
+    if (found.length === 0) {
+      found.push('INCI Đạt Chuẩn Dược Mỹ Phẩm', 'Hoạt Chất Đã Kiểm Định Y Khoa');
+    }
+    return found;
+  };
 
   // SEO Banner Expander
   const [isSeoExpanded, setIsSeoExpanded] = useState(false);
@@ -188,11 +226,15 @@ export default function CatalogView({
   }, [initialSearch, initialCategory]);
 
   const currentCategory = useMemo(() => {
-    return currentSubmenuMeta?.parent || initialCategory || 'Chăm sóc da mặt';
-  }, [currentSubmenuMeta, initialCategory]);
+    if (initialCategory) return initialCategory;
+    if (currentSubmenuMeta?.parent) return currentSubmenuMeta.parent;
+    if (initialSearch) return '';
+    return 'Chăm sóc da mặt';
+  }, [currentSubmenuMeta, initialCategory, initialSearch]);
 
   // Sub-categories chips dynamically resolved per category
   const subCategoryChips = useMemo(() => {
+    if (!currentCategory) return ['Tất cả'];
     return CATEGORY_SUBCHIPS[currentCategory] || CATEGORY_SUBCHIPS['Chăm sóc da mặt'];
   }, [currentCategory]);
 
@@ -515,7 +557,98 @@ export default function CatalogView({
           Hiển thị <strong>{filteredProducts.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredProducts.length)}</strong> trên <strong>{filteredProducts.length}</strong> sản phẩm
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+          {/* Triple-Curation Mode Pills */}
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              background: '#FAF9F6',
+              padding: '3px',
+              borderRadius: '9999px',
+              border: '1px solid rgba(197, 160, 89, 0.35)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setCurationMode('lookbook');
+                setGridCols(3);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: curationMode === 'lookbook' ? 700 : 500,
+                background: curationMode === 'lookbook' ? '#121212' : 'transparent',
+                color: curationMode === 'lookbook' ? '#FAF9F6' : '#66615B',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'all 160ms ease'
+              }}
+              title="Chế độ Lookbook Runway: Khung hình 3:4, typography Cormorant Garamond, phong cách tạp chí thời trang"
+            >
+              <Sparkles size={13} style={{ color: curationMode === 'lookbook' ? '#C5A059' : '#888' }} />
+              <span>Lookbook Runway</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurationMode('apothecary');
+                setGridCols(3);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: curationMode === 'apothecary' ? 700 : 500,
+                background: curationMode === 'apothecary' ? '#0F766E' : 'transparent',
+                color: curationMode === 'apothecary' ? '#ffffff' : '#66615B',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'all 160ms ease'
+              }}
+              title="Chế độ Apothecary Lab: Bảng hoạt chất INCI khoa học, nồng độ %, chỉ số an toàn EWG Green và pH 5.5"
+            >
+              <FlaskConical size={13} style={{ color: curationMode === 'apothecary' ? '#5EEAD4' : '#888' }} />
+              <span>Apothecary Lab</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurationMode('minimal');
+                setGridCols(4);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: curationMode === 'minimal' ? 700 : 500,
+                background: curationMode === 'minimal' ? '#121212' : 'transparent',
+                color: curationMode === 'minimal' ? '#FAF9F6' : '#66615B',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'all 160ms ease'
+              }}
+              title="Chế độ Haute Minimal: Tinh giản tuyệt đối, bố cục 4 cột sắc sảo, tối đa không gian packshot"
+            >
+              <Grid size={13} style={{ color: curationMode === 'minimal' ? '#C5A059' : '#888' }} />
+              <span>Haute Minimal</span>
+            </button>
+          </div>
+
           {/* Mobile Filter Button */}
           <button
             onClick={() => setIsMobileFilterOpen(true)}
@@ -897,20 +1030,335 @@ export default function CatalogView({
                     : gridCols === 3
                     ? 'repeat(auto-fill, minmax(280px, 1fr))'
                     : '1fr',
-                gap: '20px',
+                gap: curationMode === 'lookbook' ? '24px' : '20px',
                 marginBottom: '32px'
               }}
             >
               {paginatedProducts.map((prod) => {
                 const isWish = wishlistIds.includes(prod.id);
+                const isMakeupOrLip = prod.vtoConfig?.supported || (prod.category && (prod.category.toLowerCase().includes('son') || prod.category.toLowerCase().includes('má') || prod.category.toLowerCase().includes('nền') || prod.category.toLowerCase().includes('mắt') || prod.category.toLowerCase().includes('makeup')));
+                const bioActives = curationMode === 'apothecary' ? getApothecaryBioActives(prod) : [];
 
+                // 1. LOOKBOOK RUNWAY CARD
+                if (curationMode === 'lookbook') {
+                  return (
+                    <motion.div
+                      key={prod.id}
+                      onClick={() => onSelectProduct(prod)}
+                      style={{
+                        cursor: 'pointer',
+                        borderRadius: '16px',
+                        overflow: 'hidden',
+                        background: '#FAF9F6',
+                        border: '1px solid rgba(197, 160, 89, 0.25)',
+                        boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        transition: 'all 240ms cubic-bezier(0.16, 1, 0.3, 1)'
+                      }}
+                      whileHover={{ y: -6, boxShadow: '0 18px 36px -10px rgba(197, 160, 89, 0.25)', borderColor: '#C5A059' }}
+                    >
+                      {/* Lookbook 3:4 Aspect Ratio Image Area */}
+                      <div style={{ position: 'relative', width: '100%', aspectRatio: '3/4', background: '#F5F2EB', overflow: 'hidden' }}>
+                        <ProductImage
+                          src={prod.images?.[0] || prod.image || prod.imageUrl}
+                          images={prod.images}
+                          alt={prod.name}
+                          brand={prod.brand}
+                          productName={prod.name}
+                          aspectRatio="3/4"
+                          style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px' }}
+                          onClick={() => onSelectProduct(prod)}
+                        />
+
+                        {/* Runway Badge */}
+                        <div style={{ position: 'absolute', top: '12px', left: '12px', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <span
+                            style={{
+                              background: 'rgba(18, 18, 18, 0.88)',
+                              color: '#E2C582',
+                              padding: '3px 10px',
+                              borderRadius: '9999px',
+                              fontSize: '10px',
+                              fontWeight: 700,
+                              letterSpacing: '0.1em',
+                              textTransform: 'uppercase',
+                              border: '1px solid rgba(197, 160, 89, 0.4)',
+                              backdropFilter: 'blur(6px)'
+                            }}
+                          >
+                            ✦ Haute Runway
+                          </span>
+                          {isMakeupOrLip && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (onOpenTryOn) onOpenTryOn(prod);
+                              }}
+                              style={{
+                                background: 'linear-gradient(135deg, #121212 0%, #2a2012 100%)',
+                                color: '#FAF9F6',
+                                border: '1px solid rgba(197, 160, 89, 0.5)',
+                                cursor: 'pointer',
+                                fontWeight: 700,
+                                fontSize: '10.5px',
+                                padding: '3px 10px',
+                                borderRadius: '9999px',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
+                              }}
+                            >
+                              <Sparkles size={11} style={{ color: '#C5A059' }} /> Thử AR 60 FPS
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Wishlist Heart */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleWishlist(prod.id);
+                          }}
+                          style={{
+                            position: 'absolute',
+                            top: '12px',
+                            right: '12px',
+                            background: 'rgba(255, 255, 255, 0.9)',
+                            backdropFilter: 'blur(4px)',
+                            color: isWish ? '#e11d48' : '#121212',
+                            width: '32px',
+                            height: '32px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                            border: '1px solid rgba(197, 160, 89, 0.2)',
+                            zIndex: 2
+                          }}
+                        >
+                          <Heart size={15} fill={isWish ? '#e11d48' : 'none'} />
+                        </button>
+
+                        {/* Hover Quick Action */}
+                        <div className="product-card-hover-actions" style={{ padding: '8px 12px' }}>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenQuickView(prod);
+                            }}
+                            style={{ flex: 1, padding: '8px', fontSize: '11px', background: 'rgba(255,255,255,0.95)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: '9999px', cursor: 'pointer', fontWeight: 650, color: '#121212' }}
+                          >
+                            <Eye size={12} style={{ display: 'inline', marginRight: '4px' }} /> Chi tiết
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onAddToCart(prod, prod.variants?.[0]);
+                            }}
+                            style={{ flex: 1, padding: '8px', fontSize: '11px', background: '#121212', color: '#FAF9F6', border: 'none', borderRadius: '9999px', cursor: 'pointer', fontWeight: 650 }}
+                          >
+                            <ShoppingBag size={12} style={{ display: 'inline', marginRight: '4px' }} /> Thêm giỏ
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Lookbook Editorial Content */}
+                      <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                        <p style={{ fontFamily: 'Cormorant Garamond, Georgia, serif', fontSize: '13px', fontWeight: 700, letterSpacing: '0.14em', color: '#8F6B20', textTransform: 'uppercase', marginBottom: '4px' }}>
+                          {prod.brand}
+                        </p>
+                        <h4
+                          style={{
+                            fontSize: '14.5px',
+                            fontWeight: 650,
+                            lineHeight: 1.4,
+                            marginBottom: '10px',
+                            color: '#121212',
+                            display: '-webkit-box',
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: 'vertical',
+                            overflow: 'hidden'
+                          }}
+                        >
+                          {prod.name}
+                        </h4>
+
+                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(197, 160, 89, 0.18)', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                          <span style={{ fontSize: '16px', fontWeight: 800, color: '#121212' }}>
+                            {prod.variants && prod.variants.length > 1
+                              ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
+                              : formatPrice(prod.variants?.[0]?.price ?? 0)}
+                          </span>
+                          <span style={{ fontSize: '11.5px', color: '#C5A059', fontWeight: 600 }}>
+                            ★ {prod.rating || 4.9} ({prod.soldCount || 100} sở hữu)
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                }
+
+                // 2. APOTHECARY LAB CARD (Chuẩn Y Khoa & INCI)
+                if (curationMode === 'apothecary') {
+                  return (
+                    <motion.div
+                      key={prod.id}
+                      onClick={() => onSelectProduct(prod)}
+                      style={{
+                        cursor: 'pointer',
+                        borderRadius: '14px',
+                        overflow: 'hidden',
+                        background: '#ffffff',
+                        border: '1px solid #E2E8F0',
+                        borderTop: '3px solid #0F766E',
+                        boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        transition: 'all 200ms ease'
+                      }}
+                      whileHover={{ y: -5, boxShadow: '0 12px 28px -6px rgba(15, 118, 110, 0.2)', borderColor: '#0F766E' }}
+                    >
+                      {/* Clinical Image Header */}
+                      <div style={{ position: 'relative', width: '100%', height: '190px', background: '#F8FAFC', overflow: 'hidden' }}>
+                        <ProductImage
+                          src={prod.images?.[0] || prod.image || prod.imageUrl}
+                          images={prod.images}
+                          alt={prod.name}
+                          brand={prod.brand}
+                          productName={prod.name}
+                          style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
+                          onClick={() => onSelectProduct(prod)}
+                        />
+
+                        {/* Clinical Badges */}
+                        <div style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <span style={{ background: '#CCFBF1', color: '#0F766E', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                            <ShieldCheck size={11} /> pH 5.5 Da Liễu
+                          </span>
+                          <span style={{ background: '#F0FDF4', color: '#166534', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 650 }}>
+                            ✓ EWG Green Safe
+                          </span>
+                        </div>
+
+                        {/* Wishlist */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onToggleWishlist(prod.id);
+                          }}
+                          style={{
+                            position: 'absolute',
+                            top: '10px',
+                            right: '10px',
+                            background: '#ffffff',
+                            color: isWish ? '#e11d48' : '#64748B',
+                            width: '30px',
+                            height: '30px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            border: '1px solid #E2E8F0',
+                            zIndex: 2
+                          }}
+                        >
+                          <Heart size={14} fill={isWish ? '#e11d48' : 'none'} />
+                        </button>
+                      </div>
+
+                      {/* Apothecary Scientific Content */}
+                      <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 750, color: '#0F766E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                            {prod.brand}
+                          </span>
+                          <span style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>
+                            Mã CBMP: {prod.registrationNumber || 'BHYT-Pass'}
+                          </span>
+                        </div>
+
+                        <h4
+                          style={{
+                            fontSize: '13.5px',
+                            fontWeight: 700,
+                            lineHeight: 1.35,
+                            marginBottom: '10px',
+                            color: '#0F172A',
+                            display: '-webkit-box',
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: 'vertical',
+                            overflow: 'hidden'
+                          }}
+                        >
+                          {prod.name}
+                        </h4>
+
+                        {/* Scientific INCI Bio-Actives Badges */}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '12px' }}>
+                          {bioActives.map((act, actIdx) => (
+                            <span
+                              key={actIdx}
+                              style={{
+                                background: '#F1F5F9',
+                                color: '#334155',
+                                padding: '2px 8px',
+                                borderRadius: '4px',
+                                fontSize: '10.5px',
+                                fontWeight: 600,
+                                border: '1px solid #E2E8F0',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '3px'
+                              }}
+                            >
+                              <FlaskConical size={10} style={{ color: '#0F766E' }} /> {act}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <span style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>
+                            {prod.variants && prod.variants.length > 1
+                              ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
+                              : formatPrice(prod.variants?.[0]?.price ?? 0)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelectProduct(prod);
+                            }}
+                            style={{
+                              background: '#F0FDFA',
+                              color: '#0F766E',
+                              border: '1px solid #99F6E4',
+                              borderRadius: '6px',
+                              padding: '4px 10px',
+                              fontSize: '11px',
+                              fontWeight: 700,
+                              cursor: 'pointer'
+                            }}
+                          >
+                            Phác đồ INCI →
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                }
+
+                // 3. HAUTE MINIMAL CARD (Quiet Luxury)
                 return (
                   <motion.div
                     key={prod.id}
                     className="squircle-card"
                     onClick={() => onSelectProduct(prod)}
-                    style={{ cursor: 'pointer' }}
-                    whileHover={{ y: -5, scale: 1.01 }}
+                    style={{ cursor: 'pointer', background: '#ffffff', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.07)' }}
+                    whileHover={{ y: -4, boxShadow: '0 12px 24px -4px rgba(0,0,0,0.08)' }}
                     transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                   >
                     <div className="product-card-img-wrap" onClick={() => onSelectProduct(prod)} style={{ cursor: 'pointer' }}>
@@ -923,18 +1371,17 @@ export default function CatalogView({
                         onClick={() => onSelectProduct(prod)}
                       />
 
-
                       {/* Badges */}
                       <div style={{ position: 'absolute', top: '10px', left: '10px', display: 'flex', flexDirection: 'column', gap: '4px', zIndex: 2 }}>
-                        {prod.badges?.slice(0, 2).map((b, bIdx) => (
+                        {prod.badges?.slice(0, 1).map((b, bIdx) => (
                           <span
                             key={bIdx}
-                            className={`badge-pill ${b.includes('%') ? 'badge-sale' : b === 'Mới' ? 'badge-blue' : 'badge-gold'}`}
+                            className={`badge-pill ${b.includes('%') ? 'badge-sale' : 'badge-gold'}`}
                           >
                             {b}
                           </span>
                         ))}
-                        {(prod.vtoConfig?.supported || (prod.category && (prod.category.toLowerCase().includes('son') || prod.category.toLowerCase().includes('má') || prod.category.toLowerCase().includes('nền') || prod.category.toLowerCase().includes('mắt') || prod.category.toLowerCase().includes('makeup')))) && (
+                        {isMakeupOrLip && (
                           <button
                             type="button"
                             onClick={(e) => {
@@ -943,20 +1390,19 @@ export default function CatalogView({
                             }}
                             className="badge-pill"
                             style={{
-                              background: 'linear-gradient(135deg, #e11d48, #f43f5e)',
-                              color: '#ffffff',
-                              border: 'none',
+                              background: 'linear-gradient(135deg, #121212, #2a2012)',
+                              color: '#E2C582',
+                              border: '1px solid rgba(197, 160, 89, 0.4)',
                               cursor: 'pointer',
                               fontWeight: 700,
                               fontSize: '10.5px',
                               padding: '3px 8px',
                               display: 'inline-flex',
                               alignItems: 'center',
-                              gap: '3px',
-                              boxShadow: '0 2px 8px rgba(225,29,72,0.35)'
+                              gap: '3px'
                             }}
                           >
-                            ✨ Thử Màu AR
+                            ✨ Thử AR
                           </button>
                         )}
                       </div>
@@ -1012,7 +1458,7 @@ export default function CatalogView({
                     </div>
 
                     <div style={{ padding: '16px' }}>
-                      <p style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '4px' }}>
+                      <p style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
                         {prod.brand}
                       </p>
                       <h4

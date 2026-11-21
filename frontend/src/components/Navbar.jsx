@@ -8,12 +8,12 @@ import {
 import { MOCK_PRODUCTS } from '../api';
 import { searchCatalogProducts } from '../lib/searchEngine';
 import { getEnrichedCatalog } from '../lib/submenuCatalogMapper';
-import { AuraBrandLogo, AuraBrandLogo3D } from './ui';
+import { AuraBrandLogo, AuraBrandLogo2D, AuraBrandLogo3D } from './ui';
 
 const TOP_BAR_ANNOUNCEMENTS = [
-  '🚚 FREESHIP TOÀN QUỐC CHO ĐƠN TỪ 199K',
-  '🛡️ HOÀN TIỀN 200% NẾU PHÁT HIỆN HÀNG GIẢ - 100% CHÍNH HÃNG',
-  '⚡ DEAL CHỚP NHOÁNG HÔM NAY: GIẢM ĐẾN 50% CÁC THƯƠNG HIỆU LỚN'
+  '✦ L\'ART DE LA BEAUTÉ — MIỄN PHÍ GIAO HÀNG ĐẶC QUYỀN CHO ĐƠN TỪ 500.000 ₫',
+  '🛡️ BẢO CHỨNG 100% CHÍNH HÃNG — BỒI HOÀN 200% VÀ ĐỔI TRẢ 30 NGÀY',
+  '✨ TUYỂN TẬP HAUTE PARFUMERIE & CLINICAL DERMATOLOGY CAO CẤP'
 ];
 
 const TRENDING_KEYWORDS = [
@@ -240,6 +240,7 @@ export default function Navbar({
   cartCount,
   onOpenCart,
   onOpenSkinProfile,
+  onOpenSkinScanner,
   onOpenAuthModal,
   onLogout,
   onNavigateHome,
@@ -386,23 +387,22 @@ export default function Navbar({
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      style={{ position: 'sticky', top: 0, zIndex: 900, background: '#ffffff', boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.08)' : 'none', transition: 'box-shadow 200ms ease' }}
+      style={{ position: 'sticky', top: 0, zIndex: 900, background: 'var(--canvas, #0c0907)', boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.06)' : 'none', transition: 'box-shadow 200ms ease' }}
     >
       
       {/* =========================================================================
-          TẦNG 1: TOP BAR (Tầng trên cùng: 30px - 36px)
-          - Thông báo ưu đãi freeship
-          - Hệ thống cửa hàng / Tra cứu đơn hàng
-          - Hotline CSKH / Ngôn ngữ / Chuyển vai trò Demo
+          TẦNG 1: TOP BAR EDITORIAL BLUSH (3 CAM KẾT VÀNG)
+          - 🚚 MIỄN PHÍ VẬN CHUYỂN ĐƠN 199K | 🛡️ 100% CHÍNH HÃNG OFFICIAL CBMP | 💰 HOÀN TIỀN 200%
+          - Showroom & Hệ thống cửa hàng / Đa tiền tệ
          ========================================================================= */}
       <div
         className="top-bar-wrapper"
         style={{
-          background: '#0f172a',
-          color: '#f1f5f9',
-          height: '36px',
-          fontSize: '12.5px',
-          borderBottom: '1px solid #1e293b'
+          background: '#EDE5D8', color: '#5C534A', height: '34px',
+          fontSize: '12px',
+          borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
+          fontWeight: 600,
+          letterSpacing: '0.02em'
         }}
       >
         <div
@@ -418,48 +418,37 @@ export default function Navbar({
           }}
         >
         {/* Left: Hotline & Stores */}
-        <div className="top-bar-left" style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+        <div className="top-bar-left hidden md:flex items-center gap-4 text-xs">
           <div
             onClick={() => onOpenTopBarModal && onOpenTopBarModal('hotline')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontSize: '12.5px', fontWeight: 600 }}
+            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#1C1815' }}
             title="Bấm để mở Trung tâm hỗ trợ 24/7"
           >
-            <PhoneCall size={13} style={{ color: '#ec4899' }} />
-            <span>Hotline: <strong style={{ color: '#ffffff' }}>1900 6868</strong> (8h - 22h)</span>
+            <PhoneCall size={12} style={{ color: '#E56B85' }} />
+            <span>Hotline: <strong style={{ color: '#822437' }}>1900 6868</strong></span>
           </div>
           <div
             onClick={onNavigateTracking}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#f1f5f9')}
+            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#4A4A4A' }}
+            className="hover:text-black transition"
           >
-            <PackageCheck size={13} />
+            <PackageCheck size={12} />
             <span>Tra cứu đơn hàng</span>
           </div>
           {user?.role === 'SELLER' && (
-            <>
-              <div
-                onClick={() => onNavigateSeller && onNavigateSeller('overview')}
-                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#93c5fd', fontWeight: 650, fontSize: '12.5px', background: 'rgba(96, 165, 250, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
-                title="Chuyển đến Kênh Người Bán"
-              >
-                <Store size={12} />
-                <span>Kênh Người Bán</span>
-              </div>
-              <div
-                onClick={() => onNavigateSeller && onNavigateSeller('wholesale')}
-                style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#fda4af', fontWeight: 650, fontSize: '12.5px', background: 'rgba(244, 63, 94, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
-                title="Chuyển đến Kênh Bán Sỉ & Pipeline Lumelle"
-              >
-                <Building2 size={12} />
-                <span>Bán Sỉ Lumelle</span>
-              </div>
-            </>
+            <div
+              onClick={() => onNavigateSeller && onNavigateSeller('overview')}
+              style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#E56B85', fontWeight: 700, background: 'rgba(229,107,133,0.15)', padding: '2px 8px', borderRadius: '4px' }}
+              title="Chuyển đến Kênh Người Bán"
+            >
+              <Store size={12} />
+              <span>Kênh Người Bán</span>
+            </div>
           )}
           {user?.role === 'ADMIN' && (
             <div
               onClick={onNavigateAdmin}
-              style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#fde68a', fontWeight: 650, fontSize: '12.5px', background: 'rgba(245, 158, 11, 0.2)', padding: '2px 8px', borderRadius: '4px' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#92400E', fontWeight: 700, background: 'rgba(217,119,6,0.18)', padding: '2px 8px', borderRadius: '4px' }}
               title="Chuyển đến Kênh Quản Trị Hệ Thống"
             >
               <ShieldCheck size={12} />
@@ -468,86 +457,69 @@ export default function Navbar({
           )}
         </div>
 
-        {/* Center: Rotating Promotion Banner */}
+        {/* Center: 3 Cam kết thương hiệu chuẩn ảnh mẫu */}
         <div
           onClick={() => {
-            if (topBarIndex === 0 && onOpenTopBarModal) onOpenTopBarModal('freeship');
-            else if (topBarIndex === 1 && onOpenTopBarModal) onOpenTopBarModal('authenticity');
-            else if (onNavigateFlashSale) onNavigateFlashSale();
+            if (onOpenTopBarModal) onOpenTopBarModal('authenticity');
             else onNavigateCatalog();
           }}
-          title="Bấm để xem chi tiết ưu đãi"
+          title="Bấm để xem chi tiết cam kết chính hãng"
           style={{
             flex: 1,
             textAlign: 'center',
             cursor: 'pointer',
-            fontSize: '12.5px',
-            fontWeight: 650,
-            color: '#fbcfe8',
-            letterSpacing: '0.02em',
+            fontSize: '11.5px',
+            fontWeight: 700,
+            color: '#1C1815',
+            letterSpacing: '0.04em',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '8px'
+            gap: '12px'
           }}
         >
-          <span>{TOP_BAR_ANNOUNCEMENTS[topBarIndex]}</span>
+          <span className="flex items-center gap-1.5">
+            <span>🚚</span> MIỄN PHÍ VẬN CHUYỂN ĐƠN 199K
+          </span>
+          <span style={{ color: 'rgba(197, 160, 89, 0.35)' }}>|</span>
+          <span className="flex items-center gap-1.5">
+            <span>🛡️</span> 100% CHÍNH HÃNG OFFICIAL CBMP
+          </span>
+          <span style={{ color: 'rgba(197, 160, 89, 0.35)' }}>|</span>
+          <span className="flex items-center gap-1.5">
+            <span>💰</span> HOÀN TIỀN 200%
+          </span>
         </div>
 
-        {/* Right: Hệ thống cửa hàng & Đa tiền tệ / Đa ngôn ngữ Quốc tế */}
-        <div className="top-bar-right" style={{ display: 'flex', alignItems: 'center', gap: '14px', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}>
-          
-
+        {/* Right: Hệ thống cửa hàng & Tiền tệ */}
+        <div className="top-bar-right hidden lg:flex items-center gap-3 text-xs" style={{ color: '#1C1815' }}>
           <div
             onClick={() => onOpenTopBarModal && onOpenTopBarModal('showrooms')}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', color: '#f1f5f9', fontSize: '12.5px', fontWeight: 650 }}
+            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}
             title="Xem danh sách Showroom & Flagship Store"
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = '#cbd5e1')}
+            className="hover:text-black transition"
           >
-            <MapPin size={13} style={{ color: '#ec4899' }} />
-            <span>Hệ thống 45+ Cửa hàng</span>
+            <MapPin size={12} style={{ color: '#E56B85' }} />
+            <span>45+ Flagship Store</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderLeft: '1px solid #334155', paddingLeft: '12px' }}>
-            {/* Currency selector */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderLeft: '1px solid #F6D8DF', paddingLeft: '10px' }}>
             <select
               value={currency}
               onChange={(e) => handleCurrencyChange(e.target.value)}
               title="Đơn vị tiền tệ hiển thị"
               style={{
                 background: 'transparent',
-                color: '#fbcfe8',
+                color: '#1C1815',
                 border: 'none',
-                fontSize: '12px',
-                fontWeight: 750,
+                fontSize: '11.5px',
+                fontWeight: 700,
                 cursor: 'pointer',
                 outline: 'none'
               }}
             >
-              <option value="VND" style={{ background: '#0f172a', color: '#fff' }}>₫ VND</option>
-              <option value="USD" style={{ background: '#0f172a', color: '#fff' }}>$ USD</option>
-            </select>
-
-            <span style={{ color: '#475569' }}>|</span>
-
-            {/* Language selector */}
-            <select
-              value={lang}
-              onChange={(e) => handleLangChange(e.target.value)}
-              title="Ngôn ngữ giao diện"
-              style={{
-                background: 'transparent',
-                color: '#ffffff',
-                border: 'none',
-                fontSize: '12px',
-                fontWeight: 650,
-                cursor: 'pointer',
-                outline: 'none'
-              }}
-            >
-              <option value="vi" style={{ background: '#0f172a', color: '#fff' }}>🇻🇳 VN</option>
-              <option value="en" style={{ background: '#0f172a', color: '#fff' }}>🇺🇸 EN</option>
+              <option value="VND">₫ VND</option>
+              <option value="USD">$ USD</option>
             </select>
           </div>
         </div>
@@ -563,9 +535,9 @@ export default function Navbar({
       <div
         className="main-header-wrapper"
         style={{
-          borderBottom: '1px solid #f1f5f9',
+          borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
           padding: '12px 0',
-          background: '#ffffff'
+          background: 'var(--canvas, #0c0907)'
         }}
       >
         <div
@@ -592,16 +564,16 @@ export default function Navbar({
                 border: 'none',
                 padding: '6px',
                 cursor: 'pointer',
-                color: '#0f172a'
+                color: '#1C1815'
               }}
               aria-label="Mở Menu Danh Mục"
             >
               <Menu size={24} />
             </button>
 
-            <AuraBrandLogo3D
+            <AuraBrandLogo2D
               theme="dark"
-              className="h-11 w-auto"
+              size="md"
               onClick={onNavigateHome}
             />
           </div>
@@ -620,18 +592,18 @@ export default function Navbar({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                background: '#f8fafc',
-                border: isSearchFocused ? '1.5px solid #ec4899' : '1.5px solid #e2e8f0',
+                background: 'var(--canvas-soft, #1a130e)',
+                border: isSearchFocused ? '1.5px solid #F7D560' : '1.5px solid rgba(212, 175, 55, 0.35)',
                 borderRadius: '9999px',
-                padding: '4px 6px 4px 16px',
+                padding: '4px 8px 4px 18px',
                 transition: 'all 200ms ease',
-                boxShadow: isSearchFocused ? '0 0 0 3px rgba(236,72,153,0.15)' : 'none'
+                boxShadow: isSearchFocused ? '0 0 0 3px rgba(229,107,133,0.15)' : 'none'
               }}
             >
-              <Search size={18} style={{ color: isSearchFocused ? '#ec4899' : '#94a3b8', marginRight: '8px' }} />
+              <Search size={17} style={{ color: isSearchFocused ? '#E56B85' : '#94a3b8', marginRight: '8px' }} />
               <input
                 type="text"
-                placeholder="Tìm sản phẩm, thương hiệu, thành phần BHA, Niacinamide, Retinol..."
+                placeholder="Tìm hoạt chất, mỹ phẩm..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onFocus={() => setIsSearchFocused(true)}
@@ -645,7 +617,7 @@ export default function Navbar({
                   fontSize: '13px',
                   width: '100%',
                   outline: 'none',
-                  color: '#0f172a'
+                  color: '#1C1815'
                 }}
               />
               {searchTerm && (
@@ -659,86 +631,98 @@ export default function Navbar({
               <button
                 onClick={() => handleSearchSubmit()}
                 style={{
-                  background: '#ec4899',
-                  color: '#ffffff',
-                  border: 'none',
+                  background: '#121212',
+                  color: '#FAF8F5',
+                  border: '1px solid rgba(197, 160, 89, 0.35)',
                   borderRadius: '9999px',
-                  padding: '7px 18px',
+                  padding: '7px 20px',
                   fontSize: '13px',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  transition: 'background 150ms ease'
+                  letterSpacing: '0.02em',
+                  transition: 'all 200ms ease'
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = '#db2777')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = '#ec4899')}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = '#262626';
+                  e.currentTarget.style.borderColor = '#C5A059';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = '#121212';
+                  e.currentTarget.style.borderColor = 'rgba(197, 160, 89, 0.35)';
+                }}
               >
                 Tìm kiếm
               </button>
             </div>
 
-            {/* Trending Keywords dưới thanh tìm kiếm */}
-            <div
-              className="trending-keywords-sub"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginTop: '6px',
-                paddingLeft: '12px',
-                overflowX: 'auto',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <span style={{ fontSize: '12.5px', color: '#475569', fontWeight: 600 }}>Gợi ý:</span>
-              {['Kem chống nắng kiềm dầu', 'Serum B5 phục hồi', 'BHA 2%', 'Son dưỡng màu', 'Niacinamide'].map((tag, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => { setSearchTerm(tag); handleSearchSubmit(tag); }}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: '#334155',
-                    fontSize: '12.5px',
-                    fontWeight: 500,
-                    padding: '0 2px',
-                    cursor: 'pointer',
-                    textDecoration: 'underline'
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#0f172a')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#334155')}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-
-            {/* Auto-suggest & Recent Searches Popover */}
+            {/* Auto-suggest & Recent Searches Popover (Chỉ hiện khi khách hàng click vào ô tìm kiếm) */}
             {isSearchFocused && (
               <div
                 style={{
                   position: 'absolute',
-                  top: 'calc(100% + 4px)',
+                  top: 'calc(100% + 8px)',
                   left: 0,
                   right: 0,
-                  background: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '12px',
-                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)',
-                  padding: '16px',
+                  background: '#FAF8F5',
+                  border: '1px solid #E8E4DC',
+                  borderRadius: '16px',
+                  boxShadow: '0 20px 40px -15px rgba(20, 20, 20, 0.12), 0 0 1px rgba(20, 20, 20, 0.08)',
+                  padding: '18px 20px',
                   zIndex: 950
                 }}
               >
                 {!searchTerm.trim() ? (
                   <div>
+                    {/* Gợi ý tìm kiếm thịnh hành */}
+                    <div style={{ marginBottom: '16px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+                        <Sparkles size={14} style={{ color: '#C5A059' }} />
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#121212', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          Gợi ý tìm kiếm phổ biến
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {['Kem chống nắng kiềm dầu', 'Serum B5 phục hồi', 'BHA 2%', 'Son dưỡng màu', 'Niacinamide'].map((tag, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => { setSearchTerm(tag); handleSearchSubmit(tag); }}
+                            style={{
+                              background: '#ffffff',
+                              border: '1px solid #E8E4DC',
+                              color: '#262626',
+                              borderRadius: '9999px',
+                              padding: '5px 14px',
+                              fontSize: '12px',
+                              fontWeight: 500,
+                              cursor: 'pointer',
+                              transition: 'all 150ms ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.borderColor = '#C5A059';
+                              e.currentTarget.style.background = '#FAF5EB';
+                              e.currentTarget.style.color = '#C5A059';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.borderColor = '#E8E4DC';
+                              e.currentTarget.style.background = '#ffffff';
+                              e.currentTarget.style.color = '#262626';
+                            }}
+                          >
+                            {tag}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     {recentSearches.length > 0 && (
-                      <div style={{ marginBottom: '14px' }}>
+                      <div style={{ marginBottom: '14px', borderTop: '1px solid #E8E4DC', paddingTop: '12px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 750, color: '#475569', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 700, color: '#66615B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             Lịch sử tìm kiếm
                           </span>
                           <button
                             onClick={handleClearRecents}
-                            style={{ background: 'none', border: 'none', fontSize: '12px', fontWeight: 600, color: '#e11d48', cursor: 'pointer' }}
+                            style={{ background: 'none', border: 'none', fontSize: '11.5px', fontWeight: 600, color: '#66615B', cursor: 'pointer', textDecoration: 'underline' }}
                           >
                             Xóa hết
                           </button>
@@ -752,10 +736,10 @@ export default function Navbar({
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '6px',
-                                background: '#f8fafc',
-                                border: '1px solid #e2e8f0',
+                                background: '#ffffff',
+                                border: '1px solid #E8E4DC',
                                 borderRadius: '9999px',
-                                padding: '4px 10px',
+                                padding: '4px 12px',
                                 fontSize: '12px',
                                 cursor: 'pointer'
                               }}
@@ -778,10 +762,10 @@ export default function Navbar({
                       </div>
                     )}
 
-                    <div>
+                    <div style={{ borderTop: '1px solid #E8E4DC', paddingTop: '12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                        <Flame size={14} style={{ color: '#f43f5e' }} />
-                        <span style={{ fontSize: '12px', fontWeight: 750, color: '#475569', textTransform: 'uppercase' }}>
+                        <span style={{ color: '#C5A059', fontSize: '13px' }}>✦</span>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#66615B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           Từ khóa xu hướng làm đẹp
                         </span>
                       </div>
@@ -791,14 +775,25 @@ export default function Navbar({
                             key={idx}
                             onClick={() => { setSearchTerm(tag); handleSearchSubmit(tag); }}
                             style={{
-                              background: '#fdf2f8',
-                              border: '1px solid #fbcfe8',
-                              color: '#db2777',
+                              background: '#ffffff',
+                              border: '1px solid #E8E4DC',
+                              color: '#121212',
                               borderRadius: '9999px',
                               padding: '5px 12px',
                               fontSize: '12px',
                               fontWeight: 500,
-                              cursor: 'pointer'
+                              cursor: 'pointer',
+                              transition: 'all 150ms ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.borderColor = '#C5A059';
+                              e.currentTarget.style.background = '#FAF5EB';
+                              e.currentTarget.style.color = '#C5A059';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.borderColor = '#E8E4DC';
+                              e.currentTarget.style.background = '#ffffff';
+                              e.currentTarget.style.color = '#121212';
                             }}
                           >
                             {tag}
@@ -837,7 +832,7 @@ export default function Navbar({
                                 style={{ width: '42px', height: '42px', borderRadius: '6px', objectFit: 'contain', background: '#f8fafc', padding: '2px' }}
                               />
                               <div style={{ flex: 1, minWidth: 0 }}>
-                                <p style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                <p style={{ fontSize: '13px', fontWeight: 600, color: '#1C1815', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                   {p.name}
                                 </p>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -884,7 +879,7 @@ export default function Navbar({
             {/* Wishlist */}
             <button
               onClick={() => onNavigateCatalog()}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', position: 'relative', padding: '8px', color: '#0f172a' }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', position: 'relative', padding: '8px', color: '#1C1815' }}
               title="Sản phẩm yêu thích"
             >
               <Heart size={22} />
@@ -928,7 +923,7 @@ export default function Navbar({
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#0f172a',
+                    color: '#1C1815',
                     padding: '6px 8px',
                     borderRadius: '8px',
                     transition: 'background 0.2s'
@@ -941,7 +936,7 @@ export default function Navbar({
                   </div>
                   <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
                     <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600 }}>Tài khoản</span>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{user.name || user.fullName || user.email}</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#1C1815' }}>{user.name || user.fullName || user.email}</span>
                   </div>
                 </button>
               ) : (
@@ -952,10 +947,7 @@ export default function Navbar({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
-                    background: '#f8fafc',
-                    border: '1.5px solid #e2e8f0',
-                    cursor: 'pointer',
-                    color: '#0f172a',
+                    background: '#FCFAF6', border: '1.5px solid rgba(197, 160, 89, 0.28)', cursor: 'pointer', color: '#1C1815',
                     padding: '6px 12px',
                     borderRadius: '10px',
                     transition: 'all 0.2s'
@@ -969,7 +961,7 @@ export default function Navbar({
                     e.currentTarget.style.borderColor = '#e2e8f0';
                   }}
                 >
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#F5EFE6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <User size={18} style={{ color: '#ec4899' }} />
                   </div>
                   <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
@@ -995,7 +987,7 @@ export default function Navbar({
                   }}
                 >
                   <div style={{ padding: '8px 10px', borderBottom: '1px solid #f1f5f9' }}>
-                    <p style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>{user?.name || 'Khách Vãng Lai'}</p>
+                    <p style={{ fontSize: '13px', fontWeight: 700, color: '#1C1815' }}>{user?.name || 'Khách Vãng Lai'}</p>
                     <p style={{ fontSize: '12px', color: '#64748b' }}>{user?.email || 'Chưa đăng nhập'}</p>
                     <div style={{ marginTop: '6px' }}>
                       <span
@@ -1056,7 +1048,7 @@ export default function Navbar({
                     )}
                     <button
                       onClick={() => { setIsAccountMenuOpen(false); if (onNavigateHome) onNavigateHome(); }}
-                      style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: '#f8fafc', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#0f172a', fontWeight: 650 }}
+                      style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: '#f8fafc', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#1C1815', fontWeight: 650 }}
                       onMouseEnter={(e) => (e.currentTarget.style.background = '#f1f5f9')}
                       onMouseLeave={(e) => (e.currentTarget.style.background = '#f8fafc')}
                     >
@@ -1073,8 +1065,8 @@ export default function Navbar({
                     {user?.role === 'BUYER' && (
                       <>
                         <button
-                          onClick={() => { setIsAccountMenuOpen(false); onOpenSkinProfile(); }}
-                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#0f172a' }}
+                          onClick={() => { setIsAccountMenuOpen(false); if (onOpenSkinScanner) onOpenSkinScanner(); else onOpenSkinProfile(); }}
+                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#1C1815' }}
                           onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
                           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                         >
@@ -1082,7 +1074,7 @@ export default function Navbar({
                         </button>
                         <button
                           onClick={() => { setIsAccountMenuOpen(false); onNavigateTracking(); }}
-                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#0f172a' }}
+                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#1C1815' }}
                           onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
                           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                         >
@@ -1090,7 +1082,7 @@ export default function Navbar({
                         </button>
                         <button
                           onClick={() => { setIsAccountMenuOpen(false); onNavigateCombos(); }}
-                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#0f172a' }}
+                          style={{ padding: '8px 10px', fontSize: '13px', textAlign: 'left', border: 'none', background: 'none', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: '#1C1815' }}
                           onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
                           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                         >
@@ -1161,20 +1153,19 @@ export default function Navbar({
 
       {/* =========================================================================
           TẦNG 3: MAIN NAVIGATION (Thanh Menu chính ghim Sticky)
-          Gồm 7 - 8 mục chuẩn:
-          1. Danh mục sản phẩm (All Categories - Mega Menu đa cột)
-          2. Tìm theo vấn đề da (Shop by Skin Concern)
-          3. Thương hiệu (Brands)
-          4. ⚡ Flash Sale / Hot Deals
-          5. Bán chạy (Best Sellers)
-          6. Hàng mới về (New Arrivals)
-          7. Góc làm đẹp (Beauty Blog)
+          Gồm 7 mục chuẩn ảnh mẫu:
+          1. ☰ DANH MỤC SẢN PHẨM (Mega Menu tràn viền 5 cột)
+          2. TRANG ĐIỂM
+          3. CHĂM SÓC DA
+          4. ⚡ FLASH SALE
+          5. THƯƠNG HIỆU
+          6. GƯƠNG AR VTO
+          7. SOI DA AI
          ========================================================================= */}
       <nav
         className="main-navigation-bar"
         style={{
-          borderBottom: '1px solid #e2e8f0',
-          background: '#ffffff',
+          borderBottom: '1px solid rgba(197, 160, 89, 0.22)', background: 'rgba(248, 244, 237, 0.95)', backdropFilter: 'blur(20px)',
           position: 'relative'
         }}
       >
@@ -1192,7 +1183,7 @@ export default function Navbar({
           }}
         >
           {/* Main Menu Links */}
-          <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '6px' }}>
             
             {/* 1. Danh mục sản phẩm (Mega Menu) */}
             <div
@@ -1206,52 +1197,93 @@ export default function Navbar({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: hoveredNav === 'categories' ? '#fdf2f8' : '#f8fafc',
-                  color: hoveredNav === 'categories' ? '#ec4899' : '#0f172a',
-                  border: '1px solid #f1f5f9',
-                  borderRadius: '6px',
+                  background: hoveredNav === 'categories' ? 'rgba(212, 175, 55, 0.2)' : 'transparent',
+                  color: hoveredNav === 'categories' ? '#C5A059' : '#1C1815',
+                  border: 'none',
+                  borderRadius: '8px',
                   padding: '7px 14px',
                   fontSize: '13px',
-                  fontWeight: 700,
+                  fontWeight: 750,
                   cursor: 'pointer',
-                  marginRight: '12px'
+                  letterSpacing: '0.02em',
+                  transition: 'all 150ms ease'
                 }}
               >
-                <Grid size={16} />
+                <Menu size={16} />
                 <span>DANH MỤC SẢN PHẨM</span>
                 <ChevronDown size={14} />
               </button>
             </div>
 
-            {/* 2. Chăm sóc theo vấn đề da (Shop by Skin Concern) */}
-            <div
-              onMouseEnter={() => openNavDropdown('concerns')}
-              onMouseLeave={closeNavDropdownDelayed}
-              style={{ height: '100%', display: 'flex', alignItems: 'center' }}
+            {/* 2. Trang điểm */}
+            <button
+              onClick={() => onNavigateCategory('Trang điểm')}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: '0 14px',
+                height: '100%',
+                fontSize: '13px',
+                fontWeight: 650,
+                color: '#1C1815',
+                cursor: 'pointer',
+                letterSpacing: '0.02em',
+                transition: 'color 150ms'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
             >
-              <button
-                onClick={() => onNavigateCatalog()}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  padding: '0 14px',
-                  height: '100%',
-                  fontSize: '13px',
-                  fontWeight: 650,
-                  color: hoveredNav === 'concerns' ? '#ec4899' : '#334155',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  borderBottom: hoveredNav === 'concerns' ? '2px solid #ec4899' : '2px solid transparent'
-                }}
-              >
-                <span>Vấn Đề Da & Hoạt Chất</span>
-                <ChevronDown size={14} />
-              </button>
-            </div>
+              TRANG ĐIỂM
+            </button>
 
-            {/* 3. Thương hiệu (Brands) */}
+            {/* 3. Chăm sóc da */}
+            <button
+              onClick={() => onNavigateCategory('Chăm sóc da mặt')}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: '0 14px',
+                height: '100%',
+                fontSize: '13px',
+                fontWeight: 650,
+                color: '#1C1815',
+                cursor: 'pointer',
+                letterSpacing: '0.02em',
+                transition: 'color 150ms'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+            >
+              CHĂM SÓC DA
+            </button>
+
+            {/* 4. Flash Sale */}
+            <button
+              onClick={() => {
+                if (onNavigateFlashSale) onNavigateFlashSale();
+                else { onSearchSubmit('Sale'); onNavigateCatalog(); }
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: '0 14px',
+                height: '100%',
+                fontSize: '13px',
+                fontWeight: 750,
+                color: '#1C1815',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px'
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+            >
+              <Zap size={14} style={{ color: '#E56B85', fill: '#E56B85' }} />
+              <span>FLASH SALE</span>
+            </button>
+
+            {/* 5. Thương hiệu */}
             <div
               onMouseEnter={() => openNavDropdown('brands')}
               onMouseLeave={closeNavDropdownDelayed}
@@ -1266,24 +1298,20 @@ export default function Navbar({
                   height: '100%',
                   fontSize: '13px',
                   fontWeight: 650,
-                  color: hoveredNav === 'brands' ? '#ec4899' : '#334155',
+                  color: hoveredNav === 'brands' ? '#C5A059' : '#1C1815',
                   cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  borderBottom: hoveredNav === 'brands' ? '2px solid #ec4899' : '2px solid transparent'
+                  letterSpacing: '0.02em'
                 }}
               >
-                <span>Thương Hiệu</span>
-                <ChevronDown size={14} />
+                <span>THƯƠNG HIỆU</span>
               </button>
             </div>
 
-            {/* 4. Flash Sale / Hot Deals */}
+            {/* 6. Gương AR VTO */}
             <button
               onClick={() => {
-                if (onNavigateFlashSale) onNavigateFlashSale();
-                else { onSearchSubmit('Sale'); onNavigateCatalog(); }
+                if (onOpenTryOn) onOpenTryOn();
+                else onNavigateCatalog();
               }}
               style={{
                 background: 'none',
@@ -1291,101 +1319,55 @@ export default function Navbar({
                 padding: '0 14px',
                 height: '100%',
                 fontSize: '13px',
-                fontWeight: 750,
-                color: '#e11d48',
+                fontWeight: 650,
+                color: '#1C1815',
                 cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
+                letterSpacing: '0.02em',
+                transition: 'color 150ms'
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
             >
-              <Zap size={15} style={{ fill: '#e11d48' }} />
-              <span>FLASH SALE</span>
-              <span style={{ background: '#ffe4e6', color: '#e11d48', fontSize: '11.5px', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>-50%</span>
+              GƯƠNG AR VTO
             </button>
 
-            {/* 5. Bán chạy (Best Sellers) */}
+            {/* 7. Soi Da AI */}
             <button
-              onClick={() => { onSearchSubmit('Innisfree'); onNavigateCatalog(); }}
+              onClick={() => {
+                if (onOpenSkinScanner) onOpenSkinScanner(); else if (onOpenSkinProfile) onOpenSkinProfile();
+                else onNavigateCatalog();
+              }}
               style={{
                 background: 'none',
                 border: 'none',
                 padding: '0 14px',
                 height: '100%',
                 fontSize: '13px',
-                fontWeight: 600,
-                color: '#334155',
+                fontWeight: 650,
+                color: '#1C1815',
                 cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
+                letterSpacing: '0.02em',
+                transition: 'color 150ms'
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ec4899')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#334155')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
             >
-              <Flame size={15} style={{ color: '#f97316' }} />
-              <span>Bán Chạy</span>
-            </button>
-
-            {/* 6. Hàng mới về (New Arrivals) */}
-            <button
-              onClick={() => { onSearchSubmit('Serum'); onNavigateCatalog(); }}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 600,
-                color: '#334155',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ec4899')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#334155')}
-            >
-              <Sparkles size={15} style={{ color: '#8b5cf6' }} />
-              <span>Hàng Mới Về</span>
-            </button>
-
-            {/* 7. Góc làm đẹp (Beauty Blog) */}
-            <button
-              onClick={() => onNavigateCombos()}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 600,
-                color: '#334155',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#ec4899')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = '#334155')}
-            >
-              <BookOpen size={15} style={{ color: '#0ea5e9' }} />
-              <span>Góc Làm Đẹp & Routine</span>
+              SOI DA AI
             </button>
           </div>
 
           {/* Right link: Cam kết hàng chính hãng */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', color: '#15803d', fontWeight: 650 }}>
-            <ShieldCheck size={16} />
-            <span>100% Chính Hãng & Đã Duyệt CBMP</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#1C1815', fontWeight: 650 }}>
+            <ShieldCheck size={15} style={{ color: '#D4AF37' }} />
+            <span>100% Chính Hãng Official CBMP</span>
           </div>
         </div>
 
         {/* =========================================================================
-            DROPDOWN 1: MEGA MENU CHI TIẾT (Desktop)
-            Cột 1: Danh mục lớn (Hover chuyển tab)
-            Cột 2-4: 3-4 cột danh mục con
-            Cột phải: Banner quảng cáo visual
+            DROPDOWN 1: MEGA MENU 51 SUB-MENUS KHÔI PHỤC CHUẨN NGUYÊN BẢN (Editorial Blush Glass Panel)
+            - Cột trái: 7 Ngành hàng lớn (Chăm sóc da, Trang điểm, Cơ thể, Tóc, Nước hoa, TPCN, Phụ kiện)
+            - Cột giữa: Toàn bộ các cột danh mục con chi tiết (51 submenus)
+            - Cột phải: Visual Banner sang trọng theo ngành hàng tương ứng
            ========================================================================= */}
         {hoveredNav === 'categories' && (
           <div
@@ -1394,22 +1376,30 @@ export default function Navbar({
             style={{
               position: 'absolute',
               top: '100%',
-              left: 0,
-              right: 0,
-              background: '#ffffff',
-              borderBottom: '2px solid #e2e8f0',
-              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-              zIndex: 890
+              left: 'clamp(16px, 3.5vw, 48px)',
+              right: 'clamp(16px, 3.5vw, 48px)',
+              maxWidth: '1620px',
+              margin: '8px auto 0',
+              background: 'rgba(255, 255, 255, 0.96)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              border: '1px solid rgba(255, 255, 255, 0.9)',
+              borderRadius: '24px',
+              boxShadow: '0 25px 50px -12px rgba(229, 107, 133, 0.2), 0 0 0 1px rgba(246, 216, 223, 0.5)',
+              zIndex: 950,
+              overflow: 'hidden',
+              animation: 'fadeIn 200ms ease'
             }}
           >
-            <div style={{ maxWidth: '1720px', width: '100%', margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 48px)', display: 'flex', minHeight: '390px' }}>
-              {/* Cột trái: Danh sách 7-8 danh mục chính */}
+            <div style={{ display: 'flex', minHeight: '430px' }}>
+              {/* Cột trái: Danh sách các ngành hàng chính */}
               <div
                 style={{
                   width: '260px',
-                  background: '#f8fafc',
-                  borderRight: '1px solid #f1f5f9',
-                  padding: '12px 0'
+                  background: '#FCF9F8',
+                  borderRight: '1px solid #F6D8DF',
+                  padding: '16px 0',
+                  flexShrink: 0
                 }}
               >
                 {MEGA_MENU_CATEGORIES.map((cat, idx) => {
@@ -1423,49 +1413,50 @@ export default function Navbar({
                         setHoveredNav(null);
                       }}
                       style={{
-                        padding: '11px 20px',
+                        padding: '12px 20px',
                         fontSize: '13px',
-                        fontWeight: isActive ? 700 : 500,
-                        color: isActive ? '#ec4899' : '#1e293b',
-                        background: isActive ? '#ffffff' : 'transparent',
+                        fontWeight: isActive ? 750 : 550,
+                        color: isActive ? '#E56B85' : '#141416',
+                        background: isActive ? '#FCE8EC' : 'transparent',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
-                        borderLeft: isActive ? '3px solid #ec4899' : '3px solid transparent',
-                        transition: 'all 120ms ease'
+                        borderLeft: isActive ? '3.5px solid #E56B85' : '3.5px solid transparent',
+                        transition: 'all 140ms ease'
                       }}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span>{cat.icon}</span> {cat.name}
                       </span>
                       {cat.badge && (
-                        <span style={{ fontSize: '11.5px', background: '#ffe4e6', color: '#e11d48', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                        <span style={{ fontSize: '11px', background: '#FCE8EC', color: '#E56B85', border: '1px solid #F6D8DF', padding: '2px 7px', borderRadius: '9999px', fontWeight: 800 }}>
                           {cat.badge}
                         </span>
                       )}
-                      <ChevronRight size={14} style={{ color: isActive ? '#ec4899' : '#cbd5e1' }} />
+                      <ChevronRight size={14} style={{ color: isActive ? '#E56B85' : '#cbd5e1' }} />
                     </div>
                   );
                 })}
               </div>
 
-              {/* Phần giữa: 3 cột danh mục con chi tiết */}
+              {/* Phần giữa: Các cột danh mục con chi tiết (51 submenus) */}
               <div
                 style={{
                   flex: 1,
-                  padding: '24px 32px',
+                  padding: '28px 36px',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                  gap: '24px'
+                  gap: '28px',
+                  background: '#ffffff'
                 }}
               >
                 {MEGA_MENU_CATEGORIES[activeCategoryIndex]?.columns?.map((col, cIdx) => (
                   <div key={cIdx}>
-                    <h4 style={{ fontSize: '13px', fontWeight: 750, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.03em', marginBottom: '12px', borderBottom: '1px solid #f1f5f9', paddingBottom: '6px' }}>
+                    <h4 style={{ fontSize: '12.5px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '14px', borderBottom: '1px solid #F6D8DF', paddingBottom: '8px' }}>
                       {col.title}
                     </h4>
-                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '9px' }}>
                       {col.items.map((subItem, sIdx) => (
                         <li key={sIdx}>
                           <button
@@ -1473,7 +1464,7 @@ export default function Navbar({
                               onSearchSubmit(subItem);
                               setHoveredNav(null);
                             }}
-                            className="group relative flex items-center gap-1.5 py-1 text-left w-full text-[13px] text-slate-500 hover:text-rose-600 transition-all duration-200 outline-none"
+                            className="group relative flex items-center gap-1.5 py-1 text-left w-full text-[13px] text-slate-600 hover:text-rose-600 transition-all duration-200 outline-none"
                             style={{
                               background: 'none',
                               border: 'none',
@@ -1492,51 +1483,64 @@ export default function Navbar({
                 ))}
               </div>
 
-              {/* Cột phải: Visual Banner sản phẩm nổi bật */}
+              {/* Cột phải: Visual Banner sản phẩm nổi bật theo ngành hàng */}
               {MEGA_MENU_CATEGORIES[activeCategoryIndex]?.banner && (
                 <div
                   style={{
-                    width: '300px',
+                    width: '310px',
                     padding: '24px',
-                    borderLeft: '1px solid #f1f5f9',
-                    background: '#fdf2f8',
+                    borderLeft: '1px solid #F6D8DF',
+                    background: 'linear-gradient(135deg, #FCF9F8 0%, #FCE8EC 100%)',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between'
+                    justifyContent: 'space-between',
+                    flexShrink: 0
                   }}
                 >
                   <div>
                     <img
                       src={MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.img}
                       alt="Campaign Banner"
-                      style={{ width: '100%', height: '150px', borderRadius: '8px', objectFit: 'cover', marginBottom: '12px' }}
+                      style={{
+                        width: '100%',
+                        height: '160px',
+                        borderRadius: '14px',
+                        objectFit: 'cover',
+                        marginBottom: '14px',
+                        boxShadow: '0 8px 20px rgba(229,107,133,0.12)'
+                      }}
                     />
-                    <h5 style={{ fontSize: '14px', fontWeight: 750, color: '#0f172a', marginBottom: '6px' }}>
+                    <h5 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '6px' }}>
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.title}
                     </h5>
-                    <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>
+                    <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.desc}
                     </p>
                   </div>
                   <button
-                    onClick={() => { onNavigateCatalog(); setHoveredNav(null); }}
+                    onClick={() => {
+                      onNavigateCategory(MEGA_MENU_CATEGORIES[activeCategoryIndex].name);
+                      setHoveredNav(null);
+                    }}
                     style={{
                       marginTop: '16px',
-                      background: '#ec4899',
+                      background: 'linear-gradient(135deg, #E56B85 0%, #D45873 100%)',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '9999px',
-                      padding: '8px 16px',
-                      fontSize: '12px',
-                      fontWeight: 650,
+                      padding: '10px 18px',
+                      fontSize: '12.5px',
+                      fontWeight: 700,
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      gap: '6px'
+                      gap: '6px',
+                      boxShadow: '0 4px 14px rgba(229,107,133,0.25)'
                     }}
+                    className="hover:scale-[1.02] transition-transform"
                   >
-                    <span>{MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.actionText}</span>
+                    <span>{MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.actionText || 'Khám phá ngay'}</span>
                     <ArrowUpRight size={14} />
                   </button>
                 </div>
@@ -1570,7 +1574,7 @@ export default function Navbar({
             <div style={{ maxWidth: '1720px', width: '100%', margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 48px)', display: 'grid', gridTemplateColumns: '1fr 1fr 1.2fr', gap: '36px' }}>
               {/* Cột 1: Phân loại theo loại da */}
               <div>
-                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span>🧴</span> THEO LOẠI DA (SKIN TYPE)
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1582,7 +1586,7 @@ export default function Navbar({
                       onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ec4899'; e.currentTarget.style.background = '#fdf2f8'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = 'transparent'; }}
                     >
-                      <p style={{ fontSize: '13px', fontWeight: 650, color: '#0f172a' }}>{st.title}</p>
+                      <p style={{ fontSize: '13px', fontWeight: 650, color: '#1C1815' }}>{st.title}</p>
                       <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{st.desc}</p>
                     </div>
                   ))}
@@ -1591,7 +1595,7 @@ export default function Navbar({
 
               {/* Cột 2: Phân loại theo tình trạng da */}
               <div>
-                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span>🎯</span> THEO TÌNH TRẠNG / VẤN ĐỀ
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1603,7 +1607,7 @@ export default function Navbar({
                       onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ec4899'; e.currentTarget.style.background = '#fdf2f8'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = 'transparent'; }}
                     >
-                      <p style={{ fontSize: '13px', fontWeight: 650, color: '#0f172a' }}>{sc.title}</p>
+                      <p style={{ fontSize: '13px', fontWeight: 650, color: '#1C1815' }}>{sc.title}</p>
                       <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{sc.desc}</p>
                     </div>
                   ))}
@@ -1612,7 +1616,7 @@ export default function Navbar({
 
               {/* Cột 3: Phân loại theo hoạt chất INCI vàng */}
               <div>
-                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span>🔬</span> HOẠT CHẤT CHUYÊN SÂU (INCI)
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -1690,7 +1694,7 @@ export default function Navbar({
 
               {/* Lưới các thương hiệu nổi bật */}
               <div>
-                <h4 style={{ fontSize: '13px', fontWeight: 750, color: '#0f172a', textTransform: 'uppercase', marginBottom: '12px' }}>
+                <h4 style={{ fontSize: '13px', fontWeight: 750, color: '#1C1815', textTransform: 'uppercase', marginBottom: '12px' }}>
                   ⭐ THƯƠNG HIỆU HÀNG ĐẦU ĐÃ ĐƯỢC KIỂM ĐỊNH
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px' }}>
@@ -1712,7 +1716,7 @@ export default function Navbar({
                       onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.background = 'transparent'; }}
                     >
                       <div>
-                        <strong style={{ fontSize: '13px', color: '#0f172a' }}>{b.name}</strong>
+                        <strong style={{ fontSize: '13px', color: '#1C1815' }}>{b.name}</strong>
                         <p style={{ fontSize: '12px', color: '#475569' }}>Xuất xứ: {b.country}</p>
                       </div>
                       <span style={{ fontSize: '11.5px', background: '#f1f5f9', color: '#334155', padding: '2px 8px', borderRadius: '4px', fontWeight: 650 }}>
@@ -1773,9 +1777,9 @@ export default function Navbar({
           >
             {/* Drawer Header */}
             <div style={{ padding: '16px 20px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <AuraBrandLogo3D
+              <AuraBrandLogo2D
                 theme="dark"
-                className="h-9 w-auto"
+                size="sm"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   if (onNavigateHome) onNavigateHome();
@@ -1800,7 +1804,7 @@ export default function Navbar({
                     fontWeight: 650,
                     color: '#ec4899',
                     border: 'none',
-                    borderBottom: '1px solid #f1f5f9',
+                    borderBottom: '1px solid #EAE2D7',
                     background: '#fdf2f8',
                     width: '100%',
                     cursor: 'pointer'
@@ -1809,7 +1813,7 @@ export default function Navbar({
                   <ArrowLeft size={16} /> Quay lại danh mục
                 </button>
                 <div style={{ padding: '16px 20px' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '14px', color: '#0f172a' }}>{mobileSubDrawer.name}</h3>
+                  <h3 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '14px', color: '#1C1815' }}>{mobileSubDrawer.name}</h3>
                   {mobileSubDrawer.columns?.map((col, cIdx) => (
                     <div key={cIdx} style={{ marginBottom: '18px' }}>
                       <h4 style={{ fontSize: '12px', fontWeight: 750, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '8px' }}>{col.title}</h4>
@@ -1903,10 +1907,10 @@ export default function Navbar({
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          borderBottom: '1px solid #f1f5f9',
+                          borderBottom: '1px solid #EAE2D7',
                           fontSize: '14px',
                           fontWeight: 600,
-                          color: '#0f172a',
+                          color: '#1C1815',
                           cursor: 'pointer'
                         }}
                       >
@@ -1927,7 +1931,7 @@ export default function Navbar({
                       <button
                         key={i}
                         onClick={() => { onSearchSubmit(st.query); setIsMobileMenuOpen(false); }}
-                        style={{ display: 'block', width: '100%', textAlign: 'left', padding: '8px 0', border: 'none', background: 'none', fontSize: '13px', fontWeight: 600, color: '#0f172a' }}
+                        style={{ display: 'block', width: '100%', textAlign: 'left', padding: '8px 0', border: 'none', background: 'none', fontSize: '13px', fontWeight: 600, color: '#1C1815' }}
                       >
                         {st.title}
                       </button>
@@ -1953,7 +1957,7 @@ export default function Navbar({
                       <button
                         key={i}
                         onClick={() => { onSearchSubmit(b.name); setIsMobileMenuOpen(false); }}
-                        style={{ display: 'flex', justifyContent: 'space-between', width: '100%', textAlign: 'left', padding: '8px 0', border: 'none', background: 'none', fontSize: '13px', fontWeight: 600, color: '#0f172a' }}
+                        style={{ display: 'flex', justifyContent: 'space-between', width: '100%', textAlign: 'left', padding: '8px 0', border: 'none', background: 'none', fontSize: '13px', fontWeight: 600, color: '#1C1815' }}
                       >
                         <span>{b.name}</span>
                         <span style={{ fontSize: '12px', color: '#64748b' }}>{b.country}</span>
@@ -1968,7 +1972,7 @@ export default function Navbar({
             <div style={{ padding: '16px 20px', borderTop: '1px solid #e2e8f0', background: '#f8fafc' }}>
               <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '8px' }}>Hotline CSKH: <strong>1900 6868</strong></p>
               <button
-                onClick={() => { onOpenSkinProfile(); setIsMobileMenuOpen(false); }}
+                onClick={() => { if (onOpenSkinScanner) onOpenSkinScanner(); else if (onOpenSkinProfile) onOpenSkinProfile(); setIsMobileMenuOpen(false); }}
                 style={{
                   width: '100%',
                   background: '#ec4899',
@@ -2006,7 +2010,7 @@ export default function Navbar({
           <span>Danh mục</span>
         </button>
         <button
-          onClick={onOpenSkinProfile}
+          onClick={onOpenSkinScanner || onOpenSkinProfile}
           className="nav-item center-highlight"
           title="Tư vấn AI"
         >

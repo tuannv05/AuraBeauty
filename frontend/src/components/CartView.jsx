@@ -4,6 +4,7 @@ import {
   Ticket, AlertCircle, ShoppingBag, X, Check
 } from 'lucide-react';
 import { MOCK_VOUCHERS, MOCK_PRODUCTS } from '../api';
+import { ProductImage } from './ui';
 
 const FREE_SHIPPING_THRESHOLD = 299000;
 
@@ -143,22 +144,22 @@ export default function CartView({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '32px' }}>
           {/* Left Column (65%): Product List */}
           <div style={{ flex: '1.8' }}>
-            {/* Free shipping progress bar */}
-            <div className="squircle-card" style={{ padding: '18px 24px', background: 'var(--canvas-soft)', marginBottom: '20px' }}>
+            {/* Free shipping progress bar: Luxury Champagne & Gold */}
+            <div className="squircle-card" style={{ padding: '18px 24px', background: '#FAF9F6', border: '1px solid rgba(197, 160, 89, 0.3)', marginBottom: '20px', boxShadow: '0 2px 8px rgba(197, 160, 89, 0.08)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', fontSize: '13px', fontWeight: 600 }}>
                 {freeShipRemaining === 0 ? (
-                  <span style={{ color: '#059669', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <CheckCircle2 size={16} /> Đơn hàng của bạn đã đủ điều kiện Miễn phí vận chuyển toàn quốc!
+                  <span style={{ color: '#047857', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
+                    <CheckCircle2 size={16} style={{ color: '#C5A059' }} /> Đơn hàng của bạn đã đủ điều kiện Giao Vận Concierge Miễn Phí Toàn Quốc!
                   </span>
                 ) : (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Truck size={16} /> Mua thêm <strong style={{ color: '#f43f5e' }}>{freeShipRemaining.toLocaleString('vi-VN')} đ</strong> để được Miễn phí vận chuyển
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#121212' }}>
+                    <Truck size={16} style={{ color: '#C5A059' }} /> Chọn thêm <strong style={{ color: '#C5A059' }}>{freeShipRemaining.toLocaleString('vi-VN')} đ</strong> để hưởng đặc quyền Giao Hàng Miễn Phí
                   </span>
                 )}
-                <span>{freeShipPercent}%</span>
+                <span style={{ fontSize: '12px', fontWeight: 750, color: '#C5A059' }}>{freeShipPercent}%</span>
               </div>
-              <div style={{ width: '100%', height: '8px', background: '#e5e7eb', borderRadius: '9999px', overflow: 'hidden' }}>
-                <div style={{ width: `${freeShipPercent}%`, height: '100%', background: freeShipRemaining === 0 ? '#10b981' : '#141414', transition: 'width 250ms ease' }} />
+              <div style={{ width: '100%', height: '7px', background: 'rgba(0,0,0,0.06)', borderRadius: '9999px', overflow: 'hidden' }}>
+                <div style={{ width: `${freeShipPercent}%`, height: '100%', background: 'linear-gradient(90deg, #C5A059 0%, #E2C582 100%)', transition: 'width 250ms ease' }} />
               </div>
             </div>
 
@@ -208,15 +209,17 @@ export default function CartView({
                       style={{ width: '18px', height: '18px', cursor: 'pointer' }}
                     />
 
-                    <img
-                      src={
-                        item.image ||
-                        MOCK_PRODUCTS.find((p) => p.id === item.productId)?.images?.[0] ||
-                        '/products/PROD-CRW-001.jpg'
-                      }
-                      alt={item.productName}
-                      style={{ width: '72px', height: '72px', borderRadius: 'var(--radius-sm)', objectFit: 'contain', background: '#f8fafc', padding: '4px' }}
-                    />
+                    <div style={{ width: '72px', height: '72px', flexShrink: 0 }}>
+                      <ProductImage
+                        src={item.image}
+                        images={item.images || MOCK_PRODUCTS.find((p) => p.id === item.productId)?.images}
+                        alt={item.productName}
+                        brand={item.brand}
+                        productName={item.productName}
+                        aspectRatio="1/1"
+                        style={{ width: '72px', height: '72px', borderRadius: 'var(--radius-sm)', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '4px' }}
+                      />
+                    </div>
 
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <h4

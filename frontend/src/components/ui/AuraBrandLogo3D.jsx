@@ -45,7 +45,7 @@ export default function AuraBrandLogo3D({
             style={{
               position: 'absolute',
               inset: '-20%',
-              background: 'radial-gradient(circle, rgba(255, 171, 185, 0.45) 0%, rgba(200, 75, 107, 0.25) 45%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(229, 107, 133, 0.18) 45%, transparent 70%)',
               filter: 'blur(35px)',
               pointerEvents: 'none',
               zIndex: 0
@@ -60,33 +60,16 @@ export default function AuraBrandLogo3D({
             className="relative flex items-center justify-center p-1"
           >
             <img
-              src="/brand/aura-logo-3d-full-transparent.png"
-              alt="Aura Beauty Mall 3D Master Logo"
-              className="w-full max-w-[480px] h-auto object-contain drop-shadow-[0_20px_60px_rgba(244,63,94,0.45)]"
+              src="/aura-logo-transparent.png"
+              alt="Aura Beauty Mall Official Logo"
+              className="w-full max-w-[440px] h-auto object-contain drop-shadow-[0_20px_50px_rgba(212,175,55,0.22)]"
             />
-
-            {/* Ngôi sao lấp lánh phản quang 4-point Rose Sparkle Overlay */}
-            <motion.div
-              animate={{ rotate: 360, scale: [0.9, 1.25, 0.9] }}
-              transition={{ repeat: Infinity, duration: 6, ease: 'linear' }}
-              style={{
-                position: 'absolute',
-                top: '16%',
-                right: '16%',
-                color: '#FFE4EC',
-                fontSize: '24px',
-                filter: 'drop-shadow(0 0 10px #FFABB9)',
-                pointerEvents: 'none'
-              }}
-            >
-              ✦
-            </motion.div>
           </motion.div>
         </motion.div>
       );
     }
 
-    // Trường hợp 1B: Chế độ Compact (chỉ hoa hồng pha lê 3D) cho Mobile/Favicon/Sidebar
+    // Trường hợp 1B: Chế độ Compact (chỉ hoa sen pha lê 3D) cho Mobile/Favicon/Sidebar
     if (compact) {
       return (
         <motion.div
@@ -96,79 +79,33 @@ export default function AuraBrandLogo3D({
           whileTap={{ scale: 0.94 }}
           transition={{ type: 'spring', stiffness: 350, damping: 18 }}
           className={`inline-flex items-center justify-center cursor-pointer select-none group ${className}`}
-          title="Aura Beauty Mall — Biểu Tượng Hoa Hồng Pha Lê 3D"
+          title="Aura Beauty Mall — Biểu Tượng Hoa Sen Kim Cương"
         >
           <img
-            src="/brand/aura-logo-3d-symbol-transparent.png"
-            alt="Aura 3D Crystal Rose"
-            className="h-full w-auto object-contain drop-shadow-[0_6px_14px_rgba(200,75,107,0.35)] group-hover:drop-shadow-[0_8px_20px_rgba(200,75,107,0.55)] transition-all duration-300"
+            src="/aura-logo-lotus-star.png"
+            alt="Aura Lotus Star"
+            className="h-full w-auto object-contain drop-shadow-[0_4px_12px_rgba(212,175,55,0.28)] group-hover:drop-shadow-[0_6px_18px_rgba(212,175,55,0.45)] transition-all duration-300"
           />
         </motion.div>
       );
     }
 
-    // Trường hợp 1C: Chế độ Full Header Lockup (Biểu tượng 3D + Chữ AURA 3D Rose-Gold)
+    // Trường hợp 1C: Chế độ Full Header Lockup (Biểu tượng Sen Vàng + Chữ AURA BEAUTY MALL)
     return (
       <motion.div
         onClick={onClick}
         style={{ perspective: 1200, transformStyle: 'preserve-3d' }}
-        whileHover={{ rotateY: 8, rotateX: -4, scale: 1.03 }}
+        whileHover={{ rotateY: 6, rotateX: -3, scale: 1.02 }}
         whileTap={{ scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-        className={`inline-flex items-center gap-2.5 cursor-pointer select-none group ${className}`}
-        title="Aura Beauty Mall — Sàn TMĐT Mỹ Phẩm Phái Đẹp"
+        className={`inline-flex items-center cursor-pointer select-none group ${className}`}
+        title="Aura Beauty Mall — Imperial Haute Parfumerie & Skincare"
       >
-        {/* Biểu tượng Hoa hồng pha lê 3D trong suốt */}
-        <div className="relative flex-shrink-0 flex items-center justify-center">
-          <img
-            src="/brand/aura-logo-3d-symbol-transparent.png"
-            alt="Aura 3D Rose Symbol"
-            className="h-10 sm:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_4px_12px_rgba(200,75,107,0.4)]"
-          />
-          {/* Hạt bụi sáng lấp lánh khi hover */}
-          <span className="absolute -top-1 -right-1 text-[11px] text-[#FF8DA1] opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-pulse">
-            ✦
-          </span>
-        </div>
-
-        {/* Khối chữ thương hiệu AURA BEAUTY MALL 3D vát cạnh Rose-Gold */}
-        <div className="flex flex-col justify-center leading-none">
-          <div className="flex items-center gap-1">
-            <span
-              className="text-[21px] sm:text-[23px] font-black tracking-[0.14em] uppercase"
-              style={{
-                fontFamily: "'Playfair Display', Georgia, 'Cinzel', serif",
-                background:
-                  theme === 'light'
-                    ? 'linear-gradient(135deg, #FFFFFF 0%, #FFE4EC 40%, #FFABB9 80%, #D4AF37 100%)'
-                    : 'linear-gradient(135deg, #1C1116 0%, #3B1423 35%, #C84B6B 75%, #D4AF37 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                filter: theme === 'light'
-                  ? 'drop-shadow(0 2px 8px rgba(255,171,185,0.4))'
-                  : 'drop-shadow(0 1px 2px rgba(200,75,107,0.15))'
-              }}
-            >
-              AURA
-            </span>
-            {/* Ngôi sao 8 cánh lấp lánh trong bụng chữ */}
-            <span
-              className="text-xs transition-transform duration-300 group-hover:rotate-45"
-              style={{ color: '#FF8DA1' }}
-            >
-              ✦
-            </span>
-          </div>
-          <span
-            className="text-[8px] sm:text-[8.5px] font-extrabold tracking-[0.28em] uppercase mt-0.5"
-            style={{
-              color: theme === 'light' ? '#FFABB9' : '#C84B6B',
-              letterSpacing: '0.28em'
-            }}
-          >
-            BEAUTY MALL
-          </span>
-        </div>
+        <img
+          src={theme === 'light' ? '/aura-logo-horizontal-light.png' : '/aura-logo-horizontal.png'}
+          alt="AURA BEAUTY MALL"
+          className="h-9 sm:h-10 w-auto object-contain transition-all duration-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
+        />
       </motion.div>
     );
   }

@@ -131,17 +131,12 @@ export default function HeroProductShowcaseSection({
       <div className="absolute -top-12 -left-12 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-12 -right-12 w-96 h-96 bg-[#D98880]/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Header Section Badge */}
-      <div className="pt-8 pb-4 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#C5A059]/30 text-[#121212] text-xs font-semibold tracking-widest uppercase mb-3 shadow-sm backdrop-blur-md">
-          <Sparkles size={14} className="text-[#C5A059] animate-pulse" />
-          <span>Aura Haute-Couture Masterpiece</span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#121212] text-white font-bold">3D PBR</span>
-        </div>
+      {/* Header Section */}
+      <div className="pt-10 pb-4 text-center">
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif-luxury font-bold text-[#121212] tracking-tight">
           Kiệt Tác Son Thỏi Mạ Vàng Hoàng Gia
         </h2>
-        <p className="text-sm text-[#66615B] mt-1.5 max-w-2xl mx-auto font-sans-luxury">
+        <p className="text-sm text-[#66615B] mt-2 max-w-2xl mx-auto font-sans-luxury">
           Trải nghiệm buồng trình diễn 3D thời gian thực độc quyền. Tương tác xoay 360°, đổi màu chất son tức thì và mở nắp khám phá chi tiết trước khi sở hữu.
         </p>
       </div>

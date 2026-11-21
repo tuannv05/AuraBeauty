@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Plus, Minus, Trash2, ArrowRight, ShoppingBag, Truck, CheckCircle2, AlertCircle } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
+import { ProductImage } from './ui';
 
 const FREE_SHIPPING_THRESHOLD = 299000;
 
@@ -211,11 +212,17 @@ export default function MiniCartDrawer({
                         style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', flex: 1 }}
                         onClick={() => { onSelectProduct(prod); onClose(); }}
                       >
-                        <img
-                          src={prod.images[0]}
-                          alt={prod.name}
-                          style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'contain', background: '#f8fafc', padding: '2px' }}
-                        />
+                        <div style={{ width: '44px', height: '44px', flexShrink: 0 }}>
+                          <ProductImage
+                            src={prod.images?.[0] || prod.image}
+                            images={prod.images}
+                            alt={prod.name}
+                            brand={prod.brand}
+                            productName={prod.name}
+                            aspectRatio="1/1"
+                            style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '2px' }}
+                          />
+                        </div>
                         <div>
                           <p style={{ fontSize: '12px', fontWeight: 600, lineClamp: 1, WebkitLineClamp: 1, display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                             {prod.name}
@@ -254,24 +261,26 @@ export default function MiniCartDrawer({
                       position: 'relative'
                     }}
                   >
-                    {/* Square Image 64px */}
-                    <img
-                      src={
-                        item.image ||
-                        MOCK_PRODUCTS.find((p) => p.id === item.productId)?.images?.[0] ||
-                        '/products/PROD-CRW-001.jpg'
-                      }
-                      alt={item.productName}
-                      style={{
-                        width: '64px',
-                        height: '64px',
-                        borderRadius: 'var(--radius-sm)',
-                        objectFit: 'contain',
-                        background: '#f8fafc',
-                        padding: '4px',
-                        border: '1px solid var(--hairline-soft)'
-                      }}
-                    />
+                    {/* Square Image 64px with Self-Healing ProductImage */}
+                    <div style={{ width: '64px', height: '64px', flexShrink: 0 }}>
+                      <ProductImage
+                        src={item.image}
+                        images={item.images || MOCK_PRODUCTS.find((p) => p.id === item.productId)?.images}
+                        alt={item.productName}
+                        brand={item.brand}
+                        productName={item.productName}
+                        aspectRatio="1/1"
+                        style={{
+                          width: '64px',
+                          height: '64px',
+                          borderRadius: 'var(--radius-sm)',
+                          objectFit: 'contain',
+                          background: 'var(--canvas-soft)',
+                          padding: '4px',
+                          border: '1px solid var(--hairline-soft)'
+                        }}
+                      />
+                    </div>
 
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p
@@ -395,11 +404,17 @@ export default function MiniCartDrawer({
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
-                          <img
-                            src={prod.images[0]}
-                            alt={prod.name}
-                            style={{ width: '36px', height: '36px', borderRadius: '6px', objectFit: 'contain', background: '#f8fafc', padding: '2px' }}
-                          />
+                          <div style={{ width: '36px', height: '36px', flexShrink: 0 }}>
+                            <ProductImage
+                              src={prod.images?.[0] || prod.image}
+                              images={prod.images}
+                              alt={prod.name}
+                              brand={prod.brand}
+                              productName={prod.name}
+                              aspectRatio="1/1"
+                              style={{ width: '36px', height: '36px', borderRadius: '6px', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '2px' }}
+                            />
+                          </div>
                           <div style={{ minWidth: 0 }}>
                             <p style={{ fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {prod.name}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 64" width="520" height="64" fill="none">
+  <!-- AURA BEAUTY MALL — The Radiant Diamond Star Identity (Dark Mode / Luxury Black Box) -->
+  <g transform="translate(12, 10)">
+    <circle cx="22" cy="22" r="20" stroke="#C5A059" stroke-width="1.2" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+    <path d="M22 2 L27 17 L42 22 L27 27 L22 42 L17 27 L2 22 L17 17 Z" fill="#FAF9F6" stroke="#C5A059" stroke-width="1.2"/>
+    <circle cx="22" cy="22" r="2.5" fill="#C5A059"/>
+    <circle cx="11" cy="11" r="1" fill="#C5A059" opacity="0.6"/>
+    <circle cx="33" cy="11" r="1" fill="#C5A059" opacity="0.6"/>
+    <circle cx="11" cy="33" r="1" fill="#C5A059" opacity="0.6"/>
+    <circle cx="33" cy="33" r="1" fill="#C5A059" opacity="0.6"/>
+  </g>
+
+  <text x="74" y="41" font-family="'Cormorant Garamond', 'Didot', 'Bodoni MT', 'Times New Roman', serif" font-size="29" font-weight="700" letter-spacing="6" fill="#FAF9F6">
+    AURA
+  </text>
+
+  <line x1="216" y1="20" x2="216" y2="44" stroke="#C5A059" stroke-width="1.2" stroke-opacity="0.6"/>
+
+  <text x="230" y="38" font-family="'Plus Jakarta Sans', 'Montserrat', -apple-system, sans-serif" font-size="12.5" font-weight="600" letter-spacing="4.5" fill="#E2C582">
+    BEAUTY MALL
+  </text>
+</svg>

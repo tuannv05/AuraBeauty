@@ -4727,15 +4727,18 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
     }
 
     if (
-      (meta && (meta.slug === 'son-thoi' || meta.slug === 'son-kem' || meta.slug === 'son-duong')) ||
-      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(qClean)
+      (meta && (meta.slug.startsWith('son-') || meta.slug === 'tay-da-chet-moi')) ||
+      /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(qClean) ||
+      qClean.includes('lipstick') ||
+      qClean.includes('lip')
     ) {
       const isLip =
         pPaths.some((cp) => cp.includes('lip')) ||
         /(?:^|[\s_.,/-])son(?:[\s_.,/-]|$)/i.test(pName) ||
         pName.includes('lip') ||
         pSubCat.includes('son') ||
-        pSubCat.includes('lip');
+        pSubCat.includes('lip') ||
+        pCat === 'lipstick';
       if (!isLip) return false;
     }
 
@@ -4815,5 +4818,5 @@ export function searchAndFilterProducts(allProducts = [], query = '', category =
   });
 
   // KHÔNG CÒN BẤT KỲ CƠ CHẾ ĐỆM CHÉO NÀO - KẾT QUẢ THUẦN KHIẾT 100%
-  return results.slice(0, 24);
+  return results;
 }

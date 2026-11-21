@@ -21,9 +21,11 @@
       "Voucher Xtra"
     ],
     "images": [
-      "/products/prod-dove-exfoliating-pomegranate-real-1.jpg",
-      "/products/prod-dove-exfoliating-pomegranate-real-2.jpg",
-      "/products/prod-dove-exfoliating-pomegranate-real-3.jpg"
+      "/products/dove-pomegranate-main.jpg",
+      "/products/dove-pomegranate-cream-texture.jpg",
+      "/products/dove-pomegranate-swatch.jpg",
+      "/products/dove-pomegranate-back-label.jpg",
+      "/products/dove-pomegranate-top-lid.jpg"
     ],
     "safetyEthicsBadges": [
       "PARABEN_FREE",
@@ -117,7 +119,8 @@
     "image": "/products/dove-pomegranate-main.jpg",
     "suitableSkinTypes": [],
     "targetSkinTypes": [],
-    "skinConcerns": []
+    "skinConcerns": [],
+    "imageUrl": "/products/dove-pomegranate-main.jpg"
   },
   {
     "id": "PROD-WAKEMAKE-BLURRING",
@@ -396,7 +399,8 @@
     "image": "/products/PROD-WAKEMAKE-BLURRING.jpg",
     "suitableSkinTypes": [],
     "targetSkinTypes": [],
-    "skinConcerns": []
+    "skinConcerns": [],
+    "imageUrl": "/products/PROD-WAKEMAKE-BLURRING.jpg"
   },
   {
     "id": "PROD-LIP-ON-LIP",
@@ -560,7 +564,8 @@
     "image": "/products/PROD-LIPONLIP.jpg",
     "suitableSkinTypes": [],
     "targetSkinTypes": [],
-    "skinConcerns": []
+    "skinConcerns": [],
+    "imageUrl": "/products/PROD-LIPONLIP.jpg"
   },
   {
     "id": "PROD-CRW-001",
@@ -761,8 +766,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.674Z",
     "updatedAt": "2026-10-31T15:47:34.674Z",
-    "image": "/products/PROD-CRW-001.jpg",
-    "imageUrl": "/products/PROD-CRW-001.jpg",
+    "image": "/products/PROD-CRW-001-main.jpg",
+    "imageUrl": "/products/PROD-CRW-001-main.jpg",
     "cbmpNumber": "393663/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -1008,8 +1013,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-002.jpg",
-    "imageUrl": "/products/PROD-CRW-002.jpg",
+    "image": "/products/PROD-CRW-002-main.jpg",
+    "imageUrl": "/products/PROD-CRW-002-main.jpg",
     "cbmpNumber": "299622/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -1301,8 +1306,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-003.jpg",
-    "imageUrl": "/products/PROD-CRW-003.jpg",
+    "image": "/products/PROD-CRW-003-main.jpg",
+    "imageUrl": "/products/PROD-CRW-003-main.jpg",
     "cbmpNumber": "632146/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -1563,8 +1568,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-004.jpg",
-    "imageUrl": "/products/PROD-CRW-004.jpg",
+    "image": "/products/PROD-CRW-004-main.jpg",
+    "imageUrl": "/products/PROD-CRW-004-main.jpg",
     "cbmpNumber": "336954/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -1817,8 +1822,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-005.jpg",
-    "imageUrl": "/products/PROD-CRW-005.jpg",
+    "image": "/products/PROD-CRW-005-main.jpg",
+    "imageUrl": "/products/PROD-CRW-005-main.jpg",
     "cbmpNumber": "788315/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -2072,8 +2077,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-006.jpg",
-    "imageUrl": "/products/PROD-CRW-006.jpg",
+    "image": "/products/PROD-CRW-006-main.jpg",
+    "imageUrl": "/products/PROD-CRW-006-main.jpg",
     "cbmpNumber": "547329/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -2327,8 +2332,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-007.jpg",
-    "imageUrl": "/products/PROD-CRW-007.jpg",
+    "image": "/products/PROD-CRW-007-main.jpg",
+    "imageUrl": "/products/PROD-CRW-007-main.jpg",
     "cbmpNumber": "134998/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -2581,8 +2586,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-008.jpg",
-    "imageUrl": "/products/PROD-CRW-008.jpg",
+    "image": "/products/PROD-CRW-008-main.jpg",
+    "imageUrl": "/products/PROD-CRW-008-main.jpg",
     "cbmpNumber": "191371/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -2827,8 +2832,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-009.jpg",
-    "imageUrl": "/products/PROD-CRW-009.jpg",
+    "image": "/products/PROD-CRW-009-main.jpg",
+    "imageUrl": "/products/PROD-CRW-009-main.jpg",
     "cbmpNumber": "446862/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -3066,8 +3071,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-010.png",
-    "imageUrl": "/products/PROD-CRW-010.png",
+    "image": "/products/PROD-CRW-010-main.jpg",
+    "imageUrl": "/products/PROD-CRW-010-main.jpg",
     "cbmpNumber": "967192/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -3305,8 +3310,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-011.jpg",
-    "imageUrl": "/products/PROD-CRW-011.jpg",
+    "image": "/products/PROD-CRW-011-main.jpg",
+    "imageUrl": "/products/PROD-CRW-011-main.jpg",
     "cbmpNumber": "930426/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -3513,8 +3518,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-012.jpg",
-    "imageUrl": "/products/PROD-CRW-012.jpg",
+    "image": "/products/PROD-CRW-012-main.jpg",
+    "imageUrl": "/products/PROD-CRW-012-main.jpg",
     "cbmpNumber": "287436/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -3759,8 +3764,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-013.jpg",
-    "imageUrl": "/products/PROD-CRW-013.jpg",
+    "image": "/products/PROD-CRW-013-main.jpg",
+    "imageUrl": "/products/PROD-CRW-013-main.jpg",
     "cbmpNumber": "586221/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -3998,8 +4003,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-014.png",
-    "imageUrl": "/products/PROD-CRW-014.png",
+    "image": "/products/PROD-CRW-014-main.jpg",
+    "imageUrl": "/products/PROD-CRW-014-main.jpg",
     "cbmpNumber": "186170/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -4237,8 +4242,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-015.jpg",
-    "imageUrl": "/products/PROD-CRW-015.jpg",
+    "image": "/products/PROD-CRW-015-main.jpg",
+    "imageUrl": "/products/PROD-CRW-015-main.jpg",
     "cbmpNumber": "595211/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -4452,8 +4457,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-016.webp",
-    "imageUrl": "/products/PROD-CRW-016.webp",
+    "image": "/products/PROD-CRW-016-main.jpg",
+    "imageUrl": "/products/PROD-CRW-016-main.jpg",
     "cbmpNumber": "386687/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -4659,8 +4664,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-017.jpg",
-    "imageUrl": "/products/PROD-CRW-017.jpg",
+    "image": "/products/PROD-CRW-017-main.jpg",
+    "imageUrl": "/products/PROD-CRW-017-main.jpg",
     "cbmpNumber": "574512/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -4889,8 +4894,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-018.jpg",
-    "imageUrl": "/products/PROD-CRW-018.jpg",
+    "image": "/products/PROD-CRW-018-main.jpg",
+    "imageUrl": "/products/PROD-CRW-018-main.jpg",
     "cbmpNumber": "961087/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -5120,8 +5125,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-019.jpg",
-    "imageUrl": "/products/PROD-CRW-019.jpg",
+    "image": "/products/PROD-CRW-019-main.jpg",
+    "imageUrl": "/products/PROD-CRW-019-main.jpg",
     "cbmpNumber": "621796/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -5359,8 +5364,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-020.jpg",
-    "imageUrl": "/products/PROD-CRW-020.jpg",
+    "image": "/products/PROD-CRW-020-main.jpg",
+    "imageUrl": "/products/PROD-CRW-020-main.jpg",
     "cbmpNumber": "379826/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -5567,8 +5572,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-021.jpg",
-    "imageUrl": "/products/PROD-CRW-021.jpg",
+    "image": "/products/PROD-CRW-021-main.jpg",
+    "imageUrl": "/products/PROD-CRW-021-main.jpg",
     "cbmpNumber": "533723/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -5805,8 +5810,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-022.jpg",
-    "imageUrl": "/products/PROD-CRW-022.jpg",
+    "image": "/products/PROD-CRW-022-main.jpg",
+    "imageUrl": "/products/PROD-CRW-022-main.jpg",
     "cbmpNumber": "916607/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -6043,8 +6048,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-023.jpg",
-    "imageUrl": "/products/PROD-CRW-023.jpg",
+    "image": "/products/PROD-CRW-023-main.jpg",
+    "imageUrl": "/products/PROD-CRW-023-main.jpg",
     "cbmpNumber": "114311/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -6274,8 +6279,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-024.jpg",
-    "imageUrl": "/products/PROD-CRW-024.jpg",
+    "image": "/products/PROD-CRW-024-main.jpg",
+    "imageUrl": "/products/PROD-CRW-024-main.jpg",
     "cbmpNumber": "787421/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -6504,8 +6509,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-025.jpg",
-    "imageUrl": "/products/PROD-CRW-025.jpg",
+    "image": "/products/prod-crw-025-real-1.jpg",
+    "imageUrl": "/products/prod-crw-025-real-1.jpg",
     "cbmpNumber": "899136/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -6734,8 +6739,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-026.jpg",
-    "imageUrl": "/products/PROD-CRW-026.jpg",
+    "image": "/products/prod-crw-026-real-1.jpg",
+    "imageUrl": "/products/prod-crw-026-real-1.jpg",
     "cbmpNumber": "628665/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -6925,8 +6930,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-027.jpg",
-    "imageUrl": "/products/PROD-CRW-027.jpg",
+    "image": "/products/prod-crw-027-real-1.jpg",
+    "imageUrl": "/products/prod-crw-027-real-1.jpg",
     "cbmpNumber": "568962/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -7155,8 +7160,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-028.jpg",
-    "imageUrl": "/products/PROD-CRW-028.jpg",
+    "image": "/products/prod-crw-028-real-1.jpg",
+    "imageUrl": "/products/prod-crw-028-real-1.jpg",
     "cbmpNumber": "132192/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -7339,8 +7344,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-029.jpg",
-    "imageUrl": "/products/PROD-CRW-029.jpg",
+    "image": "/products/PROD-CRW-029-main.jpg",
+    "imageUrl": "/products/PROD-CRW-029-main.jpg",
     "cbmpNumber": "418564/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -7569,8 +7574,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-030.jpg",
-    "imageUrl": "/products/PROD-CRW-030.jpg",
+    "image": "/products/prod-crw-030-real-1.jpg",
+    "imageUrl": "/products/prod-crw-030-real-1.jpg",
     "cbmpNumber": "524850/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -7797,8 +7802,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-031.jpg",
-    "imageUrl": "/products/PROD-CRW-031.jpg",
+    "image": "/products/prod-crw-031-real-1.jpg",
+    "imageUrl": "/products/prod-crw-031-real-1.jpg",
     "cbmpNumber": "419299/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -8033,8 +8038,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-032.webp",
-    "imageUrl": "/products/PROD-CRW-032.webp",
+    "image": "/products/prod-crw-032-real-1.jpg",
+    "imageUrl": "/products/prod-crw-032-real-1.jpg",
     "cbmpNumber": "230978/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -8261,8 +8266,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-033.jpg",
-    "imageUrl": "/products/PROD-CRW-033.jpg",
+    "image": "/products/prod-crw-033-real-1.jpg",
+    "imageUrl": "/products/prod-crw-033-real-1.jpg",
     "cbmpNumber": "697724/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -8481,8 +8486,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-034.jpg",
-    "imageUrl": "/products/PROD-CRW-034.jpg",
+    "image": "/products/prod-crw-034-real-1.jpg",
+    "imageUrl": "/products/prod-crw-034-real-1.jpg",
     "cbmpNumber": "881263/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -8659,7 +8664,6 @@
     ],
     "images": [
       "/products/prod-crw-035-real-1.jpg",
-      "/products/prod-crw-035-real-2.jpg",
       "/products/prod-crw-035-real-3.jpg"
     ],
     "vtoConfig": {
@@ -8701,8 +8705,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-035.jpg",
-    "imageUrl": "/products/PROD-CRW-035.jpg",
+    "image": "/products/prod-crw-035-real-1.jpg",
+    "imageUrl": "/products/prod-crw-035-real-1.jpg",
     "cbmpNumber": "453958/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -8922,8 +8926,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-036.jpg",
-    "imageUrl": "/products/PROD-CRW-036.jpg",
+    "image": "/products/PROD-CRW-036-main.jpg",
+    "imageUrl": "/products/PROD-CRW-036-main.jpg",
     "cbmpNumber": "873435/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -9143,8 +9147,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-037.jpg",
-    "imageUrl": "/products/PROD-CRW-037.jpg",
+    "image": "/products/PROD-CRW-037-main.jpg",
+    "imageUrl": "/products/PROD-CRW-037-main.jpg",
     "cbmpNumber": "179240/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -9364,8 +9368,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-038.jpg",
-    "imageUrl": "/products/PROD-CRW-038.jpg",
+    "image": "/products/PROD-CRW-038-main.jpg",
+    "imageUrl": "/products/PROD-CRW-038-main.jpg",
     "cbmpNumber": "720012/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -9577,8 +9581,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-039.jpg",
-    "imageUrl": "/products/PROD-CRW-039.jpg",
+    "image": "/products/PROD-CRW-039-main.jpg",
+    "imageUrl": "/products/PROD-CRW-039-main.jpg",
     "cbmpNumber": "459433/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -9790,8 +9794,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-040.jpg",
-    "imageUrl": "/products/PROD-CRW-040.jpg",
+    "image": "/products/PROD-CRW-040-main.jpg",
+    "imageUrl": "/products/PROD-CRW-040-main.jpg",
     "cbmpNumber": "724770/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -10003,8 +10007,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-041.jpg",
-    "imageUrl": "/products/PROD-CRW-041.jpg",
+    "image": "/products/PROD-CRW-041-main.jpg",
+    "imageUrl": "/products/PROD-CRW-041-main.jpg",
     "cbmpNumber": "103953/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -10216,8 +10220,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-042.jpg",
-    "imageUrl": "/products/PROD-CRW-042.jpg",
+    "image": "/products/PROD-CRW-042-main.jpg",
+    "imageUrl": "/products/PROD-CRW-042-main.jpg",
     "cbmpNumber": "990947/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -10437,8 +10441,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-043.jpg",
-    "imageUrl": "/products/PROD-CRW-043.jpg",
+    "image": "/products/PROD-CRW-043-main.jpg",
+    "imageUrl": "/products/PROD-CRW-043-main.jpg",
     "cbmpNumber": "738977/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -10658,8 +10662,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-044.png",
-    "imageUrl": "/products/PROD-CRW-044.png",
+    "image": "/products/PROD-CRW-044-main.jpg",
+    "imageUrl": "/products/PROD-CRW-044-main.jpg",
     "cbmpNumber": "266337/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -10871,8 +10875,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-045.jpg",
-    "imageUrl": "/products/PROD-CRW-045.jpg",
+    "image": "/products/PROD-CRW-045-main.jpg",
+    "imageUrl": "/products/PROD-CRW-045-main.jpg",
     "cbmpNumber": "500227/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -11092,8 +11096,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-046.jpg",
-    "imageUrl": "/products/PROD-CRW-046.jpg",
+    "image": "/products/PROD-CRW-046-main.jpg",
+    "imageUrl": "/products/PROD-CRW-046-main.jpg",
     "cbmpNumber": "798463/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -11329,8 +11333,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-047.jpg",
-    "imageUrl": "/products/PROD-CRW-047.jpg",
+    "image": "/products/PROD-CRW-047-main.jpg",
+    "imageUrl": "/products/PROD-CRW-047-main.jpg",
     "cbmpNumber": "182771/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -11574,8 +11578,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-048.jpg",
-    "imageUrl": "/products/PROD-CRW-048.jpg",
+    "image": "/products/PROD-CRW-048-main.jpg",
+    "imageUrl": "/products/PROD-CRW-048-main.jpg",
     "cbmpNumber": "602253/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -11810,8 +11814,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-049.jpg",
-    "imageUrl": "/products/PROD-CRW-049.jpg",
+    "image": "/products/PROD-CRW-049-main.jpg",
+    "imageUrl": "/products/PROD-CRW-049-main.jpg",
     "cbmpNumber": "448228/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -12039,8 +12043,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-050.jpg",
-    "imageUrl": "/products/PROD-CRW-050.jpg",
+    "image": "/products/PROD-CRW-050-main.jpg",
+    "imageUrl": "/products/PROD-CRW-050-main.jpg",
     "cbmpNumber": "274648/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -12233,7 +12237,6 @@
     "images": [
       "/products/PROD-CRW-051-main.jpg",
       "/products/PROD-CRW-051-texture.jpg",
-      "/products/PROD-CRW-051-swatch.jpg",
       "/products/PROD-CRW-051-detail.jpg"
     ],
     "vtoConfig": {
@@ -12275,8 +12278,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-051.png",
-    "imageUrl": "/products/PROD-CRW-051.png",
+    "image": "/products/PROD-CRW-051-main.jpg",
+    "imageUrl": "/products/PROD-CRW-051-main.jpg",
     "cbmpNumber": "928324/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -12504,8 +12507,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-052.jpg",
-    "imageUrl": "/products/PROD-CRW-052.jpg",
+    "image": "/products/PROD-CRW-052-main.jpg",
+    "imageUrl": "/products/PROD-CRW-052-main.jpg",
     "cbmpNumber": "180709/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -12725,8 +12728,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-053.jpg",
-    "imageUrl": "/products/PROD-CRW-053.jpg",
+    "image": "/products/PROD-CRW-053-main.jpg",
+    "imageUrl": "/products/PROD-CRW-053-main.jpg",
     "cbmpNumber": "503367/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -12962,8 +12965,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-054.webp",
-    "imageUrl": "/products/PROD-CRW-054.webp",
+    "image": "/products/PROD-CRW-054-main.jpg",
+    "imageUrl": "/products/PROD-CRW-054-main.jpg",
     "cbmpNumber": "628076/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -13198,8 +13201,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-055.jpg",
-    "imageUrl": "/products/PROD-CRW-055.jpg",
+    "image": "/products/PROD-CRW-055-main.jpg",
+    "imageUrl": "/products/PROD-CRW-055-main.jpg",
     "cbmpNumber": "285881/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -13419,8 +13422,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-056.jpg",
-    "imageUrl": "/products/PROD-CRW-056.jpg",
+    "image": "/products/PROD-CRW-056-main.jpg",
+    "imageUrl": "/products/PROD-CRW-056-main.jpg",
     "cbmpNumber": "429345/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -13640,8 +13643,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-057.jpg",
-    "imageUrl": "/products/PROD-CRW-057.jpg",
+    "image": "/products/PROD-CRW-057-main.jpg",
+    "imageUrl": "/products/PROD-CRW-057-main.jpg",
     "cbmpNumber": "930140/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -13861,8 +13864,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-058.jpg",
-    "imageUrl": "/products/PROD-CRW-058.jpg",
+    "image": "/products/PROD-CRW-058-main.jpg",
+    "imageUrl": "/products/PROD-CRW-058-main.jpg",
     "cbmpNumber": "816883/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -14090,8 +14093,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-059.jpg",
-    "imageUrl": "/products/PROD-CRW-059.jpg",
+    "image": "/products/PROD-CRW-059-main.jpg",
+    "imageUrl": "/products/PROD-CRW-059-main.jpg",
     "cbmpNumber": "674027/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -14318,8 +14321,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-060.jpg",
-    "imageUrl": "/products/PROD-CRW-060.jpg",
+    "image": "/products/PROD-CRW-060-main.jpg",
+    "imageUrl": "/products/PROD-CRW-060-main.jpg",
     "cbmpNumber": "649792/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -14547,8 +14550,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-061.png",
-    "imageUrl": "/products/PROD-CRW-061.png",
+    "image": "/products/PROD-CRW-061-main.jpg",
+    "imageUrl": "/products/PROD-CRW-061-main.jpg",
     "cbmpNumber": "665095/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -14776,8 +14779,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-062.jpg",
-    "imageUrl": "/products/PROD-CRW-062.jpg",
+    "image": "/products/PROD-CRW-062-main.jpg",
+    "imageUrl": "/products/PROD-CRW-062-main.jpg",
     "cbmpNumber": "597734/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -14997,8 +15000,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-063.jpg",
-    "imageUrl": "/products/PROD-CRW-063.jpg",
+    "image": "/products/PROD-CRW-063-main.jpg",
+    "imageUrl": "/products/PROD-CRW-063-main.jpg",
     "cbmpNumber": "620932/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -15218,8 +15221,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-064.jpg",
-    "imageUrl": "/products/PROD-CRW-064.jpg",
+    "image": "/products/PROD-CRW-064-main.jpg",
+    "imageUrl": "/products/PROD-CRW-064-main.jpg",
     "cbmpNumber": "315228/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -15439,8 +15442,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-065.jpg",
-    "imageUrl": "/products/PROD-CRW-065.jpg",
+    "image": "/products/PROD-CRW-065-main.jpg",
+    "imageUrl": "/products/PROD-CRW-065-main.jpg",
     "cbmpNumber": "269415/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -15668,8 +15671,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-066.jpg",
-    "imageUrl": "/products/PROD-CRW-066.jpg",
+    "image": "/products/PROD-CRW-066-main.jpg",
+    "imageUrl": "/products/PROD-CRW-066-main.jpg",
     "cbmpNumber": "329909/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -15897,8 +15900,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-067.jpg",
-    "imageUrl": "/products/PROD-CRW-067.jpg",
+    "image": "/products/PROD-CRW-067-main.jpg",
+    "imageUrl": "/products/PROD-CRW-067-main.jpg",
     "cbmpNumber": "435972/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -16118,8 +16121,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-068.webp",
-    "imageUrl": "/products/PROD-CRW-068.webp",
+    "image": "/products/PROD-CRW-068-main.jpg",
+    "imageUrl": "/products/PROD-CRW-068-main.jpg",
     "cbmpNumber": "816993/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -16339,8 +16342,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-069.jpg",
-    "imageUrl": "/products/PROD-CRW-069.jpg",
+    "image": "/products/PROD-CRW-069-main.jpg",
+    "imageUrl": "/products/PROD-CRW-069-main.jpg",
     "cbmpNumber": "434405/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -16560,8 +16563,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.675Z",
     "updatedAt": "2026-10-31T15:47:34.675Z",
-    "image": "/products/PROD-CRW-070.jpg",
-    "imageUrl": "/products/PROD-CRW-070.jpg",
+    "image": "/products/PROD-CRW-070-main.jpg",
+    "imageUrl": "/products/PROD-CRW-070-main.jpg",
     "cbmpNumber": "901629/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -16781,8 +16784,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-071.jpg",
-    "imageUrl": "/products/PROD-CRW-071.jpg",
+    "image": "/products/PROD-CRW-071-main.jpg",
+    "imageUrl": "/products/PROD-CRW-071-main.jpg",
     "cbmpNumber": "995121/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -17002,8 +17005,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-072.jpg",
-    "imageUrl": "/products/PROD-CRW-072.jpg",
+    "image": "/products/PROD-CRW-072-main.jpg",
+    "imageUrl": "/products/PROD-CRW-072-main.jpg",
     "cbmpNumber": "130373/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -17215,8 +17218,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-073.jpg",
-    "imageUrl": "/products/PROD-CRW-073.jpg",
+    "image": "/products/PROD-CRW-073-main.jpg",
+    "imageUrl": "/products/PROD-CRW-073-main.jpg",
     "cbmpNumber": "588638/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -17428,8 +17431,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-074.jpg",
-    "imageUrl": "/products/PROD-CRW-074.jpg",
+    "image": "/products/PROD-CRW-074-main.jpg",
+    "imageUrl": "/products/PROD-CRW-074-main.jpg",
     "cbmpNumber": "630632/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -17649,8 +17652,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-075.jpg",
-    "imageUrl": "/products/PROD-CRW-075.jpg",
+    "image": "/products/PROD-CRW-075-main.jpg",
+    "imageUrl": "/products/PROD-CRW-075-main.jpg",
     "cbmpNumber": "843202/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -17824,8 +17827,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-076.webp",
-    "imageUrl": "/products/PROD-CRW-076.webp",
+    "image": "/products/PROD-CRW-076-main.jpg",
+    "imageUrl": "/products/PROD-CRW-076-main.jpg",
     "cbmpNumber": "904365/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -18018,8 +18021,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-077.jpg",
-    "imageUrl": "/products/PROD-CRW-077.jpg",
+    "image": "/products/PROD-CRW-077-main.jpg",
+    "imageUrl": "/products/PROD-CRW-077-main.jpg",
     "cbmpNumber": "234589/24/CBMP-QLD",
     "targetSkinTypes": [
       "DRY",
@@ -18195,8 +18198,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-078.webp",
-    "imageUrl": "/products/PROD-CRW-078.webp",
+    "image": "/products/PROD-CRW-078-main.jpg",
+    "imageUrl": "/products/PROD-CRW-078-main.jpg",
     "cbmpNumber": "693016/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -18356,8 +18359,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-079.webp",
-    "imageUrl": "/products/PROD-CRW-079.webp",
+    "image": "/products/PROD-CRW-079-main.jpg",
+    "imageUrl": "/products/PROD-CRW-079-main.jpg",
     "cbmpNumber": "193753/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -18509,8 +18512,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-080.jpg",
-    "imageUrl": "/products/PROD-CRW-080.jpg",
+    "image": "/products/PROD-CRW-080-main.jpg",
+    "imageUrl": "/products/PROD-CRW-080-main.jpg",
     "cbmpNumber": "907794/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -18664,8 +18667,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-081.webp",
-    "imageUrl": "/products/PROD-CRW-081.webp",
+    "image": "/products/PROD-CRW-081-main.jpg",
+    "imageUrl": "/products/PROD-CRW-081-main.jpg",
     "cbmpNumber": "105934/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -18826,8 +18829,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-082.jpg",
-    "imageUrl": "/products/PROD-CRW-082.jpg",
+    "image": "/products/PROD-CRW-082-main.jpg",
+    "imageUrl": "/products/PROD-CRW-082-main.jpg",
     "cbmpNumber": "707174/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -18990,8 +18993,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-083.jpg",
-    "imageUrl": "/products/PROD-CRW-083.jpg",
+    "image": "/products/PROD-CRW-083-main.jpg",
+    "imageUrl": "/products/PROD-CRW-083-main.jpg",
     "cbmpNumber": "631172/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -19155,8 +19158,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-084.jpg",
-    "imageUrl": "/products/PROD-CRW-084.jpg",
+    "image": "/products/PROD-CRW-084-main.jpg",
+    "imageUrl": "/products/PROD-CRW-084-main.jpg",
     "cbmpNumber": "445884/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -19317,8 +19320,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-085.webp",
-    "imageUrl": "/products/PROD-CRW-085.webp",
+    "image": "/products/PROD-CRW-085-main.jpg",
+    "imageUrl": "/products/PROD-CRW-085-main.jpg",
     "cbmpNumber": "780118/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -19470,8 +19473,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-086.png",
-    "imageUrl": "/products/PROD-CRW-086.png",
+    "image": "/products/PROD-CRW-086-main.jpg",
+    "imageUrl": "/products/PROD-CRW-086-main.jpg",
     "cbmpNumber": "639037/24/CBMP-QLD",
     "targetSkinTypes": [
       "COMBINATION",
@@ -19622,8 +19625,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-087.webp",
-    "imageUrl": "/products/PROD-CRW-087.webp",
+    "image": "/products/PROD-CRW-087-main.jpg",
+    "imageUrl": "/products/PROD-CRW-087-main.jpg",
     "cbmpNumber": "361939/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -19776,8 +19779,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-088.jpg",
-    "imageUrl": "/products/PROD-CRW-088.jpg",
+    "image": "/products/PROD-CRW-088-main.jpg",
+    "imageUrl": "/products/PROD-CRW-088-main.jpg",
     "cbmpNumber": "564845/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -19932,8 +19935,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-089.jpg",
-    "imageUrl": "/products/PROD-CRW-089.jpg",
+    "image": "/products/PROD-CRW-089-main.jpg",
+    "imageUrl": "/products/PROD-CRW-089-main.jpg",
     "cbmpNumber": "440367/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -20086,8 +20089,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-090.webp",
-    "imageUrl": "/products/PROD-CRW-090.webp",
+    "image": "/products/PROD-CRW-090-main.jpg",
+    "imageUrl": "/products/PROD-CRW-090-main.jpg",
     "cbmpNumber": "845374/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -20238,8 +20241,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-091.jpg",
-    "imageUrl": "/products/PROD-CRW-091.jpg",
+    "image": "/products/PROD-CRW-091-main.jpg",
+    "imageUrl": "/products/PROD-CRW-091-main.jpg",
     "cbmpNumber": "472199/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -20381,7 +20384,6 @@
     ],
     "images": [
       "/products/PROD-CRW-092-main.jpg",
-      "/products/PROD-CRW-092-texture.jpg",
       "/products/PROD-CRW-092-swatch.jpg",
       "/products/PROD-CRW-092-detail.jpg"
     ],
@@ -20389,8 +20391,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-092.jpg",
-    "imageUrl": "/products/PROD-CRW-092.jpg",
+    "image": "/products/PROD-CRW-092-main.jpg",
+    "imageUrl": "/products/PROD-CRW-092-main.jpg",
     "cbmpNumber": "956230/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -20535,8 +20537,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-093.jpg",
-    "imageUrl": "/products/PROD-CRW-093.jpg",
+    "image": "/products/PROD-CRW-093-main.jpg",
+    "imageUrl": "/products/PROD-CRW-093-main.jpg",
     "cbmpNumber": "396297/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -20680,8 +20682,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-094.jpg",
-    "imageUrl": "/products/PROD-CRW-094.jpg",
+    "image": "/products/PROD-CRW-094-main.jpg",
+    "imageUrl": "/products/PROD-CRW-094-main.jpg",
     "cbmpNumber": "367059/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -20838,8 +20840,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-095.png",
-    "imageUrl": "/products/PROD-CRW-095.png",
+    "image": "/products/PROD-CRW-095-main.jpg",
+    "imageUrl": "/products/PROD-CRW-095-main.jpg",
     "cbmpNumber": "448934/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -20983,8 +20985,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-096.jpg",
-    "imageUrl": "/products/PROD-CRW-096.jpg",
+    "image": "/products/PROD-CRW-096-main.jpg",
+    "imageUrl": "/products/PROD-CRW-096-main.jpg",
     "cbmpNumber": "946098/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL"
@@ -21125,8 +21127,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-097.webp",
-    "imageUrl": "/products/PROD-CRW-097.webp",
+    "image": "/products/PROD-CRW-097-main.jpg",
+    "imageUrl": "/products/PROD-CRW-097-main.jpg",
     "cbmpNumber": "534797/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -21270,15 +21272,14 @@
     "images": [
       "/products/PROD-CRW-098-main.jpg",
       "/products/PROD-CRW-098-texture.jpg",
-      "/products/PROD-CRW-098-swatch.jpg",
-      "/products/PROD-CRW-098-detail.jpg"
+      "/products/PROD-CRW-098-swatch.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-098.jpg",
-    "imageUrl": "/products/PROD-CRW-098.jpg",
+    "image": "/products/PROD-CRW-098-main.jpg",
+    "imageUrl": "/products/PROD-CRW-098-main.jpg",
     "cbmpNumber": "577686/24/CBMP-QLD",
     "targetSkinTypes": [
       "DRY",
@@ -21431,8 +21432,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-099.jpg",
-    "imageUrl": "/products/PROD-CRW-099.jpg",
+    "image": "/products/PROD-CRW-099-main.jpg",
+    "imageUrl": "/products/PROD-CRW-099-main.jpg",
     "cbmpNumber": "672063/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -21587,8 +21588,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-100.jpg",
-    "imageUrl": "/products/PROD-CRW-100.jpg",
+    "image": "/products/PROD-CRW-100-main.jpg",
+    "imageUrl": "/products/PROD-CRW-100-main.jpg",
     "cbmpNumber": "668306/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -21724,15 +21725,14 @@
     ],
     "images": [
       "/products/prod-crw-101-real-1.jpg",
-      "/products/prod-crw-101-real-2.jpg",
-      "/products/prod-crw-101-real-3.jpg"
+      "/products/prod-crw-101-real-2.jpg"
     ],
     "vtoConfig": null,
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-101.png",
-    "imageUrl": "/products/PROD-CRW-101.png",
+    "image": "/products/prod-crw-101-real-1.jpg",
+    "imageUrl": "/products/prod-crw-101-real-1.jpg",
     "cbmpNumber": "844801/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -21876,8 +21876,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-102.png",
-    "imageUrl": "/products/PROD-CRW-102.png",
+    "image": "/products/PROD-CRW-102-main.jpg",
+    "imageUrl": "/products/PROD-CRW-102-main.jpg",
     "cbmpNumber": "802329/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -22035,8 +22035,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-103.webp",
-    "imageUrl": "/products/PROD-CRW-103.webp",
+    "image": "/products/PROD-CRW-103-main.jpg",
+    "imageUrl": "/products/PROD-CRW-103-main.jpg",
     "cbmpNumber": "366987/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -22192,8 +22192,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-104.jpg",
-    "imageUrl": "/products/PROD-CRW-104.jpg",
+    "image": "/products/PROD-CRW-104-main.jpg",
+    "imageUrl": "/products/PROD-CRW-104-main.jpg",
     "cbmpNumber": "619272/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -22343,8 +22343,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-105.png",
-    "imageUrl": "/products/PROD-CRW-105.png",
+    "image": "/products/prod-crw-105-real-1.jpg",
+    "imageUrl": "/products/prod-crw-105-real-1.jpg",
     "cbmpNumber": "994690/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -22489,8 +22489,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-106.png",
-    "imageUrl": "/products/PROD-CRW-106.png",
+    "image": "/products/PROD-CRW-106-main.jpg",
+    "imageUrl": "/products/PROD-CRW-106-main.jpg",
     "cbmpNumber": "454585/24/CBMP-QLD",
     "inciIngredients": [
       {
@@ -22640,8 +22640,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-107.png",
-    "imageUrl": "/products/PROD-CRW-107.png",
+    "image": "/products/PROD-CRW-107-main.jpg",
+    "imageUrl": "/products/PROD-CRW-107-main.jpg",
     "cbmpNumber": "287973/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -22793,8 +22793,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-108.jpg",
-    "imageUrl": "/products/PROD-CRW-108.jpg",
+    "image": "/products/PROD-CRW-108-main.jpg",
+    "imageUrl": "/products/PROD-CRW-108-main.jpg",
     "cbmpNumber": "944857/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -22950,8 +22950,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-109.jpg",
-    "imageUrl": "/products/PROD-CRW-109.jpg",
+    "image": "/products/PROD-CRW-109-main.jpg",
+    "imageUrl": "/products/PROD-CRW-109-main.jpg",
     "cbmpNumber": "886618/24/CBMP-QLD",
     "targetSkinTypes": [
       "DRY",
@@ -23095,8 +23095,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-110.jpg",
-    "imageUrl": "/products/PROD-CRW-110.jpg",
+    "image": "/products/PROD-CRW-110-main.jpg",
+    "imageUrl": "/products/PROD-CRW-110-main.jpg",
     "cbmpNumber": "259319/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -23247,8 +23247,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-111.jpg",
-    "imageUrl": "/products/PROD-CRW-111.jpg",
+    "image": "/products/PROD-CRW-111-main.jpg",
+    "imageUrl": "/products/PROD-CRW-111-main.jpg",
     "cbmpNumber": "894982/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -23402,8 +23402,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-112.jpg",
-    "imageUrl": "/products/PROD-CRW-112.jpg",
+    "image": "/products/PROD-CRW-112-main.jpg",
+    "imageUrl": "/products/PROD-CRW-112-main.jpg",
     "cbmpNumber": "213160/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -23552,8 +23552,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-113.jpg",
-    "imageUrl": "/products/PROD-CRW-113.jpg",
+    "image": "/products/PROD-CRW-113-main.jpg",
+    "imageUrl": "/products/PROD-CRW-113-main.jpg",
     "cbmpNumber": "325236/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -23707,8 +23707,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-114.webp",
-    "imageUrl": "/products/PROD-CRW-114.webp",
+    "image": "/products/PROD-CRW-114-main.jpg",
+    "imageUrl": "/products/PROD-CRW-114-main.jpg",
     "cbmpNumber": "423748/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -23858,8 +23858,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-115.jpg",
-    "imageUrl": "/products/PROD-CRW-115.jpg",
+    "image": "/products/PROD-CRW-115-main.jpg",
+    "imageUrl": "/products/PROD-CRW-115-main.jpg",
     "cbmpNumber": "857730/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -24019,8 +24019,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-116.jpg",
-    "imageUrl": "/products/PROD-CRW-116.jpg",
+    "image": "/products/PROD-CRW-116-main.jpg",
+    "imageUrl": "/products/PROD-CRW-116-main.jpg",
     "cbmpNumber": "601779/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -24181,8 +24181,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-117.jpg",
-    "imageUrl": "/products/PROD-CRW-117.jpg",
+    "image": "/products/PROD-CRW-117-main.jpg",
+    "imageUrl": "/products/PROD-CRW-117-main.jpg",
     "cbmpNumber": "476415/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -24334,8 +24334,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-118.jpg",
-    "imageUrl": "/products/PROD-CRW-118.jpg",
+    "image": "/products/PROD-CRW-118-main.jpg",
+    "imageUrl": "/products/PROD-CRW-118-main.jpg",
     "cbmpNumber": "632622/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -24480,8 +24480,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-119.png",
-    "imageUrl": "/products/PROD-CRW-119.png",
+    "image": "/products/PROD-CRW-119-main.jpg",
+    "imageUrl": "/products/PROD-CRW-119-main.jpg",
     "cbmpNumber": "902211/24/CBMP-QLD",
     "targetSkinTypes": [
       "DRY",
@@ -24625,8 +24625,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-120.jpg",
-    "imageUrl": "/products/PROD-CRW-120.jpg",
+    "image": "/products/PROD-CRW-120-main.jpg",
+    "imageUrl": "/products/PROD-CRW-120-main.jpg",
     "cbmpNumber": "624805/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -24778,8 +24778,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-121.jpg",
-    "imageUrl": "/products/PROD-CRW-121.jpg",
+    "image": "/products/PROD-CRW-121-main.jpg",
+    "imageUrl": "/products/PROD-CRW-121-main.jpg",
     "cbmpNumber": "171913/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -24929,8 +24929,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-122.jpg",
-    "imageUrl": "/products/PROD-CRW-122.jpg",
+    "image": "/products/PROD-CRW-122-main.jpg",
+    "imageUrl": "/products/PROD-CRW-122-main.jpg",
     "cbmpNumber": "356611/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -25091,8 +25091,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-123.jpg",
-    "imageUrl": "/products/PROD-CRW-123.jpg",
+    "image": "/products/PROD-CRW-123-main.jpg",
+    "imageUrl": "/products/PROD-CRW-123-main.jpg",
     "cbmpNumber": "618985/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -25255,8 +25255,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-124.webp",
-    "imageUrl": "/products/PROD-CRW-124.webp",
+    "image": "/products/PROD-CRW-124-main.jpg",
+    "imageUrl": "/products/PROD-CRW-124-main.jpg",
     "cbmpNumber": "346493/24/CBMP-QLD",
     "targetSkinTypes": [
       "SENSITIVE",
@@ -25409,8 +25409,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-125.jpg",
-    "imageUrl": "/products/PROD-CRW-125.jpg",
+    "image": "/products/PROD-CRW-125-main.jpg",
+    "imageUrl": "/products/PROD-CRW-125-main.jpg",
     "cbmpNumber": "938007/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -25571,8 +25571,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-126.jpg",
-    "imageUrl": "/products/PROD-CRW-126.jpg",
+    "image": "/products/PROD-CRW-126-main.jpg",
+    "imageUrl": "/products/PROD-CRW-126-main.jpg",
     "cbmpNumber": "228296/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -25734,8 +25734,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-127.jpg",
-    "imageUrl": "/products/PROD-CRW-127.jpg",
+    "image": "/products/prod-crw-127-real-1.jpg",
+    "imageUrl": "/products/prod-crw-127-real-1.jpg",
     "cbmpNumber": "443295/24/CBMP-QLD",
     "targetSkinTypes": [
       "DRY",
@@ -25889,8 +25889,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-128.jpg",
-    "imageUrl": "/products/PROD-CRW-128.jpg",
+    "image": "/products/PROD-CRW-128-main.jpg",
+    "imageUrl": "/products/PROD-CRW-128-main.jpg",
     "cbmpNumber": "252548/24/CBMP-QLD",
     "targetSkinTypes": [
       "NORMAL",
@@ -26036,8 +26036,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-129.jpg",
-    "imageUrl": "/products/PROD-CRW-129.jpg",
+    "image": "/products/PROD-CRW-129-main.jpg",
+    "imageUrl": "/products/PROD-CRW-129-main.jpg",
     "cbmpNumber": "311007/24/CBMP-QLD",
     "targetSkinTypes": [
       "OILY",
@@ -26180,8 +26180,8 @@
     "status": "PUBLISHED",
     "createdAt": "2026-10-31T15:47:34.676Z",
     "updatedAt": "2026-10-31T15:47:34.676Z",
-    "image": "/products/PROD-CRW-130.webp",
-    "imageUrl": "/products/PROD-CRW-130.webp",
+    "image": "/products/PROD-CRW-130-main.jpg",
+    "imageUrl": "/products/PROD-CRW-130-main.jpg",
     "cbmpNumber": "958552/24/CBMP-QLD",
     "targetSkinTypes": [
       "ALL",
@@ -26324,8 +26324,8 @@
       "/products/PROD-CRW-131-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-131.webp",
-    "imageUrl": "/products/PROD-CRW-131.webp",
+    "image": "/products/PROD-CRW-131-main.jpg",
+    "imageUrl": "/products/PROD-CRW-131-main.jpg",
     "registrationNo": "117947/26/CBMP-QLD",
     "cbmpNumber": "117947/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -26475,8 +26475,8 @@
       "/products/prod-crw-132-real-3.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-132.jpg",
-    "imageUrl": "/products/PROD-CRW-132.jpg",
+    "image": "/products/prod-crw-132-real-1.jpg",
+    "imageUrl": "/products/prod-crw-132-real-1.jpg",
     "registrationNo": "118084/26/CBMP-QLD",
     "cbmpNumber": "118084/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -26612,13 +26612,11 @@
     ],
     "images": [
       "/products/PROD-CRW-133-main.jpg",
-      "/products/PROD-CRW-133-texture.jpg",
-      "/products/PROD-CRW-133-swatch.jpg",
       "/products/PROD-CRW-133-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-133.jpg",
-    "imageUrl": "/products/PROD-CRW-133.jpg",
+    "image": "/products/PROD-CRW-133-main.jpg",
+    "imageUrl": "/products/PROD-CRW-133-main.jpg",
     "registrationNo": "118221/26/CBMP-QLD",
     "cbmpNumber": "118221/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -26745,8 +26743,8 @@
       "/products/PROD-CRW-134-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-134.jpg",
-    "imageUrl": "/products/PROD-CRW-134.jpg",
+    "image": "/products/PROD-CRW-134-main.jpg",
+    "imageUrl": "/products/PROD-CRW-134-main.jpg",
     "registrationNo": "118358/26/CBMP-QLD",
     "cbmpNumber": "118358/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -26887,8 +26885,8 @@
       "/products/PROD-CRW-135-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-135.jpg",
-    "imageUrl": "/products/PROD-CRW-135.jpg",
+    "image": "/products/PROD-CRW-135-main.jpg",
+    "imageUrl": "/products/PROD-CRW-135-main.jpg",
     "registrationNo": "118495/26/CBMP-QLD",
     "cbmpNumber": "118495/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27025,8 +27023,8 @@
       "/products/PROD-CRW-136-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-136.jpg",
-    "imageUrl": "/products/PROD-CRW-136.jpg",
+    "image": "/products/PROD-CRW-136-main.jpg",
+    "imageUrl": "/products/PROD-CRW-136-main.jpg",
     "registrationNo": "118632/26/CBMP-QLD",
     "cbmpNumber": "118632/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27169,8 +27167,8 @@
       "/products/prod-crw-137-real-3.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-137.jpg",
-    "imageUrl": "/products/PROD-CRW-137.jpg",
+    "image": "/products/prod-crw-137-real-1.jpg",
+    "imageUrl": "/products/prod-crw-137-real-1.jpg",
     "registrationNo": "118769/26/CBMP-QLD",
     "cbmpNumber": "118769/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27374,8 +27372,8 @@
       "/products/PROD-CRW-138-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-138.jpg",
-    "imageUrl": "/products/PROD-CRW-138.jpg",
+    "image": "/products/PROD-CRW-138-main.jpg",
+    "imageUrl": "/products/PROD-CRW-138-main.jpg",
     "registrationNo": "118906/26/CBMP-QLD",
     "cbmpNumber": "118906/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27602,8 +27600,8 @@
       "/products/PROD-CRW-139-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-139.jpg",
-    "imageUrl": "/products/PROD-CRW-139.jpg",
+    "image": "/products/PROD-CRW-139-main.jpg",
+    "imageUrl": "/products/PROD-CRW-139-main.jpg",
     "registrationNo": "119043/26/CBMP-QLD",
     "cbmpNumber": "119043/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27768,8 +27766,8 @@
       "/products/PROD-CRW-140-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-140.jpg",
-    "imageUrl": "/products/PROD-CRW-140.jpg",
+    "image": "/products/PROD-CRW-140-main.jpg",
+    "imageUrl": "/products/PROD-CRW-140-main.jpg",
     "registrationNo": "119180/26/CBMP-QLD",
     "cbmpNumber": "119180/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -27905,8 +27903,8 @@
       "/products/PROD-CRW-141-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-141.jpg",
-    "imageUrl": "/products/PROD-CRW-141.jpg",
+    "image": "/products/PROD-CRW-141-main.jpg",
+    "imageUrl": "/products/PROD-CRW-141-main.jpg",
     "registrationNo": "119317/26/CBMP-QLD",
     "cbmpNumber": "119317/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28042,12 +28040,11 @@
     "images": [
       "/products/PROD-CRW-142-main.jpg",
       "/products/PROD-CRW-142-texture.jpg",
-      "/products/PROD-CRW-142-swatch.jpg",
       "/products/PROD-CRW-142-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-142.webp",
-    "imageUrl": "/products/PROD-CRW-142.webp",
+    "image": "/products/PROD-CRW-142-main.jpg",
+    "imageUrl": "/products/PROD-CRW-142-main.jpg",
     "registrationNo": "119454/26/CBMP-QLD",
     "cbmpNumber": "119454/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28208,8 +28205,8 @@
       "/products/PROD-CRW-143-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-143.jpg",
-    "imageUrl": "/products/PROD-CRW-143.jpg",
+    "image": "/products/PROD-CRW-143-main.jpg",
+    "imageUrl": "/products/PROD-CRW-143-main.jpg",
     "registrationNo": "119591/26/CBMP-QLD",
     "cbmpNumber": "119591/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28355,8 +28352,8 @@
       "/products/PROD-CRW-144-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-144.jpg",
-    "imageUrl": "/products/PROD-CRW-144.jpg",
+    "image": "/products/PROD-CRW-144-main.jpg",
+    "imageUrl": "/products/PROD-CRW-144-main.jpg",
     "registrationNo": "119728/26/CBMP-QLD",
     "cbmpNumber": "119728/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28493,8 +28490,8 @@
       "/products/PROD-CRW-145-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-145.png",
-    "imageUrl": "/products/PROD-CRW-145.png",
+    "image": "/products/PROD-CRW-145-main.jpg",
+    "imageUrl": "/products/PROD-CRW-145-main.jpg",
     "registrationNo": "119865/26/CBMP-QLD",
     "cbmpNumber": "119865/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28646,8 +28643,8 @@
       "/products/PROD-CRW-146-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-146.webp",
-    "imageUrl": "/products/PROD-CRW-146.webp",
+    "image": "/products/PROD-CRW-146-main.jpg",
+    "imageUrl": "/products/PROD-CRW-146-main.jpg",
     "registrationNo": "120002/26/CBMP-QLD",
     "cbmpNumber": "120002/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28793,8 +28790,8 @@
       "/products/PROD-CRW-147-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-147.jpg",
-    "imageUrl": "/products/PROD-CRW-147.jpg",
+    "image": "/products/PROD-CRW-147-main.jpg",
+    "imageUrl": "/products/PROD-CRW-147-main.jpg",
     "registrationNo": "120139/26/CBMP-QLD",
     "cbmpNumber": "120139/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -28929,8 +28926,8 @@
       "/products/PROD-CRW-148-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-148.webp",
-    "imageUrl": "/products/PROD-CRW-148.webp",
+    "image": "/products/PROD-CRW-148-main.jpg",
+    "imageUrl": "/products/PROD-CRW-148-main.jpg",
     "registrationNo": "120276/26/CBMP-QLD",
     "cbmpNumber": "120276/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29064,12 +29061,11 @@
     "images": [
       "/products/PROD-CRW-149-main.jpg",
       "/products/PROD-CRW-149-texture.jpg",
-      "/products/PROD-CRW-149-swatch.jpg",
       "/products/PROD-CRW-149-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000050",
-    "image": "/products/PROD-CRW-149.webp",
-    "imageUrl": "/products/PROD-CRW-149.webp",
+    "image": "/products/PROD-CRW-149-main.jpg",
+    "imageUrl": "/products/PROD-CRW-149-main.jpg",
     "registrationNo": "120413/26/CBMP-QLD",
     "cbmpNumber": "120413/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29211,8 +29207,8 @@
       "/products/PROD-CRW-150-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000060",
-    "image": "/products/PROD-CRW-150.webp",
-    "imageUrl": "/products/PROD-CRW-150.webp",
+    "image": "/products/PROD-CRW-150-main.jpg",
+    "imageUrl": "/products/PROD-CRW-150-main.jpg",
     "registrationNo": "120550/26/CBMP-QLD",
     "cbmpNumber": "120550/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29354,8 +29350,8 @@
       "/products/PROD-CRW-151-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000010",
-    "image": "/products/PROD-CRW-151.jpg",
-    "imageUrl": "/products/PROD-CRW-151.jpg",
+    "image": "/products/PROD-CRW-151-main.jpg",
+    "imageUrl": "/products/PROD-CRW-151-main.jpg",
     "registrationNo": "120687/26/CBMP-QLD",
     "cbmpNumber": "120687/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29484,13 +29480,12 @@
     ],
     "images": [
       "/products/PROD-CRW-152-main.jpg",
-      "/products/PROD-CRW-152-texture.jpg",
       "/products/PROD-CRW-152-swatch.jpg",
       "/products/PROD-CRW-152-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000020",
-    "image": "/products/PROD-CRW-152.jpg",
-    "imageUrl": "/products/PROD-CRW-152.jpg",
+    "image": "/products/PROD-CRW-152-main.jpg",
+    "imageUrl": "/products/PROD-CRW-152-main.jpg",
     "registrationNo": "120824/26/CBMP-QLD",
     "cbmpNumber": "120824/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29624,8 +29619,8 @@
       "/products/PROD-CRW-153-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000030",
-    "image": "/products/PROD-CRW-153.jpg",
-    "imageUrl": "/products/PROD-CRW-153.jpg",
+    "image": "/products/PROD-CRW-153-main.jpg",
+    "imageUrl": "/products/PROD-CRW-153-main.jpg",
     "registrationNo": "120961/26/CBMP-QLD",
     "cbmpNumber": "120961/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29764,8 +29759,8 @@
       "/products/PROD-CRW-154-detail.jpg"
     ],
     "shopId": "00000000-0000-0000-0000-000000000040",
-    "image": "/products/PROD-CRW-154.jpg",
-    "imageUrl": "/products/PROD-CRW-154.jpg",
+    "image": "/products/PROD-CRW-154-main.jpg",
+    "imageUrl": "/products/PROD-CRW-154-main.jpg",
     "registrationNo": "121098/26/CBMP-QLD",
     "cbmpNumber": "121098/26/CBMP-QLD",
     "status": "PUBLISHED",
@@ -29888,7 +29883,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg",
+    "image": "/products/prod-crw-kgn-01-dhc-vien-uong-kem-giam-nhon-kiem-dau-ngua-mun-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-02",
@@ -29938,7 +29935,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg",
+    "image": "/products/prod-crw-kgn-02-swisse-vien-uong-kem-tu-nhien-ho-tro-giam-tie-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-03",
@@ -29988,7 +29987,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg",
+    "image": "/products/prod-crw-kgn-03-blackmores-vien-uong-kem-sinh-hoc-khang-viem--1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-04",
@@ -30038,7 +30039,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg",
+    "image": "/products/prod-crw-kgn-04-puritan-s-pride-vien-uong-bo-sung-kem-giam-da-1.jpg"
   },
   {
     "id": "PROD-CRW-KGN-05",
@@ -30088,7 +30091,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg",
+    "image": "/products/prod-crw-kgn-05-acnes-vien-uong-ho-tro-ngua-mun-giam-nhon-acn-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-01",
@@ -30141,7 +30146,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg",
+    "image": "/products/prod-crw-kpm-01-shiseido-kep-bam-mi-shiseido-eyelash-curler-2-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-02",
@@ -30194,7 +30201,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg",
+    "image": "/products/prod-crw-kpm-02-shu-uemura-kep-bam-mi-shu-uemura-eyelash-curl-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-03",
@@ -30247,7 +30256,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg",
+    "image": "/products/prod-crw-kpm-03-vacosi-kep-bam-mi-can-den-chuyen-nghiep-vacos-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-04",
@@ -30300,7 +30311,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg",
+    "image": "/products/prod-crw-kpm-04-dhc-kep-bam-mi-goc-rong-om-tron-mat-dhc-eyela-1.jpg"
   },
   {
     "id": "PROD-CRW-KPM-05",
@@ -30353,7 +30366,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg",
+    "image": "/products/prod-crw-kpm-05-kai-kep-bam-mi-mini-gap-gon-du-lich-kai-compa-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-01",
@@ -30407,7 +30422,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg",
+    "image": "/products/prod-crw-mtn-01-real-techniques-bong-mut-tan-nen-ho-lo-real-t-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-02",
@@ -30461,7 +30478,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg",
+    "image": "/products/prod-crw-mtn-02-beautyblender-mut-trang-diem-giot-nuoc-khong--1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-03",
@@ -30514,7 +30533,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg",
+    "image": "/products/prod-crw-mtn-03-focallure-bong-mut-no-tan-nen-vat-xeo-khang-k-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-04",
@@ -30567,7 +30588,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg",
+    "image": "/products/prod-crw-mtn-04-vacosi-bong-mut-giot-nuoc-vat-xeo-da-nang-vac-1.jpg"
   },
   {
     "id": "PROD-CRW-MTN-05",
@@ -30620,7 +30643,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg",
+    "image": "/products/prod-crw-mtn-05-bealy-set-3-bong-mut-tan-nen-vat-xeo-bealy-te-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-01",
@@ -30670,7 +30695,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg",
+    "image": "/products/prod-crw-dcm-01-kai-set-3-dao-cao-long-may-luoi-thep-thuy-die-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-02",
@@ -30720,7 +30747,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg",
+    "image": "/products/prod-crw-dcm-02-kem-nghia-nhip-bam-long-may-thep-khong-gi-kem-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-03",
@@ -30770,7 +30799,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg",
+    "image": "/products/prod-crw-dcm-03-innisfree-dao-cao-chan-may-gap-gon-tien-loi-i-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-04",
@@ -30820,7 +30851,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg",
+    "image": "/products/prod-crw-dcm-04-feather-hop-3-dao-cao-long-mat-chan-may-feath-1.jpg"
   },
   {
     "id": "PROD-CRW-DCM-05",
@@ -30870,7 +30903,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg",
+    "image": "/products/prod-crw-dcm-05-vacosi-nhip-gap-long-may-dau-nhon-thang-cao-c-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-01",
@@ -30920,7 +30955,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg",
+    "image": "/products/prod-crw-bct-01-vacosi-bo-co-trang-diem-ca-nhan-14-cay-long-m-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-02",
@@ -30970,7 +31007,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg",
+    "image": "/products/prod-crw-bct-02-real-techniques-bo-co-trang-diem-mat-mat-5-ca-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-03",
@@ -31020,7 +31059,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg",
+    "image": "/products/prod-crw-bct-03-focallure-set-co-trang-diem-10-cay-long-nhung-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-04",
@@ -31070,7 +31111,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg",
+    "image": "/products/prod-crw-bct-04-maange-bo-co-trang-diem-cao-cap-18-cay-maange-1.jpg"
   },
   {
     "id": "PROD-CRW-BCT-05",
@@ -31120,7 +31163,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg",
+    "image": "/products/prod-crw-bct-05-bealy-bo-co-trang-diem-chuyen-nghiep-12-cay-l-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-01",
@@ -31175,7 +31220,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg",
+    "image": "/products/prod-crw-xmt-01-cocoon-nuoc-duong-toc-tinh-dau-buoi-cocoon-po-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-02",
@@ -31225,7 +31272,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg",
+    "image": "/products/prod-crw-xmt-02-milaganics-tinh-dau-buoi-duong-moc-toc-milaga-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-03",
@@ -31275,7 +31324,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg",
+    "image": "/products/prod-crw-xmt-03-thorakao-xit-duong-toc-huong-buoi-co-dien-tho-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-04",
@@ -31329,7 +31380,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "skinConcerns": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg",
+    "image": "/products/prod-crw-xmt-04-the-ordinary-serum-duong-toc-day-ngan-rung-th-1.jpg"
   },
   {
     "id": "PROD-CRW-XMT-05",
@@ -31379,7 +31432,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg",
+    "image": "/products/prod-crw-xmt-05-weilaiya-tinh-chat-xit-moc-toc-gung-tuoi-weil-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-01",
@@ -31429,7 +31484,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg",
+    "image": "/products/prod-crw-tnt-01-mise-en-scene-bot-nhuom-toc-tu-lam-tai-nha-mi-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-02",
@@ -31479,7 +31536,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg",
+    "image": "/products/prod-crw-tnt-02-bigen-thuoc-nhuom-toc-phu-bac-thao-duoc-bigen-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-03",
@@ -31529,7 +31588,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg",
+    "image": "/products/prod-crw-tnt-03-l-oreal-paris-kem-nhuom-toc-duong-mau-thoi-tr-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-04",
@@ -31579,7 +31640,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg",
+    "image": "/products/prod-crw-tnt-04-thai-duong-thuoc-nhuom-toc-duoc-lieu-thai-duo-1.jpg"
   },
   {
     "id": "PROD-CRW-TNT-05",
@@ -31629,7 +31692,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg",
+    "image": "/products/prod-crw-tnt-05-beautylabo-bot-nhuom-toc-tao-bot-duong-toc-be-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-01",
@@ -31679,7 +31744,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dxa-01-real-1.jpg",
+    "image": "/products/prod-crw-dxa-01-real-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-02",
@@ -31729,7 +31796,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dxa-02-real-1.jpg",
+    "image": "/products/prod-crw-dxa-02-real-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-03",
@@ -31779,7 +31848,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg",
+    "image": "/products/prod-crw-dxa-03-pantene-dau-xa-3-phut-dieu-ky-cho-toc-hu-ton--1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-04",
@@ -31829,7 +31900,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dxa-04-real-1.jpg",
+    "image": "/products/prod-crw-dxa-04-real-1.jpg"
   },
   {
     "id": "PROD-CRW-DXA-05",
@@ -31879,7 +31952,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-dxa-05-real-1.jpg",
+    "image": "/products/prod-crw-dxa-05-real-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-01",
@@ -31929,7 +32004,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-nht-01-real-1.jpg",
+    "image": "/products/prod-crw-nht-01-real-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-02",
@@ -31979,7 +32056,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-nht-02-real-1.jpg",
+    "image": "/products/prod-crw-nht-02-real-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-03",
@@ -32029,7 +32108,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-nht-03-real-1.jpg",
+    "image": "/products/prod-crw-nht-03-real-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-04",
@@ -32079,7 +32160,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-nht-04-real-1.jpg",
+    "image": "/products/prod-crw-nht-04-real-1.jpg"
   },
   {
     "id": "PROD-CRW-NHT-05",
@@ -32129,7 +32212,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg",
+    "image": "/products/prod-crw-nht-05-ysl-nuoc-hoa-chiet-nu-ysl-libre-eau-de-parfum-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-01",
@@ -32179,7 +32264,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg",
+    "image": "/products/prod-crw-vkn-01-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bijo-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-02",
@@ -32229,7 +32316,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg",
+    "image": "/products/prod-crw-vkn-02-foellie-nuoc-hoa-vung-kin-foellie-eau-de-bonb-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-03",
@@ -32279,7 +32368,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg",
+    "image": "/products/prod-crw-vkn-03-dionel-nuoc-hoa-vung-kin-dionel-secret-love-b-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-04",
@@ -32329,7 +32420,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg",
+    "image": "/products/prod-crw-vkn-04-cenota-tinh-dau-nuoc-hoa-vung-kin-cenota-secr-1.jpg"
   },
   {
     "id": "PROD-CRW-VKN-05",
@@ -32379,7 +32472,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg",
+    "image": "/products/prod-crw-vkn-05-de-memoria-nuoc-hoa-vung-kin-tinh-te-de-memor-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-01",
@@ -32433,7 +32528,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg",
+    "image": "/products/prod-crw-vmn-01-blackmores-tinh-dau-hoa-anh-thao-can-bang-noi-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-02",
@@ -32454,7 +32551,6 @@
     ],
     "images": [
       "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg",
-      "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-2.jpg",
       "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-3.jpg"
     ],
     "targetSkinTypes": [],
@@ -32483,7 +32579,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg",
+    "image": "/products/prod-crw-vmn-02-dhc-vien-uong-bo-sung-kem-kiem-soat-ba-nhon-n-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-03",
@@ -32533,7 +32631,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg",
+    "image": "/products/prod-crw-vmn-03-lion-vien-uong-tri-mun-trung-ca-mun-viem-pair-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-04",
@@ -32583,7 +32683,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg",
+    "image": "/products/prod-crw-vmn-04-dhc-vien-uong-32-loai-rau-cu-thanh-nhiet-thai-1.jpg"
   },
   {
     "id": "PROD-CRW-VMN-05",
@@ -32633,7 +32735,9 @@
     "suitableSkinTypes": [],
     "skinConcerns": [],
     "keyActiveGroups": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg",
+    "image": "/products/prod-crw-vmn-05-nat-form-tinh-dau-hoa-anh-thao-huu-co-phap-na-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-01",
@@ -32683,7 +32787,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg",
+    "image": "/products/prod-crw-vcn-01-cj-innerb-vien-uong-cap-nuoc-cang-bong-da-cj--1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-02",
@@ -32733,7 +32839,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "skinConcerns": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg",
+    "image": "/products/prod-crw-vcn-02-dhc-vien-uong-bo-sung-hyaluronic-acid-giu-am--1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-03",
@@ -32783,7 +32891,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "skinConcerns": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg",
+    "image": "/products/prod-crw-vcn-03-huons-vien-uong-trang-da-cap-nuoc-huons-white-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-04",
@@ -32833,7 +32943,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "skinConcerns": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg",
+    "image": "/products/prod-crw-vcn-04-astalift-tinh-chat-uong-giu-am-chong-kho-da-a-1.jpg"
   },
   {
     "id": "PROD-CRW-VCN-05",
@@ -32883,7 +32995,9 @@
     "vtoConfig": null,
     "suitableSkinTypes": [],
     "skinConcerns": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg",
+    "image": "/products/prod-crw-vcn-05-shiseido-nuoc-uong-collagen-cap-nuoc-chong-la-1.jpg"
   },
   {
     "id": "niche-body-001",
@@ -32945,7 +33059,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-001-real-1.jpg",
+    "image": "/products/niche-body-001-real-1.jpg"
   },
   {
     "id": "niche-body-002",
@@ -32998,7 +33114,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-002-real-1.jpg",
+    "image": "/products/niche-body-002-real-1.jpg"
   },
   {
     "id": "niche-body-003",
@@ -33051,7 +33169,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-003-real-1.jpg",
+    "image": "/products/niche-body-003-real-1.jpg"
   },
   {
     "id": "niche-body-004",
@@ -33104,7 +33224,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-004-real-1.jpg",
+    "image": "/products/niche-body-004-real-1.jpg"
   },
   {
     "id": "niche-hair-001",
@@ -33156,7 +33278,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-hair-001-real-1.jpg",
+    "image": "/products/niche-hair-001-real-1.jpg"
   },
   {
     "id": "niche-hair-002",
@@ -33209,7 +33333,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-hair-002-real-1.jpg",
+    "image": "/products/niche-hair-002-real-1.jpg"
   },
   {
     "id": "niche-hair-003",
@@ -33260,7 +33386,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-hair-003-real-1.jpg",
+    "image": "/products/niche-hair-003-real-1.jpg"
   },
   {
     "id": "niche-frag-001",
@@ -33310,7 +33438,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-frag-001.webp",
+    "image": "/products/niche-frag-001.webp"
   },
   {
     "id": "niche-frag-002",
@@ -33361,7 +33491,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-frag-002-real-1.jpg",
+    "image": "/products/niche-frag-002-real-1.jpg"
   },
   {
     "id": "niche-supp-001",
@@ -33412,7 +33544,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-supp-001-real-1.jpg",
+    "image": "/products/niche-supp-001-real-1.jpg"
   },
   {
     "id": "niche-supp-002",
@@ -33463,7 +33597,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-supp-002-real-1.jpg",
+    "image": "/products/niche-supp-002-real-1.jpg"
   },
   {
     "id": "niche-tool-001",
@@ -33516,7 +33652,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-tool-001-real-1.jpg",
+    "image": "/products/niche-tool-001-real-1.jpg"
   },
   {
     "id": "niche-tool-002",
@@ -33574,7 +33712,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-tool-002-real-1.jpg",
+    "image": "/products/niche-tool-002-real-1.jpg"
   },
   {
     "id": "niche-tool-003",
@@ -33584,8 +33724,7 @@
     "subCategory": "Máy đẩy tinh chất & Massage nâng cơ",
     "images": [
       "/products/niche-tool-003-real-1.jpg",
-      "/products/niche-tool-003-real-2.jpg",
-      "/products/niche-tool-003-real-3.jpg"
+      "/products/niche-tool-003-real-2.jpg"
     ],
     "registrationNumber": "TCCS-YAMAN-2023",
     "rating": 5,
@@ -33625,7 +33764,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-tool-003-real-1.jpg",
+    "image": "/products/niche-tool-003-real-1.jpg"
   },
   {
     "id": "niche-makeup-001",
@@ -33691,7 +33832,9 @@
     ],
     "suitableSkinTypes": [],
     "vtoConfig": null,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-makeup-001-real-1.jpg",
+    "image": "/products/niche-makeup-001-real-1.jpg"
   },
   {
     "id": "niche-makeup-002",
@@ -33751,7 +33894,9 @@
     ],
     "suitableSkinTypes": [],
     "vtoConfig": null,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-makeup-002-real-1.jpg",
+    "image": "/products/niche-makeup-002-real-1.jpg"
   },
   {
     "id": "niche-makeup-003",
@@ -33815,7 +33960,9 @@
     ],
     "suitableSkinTypes": [],
     "vtoConfig": null,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-makeup-003.webp",
+    "image": "/products/niche-makeup-003.webp"
   },
   {
     "id": "niche-makeup-004",
@@ -33874,7 +34021,9 @@
     ],
     "suitableSkinTypes": [],
     "vtoConfig": null,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-makeup-004-real-1.jpg",
+    "image": "/products/niche-makeup-004-real-1.jpg"
   },
   {
     "id": "niche-makeup-005",
@@ -33938,7 +34087,9 @@
     ],
     "suitableSkinTypes": [],
     "vtoConfig": null,
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-makeup-005.webp",
+    "image": "/products/niche-makeup-005.webp"
   },
   {
     "id": "niche-body-005",
@@ -33992,7 +34143,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-005-real-1.jpg",
+    "image": "/products/niche-body-005-real-1.jpg"
   },
   {
     "id": "niche-body-006",
@@ -34053,7 +34206,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-006-real-1.jpg",
+    "image": "/products/niche-body-006-real-1.jpg"
   },
   {
     "id": "niche-body-007",
@@ -34120,7 +34275,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-007-real-1.jpg",
+    "image": "/products/niche-body-007-real-1.jpg"
   },
   {
     "id": "niche-body-008",
@@ -34181,7 +34338,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-008-real-1.jpg",
+    "image": "/products/niche-body-008-real-1.jpg"
   },
   {
     "id": "niche-body-009",
@@ -34247,7 +34406,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-009-real-1.jpg",
+    "image": "/products/niche-body-009-real-1.jpg"
   },
   {
     "id": "niche-body-010",
@@ -34315,7 +34476,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-010-real-1.jpg",
+    "image": "/products/niche-body-010-real-1.jpg"
   },
   {
     "id": "niche-body-011",
@@ -34325,11 +34488,10 @@
     "subCategory": "BODY_SCRUB",
     "description": "Kem tắm tẩy tế bào chết toàn thân Dove Exfoliating Body Polish Pomegranate Seeds & Shea Butter chiết xuất hạt lựu đỏ và bơ hạt mỡ. Công thức giàu độ ẩm với 1/4 kem dưỡng ẩm của Dove tạo sự mềm mại tức thì, hạt tẩy tế bào chết kích thước cát mịn nhẹ nhàng loại bỏ lớp da chết xỉn màu và phục hồi dưỡng chất tự nhiên.",
     "images": [
-      "/products/dove-pomegranate-top-lid.jpg",
-      "/products/dove-pomegranate-cream-texture.jpg",
-      "/products/dove-pomegranate-swatch.jpg",
-      "/products/dove-pomegranate-back-label.jpg",
-      "/products/dove-pomegranate-main.jpg"
+      "/products/niche-body-011-real-1.jpg",
+      "/products/dove-pomegranate-side-view.jpg",
+      "/products/dove-pomegranate-model.jpg",
+      "/products/dove-pomegranate-barcode.jpg"
     ],
     "registrationNumber": "CBMP-19834/23/CBMP-QLD",
     "rating": 4.9,
@@ -34431,7 +34593,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-011-real-1.jpg",
+    "image": "/products/niche-body-011-real-1.jpg"
   },
   {
     "id": "niche-body-012",
@@ -34490,7 +34654,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-012-real-1.jpg",
+    "image": "/products/niche-body-012-real-1.jpg"
   },
   {
     "id": "niche-body-013",
@@ -34551,7 +34717,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-013-real-1.jpg",
+    "image": "/products/niche-body-013-real-1.jpg"
   },
   {
     "id": "niche-body-014",
@@ -34604,7 +34772,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-014-real-1.jpg",
+    "image": "/products/niche-body-014-real-1.jpg"
   },
   {
     "id": "niche-body-015",
@@ -34658,7 +34828,9 @@
     ],
     "vtoConfig": null,
     "suitableSkinTypes": [],
-    "status": "PUBLISHED"
+    "status": "PUBLISHED",
+    "imageUrl": "/products/niche-body-015-real-1.jpg",
+    "image": "/products/niche-body-015-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-DIOR-JADORE-50ML",
@@ -34705,7 +34877,8 @@
         "image": "/products/perfume-dior-jadore.jpg"
       }
     ],
-    "image": "/products/perfume-dior-jadore.jpg"
+    "image": "/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-dior-jadore-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-YSL-LIBRE-50ML",
@@ -34751,7 +34924,8 @@
         "image": "/products/perfume-ysl-libre.jpg"
       }
     ],
-    "image": "/products/perfume-ysl-libre.jpg"
+    "image": "/products/prod-perfume-women-ysl-libre-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-ysl-libre-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-GUCCI-BLOOM-50ML",
@@ -34797,7 +34971,8 @@
         "image": "/products/perfume-gucci-bloom.jpg"
       }
     ],
-    "image": "/products/perfume-gucci-bloom.jpg"
+    "image": "/products/prod-perfume-women-gucci-bloom-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-gucci-bloom-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-NARCISO-FOR-HER-50ML",
@@ -34843,7 +35018,8 @@
         "image": "/products/perfume-narciso-for-her.jpg"
       }
     ],
-    "image": "/products/perfume-narciso-for-her.jpg"
+    "image": "/products/prod-perfume-women-narciso-for-her-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-narciso-for-her-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-LANCOME-LA-VIE-50ML",
@@ -34889,7 +35065,8 @@
         "image": "/products/perfume-lancome-la-vie.jpg"
       }
     ],
-    "image": "/products/perfume-lancome-la-vie.jpg"
+    "image": "/products/prod-perfume-women-lancome-la-vie-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-lancome-la-vie-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-MISS-DIOR-BLOOMING-50ML",
@@ -34935,7 +35112,8 @@
         "image": "/products/perfume-miss-dior-blooming.jpg"
       }
     ],
-    "image": "/products/perfume-miss-dior-blooming.jpg"
+    "image": "/products/prod-perfume-women-miss-dior-blooming-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-miss-dior-blooming-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-CHANEL-CHANCE-50ML",
@@ -34981,7 +35159,8 @@
         "image": "/products/perfume-chanel-chance.jpg"
       }
     ],
-    "image": "/products/perfume-chanel-chance.jpg"
+    "image": "/products/prod-perfume-women-chanel-chance-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-chanel-chance-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-WOMEN-JO-MALONE-PEAR-30ML",
@@ -35027,7 +35206,8 @@
         "image": "/products/perfume-jomalone-pear.jpg"
       }
     ],
-    "image": "/products/perfume-jomalone-pear.jpg"
+    "image": "/products/prod-perfume-women-jo-malone-pear-30ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-women-jo-malone-pear-30ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-BLEU-DE-CHANEL-100ML",
@@ -35074,7 +35254,8 @@
         "image": "/products/perfume-bleu-de-chanel.jpg"
       }
     ],
-    "image": "/products/perfume-bleu-de-chanel.jpg"
+    "image": "/products/prod-perfume-men-bleu-de-chanel-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-men-bleu-de-chanel-100ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-DIOR-SAUVAGE-100ML",
@@ -35120,7 +35301,8 @@
         "image": "/products/perfume-dior-sauvage.jpg"
       }
     ],
-    "image": "/products/perfume-dior-sauvage.jpg"
+    "image": "/products/prod-perfume-men-dior-sauvage-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-men-dior-sauvage-100ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-VERSACE-EROS-100ML",
@@ -35166,7 +35348,8 @@
         "image": "/products/perfume-versace-eros.jpg"
       }
     ],
-    "image": "/products/perfume-versace-eros.jpg"
+    "image": "/products/prod-perfume-men-versace-eros-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-men-versace-eros-100ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-ARMANI-ACQUA-DI-GIO-100ML",
@@ -35212,7 +35395,8 @@
         "image": "/products/perfume-armani-gio.jpg"
       }
     ],
-    "image": "/products/perfume-armani-gio.jpg"
+    "image": "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-men-armani-acqua-di-gio-100ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-MEN-TOM-FORD-OUD-WOOD-50ML",
@@ -35258,7 +35442,8 @@
         "image": "/products/perfume-tomford-oudwood.jpg"
       }
     ],
-    "image": "/products/perfume-tomford-oudwood.jpg"
+    "image": "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-men-tom-ford-oud-wood-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-LE-LABO-SANTAL-33-50ML",
@@ -35304,7 +35489,8 @@
         "image": "/products/perfume-lelabo-santal33.jpg"
       }
     ],
-    "image": "/products/perfume-lelabo-santal33.jpg"
+    "image": "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-unisex-le-labo-santal-33-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-LE-LABO-ANOTHER-13-50ML",
@@ -35350,7 +35536,8 @@
         "image": "/products/perfume-lelabo-another13.jpg"
       }
     ],
-    "image": "/products/perfume-lelabo-another13.jpg"
+    "image": "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-unisex-le-labo-another-13-50ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-MAISON-MARGIELA-JAZZ-100ML",
@@ -35396,7 +35583,8 @@
         "image": "/products/perfume-replica-jazzclub.jpg"
       }
     ],
-    "image": "/products/perfume-replica-jazzclub.jpg"
+    "image": "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-unisex-maison-margiela-jazz-100ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-DIPTYQUE-TAM-DAO-75ML",
@@ -35442,7 +35630,8 @@
         "image": "/products/perfume-diptyque-tamdao.jpg"
       }
     ],
-    "image": "/products/perfume-diptyque-tamdao.jpg"
+    "image": "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-1.jpg",
+    "imageUrl": "/products/prod-perfume-unisex-diptyque-tam-dao-75ml-real-1.jpg"
   },
   {
     "id": "PROD-FACIAL-MASK-INNISFREE-CLAY-100ML",
@@ -35477,8 +35666,8 @@
       "/products/prod-facial-mask-innisfree-clay-100ml-real-2.jpg",
       "/products/prod-facial-mask-innisfree-clay-100ml-real-3.jpg"
     ],
-    "image": "/products/innisfree-volcanic-clay-mask.jpg",
-    "imageUrl": "/products/innisfree-volcanic-clay-mask.jpg",
+    "image": "/products/prod-facial-mask-innisfree-clay-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-innisfree-clay-100ml-real-1.jpg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "CRUELTY_FREE",
@@ -35593,8 +35782,8 @@
       "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-2.jpg",
       "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-3.jpg"
     ],
-    "image": "/products/naruko-tea-tree-mask.jpg",
-    "imageUrl": "/products/naruko-tea-tree-mask.jpg",
+    "image": "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-naruko-tea-tree-8pcs-real-1.jpg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "CRUELTY_FREE",
@@ -35707,8 +35896,8 @@
       "/products/prod-facial-mask-laneige-sleeping-70ml-real-2.jpg",
       "/products/prod-facial-mask-laneige-sleeping-70ml-real-3.jpg"
     ],
-    "image": "/products/laneige-water-sleeping-mask.jpg",
-    "imageUrl": "/products/laneige-water-sleeping-mask.jpg",
+    "image": "/products/prod-facial-mask-laneige-sleeping-70ml-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-laneige-sleeping-70ml-real-1.jpg",
     "safetyEthicsBadges": [
       "NON_COMEDOGENIC",
       "HYPOALLERGENIC",
@@ -35815,8 +36004,8 @@
       "/products/prod-facial-mask-banobagi-jelly-hydrating-real-2.jpg",
       "/products/prod-facial-mask-banobagi-jelly-hydrating-real-3.jpg"
     ],
-    "image": "/products/banobagi-jelly-mask.jpg",
-    "imageUrl": "/products/banobagi-jelly-mask.jpg",
+    "image": "/products/prod-facial-mask-banobagi-jelly-hydrating-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-banobagi-jelly-hydrating-real-1.jpg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "ALCOHOL_FREE",
@@ -35929,8 +36118,8 @@
       "/products/prod-facial-mask-mediheal-b5-ampoule-real-2.jpg",
       "/products/prod-facial-mask-mediheal-b5-ampoule-real-3.jpg"
     ],
-    "image": "/products/mediheal-b5-mask.jpg",
-    "imageUrl": "/products/mediheal-b5-mask.jpg",
+    "image": "/products/prod-facial-mask-mediheal-b5-ampoule-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-mediheal-b5-ampoule-real-1.jpg",
     "safetyEthicsBadges": [
       "FRAGRANCE_FREE",
       "ALCOHOL_FREE",
@@ -36046,8 +36235,8 @@
       "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-2.jpg",
       "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-3.jpg"
     ],
-    "image": "/products/kiehls-rare-earth-mask.jpg",
-    "imageUrl": "/products/kiehls-rare-earth-mask.jpg",
+    "image": "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-1.jpg",
+    "imageUrl": "/products/prod-facial-mask-kiehls-rare-earth-125ml-real-1.jpg",
     "safetyEthicsBadges": [
       "PARABEN_FREE",
       "FRAGRANCE_FREE",
@@ -36200,7 +36389,8 @@
         "function": "Vitamin B5 phục hồi sợi tóc chắc khỏe"
       }
     ],
-    "image": "/products/cocoon-pomelo-shampoo.jpg"
+    "image": "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-1.jpg",
+    "imageUrl": "/products/prod-hair-shampoo-cocoon-pomelo-310ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-TSUBAKI-REPAIR-490ML",
@@ -36269,7 +36459,8 @@
         "function": "Sữa ong chúa giàu protein nuôi dưỡng biểu bì tóc"
       }
     ],
-    "image": "/products/tsubaki-repair-shampoo.jpg"
+    "image": "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-1.jpg",
+    "imageUrl": "/products/prod-hair-shampoo-tsubaki-repair-490ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-TRESEMME-KERATIN-640G",
@@ -36285,7 +36476,6 @@
     ],
     "images": [
       "/products/prod-hair-shampoo-tresemme-keratin-640g-real-1.jpg",
-      "/products/prod-hair-shampoo-tresemme-keratin-640g-real-2.jpg",
       "/products/prod-hair-shampoo-tresemme-keratin-640g-real-3.jpg"
     ],
     "registrationNumber": "142389/21/CBMP-QLD",
@@ -36337,7 +36527,8 @@
         "function": "Dầu Argan Ma-rốc làm bóng mượt sợi tóc"
       }
     ],
-    "image": "/products/tresemme-keratin.jpg"
+    "image": "/products/prod-hair-shampoo-tresemme-keratin-640g-real-1.jpg",
+    "imageUrl": "/products/prod-hair-shampoo-tresemme-keratin-640g-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-SELSUN-100ML",
@@ -36399,7 +36590,8 @@
         "function": "Diệt vi nấm Malassezia gây gàu ngứa dai dẳng"
       }
     ],
-    "image": "/products/selsun-shampoo.jpg"
+    "image": "/products/prod-hair-shampoo-selsun-100ml-real-1.jpg",
+    "imageUrl": "/products/prod-hair-shampoo-selsun-100ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-SHAMPOO-LOREAL-ELSEVE-330ML",
@@ -36461,7 +36653,8 @@
         "function": "Mô phỏng chất xi măng tự nhiên hàn gắn vết nứt sợi tóc"
       }
     ],
-    "image": "/products/loreal-elseve-shampoo.jpg"
+    "image": "/products/prod-hair-shampoo-loreal-elseve-330ml-real-1.jpg",
+    "imageUrl": "/products/prod-hair-shampoo-loreal-elseve-330ml-real-1.jpg"
   },
   {
     "id": "PROD-BODY-WASH-HATOMUGI-800ML",
@@ -36492,7 +36685,7 @@
       "/products/prod-body-wash-hatomugi-800ml-real-2.jpg",
       "/products/prod-body-wash-hatomugi-800ml-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-WASH-HATOMUGI-800ML-main.jpg",
+    "image": "/products/prod-body-wash-hatomugi-800ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-WASH-HATOMUGI-800ML-STD",
@@ -36516,7 +36709,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-wash-hatomugi-800ml-real-1.jpg"
   },
   {
     "id": "PROD-BODY-WASH-STIVES-OATMEAL-650ML",
@@ -36547,7 +36741,7 @@
       "/products/prod-body-wash-stives-oatmeal-650ml-real-2.jpg",
       "/products/prod-body-wash-stives-oatmeal-650ml-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-WASH-STIVES-OATMEAL-650ML-main.jpg",
+    "image": "/products/prod-body-wash-stives-oatmeal-650ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-WASH-STIVES-OATMEAL-650ML-STD",
@@ -36571,7 +36765,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-wash-stives-oatmeal-650ml-real-1.jpg"
   },
   {
     "id": "PROD-BODY-SCRUB-QUE-HOI-380G",
@@ -36602,7 +36797,7 @@
       "/products/prod-body-scrub-que-hoi-380g-real-2.jpg",
       "/products/prod-body-scrub-que-hoi-380g-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-SCRUB-QUE-HOI-380G-main.jpg",
+    "image": "/products/prod-body-scrub-que-hoi-380g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-SCRUB-QUE-HOI-380G-STD",
@@ -36626,7 +36821,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-scrub-que-hoi-380g-real-1.jpg"
   },
   {
     "id": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G",
@@ -36657,7 +36853,7 @@
       "/products/prod-body-scrub-treehut-shea-510g-real-2.jpg",
       "/products/prod-body-scrub-treehut-shea-510g-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-SCRUB-TREEHUT-SHEA-510G-main.jpg",
+    "image": "/products/prod-body-scrub-treehut-shea-510g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-SCRUB-TREEHUT-SHEA-510G-STD",
@@ -36681,7 +36877,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-scrub-treehut-shea-510g-real-1.jpg"
   },
   {
     "id": "PROD-BATH-SALT-YOKO-MILK-300G",
@@ -36712,7 +36909,7 @@
       "/products/prod-bath-salt-yoko-milk-300g-real-2.jpg",
       "/products/prod-bath-salt-yoko-milk-300g-real-3.jpg"
     ],
-    "image": "/products/PROD-BATH-SALT-YOKO-MILK-300G-main.jpg",
+    "image": "/products/prod-bath-salt-yoko-milk-300g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BATH-SALT-YOKO-MILK-300G-STD",
@@ -36736,7 +36933,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-bath-salt-yoko-milk-300g-real-1.jpg"
   },
   {
     "id": "PROD-BATH-SALT-ABONNE-COFFEE-350G",
@@ -36767,7 +36965,7 @@
       "/products/prod-bath-salt-abonne-coffee-350g-real-2.jpg",
       "/products/prod-bath-salt-abonne-coffee-350g-real-3.jpg"
     ],
-    "image": "/products/PROD-BATH-SALT-ABONNE-COFFEE-350G-main.jpg",
+    "image": "/products/prod-bath-salt-abonne-coffee-350g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BATH-SALT-ABONNE-COFFEE-350G-STD",
@@ -36791,7 +36989,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-bath-salt-abonne-coffee-350g-real-1.jpg"
   },
   {
     "id": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G",
@@ -36822,7 +37021,7 @@
       "/products/prod-bath-salt-ecolife-herbal-400g-real-2.jpg",
       "/products/prod-bath-salt-ecolife-herbal-400g-real-3.jpg"
     ],
-    "image": "/products/PROD-BATH-SALT-ECOLIFE-HERBAL-400G-main.jpg",
+    "image": "/products/prod-bath-salt-ecolife-herbal-400g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BATH-SALT-ECOLIFE-HERBAL-400G-STD",
@@ -36846,7 +37045,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-bath-salt-ecolife-herbal-400g-real-1.jpg"
   },
   {
     "id": "PROD-BODY-LOTION-HATOMUGI-250ML",
@@ -36877,7 +37077,7 @@
       "/products/prod-body-lotion-hatomugi-250ml-real-2.jpg",
       "/products/prod-body-lotion-hatomugi-250ml-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-LOTION-HATOMUGI-250ML-main.jpg",
+    "image": "/products/prod-body-lotion-hatomugi-250ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-LOTION-HATOMUGI-250ML-STD",
@@ -36901,7 +37101,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-lotion-hatomugi-250ml-real-1.jpg"
   },
   {
     "id": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML",
@@ -36932,7 +37133,7 @@
       "/products/prod-body-lotion-nivea-repair-350ml-real-2.jpg",
       "/products/prod-body-lotion-nivea-repair-350ml-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-LOTION-NIVEA-REPAIR-350ML-main.jpg",
+    "image": "/products/prod-body-lotion-nivea-repair-350ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-LOTION-NIVEA-REPAIR-350ML-STD",
@@ -36956,7 +37157,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-lotion-nivea-repair-350ml-real-1.jpg"
   },
   {
     "id": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML",
@@ -36987,7 +37189,7 @@
       "/products/prod-body-lotion-olay-b3-retinol-250ml-real-2.jpg",
       "/products/prod-body-lotion-olay-b3-retinol-250ml-real-3.jpg"
     ],
-    "image": "/products/PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-main.jpg",
+    "image": "/products/prod-body-lotion-olay-b3-retinol-250ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-BODY-LOTION-OLAY-B3-RETINOL-250ML-STD",
@@ -37011,7 +37213,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-body-lotion-olay-b3-retinol-250ml-real-1.jpg"
   },
   {
     "id": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G",
@@ -37042,7 +37245,7 @@
       "/products/prod-deo-old-spice-pure-sport-85g-real-2.jpg",
       "/products/prod-deo-old-spice-pure-sport-85g-real-3.jpg"
     ],
-    "image": "/products/PROD-DEO-OLD-SPICE-PURE-SPORT-85G-main.jpg",
+    "image": "/products/prod-deo-old-spice-pure-sport-85g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-DEO-OLD-SPICE-PURE-SPORT-85G-STD",
@@ -37066,7 +37269,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-deo-old-spice-pure-sport-85g-real-1.jpg"
   },
   {
     "id": "PROD-DEO-SCION-NUSKIN-75ML",
@@ -37097,7 +37301,7 @@
       "/products/prod-deo-scion-nuskin-75ml-real-2.jpg",
       "/products/prod-deo-scion-nuskin-75ml-real-3.jpg"
     ],
-    "image": "/products/PROD-DEO-SCION-NUSKIN-75ML-main.jpg",
+    "image": "/products/prod-deo-scion-nuskin-75ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-DEO-SCION-NUSKIN-75ML-STD",
@@ -37121,7 +37325,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-deo-scion-nuskin-75ml-real-1.jpg"
   },
   {
     "id": "PROD-DEO-NIVEA-MEN-DRY-150ML",
@@ -37152,7 +37357,7 @@
       "/products/prod-deo-nivea-men-dry-150ml-real-2.jpg",
       "/products/prod-deo-nivea-men-dry-150ml-real-3.jpg"
     ],
-    "image": "/products/PROD-DEO-NIVEA-MEN-DRY-150ML-main.jpg",
+    "image": "/products/prod-deo-nivea-men-dry-150ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-DEO-NIVEA-MEN-DRY-150ML-STD",
@@ -37176,7 +37381,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-deo-nivea-men-dry-150ml-real-1.jpg"
   },
   {
     "id": "PROD-HAND-CREAM-INNISFREE-30ML",
@@ -37207,7 +37413,7 @@
       "/products/prod-hand-cream-innisfree-30ml-real-2.jpg",
       "/products/prod-hand-cream-innisfree-30ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAND-CREAM-INNISFREE-30ML-main.jpg",
+    "image": "/products/prod-hand-cream-innisfree-30ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAND-CREAM-INNISFREE-30ML-STD",
@@ -37231,7 +37437,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hand-cream-innisfree-30ml-real-1.jpg"
   },
   {
     "id": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML",
@@ -37262,7 +37469,7 @@
       "/products/prod-hand-cream-kamill-classic-100ml-real-2.jpg",
       "/products/prod-hand-cream-kamill-classic-100ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-main.jpg",
+    "image": "/products/prod-hand-cream-kamill-classic-100ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAND-CREAM-KAMILL-CLASSIC-100ML-STD",
@@ -37286,7 +37493,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hand-cream-kamill-classic-100ml-real-1.jpg"
   },
   {
     "id": "PROD-HAND-CREAM-VASELINE-DEEP-60ML",
@@ -37317,7 +37525,7 @@
       "/products/prod-hand-cream-vaseline-deep-60ml-real-2.jpg",
       "/products/prod-hand-cream-vaseline-deep-60ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAND-CREAM-VASELINE-DEEP-60ML-main.jpg",
+    "image": "/products/prod-hand-cream-vaseline-deep-60ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAND-CREAM-VASELINE-DEEP-60ML-STD",
@@ -37341,7 +37549,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hand-cream-vaseline-deep-60ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-REMOVAL-EPILAT-150G",
@@ -37372,7 +37581,7 @@
       "/products/prod-hair-removal-epilat-150g-real-2.jpg",
       "/products/prod-hair-removal-epilat-150g-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-REMOVAL-EPILAT-150G-main.jpg",
+    "image": "/products/prod-hair-removal-epilat-150g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-REMOVAL-EPILAT-150G-STD",
@@ -37396,7 +37605,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-removal-epilat-150g-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-REMOVAL-VELVET-100ML",
@@ -37427,7 +37637,7 @@
       "/products/prod-hair-removal-velvet-100ml-real-2.jpg",
       "/products/prod-hair-removal-velvet-100ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-REMOVAL-VELVET-100ML-main.jpg",
+    "image": "/products/prod-hair-removal-velvet-100ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-REMOVAL-VELVET-100ML-STD",
@@ -37451,7 +37661,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-removal-velvet-100ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-REMOVAL-MOOM-150ML",
@@ -37482,7 +37693,7 @@
       "/products/prod-hair-removal-moom-150ml-real-2.jpg",
       "/products/prod-hair-removal-moom-150ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-REMOVAL-MOOM-150ML-main.jpg",
+    "image": "/products/prod-hair-removal-moom-150ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-REMOVAL-MOOM-150ML-STD",
@@ -37506,7 +37717,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-removal-moom-150ml-real-1.jpg"
   },
   {
     "id": "PROD-FACE-SCRUB-ROSETTE-120G",
@@ -37537,7 +37749,7 @@
       "/products/prod-face-scrub-rosette-120g-real-2.jpg",
       "/products/prod-face-scrub-rosette-120g-real-3.jpg"
     ],
-    "image": "/products/PROD-FACE-SCRUB-ROSETTE-120G-main.jpg",
+    "image": "/products/prod-face-scrub-rosette-120g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FACE-SCRUB-ROSETTE-120G-STD",
@@ -37561,7 +37773,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-face-scrub-rosette-120g-real-1.jpg"
   },
   {
     "id": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML",
@@ -37592,7 +37805,7 @@
       "/products/prod-face-scrub-cocoon-coffee-150ml-real-2.jpg",
       "/products/prod-face-scrub-cocoon-coffee-150ml-real-3.jpg"
     ],
-    "image": "/products/PROD-FACE-SCRUB-COCOON-COFFEE-150ML-main.jpg",
+    "image": "/products/prod-face-scrub-cocoon-coffee-150ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FACE-SCRUB-COCOON-COFFEE-150ML-STD",
@@ -37616,7 +37829,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-face-scrub-cocoon-coffee-150ml-real-1.jpg"
   },
   {
     "id": "PROD-FACE-SCRUB-CURE-AQUA-250G",
@@ -37647,7 +37861,7 @@
       "/products/prod-face-scrub-cure-aqua-250g-real-2.jpg",
       "/products/prod-face-scrub-cure-aqua-250g-real-3.jpg"
     ],
-    "image": "/products/PROD-FACE-SCRUB-CURE-AQUA-250G-main.jpg",
+    "image": "/products/prod-face-scrub-cure-aqua-250g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FACE-SCRUB-CURE-AQUA-250G-STD",
@@ -37671,7 +37885,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-face-scrub-cure-aqua-250g-real-1.jpg"
   },
   {
     "id": "PROD-TONER-KIEHLS-CALENDULA-250ML",
@@ -37702,7 +37917,7 @@
       "/products/prod-toner-kiehls-calendula-250ml-real-2.jpg",
       "/products/prod-toner-kiehls-calendula-250ml-real-3.jpg"
     ],
-    "image": "/products/PROD-TONER-KIEHLS-CALENDULA-250ML-main.jpg",
+    "image": "/products/prod-toner-kiehls-calendula-250ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TONER-KIEHLS-CALENDULA-250ML-STD",
@@ -37726,7 +37941,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-toner-kiehls-calendula-250ml-real-1.jpg"
   },
   {
     "id": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML",
@@ -37757,7 +37973,7 @@
       "/products/prod-sunscreen-lrp-anthelios-50ml-real-2.jpg",
       "/products/prod-sunscreen-lrp-anthelios-50ml-real-3.jpg"
     ],
-    "image": "/products/PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-main.jpg",
+    "image": "/products/prod-sunscreen-lrp-anthelios-50ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUNSCREEN-LRP-ANTHELIOS-50ML-STD",
@@ -37781,7 +37997,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-sunscreen-lrp-anthelios-50ml-real-1.jpg"
   },
   {
     "id": "PROD-SUNSCREEN-BIORE-AQUARICH-50G",
@@ -37812,7 +38029,7 @@
       "/products/prod-sunscreen-biore-aquarich-50g-real-2.jpg",
       "/products/prod-sunscreen-biore-aquarich-50g-real-3.jpg"
     ],
-    "image": "/products/PROD-SUNSCREEN-BIORE-AQUARICH-50G-main.jpg",
+    "image": "/products/prod-sunscreen-biore-aquarich-50g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUNSCREEN-BIORE-AQUARICH-50G-STD",
@@ -37836,7 +38053,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-sunscreen-biore-aquarich-50g-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML",
@@ -37867,7 +38085,7 @@
       "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-2.jpg",
       "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-main.jpg",
+    "image": "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-FITME-6.8ML-STD",
@@ -37891,7 +38109,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-concealer-maybelline-fitme-6-8ml-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G",
@@ -37922,7 +38141,7 @@
       "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-2.jpg",
       "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-main.jpg",
+    "image": "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-CONCEALER-THESAEM-TIP-6.5G-STD",
@@ -37946,7 +38165,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-concealer-thesaem-tip-6-5g-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML",
@@ -37977,7 +38197,7 @@
       "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-2.jpg",
       "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-main.jpg",
+    "image": "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-CONCEALER-MAYBELLINE-REWIND-6ML-STD",
@@ -38001,7 +38221,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-concealer-maybelline-rewind-6ml-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G",
@@ -38032,7 +38253,7 @@
       "/products/prod-makeup-concealer-tfit-tri-15g-real-2.jpg",
       "/products/prod-makeup-concealer-tfit-tri-15g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-main.jpg",
+    "image": "/products/prod-makeup-concealer-tfit-tri-15g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-CONCEALER-TFIT-TRI-15G-STD",
@@ -38056,7 +38277,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-concealer-tfit-tri-15g-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G",
@@ -38083,11 +38305,9 @@
       "Khoáng Jeju"
     ],
     "images": [
-      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-1.jpg",
-      "/products/prod-makeup-powder-innisfree-nosebum-5g-real-2.jpg",
       "/products/prod-makeup-powder-innisfree-nosebum-5g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-main.jpg",
+    "image": "/products/prod-makeup-powder-innisfree-nosebum-5g-real-3.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-POWDER-INNISFREE-NOSEBUM-5G-STD",
@@ -38111,7 +38331,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-powder-innisfree-nosebum-5g-real-3.jpg"
   },
   {
     "id": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G",
@@ -38142,7 +38363,7 @@
       "/products/prod-makeup-powder-laura-mercier-29g-real-2.jpg",
       "/products/prod-makeup-powder-laura-mercier-29g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-main.jpg",
+    "image": "/products/prod-makeup-powder-laura-mercier-29g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-POWDER-LAURA-MERCIER-29G-STD",
@@ -38166,7 +38387,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-powder-laura-mercier-29g-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G",
@@ -38197,7 +38419,7 @@
       "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-2.jpg",
       "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-main.jpg",
+    "image": "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-POWDER-MAYBELLINE-FITME-8.5G-STD",
@@ -38221,7 +38443,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-powder-maybelline-fitme-8-5g-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML",
@@ -38252,7 +38475,7 @@
       "/products/prod-makeup-mascara-skyhigh-7-2ml-real-2.jpg",
       "/products/prod-makeup-mascara-skyhigh-7-2ml-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-main.jpg",
+    "image": "/products/prod-makeup-mascara-skyhigh-7-2ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-MASCARA-SKYHIGH-7.2ML-STD",
@@ -38276,7 +38499,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-mascara-skyhigh-7-2ml-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-EYELINER-KISSME-0.4ML",
@@ -38307,7 +38531,7 @@
       "/products/prod-makeup-eyeliner-kissme-0-4ml-real-2.jpg",
       "/products/prod-makeup-eyeliner-kissme-0-4ml-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-EYELINER-KISSME-0.4ML-main.jpg",
+    "image": "/products/prod-makeup-eyeliner-kissme-0-4ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-EYELINER-KISSME-0.4ML-STD",
@@ -38331,7 +38555,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-eyeliner-kissme-0-4ml-real-1.jpg"
   },
   {
     "id": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G",
@@ -38362,7 +38587,7 @@
       "/products/prod-makeup-mascara-kissme-curl-6g-real-2.jpg",
       "/products/prod-makeup-mascara-kissme-curl-6g-real-3.jpg"
     ],
-    "image": "/products/PROD-MAKEUP-MASCARA-KISSME-CURL-6G-main.jpg",
+    "image": "/products/prod-makeup-mascara-kissme-curl-6g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-MAKEUP-MASCARA-KISSME-CURL-6G-STD",
@@ -38386,7 +38611,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-makeup-mascara-kissme-curl-6g-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML",
@@ -38417,7 +38643,7 @@
       "/products/prod-hair-dryshampoo-colab-original-200ml-real-2.jpg",
       "/products/prod-hair-dryshampoo-colab-original-200ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-main.jpg",
+    "image": "/products/prod-hair-dryshampoo-colab-original-200ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-DRYSHAMPOO-COLAB-ORIGINAL-200ML-STD",
@@ -38441,7 +38667,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-dryshampoo-colab-original-200ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML",
@@ -38472,7 +38699,7 @@
       "/products/prod-hair-dryshampoo-girlzonly-200ml-real-2.jpg",
       "/products/prod-hair-dryshampoo-girlzonly-200ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-main.jpg",
+    "image": "/products/prod-hair-dryshampoo-girlzonly-200ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-DRYSHAMPOO-GIRLZONLY-200ML-STD",
@@ -38496,7 +38723,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-dryshampoo-girlzonly-200ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML",
@@ -38524,10 +38752,9 @@
     ],
     "images": [
       "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-1.jpg",
-      "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-2.jpg",
       "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-main.jpg",
+    "image": "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-DRYSHAMPOO-KLORANE-OAT-150ML-STD",
@@ -38551,7 +38778,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-dryshampoo-klorane-oat-150ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML",
@@ -38582,7 +38810,7 @@
       "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-2.jpg",
       "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-main.jpg",
+    "image": "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-DRYSHAMPOO-MOROCCANOIL-205ML-STD",
@@ -38606,7 +38834,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-dryshampoo-moroccanoil-205ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-MASK-TSUBAKI-EX-180G",
@@ -38637,7 +38866,7 @@
       "/products/prod-hair-mask-tsubaki-ex-180g-real-2.jpg",
       "/products/prod-hair-mask-tsubaki-ex-180g-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-MASK-TSUBAKI-EX-180G-main.jpg",
+    "image": "/products/prod-hair-mask-tsubaki-ex-180g-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-MASK-TSUBAKI-EX-180G-STD",
@@ -38661,7 +38890,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-mask-tsubaki-ex-180g-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML",
@@ -38692,7 +38922,7 @@
       "/products/prod-hair-mask-tresemme-keratin-180ml-real-2.jpg",
       "/products/prod-hair-mask-tresemme-keratin-180ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-main.jpg",
+    "image": "/products/prod-hair-mask-tresemme-keratin-180ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-MASK-TRESEMME-KERATIN-180ML-STD",
@@ -38716,7 +38946,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-mask-tresemme-keratin-180ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-MASK-COCOON-POMELO-200ML",
@@ -38747,7 +38978,7 @@
       "/products/prod-hair-mask-cocoon-pomelo-200ml-real-2.jpg",
       "/products/prod-hair-mask-cocoon-pomelo-200ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-MASK-COCOON-POMELO-200ML-main.jpg",
+    "image": "/products/prod-hair-mask-cocoon-pomelo-200ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-MASK-COCOON-POMELO-200ML-STD",
@@ -38771,7 +39002,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-mask-cocoon-pomelo-200ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-MASK-KARSEELL-MACA-500ML",
@@ -38802,7 +39034,7 @@
       "/products/prod-hair-mask-karseell-maca-500ml-real-2.jpg",
       "/products/prod-hair-mask-karseell-maca-500ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-MASK-KARSEELL-MACA-500ML-main.jpg",
+    "image": "/products/prod-hair-mask-karseell-maca-500ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-MASK-KARSEELL-MACA-500ML-STD",
@@ -38826,7 +39058,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-mask-karseell-maca-500ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML",
@@ -38857,7 +39090,7 @@
       "/products/prod-hair-oil-loreal-extra-100ml-real-2.jpg",
       "/products/prod-hair-oil-loreal-extra-100ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-OIL-LOREAL-EXTRA-100ML-main.jpg",
+    "image": "/products/prod-hair-oil-loreal-extra-100ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-OIL-LOREAL-EXTRA-100ML-STD",
@@ -38881,7 +39114,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-oil-loreal-extra-100ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML",
@@ -38912,7 +39146,7 @@
       "/products/prod-hair-oil-miseenscene-perfect-80ml-real-2.jpg",
       "/products/prod-hair-oil-miseenscene-perfect-80ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-main.jpg",
+    "image": "/products/prod-hair-oil-miseenscene-perfect-80ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-OIL-MISEENSCENE-PERFECT-80ML-STD",
@@ -38936,7 +39170,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-oil-miseenscene-perfect-80ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-OIL-RAIP-R3-100ML",
@@ -38967,7 +39202,7 @@
       "/products/prod-hair-oil-raip-r3-100ml-real-2.jpg",
       "/products/prod-hair-oil-raip-r3-100ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-OIL-RAIP-R3-100ML-main.jpg",
+    "image": "/products/prod-hair-oil-raip-r3-100ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-OIL-RAIP-R3-100ML-STD",
@@ -38991,7 +39226,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-oil-raip-r3-100ml-real-1.jpg"
   },
   {
     "id": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML",
@@ -39022,7 +39258,7 @@
       "/products/prod-hair-oil-olaplex-no7-30ml-real-2.jpg",
       "/products/prod-hair-oil-olaplex-no7-30ml-real-3.jpg"
     ],
-    "image": "/products/PROD-HAIR-OIL-OLAPLEX-NO7-30ML-main.jpg",
+    "image": "/products/prod-hair-oil-olaplex-no7-30ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-HAIR-OIL-OLAPLEX-NO7-30ML-STD",
@@ -39046,7 +39282,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-hair-oil-olaplex-no7-30ml-real-1.jpg"
   },
   {
     "id": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML",
@@ -39077,7 +39314,7 @@
       "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-2.jpg",
       "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-3.jpg"
     ],
-    "image": "/products/PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-main.jpg",
+    "image": "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-PERFUME-UNISEX-TOM-FORD-NEROLI-50ML-STD",
@@ -39101,7 +39338,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-perfume-unisex-tom-ford-neroli-50ml-real-1.jpg"
   },
   {
     "id": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML",
@@ -39132,7 +39370,7 @@
       "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-2.jpg",
       "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-3.jpg"
     ],
-    "image": "/products/PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-main.jpg",
+    "image": "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FRAG-BODYMIST-VS-BARE-VANILLA-250ML-STD",
@@ -39156,7 +39394,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-frag-bodymist-vs-bare-vanilla-250ml-real-1.jpg"
   },
   {
     "id": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML",
@@ -39187,7 +39426,7 @@
       "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-2.jpg",
       "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-3.jpg"
     ],
-    "image": "/products/PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-main.jpg",
+    "image": "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FRAG-BODYMIST-VS-PURE-SEDUCTION-250ML-STD",
@@ -39211,7 +39450,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-frag-bodymist-vs-pure-seduction-250ml-real-1.jpg"
   },
   {
     "id": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML",
@@ -39242,7 +39482,7 @@
       "/products/prod-frag-bodymist-bbw-into-night-236ml-real-2.jpg",
       "/products/prod-frag-bodymist-bbw-into-night-236ml-real-3.jpg"
     ],
-    "image": "/products/PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-main.jpg",
+    "image": "/products/prod-frag-bodymist-bbw-into-night-236ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FRAG-BODYMIST-BBW-INTO-NIGHT-236ML-STD",
@@ -39266,7 +39506,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-frag-bodymist-bbw-into-night-236ml-real-1.jpg"
   },
   {
     "id": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML",
@@ -39297,7 +39538,7 @@
       "/products/prod-frag-bodymist-bbw-cherry-236ml-real-2.jpg",
       "/products/prod-frag-bodymist-bbw-cherry-236ml-real-3.jpg"
     ],
-    "image": "/products/PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-main.jpg",
+    "image": "/products/prod-frag-bodymist-bbw-cherry-236ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-FRAG-BODYMIST-BBW-CHERRY-236ML-STD",
@@ -39321,7 +39562,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-frag-bodymist-bbw-cherry-236ml-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML",
@@ -39352,7 +39594,7 @@
       "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-2.jpg",
       "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-main.jpg",
+    "image": "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-COLLAGEN-SHISEIDO-EXR-10X50ML-STD",
@@ -39376,7 +39618,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-collagen-shiseido-exr-10x50ml-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML",
@@ -39407,7 +39650,7 @@
       "/products/prod-supp-collagen-nucos-white-10x50ml-real-2.jpg",
       "/products/prod-supp-collagen-nucos-white-10x50ml-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-main.jpg",
+    "image": "/products/prod-supp-collagen-nucos-white-10x50ml-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-COLLAGEN-NUCOS-WHITE-10X50ML-STD",
@@ -39431,7 +39674,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-collagen-nucos-white-10x50ml-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK",
@@ -39462,7 +39706,7 @@
       "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-2.jpg",
       "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-main.jpg",
+    "image": "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-COLLAGEN-BIOCELL-POMEGRANATE-30PACK-STD",
@@ -39486,7 +39730,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-collagen-biocell-pomegranate-30pack-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-WHITE-RELUMINS-90CAP",
@@ -39517,7 +39762,7 @@
       "/products/prod-supp-white-relumins-90cap-real-2.jpg",
       "/products/prod-supp-white-relumins-90cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-WHITE-RELUMINS-90CAP-main.jpg",
+    "image": "/products/prod-supp-white-relumins-90cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-WHITE-RELUMINS-90CAP-STD",
@@ -39541,7 +39786,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-white-relumins-90cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-WHITE-DHC-COIX-60CAP",
@@ -39572,7 +39818,7 @@
       "/products/prod-supp-white-dhc-coix-60cap-real-2.jpg",
       "/products/prod-supp-white-dhc-coix-60cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-WHITE-DHC-COIX-60CAP-main.jpg",
+    "image": "/products/prod-supp-white-dhc-coix-60cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-WHITE-DHC-COIX-60CAP-STD",
@@ -39596,7 +39842,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-white-dhc-coix-60cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP",
@@ -39627,7 +39874,7 @@
       "/products/prod-supp-white-jarrow-glutathione-60cap-real-2.jpg",
       "/products/prod-supp-white-jarrow-glutathione-60cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-main.jpg",
+    "image": "/products/prod-supp-white-jarrow-glutathione-60cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-WHITE-JARROW-GLUTATHIONE-60CAP-STD",
@@ -39651,7 +39898,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-white-jarrow-glutathione-60cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP",
@@ -39682,7 +39930,7 @@
       "/products/prod-supp-vitamin-dhc-multi-60cap-real-2.jpg",
       "/products/prod-supp-vitamin-dhc-multi-60cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-main.jpg",
+    "image": "/products/prod-supp-vitamin-dhc-multi-60cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-VITAMIN-DHC-MULTI-60CAP-STD",
@@ -39706,7 +39954,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-vitamin-dhc-multi-60cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP",
@@ -39737,7 +39986,7 @@
       "/products/prod-supp-vitamin-blackmores-women-50cap-real-2.jpg",
       "/products/prod-supp-vitamin-blackmores-women-50cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-main.jpg",
+    "image": "/products/prod-supp-vitamin-blackmores-women-50cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-VITAMIN-BLACKMORES-WOMEN-50CAP-STD",
@@ -39761,7 +40010,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-vitamin-blackmores-women-50cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP",
@@ -39792,7 +40042,7 @@
       "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-2.jpg",
       "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-main.jpg",
+    "image": "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-VITAMIN-NATURESWAY-GUMMIES-120CAP-STD",
@@ -39816,7 +40066,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-vitamin-naturesway-gummies-120cap-real-1.jpg"
   },
   {
     "id": "PROD-SUPP-VITAMIN-BEROCCA-10TAB",
@@ -39847,7 +40098,7 @@
       "/products/prod-supp-vitamin-berocca-10tab-real-2.jpg",
       "/products/prod-supp-vitamin-berocca-10tab-real-3.jpg"
     ],
-    "image": "/products/PROD-SUPP-VITAMIN-BEROCCA-10TAB-main.jpg",
+    "image": "/products/prod-supp-vitamin-berocca-10tab-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-SUPP-VITAMIN-BEROCCA-10TAB-STD",
@@ -39871,7 +40122,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-supp-vitamin-berocca-10tab-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-COTTON-IPEK-150PCS",
@@ -39902,7 +40154,7 @@
       "/products/prod-tool-cotton-ipek-150pcs-real-2.jpg",
       "/products/prod-tool-cotton-ipek-150pcs-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-COTTON-IPEK-150PCS-main.jpg",
+    "image": "/products/prod-tool-cotton-ipek-150pcs-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-COTTON-IPEK-150PCS-STD",
@@ -39926,7 +40178,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cotton-ipek-150pcs-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-COTTON-MAYCREATE-222PCS",
@@ -39957,7 +40210,7 @@
       "/products/prod-tool-cotton-maycreate-222pcs-real-2.jpg",
       "/products/prod-tool-cotton-maycreate-222pcs-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-COTTON-MAYCREATE-222PCS-main.jpg",
+    "image": "/products/prod-tool-cotton-maycreate-222pcs-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-COTTON-MAYCREATE-222PCS-STD",
@@ -39981,7 +40234,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cotton-maycreate-222pcs-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-COTTON-JOMI-120PCS",
@@ -40012,7 +40266,7 @@
       "/products/prod-tool-cotton-jomi-120pcs-real-2.jpg",
       "/products/prod-tool-cotton-jomi-120pcs-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-COTTON-JOMI-120PCS-main.jpg",
+    "image": "/products/prod-tool-cotton-jomi-120pcs-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-COTTON-JOMI-120PCS-STD",
@@ -40036,7 +40290,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cotton-jomi-120pcs-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-COTTON-MINISO-1000PCS",
@@ -40067,7 +40322,7 @@
       "/products/prod-tool-cotton-miniso-1000pcs-real-2.jpg",
       "/products/prod-tool-cotton-miniso-1000pcs-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-COTTON-MINISO-1000PCS-main.jpg",
+    "image": "/products/prod-tool-cotton-miniso-1000pcs-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-COTTON-MINISO-1000PCS-STD",
@@ -40091,7 +40346,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cotton-miniso-1000pcs-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-CLEANSER-DEVICE-HALIO",
@@ -40122,7 +40378,7 @@
       "/products/prod-tool-cleanser-device-halio-real-2.jpg",
       "/products/prod-tool-cleanser-device-halio-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-HALIO-main.jpg",
+    "image": "/products/prod-tool-cleanser-device-halio-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-CLEANSER-DEVICE-HALIO-STD",
@@ -40146,7 +40402,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cleanser-device-halio-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-CLEANSER-DEVICE-EMMIE",
@@ -40177,7 +40434,7 @@
       "/products/prod-tool-cleanser-device-emmie-real-2.jpg",
       "/products/prod-tool-cleanser-device-emmie-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-EMMIE-main.jpg",
+    "image": "/products/prod-tool-cleanser-device-emmie-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-CLEANSER-DEVICE-EMMIE-STD",
@@ -40201,7 +40458,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cleanser-device-emmie-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE",
@@ -40229,10 +40487,9 @@
     ],
     "images": [
       "/products/prod-tool-cleanser-device-maxcare-real-1.jpg",
-      "/products/prod-tool-cleanser-device-maxcare-real-2.jpg",
-      "/products/prod-tool-cleanser-device-maxcare-real-3.jpg"
+      "/products/prod-tool-cleanser-device-maxcare-real-2.jpg"
     ],
-    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-MAXCARE-main.jpg",
+    "image": "/products/prod-tool-cleanser-device-maxcare-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-CLEANSER-DEVICE-MAXCARE-STD",
@@ -40256,7 +40513,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cleanser-device-maxcare-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA",
@@ -40287,7 +40545,7 @@
       "/products/prod-tool-cleanser-device-wellderma-real-2.jpg",
       "/products/prod-tool-cleanser-device-wellderma-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-main.jpg",
+    "image": "/products/prod-tool-cleanser-device-wellderma-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-CLEANSER-DEVICE-WELLDERMA-STD",
@@ -40311,7 +40569,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-cleanser-device-wellderma-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY",
@@ -40342,7 +40601,7 @@
       "/products/prod-tool-massage-refa-carat-ray-real-2.jpg",
       "/products/prod-tool-massage-refa-carat-ray-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-MASSAGE-REFA-CARAT-RAY-main.jpg",
+    "image": "/products/prod-tool-massage-refa-carat-ray-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-MASSAGE-REFA-CARAT-RAY-STD",
@@ -40366,7 +40625,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-massage-refa-carat-ray-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-MASSAGE-GUASHA-ROLLER",
@@ -40397,7 +40657,7 @@
       "/products/prod-tool-massage-guasha-roller-real-2.jpg",
       "/products/prod-tool-massage-guasha-roller-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-MASSAGE-GUASHA-ROLLER-main.jpg",
+    "image": "/products/prod-tool-massage-guasha-roller-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-MASSAGE-GUASHA-ROLLER-STD",
@@ -40421,7 +40681,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-massage-guasha-roller-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-MASSAGE-FOREO-BEAR",
@@ -40452,7 +40713,7 @@
       "/products/prod-tool-massage-foreo-bear-real-2.jpg",
       "/products/prod-tool-massage-foreo-bear-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-MASSAGE-FOREO-BEAR-main.jpg",
+    "image": "/products/prod-tool-massage-foreo-bear-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-MASSAGE-FOREO-BEAR-STD",
@@ -40476,7 +40737,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-massage-foreo-bear-real-1.jpg"
   },
   {
     "id": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL",
@@ -40507,7 +40769,7 @@
       "/products/prod-tool-massage-halio-ion-hot-cool-real-2.jpg",
       "/products/prod-tool-massage-halio-ion-hot-cool-real-3.jpg"
     ],
-    "image": "/products/PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-main.jpg",
+    "image": "/products/prod-tool-massage-halio-ion-hot-cool-real-1.jpg",
     "variants": [
       {
         "skuCode": "PROD-TOOL-MASSAGE-HALIO-ION-HOT-COOL-STD",
@@ -40531,7 +40793,8 @@
         "inciName": "NIACINAMIDE",
         "function": "Kháng viêm & củng cố hàng rào da"
       }
-    ]
+    ],
+    "imageUrl": "/products/prod-tool-massage-halio-ion-hot-cool-real-1.jpg"
   },
   {
     "id": "PROD-SKII-FTE-230ML",
@@ -40643,7 +40906,6 @@
     "query": "SK-II Facial Treatment Gentle Cleanser 120g tube official",
     "images": [
       "/products/prod-skii-cleanser-120g-real-1.jpg",
-      "/products/prod-skii-cleanser-120g-real-2.jpg",
       "/products/prod-skii-cleanser-120g-real-3.jpg"
     ],
     "image": "/products/prod-skii-cleanser-120g-real-1.jpg",

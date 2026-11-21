@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   ShieldCheck, Check, ArrowRight, ArrowLeft, Truck, CreditCard,
-  QrCode, Wallet, CheckCircle2, AlertCircle, Phone, Lock, Building
+  QrCode, Wallet, CheckCircle2, AlertCircle, Phone, Lock, Building,
+  Gift, Sparkles, Scale, Receipt
 } from 'lucide-react';
 import { placeOrder } from '../api';
 import AddressSelector from './AddressSelector';
+import { ProductImage, AuraBrandLogo2D } from './ui';
 
 export default function CheckoutView({
   checkoutData,
@@ -37,11 +39,27 @@ export default function CheckoutView({
   const [paymentMethod, setPaymentMethod] = useState('MOMO'); // 'COD' | 'QR' | 'WALLET' | 'CARD'
   const [useLoyaltyPoints, setUseLoyaltyPoints] = useState(false);
 
+  // Haute Concierge Gifting Suite State
+  const [isGiftWrap, setIsGiftWrap] = useState(false);
+  const [giftRecipient, setGiftRecipient] = useState('');
+  const [giftMessage, setGiftMessage] = useState('');
+
   // Step 3 Confirmation State
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const items = checkoutData?.selectedItems || [];
+
+  // Multi-seller parcels grouping for split order preview
+  const sellerGroups = useMemo(() => {
+    const groups = {};
+    items.forEach((it) => {
+      const b = it.brand || 'Aura Flagship Boutique';
+      if (!groups[b]) groups[b] = [];
+      groups[b].push(it);
+    });
+    return groups;
+  }, [items]);
   const subtotal = checkoutData?.subtotal || items.reduce((s, i) => s + i.price * i.quantity, 0);
   const voucherDiscount = checkoutData?.voucherDiscount || 0;
 
@@ -145,19 +163,22 @@ export default function CheckoutView({
 
   return (
     <div style={{ minHeight: '100vh', background: '#f8f9fa', paddingBottom: '60px' }}>
-      {/* 11.1 Distraction-free Header */}
-      <header style={{ background: '#ffffff', borderBottom: '1px solid var(--hairline)', padding: '16px 0' }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'var(--ink)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>A</div>
-            <span style={{ fontSize: '18px', fontWeight: 750 }}>Aura Beauty Mall Checkout</span>
+      {/* 11.1 Distraction-free Luxury Concierge Header */}
+      <header style={{ background: '#ffffff', borderBottom: '1px solid rgba(197, 160, 89, 0.25)', padding: '16px 0', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <AuraBrandLogo2D height={26} />
+            <div style={{ width: '1px', height: '18px', background: 'rgba(197, 160, 89, 0.4)' }} />
+            <span style={{ fontSize: '13px', fontWeight: 750, color: '#141416', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+              Giỏ Hàng & Thanh Toán Tách Đơn
+            </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '13px' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#10b981' }}>
-              <Lock size={15} /> 100% Bảo Mật SSL 256-Bit
+            <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#047857', fontWeight: 600 }}>
+              <Lock size={15} style={{ color: '#C5A059' }} /> 100% Sổ Cái Kép & Bảo Mật SSL 256-Bit
             </span>
-            <span style={{ color: 'var(--text-muted)' }}>Hotline: <strong>1900 6868</strong></span>
+            <span style={{ color: 'var(--text-muted)' }}>Concierge: <strong style={{ color: '#121212' }}>1900 6868</strong></span>
           </div>
         </div>
       </header>
@@ -344,6 +365,60 @@ export default function CheckoutView({
                   )}
                 </div>
 
+                {/* Haute Concierge Gifting Suite */}
+                <div style={{ padding: '18px 20px', background: '#FAF9F6', borderRadius: '14px', border: '1px solid rgba(197, 160, 89, 0.35)', marginBottom: '24px', boxShadow: '0 2px 8px rgba(197, 160, 89, 0.08)' }}>
+                  <label style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', cursor: 'pointer', gap: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                      <input
+                        type="checkbox"
+                        checked={isGiftWrap}
+                        onChange={(e) => setIsGiftWrap(e.target.checked)}
+                        style={{ width: '18px', height: '18px', marginTop: '2px', accentColor: '#C5A059' }}
+                      />
+                      <div>
+                        <span style={{ fontSize: '13.5px', fontWeight: 750, color: '#121212', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <Gift size={15} style={{ color: '#C5A059' }} /> Hộp Quà Vương Giả Thắt Nơ Lụa & Thiệp Mạ Vàng
+                        </span>
+                        <p style={{ fontSize: '12px', color: '#66615B', margin: '3px 0 0 0', lineHeight: 1.4 }}>
+                          Đóng gói thủ công chuẩn Haute Parfumerie, dải lụa satin đen/vàng cao cấp kèm thiệp chúc mừng dập nhũ kim vương giả.
+                        </p>
+                      </div>
+                    </div>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#C5A059', background: '#FAF5EB', border: '1px solid rgba(197,160,89,0.3)', padding: '3px 10px', borderRadius: '9999px', whiteSpace: 'nowrap' }}>
+                      Đặc Quyền Concierge
+                    </span>
+                  </label>
+
+                  {isGiftWrap && (
+                    <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(197, 160, 89, 0.2)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <div>
+                        <label style={{ fontSize: '12px', fontWeight: 650, color: '#121212', display: 'block', marginBottom: '4px' }}>
+                          Người nhận quà (Họ tên hoặc danh xưng thân mật):
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Ví dụ: Nàng thơ Thảo My..."
+                          value={giftRecipient}
+                          onChange={(e) => setGiftRecipient(e.target.value)}
+                          style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid rgba(197, 160, 89, 0.4)', background: '#ffffff', fontSize: '13px' }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ fontSize: '12px', fontWeight: 650, color: '#121212', display: 'block', marginBottom: '4px' }}>
+                          Lời chúc in trang trọng trên thiệp sơn mạ vàng:
+                        </label>
+                        <textarea
+                          rows={2}
+                          placeholder="Ví dụ: Chúc nàng luôn rạng rỡ và tỏa sáng quý phái mỗi ngày..."
+                          value={giftMessage}
+                          onChange={(e) => setGiftMessage(e.target.value)}
+                          style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: '1px solid rgba(197, 160, 89, 0.4)', background: '#ffffff', fontSize: '13px', resize: 'vertical' }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <button onClick={onBackToCart} className="btn-pill-soft" style={{ fontSize: '13px' }}>
                     <ArrowLeft size={14} /> Quay lại giỏ hàng
@@ -415,38 +490,39 @@ export default function CheckoutView({
                       key={p.id}
                       onClick={() => setPaymentMethod(p.id)}
                       style={{
-                        padding: '12px 16px',
-                        border: paymentMethod === p.id ? '1.5px solid var(--ink)' : '1px solid var(--hairline)',
-                        borderRadius: 'var(--radius-md)',
-                        background: paymentMethod === p.id ? 'var(--canvas-soft)' : '#ffffff',
+                        padding: '14px 18px',
+                        border: paymentMethod === p.id ? '1.5px solid #121212' : '1px solid rgba(0,0,0,0.1)',
+                        borderRadius: '12px',
+                        background: paymentMethod === p.id ? '#FAF9F6' : '#ffffff',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '8px',
                         cursor: 'pointer',
-                        transition: 'all 0.15s ease',
-                        boxShadow: paymentMethod === p.id ? '0 1px 4px rgba(0,0,0,0.04)' : 'none'
+                        transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
+                        boxShadow: paymentMethod === p.id ? '0 3px 12px rgba(197, 160, 89, 0.16), inset 0 0 0 1px rgba(197, 160, 89, 0.3)' : 'none'
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                         <input
                           type="radio"
                           name="payment"
                           checked={paymentMethod === p.id}
                           onChange={() => {}}
-                          style={{ width: '18px', height: '18px', minWidth: '18px', flexShrink: 0, margin: 0, cursor: 'pointer' }}
+                          style={{ width: '18px', height: '18px', minWidth: '18px', flexShrink: 0, margin: 0, cursor: 'pointer', accentColor: '#C5A059' }}
                         />
                         <span style={{
-                          width: '32px',
-                          height: '32px',
-                          minWidth: '32px',
-                          borderRadius: '8px',
-                          background: paymentMethod === p.id ? '#ffffff' : 'rgba(0,0,0,0.03)',
-                          border: '1px solid var(--hairline)',
+                          width: '36px',
+                          height: '36px',
+                          minWidth: '36px',
+                          borderRadius: '10px',
+                          background: paymentMethod === p.id ? '#ffffff' : '#FAF9F6',
+                          border: paymentMethod === p.id ? '1px solid rgba(197, 160, 89, 0.4)' : '1px solid rgba(0,0,0,0.08)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: '16px',
-                          flexShrink: 0
+                          fontSize: '18px',
+                          flexShrink: 0,
+                          boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
                         }}>
                           {p.icon}
                         </span>
@@ -550,6 +626,50 @@ export default function CheckoutView({
                   </p>
                 </div>
 
+                {/* Gifting details review if selected */}
+                {isGiftWrap && (
+                  <div style={{ padding: '16px', background: '#FAF9F6', borderRadius: '12px', border: '1px solid rgba(197, 160, 89, 0.3)', marginBottom: '18px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#C5A059', fontWeight: 700, fontSize: '12.5px', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      <Gift size={14} /> Gói Quà Vương Giả Concierge
+                    </div>
+                    {giftRecipient && <p style={{ fontSize: '13px', margin: '0 0 4px 0' }}>Gửi tặng: <strong>{giftRecipient}</strong></p>}
+                    {giftMessage && <p style={{ fontSize: '12.5px', fontStyle: 'italic', color: '#66615B', margin: 0 }}>"{giftMessage}"</p>}
+                  </div>
+                )}
+
+                {/* Multi-Seller Split Order Parcels */}
+                <div style={{ marginBottom: '22px' }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', marginBottom: '10px', color: '#121212', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Truck size={14} style={{ color: '#C5A059' }} /> Phân Tách Kiện Hàng Đa Gian Hàng ({Object.keys(sellerGroups).length} kiện hàng)
+                  </h4>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {Object.entries(sellerGroups).map(([brandName, brandItems], bIdx) => (
+                      <div key={bIdx} style={{ padding: '12px 14px', background: '#ffffff', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#0f172a' }}>
+                            Kiện #{bIdx + 1}: {brandName} Official Boutique
+                          </span>
+                          <span style={{ fontSize: '11px', color: '#047857', fontWeight: 650, background: '#f0fdf4', padding: '2px 8px', borderRadius: '4px' }}>
+                            ✓ Tích xanh kiểm định
+                          </span>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          {brandItems.map((bi, biIdx) => (
+                            <div key={biIdx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#475569' }}>
+                              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '70%' }}>
+                                {bi.quantity}x {bi.productName} ({bi.variantTitle || 'Tiêu chuẩn'})
+                              </span>
+                              <span style={{ fontWeight: 600, color: '#0f172a' }}>
+                                {(bi.price * bi.quantity).toLocaleString('vi-VN')} đ
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Terms agreement checkbox */}
                 <div style={{ marginBottom: '28px' }}>
                   <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', cursor: 'pointer' }}>
@@ -593,11 +713,17 @@ export default function CheckoutView({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '240px', overflowY: 'auto', marginBottom: '16px', paddingRight: '4px' }}>
                 {items.map((it, idx) => (
                   <div key={idx} style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                    <img
-                      src={it.image || '/products/PROD-CRW-001.jpg'}
-                      alt=""
-                      style={{ width: '44px', height: '44px', borderRadius: '6px', objectFit: 'contain', background: '#f8fafc', padding: '2px' }}
-                    />
+                    <div style={{ width: '44px', height: '44px', flexShrink: 0 }}>
+                      <ProductImage
+                        src={it.image}
+                        images={it.images}
+                        alt={it.productName}
+                        brand={it.brand}
+                        productName={it.productName}
+                        aspectRatio="1/1"
+                        style={{ width: '44px', height: '44px', borderRadius: '6px', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '2px' }}
+                      />
+                    </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.productName}</p>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
@@ -658,7 +784,96 @@ export default function CheckoutView({
                   </span>
                 </div>
               </div>
+
+              {/* Double-Entry Ledger Transparency (Sổ Cái Kép Minh Bạch) */}
+              <div style={{ marginTop: '16px', padding: '14px', background: '#FAF9F6', borderRadius: '12px', border: '1px solid rgba(197, 160, 89, 0.3)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 750, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#121212', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <ShieldCheck size={14} style={{ color: '#C5A059' }} /> Sổ Cái Kép Double-Entry
+                  </span>
+                  <span style={{ fontSize: '10px', color: '#047857', fontWeight: 700, background: '#ecfdf5', padding: '2px 6px', borderRadius: '4px' }}>
+                    Debit = Credit
+                  </span>
+                </div>
+                <p style={{ fontSize: '11px', color: '#66615B', margin: '0 0 8px 0', lineHeight: 1.4 }}>
+                  Khoản tiền được phân bổ tự động & minh bạch bảo chứng theo kiến trúc kế toán kép:
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#121212' }}>
+                    <span>❖ Quỹ bảo chứng sàn Aura (10%):</span>
+                    <span style={{ fontWeight: 700, color: '#C5A059' }}>{Math.round(finalTotal * 0.1).toLocaleString('vi-VN')} đ</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#121212' }}>
+                    <span>❖ Ký quỹ đối tác chính hãng (90%):</span>
+                    <span style={{ fontWeight: 700, color: '#121212' }}>{Math.round(finalTotal * 0.9).toLocaleString('vi-VN')} đ</span>
+                  </div>
+                </div>
+                <div style={{ marginTop: '8px', paddingTop: '6px', borderTop: '1px solid rgba(197,160,89,0.15)', fontSize: '10px', color: '#888' }}>
+                  ✓ Bảo vệ người mua 100% đến khi nghiệm thu hàng sau 7 ngày.
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+
+        {/* =====================================================================
+            TIẾN TRÌNH ĐƠN HÀNG 4 BƯỚC ĐỒNG BỘ ẢNH MẪU (FEFO & 2H DELIVERY)
+            Đã xác nhận -> Xuất kho FEFO -> Đang giao 2H -> Hoàn tất
+            ===================================================================== */}
+        <div
+          style={{
+            marginTop: '36px',
+            background: 'rgba(255, 255, 255, 0.90)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(246, 216, 223, 0.85)',
+            borderRadius: '24px',
+            padding: '24px 32px',
+            boxShadow: '0 12px 32px rgba(229,107,133,0.08)'
+          }}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <span style={{ fontSize: '13px', fontWeight: 800, color: '#141416', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Quy Trình Tách Đơn & Giao Nhận Chuẩn Hóa
+            </span>
+            <span style={{ fontSize: '11.5px', color: '#047857', fontWeight: 700, background: '#ECFDF5', padding: '2px 8px', borderRadius: '6px' }}>
+              ✓ Quản lý lô hạn FEFO tự động
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { step: '01', title: 'Đã xác nhận', desc: 'Hệ thống tự động duyệt đơn & phân tách kiện', active: true },
+              { step: '02', title: 'Xuất kho FEFO', desc: 'Quét mã vạch lô hạn dùng xa nhất', active: true },
+              { step: '03', title: 'Đang giao 2H', desc: 'Bưu tá Concierge giao hỏa tốc đến tận tay', active: false },
+              { step: '04', title: 'Hoàn tất', desc: 'Nghiệm thu hàng & giải ngân ký quỹ Escrow', active: false }
+            ].map((st, idx) => (
+              <div
+                key={idx}
+                style={{
+                  background: st.active ? '#FAF5EB' : '#F8FAFC',
+                  border: st.active ? '1.5px solid rgba(212, 175, 55, 0.4)' : '1px solid #E2E8F0',
+                  borderRadius: '16px',
+                  padding: '14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
+                }}
+              >
+                <div className="flex items-center justify-between">
+                  <span style={{ fontSize: '11px', fontWeight: 800, color: st.active ? '#C5A059' : '#94A3B8' }}>
+                    BƯỚC {st.step}
+                  </span>
+                  {st.active && <span style={{ color: '#C5A059', fontSize: '12px' }}>●</span>}
+                </div>
+                <h5 style={{ fontSize: '13px', fontWeight: 750, color: '#141416', margin: '2px 0 0 0' }}>
+                  {st.title}
+                </h5>
+                <p style={{ fontSize: '11px', color: '#64748B', margin: 0, lineHeight: 1.35 }}>
+                  {st.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

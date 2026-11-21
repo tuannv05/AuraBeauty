@@ -82,8 +82,6 @@ export default function SkinScannerModal({
   onAddToast,
   onSelectProduct
 }) {
-  if (!isOpen) return null;
-
   const [step, setStep] = useState('capture'); // 'capture', 'analyzing', 'result'
   const [analyzingProgress, setAnalyzingProgress] = useState(0);
   const [analyzingStatus, setAnalyzingStatus] = useState('Khởi tạo mô hình AI...');
@@ -266,6 +264,8 @@ export default function SkinScannerModal({
       });
     }
   };
+
+  if (!isOpen) return null;
 
   return (
     <div

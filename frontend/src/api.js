@@ -14998,10 +14998,10 @@ export const MOCK_PRODUCTS = [
     "inStock": true,
     "categoryPath": [
       "MAKEUP",
-      "LIP",
-      "LIP_TINT"
+      "FACE",
+      "FOUNDATION"
     ],
-    "subCategory": "LIP"
+    "subCategory": "Kem nền"
   },
   {
     "id": "PROD-CRW-057",
