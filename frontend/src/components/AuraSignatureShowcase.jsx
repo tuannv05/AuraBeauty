@@ -224,7 +224,7 @@ export default function AuraSignatureShowcase({
             </span>
             <span className="hidden sm:inline-block text-xs text-[#94A3B8]">|</span>
             <span className="hidden sm:inline-block text-xs font-medium text-[#64748B]">
-              Ensō Halo Interactive Showcase • Chuẩn 60 FPS
+              Ensō Halo Interactive Showcase
             </span>
           </div>
           <h2
@@ -247,7 +247,7 @@ export default function AuraSignatureShowcase({
             type="button"
             onClick={handlePrev}
             aria-label="Kiệt tác trước"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCFAF6] text-[#1C1815] shadow-sm border border-[rgba(197,160,89,0.3)] transition-all hover:bg-[#1C1815] hover:text-[#FCFAF6] hover:scale-105 active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCFAF6] text-[#1C1815] shadow-sm border border-[rgba(197,160,89,0.3)] transition-all hover:bg-[#E56B85] hover:text-white hover:border-[#E56B85] hover:scale-105 active:scale-95"
           >
             <ChevronLeft size={18} />
           </button>
@@ -255,7 +255,7 @@ export default function AuraSignatureShowcase({
             type="button"
             onClick={handleNext}
             aria-label="Kiệt tác kế tiếp"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCFAF6] text-[#1C1815] shadow-sm border border-[rgba(197,160,89,0.3)] transition-all hover:bg-[#1C1815] hover:text-[#FCFAF6] hover:scale-105 active:scale-95"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCFAF6] text-[#1C1815] shadow-sm border border-[rgba(197,160,89,0.3)] transition-all hover:bg-[#E56B85] hover:text-white hover:border-[#E56B85] hover:scale-105 active:scale-95"
           >
             <ChevronRight size={18} />
           </button>
@@ -480,7 +480,7 @@ export default function AuraSignatureShowcase({
                     onSelectProduct(targetProduct);
                   }
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1C1815] to-[#2D2622] py-3.5 px-6 text-sm font-bold text-[#FCFAF6] shadow-lg shadow-black/10 transition-all hover:bg-[#822437] hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E56B85] to-[#D44D6C] py-3.5 px-6 text-sm font-bold text-white shadow-lg shadow-rose-300/40 transition-all hover:brightness-105 hover:scale-[1.02] active:scale-[0.98]"
               >
                 MUA NGAY
                 <ArrowRight size={16} />

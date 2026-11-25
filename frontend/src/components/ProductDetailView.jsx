@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Star, Heart, Scale, ShoppingBag, ShieldCheck, Truck, RefreshCw,
   Check, Info, Share2, AlertCircle, ChevronDown, ChevronUp, Copy,
@@ -8,7 +9,7 @@ import {
 import { MOCK_PRODUCTS } from '../api';
 import VirtualTryOnModal from './VirtualTryOnModal';
 import VariantColorPicker from './VariantColorPicker';
-import { ProductImage } from './ui';
+import { ProductImage, MagneticButton } from './ui';
 
 export default function ProductDetailView({
   product,
@@ -217,14 +218,26 @@ export default function ProductDetailView({
               marginBottom: '16px'
             }}
           >
-            <ProductImage
-              src={images[activeImgIdx]}
-              images={images}
-              alt={product.name}
-              brand={product.brand}
-              productName={product.name}
-              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={images[activeImgIdx] || activeImgIdx}
+                initial={{ opacity: 0.25, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.15 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                style={{ width: '100%', height: '100%' }}
+              >
+                <ProductImage
+                  src={images[activeImgIdx]}
+                  images={images}
+                  alt={product.name}
+                  brand={product.brand}
+                  productName={product.name}
+                  enableHoverSwap={false}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
+                />
+              </motion.div>
+            </AnimatePresence>
 
             {/* Badges Overlay */}
             <div style={{ position: 'absolute', top: '14px', left: '14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -599,7 +612,7 @@ export default function ProductDetailView({
                     </>
                   ) : (
                     <>
-                      <button
+                      <MagneticButton
                         type="button"
                         onClick={() => onAddToCart(product, selectedVariant, quantity)}
                         style={{
@@ -617,14 +630,14 @@ export default function ProductDetailView({
                           justifyContent: 'center',
                           gap: '8px',
                           cursor: 'pointer',
-                          transition: 'all 180ms cubic-bezier(0.16, 1, 0.3, 1)',
-                          boxShadow: '0 4px 14px rgba(229,107,133,0.12)'
+                          transition: 'background 180ms ease, box-shadow 180ms ease',
+                          boxShadow: '0 4px 14px rgba(229,107,133,0.14)'
                         }}
-                        className="hover:bg-[#F8D7DE] hover:scale-[1.02]"
+                        className="hover:bg-[#F8D7DE]"
                       >
                         <ShoppingBag size={17} style={{ color: '#E56B85' }} />
                         <span>THÊM VÀO GIỎ</span>
-                      </button>
+                      </MagneticButton>
 
                       <button
                         type="button"
@@ -711,188 +724,6 @@ export default function ProductDetailView({
             <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               Nhận hàng vào <strong>Thứ Tư (Giao nhanh 2h khả dụng)</strong> · Cước phí: <strong>Miễn phí</strong> (đơn từ 299k)
             </p>
-          </div>
-
-          {/* =====================================================================
-              2 CỬA SỔ NỔI ĐỒNG BỘ ẢNH MẪU: AR VIRTUAL TRY-ON & GIỎ HÀNG TÁCH SHOP
-              ===================================================================== */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            {/* Widget 1: AR VIRTUAL TRY-ON 60 FPS (Split Trước / Sau) */}
-            <div
-              onClick={() => onOpenTryOn ? onOpenTryOn(selectedVariant) : setIsTryOnOpen(true)}
-              style={{
-                background: 'rgba(255, 255, 255, 0.90)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.95)',
-                borderRadius: '20px',
-                padding: '16px',
-                boxShadow: '0 12px 30px rgba(229,107,133,0.12)',
-                cursor: 'pointer'
-              }}
-              className="hover:scale-[1.02] transition-transform"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span style={{ fontSize: '12px', fontWeight: 800, color: '#141416' }}>
-                  AR VIRTUAL TRY-ON 60 FPS
-                </span>
-                <span
-                  style={{
-                    background: '#E56B85',
-                    color: '#ffffff',
-                    fontSize: '9.5px',
-                    fontWeight: 750,
-                    padding: '2px 6px',
-                    borderRadius: '4px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '3px'
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  Live Camera
-                </span>
-              </div>
-
-              {/* Split Trước / Sau Image Container */}
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: '140px',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  marginBottom: '10px'
-                }}
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80"
-                  alt="Model Face"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-                {/* Vertical Divider line */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    bottom: 0,
-                    left: '50%',
-                    width: '2px',
-                    background: '#ffffff',
-                    boxShadow: '0 0 6px rgba(0,0,0,0.4)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                >
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: '40%',
-                      background: 'rgba(0,0,0,0.65)',
-                      color: '#ffffff',
-                      fontSize: '9px',
-                      padding: '2px 4px',
-                      borderRadius: '4px',
-                      whiteSpace: 'nowrap',
-                      transform: 'rotate(-90deg)'
-                    }}
-                  >
-                    Trước / Sau
-                  </span>
-                </div>
-              </div>
-
-              {/* Shade Pill */}
-              <div style={{ background: '#FCE8EC', borderRadius: '8px', padding: '5px 10px', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#C8102E' }} />
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#141416' }}>
-                  Romand Juicy 01 Ruby
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <span style={{ fontSize: '10.5px' }}>Chọn màu:</span>
-                {['#C8102E', '#A03A2B', '#D96B43'].map((c, i) => (
-                  <div key={i} style={{ width: '14px', height: '14px', borderRadius: '50%', background: c }} />
-                ))}
-              </div>
-            </div>
-
-            {/* Widget 2: GIỎ HÀNG NHÓM SHOP (Mini Cart Preview) */}
-            <div
-              style={{
-                background: 'rgba(255, 255, 255, 0.90)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.95)',
-                borderRadius: '20px',
-                padding: '16px',
-                boxShadow: '0 12px 30px rgba(0,0,0,0.06)'
-              }}
-            >
-              <div className="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
-                <span style={{ fontSize: '12px', fontWeight: 800, color: '#141416' }}>
-                  GIỎ HÀNG ({product.brand})
-                </span>
-                <span style={{ fontSize: '10.5px', color: '#E56B85', fontWeight: 700 }}>
-                  Tách Đơn Shop
-                </span>
-              </div>
-
-              <div className="space-y-2.5">
-                {/* Shop 1 */}
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Store size={12} style={{ color: '#E56B85' }} />
-                    <span style={{ fontSize: '11px', fontWeight: 750, color: '#141416' }}>
-                      Aura Official Mall
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <img
-                      src={images[0]}
-                      alt=""
-                      style={{ width: '32px', height: '32px', objectFit: 'contain', background: '#fff', borderRadius: '6px' }}
-                    />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: '11px', fontWeight: 600, color: '#141416', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {product.name}
-                      </p>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#E56B85' }}>
-                        {(selectedVariant?.price ?? product.price ?? 350000).toLocaleString('vi-VN')} VND
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Shop 2 */}
-                <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                  <div className="flex items-center gap-1.5 mb-1.5">
-                    <Store size={12} style={{ color: '#D4AF37' }} />
-                    <span style={{ fontSize: '11px', fontWeight: 750, color: '#141416' }}>
-                      Glamour Beauty Shop
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="/products/PROD-CRW-022-main.jpg"
-                      alt=""
-                      style={{ width: '32px', height: '32px', objectFit: 'contain', background: '#fff', borderRadius: '6px' }}
-                    />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: '11px', fontWeight: 600, color: '#141416', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        Son Kem Romand Juicy Tint
-                      </p>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#E56B85' }}>
-                        210.000 VND
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, Plus, Minus, Trash2, ArrowRight, ShoppingBag, Truck, CheckCircle2, AlertCircle } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
 import { ProductImage } from './ui';
@@ -17,8 +18,6 @@ export default function MiniCartDrawer({
 }) {
   const [confirmDeleteSku, setConfirmDeleteSku] = useState(null);
   const [stockWarningSku, setStockWarningSku] = useState(null);
-
-  if (!isOpen) return null;
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const freeShipRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - total);
@@ -106,8 +105,24 @@ export default function MiniCartDrawer({
   const upsellItems = MOCK_PRODUCTS.filter((p) => !cart.some((c) => c.productId === p.id)).slice(0, 2);
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="drawer-right" onClick={(e) => e.stopPropagation()}>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="modal-backdrop"
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            className="drawer-right"
+            onClick={(e) => e.stopPropagation()}
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
         {/* Header */}
         <div
           style={{
@@ -149,12 +164,16 @@ export default function MiniCartDrawer({
           </div>
 
           <div style={{ width: '100%', height: '6px', background: '#e5e7eb', borderRadius: '9999px', overflow: 'hidden' }}>
-            <div
+            <motion.div
+              initial={false}
+              animate={{ width: `${freeShipPercent}%` }}
+              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
               style={{
-                width: `${freeShipPercent}%`,
                 height: '100%',
-                background: freeShipRemaining === 0 ? '#10b981' : '#141414',
-                transition: 'width 300ms ease'
+                background: freeShipRemaining === 0
+                  ? 'linear-gradient(90deg, #10b981, #34d399)'
+                  : 'linear-gradient(90deg, #C5A059 0%, #E56B85 100%)',
+                borderRadius: '9999px'
               }}
             />
           </div>
@@ -220,6 +239,7 @@ export default function MiniCartDrawer({
                             brand={prod.brand}
                             productName={prod.name}
                             aspectRatio="1/1"
+                        enableHoverSwap={false}
                             style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '2px' }}
                           />
                         </div>
@@ -246,13 +266,19 @@ export default function MiniCartDrawer({
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <AnimatePresence initial={false}>
               {cart.map((item) => {
                 const isConfirming = confirmDeleteSku === item.variantSku;
                 const isWarning = stockWarningSku === item.variantSku;
 
                 return (
-                  <div
+                  <motion.div
+                    layout
                     key={item.variantSku}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 36, height: 0, marginBottom: 0, paddingBottom: 0, overflow: 'hidden' }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       display: 'flex',
                       gap: '12px',
@@ -270,6 +296,7 @@ export default function MiniCartDrawer({
                         brand={item.brand}
                         productName={item.productName}
                         aspectRatio="1/1"
+                        enableHoverSwap={false}
                         style={{
                           width: '64px',
                           height: '64px',
@@ -380,9 +407,10 @@ export default function MiniCartDrawer({
                         </p>
                       )}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
+              </AnimatePresence>
 
               {/* Upsell / Frequently bought together */}
               {upsellItems.length > 0 && (
@@ -412,6 +440,7 @@ export default function MiniCartDrawer({
                               brand={prod.brand}
                               productName={prod.name}
                               aspectRatio="1/1"
+                        enableHoverSwap={false}
                               style={{ width: '36px', height: '36px', borderRadius: '6px', objectFit: 'contain', background: 'var(--canvas-soft)', padding: '2px' }}
                             />
                           </div>
@@ -475,7 +504,9 @@ export default function MiniCartDrawer({
             </div>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

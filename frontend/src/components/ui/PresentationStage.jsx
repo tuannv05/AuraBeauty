@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { MaskedHeading, ChampagneDividerLine } from './EditorialReveal';
 
 /**
  * PresentationStage - Sân khấu thuyết trình nghệ thuật đỉnh cao (Shi Thai Cinematic Deck).
@@ -30,7 +30,7 @@ export default function PresentationStage({
   return (
     <section
       id={stageId}
-      className={`relative mb-20 sm:mb-28 overflow-hidden rounded-[36px] transition-all duration-700 ${className}`}
+      className={`relative mb-12 sm:mb-16 overflow-hidden rounded-[32px] transition-all duration-700 ${className}`}
       style={{
         background: isDark
           ? 'linear-gradient(180deg, #0c0907 0%, #16100c 50%, #0c0907 100%)'
@@ -117,96 +117,72 @@ export default function PresentationStage({
       {/* =========================================================================
           LỚP 3: CINEMATIC PRESENTATION HEADER CARD (RÕ RÀNG & HOÀNH TRÁNG)
          ========================================================================= */}
-      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-10 pt-6 sm:pt-7">
         
-        {/* Top Masthead Ribbon */}
+        {/* Top Masthead Ribbon — 2-Column Balanced Couture Header (Compact & High Readability) */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-6"
-          style={{
-            borderColor: 'rgba(197, 160, 89, 0.35)'
-          }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6 pb-4"
         >
-          {/* Chapter Indicator + Title */}
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-widest shadow-sm"
-                style={{
-                  background: isDark
-                    ? 'linear-gradient(135deg, #FAF5EB 0%, #F5EFE6 100%)'
-                    : 'linear-gradient(135deg, #FAF5EB 0%, #F5ECE0 100%)',
-                  color: isDark ? '#F7D560' : '#C5A059',
-                  border: isDark ? '1px solid rgba(247, 213, 96, 0.45)' : '1px solid rgba(197, 160, 89, 0.4)'
-                }}
-              >
-                <Sparkles size={12} className={isDark ? 'text-[#F7D560]' : 'text-[#C5A059]'} />
-                CHƯƠNG {actNumber} / {totalActs}
-              </span>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 lg:gap-8">
+            {/* Cột trái: Nhãn phân khu + Tiêu đề chính lớn sắc nét */}
+            <div className="min-w-0">
+              {actTag && (
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span
+                    className="text-[11.5px] font-extrabold uppercase tracking-widest"
+                    style={{
+                      color: isDark ? '#D4AF37' : '#C84B68',
+                      letterSpacing: '0.14em'
+                    }}
+                  >
+                    ❖ {actTag}
+                  </span>
+                </div>
+              )}
 
-              <span
-                className="text-[12px] font-extrabold uppercase tracking-widest"
-                style={{
-                  color: isDark ? '#D4AF37' : '#E56B85',
-                  letterSpacing: '0.15em'
-                }}
-              >
-                ❖ {actTag}
-              </span>
+              {actTitle && (
+                <h2
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug"
+                  style={{
+                    color: '#1C1815',
+                    fontFamily: "var(--font-serif, 'Playfair Display', serif)",
+                    margin: 0
+                  }}
+                >
+                  <MaskedHeading>{actTitle}</MaskedHeading>
+                </h2>
+              )}
             </div>
 
-            {actTitle && (
-              <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight mt-1"
-                style={{
-                  color: '#1C1815',
-                  fontFamily: "var(--font-serif, 'Playfair Display', serif)"
-                }}
-              >
-                {actTitle}
-              </h2>
-            )}
-
+            {/* Cột phải: Mô tả lớn rõ ràng, cân đối không gian ngang */}
             {actSubtitle && (
               <p
-                className="text-xs sm:text-sm italic mt-1.5 max-w-2xl"
+                className="text-[14.5px] sm:text-[15.5px] leading-relaxed lg:text-right max-w-xl"
                 style={{
-                  color: '#756B61',
-                  fontFamily: "var(--font-serif, serif)"
+                  color: '#4A4138',
+                  fontFamily: "var(--font-sans, 'Plus Jakarta Sans', sans-serif)",
+                  fontWeight: 500,
+                  margin: 0
                 }}
               >
-                "{actSubtitle}"
+                {actSubtitle}
               </p>
             )}
           </div>
-
-          {/* Right Presentation Deck Status */}
-          <div className="flex items-center gap-2.5 self-start sm:self-center">
-            <span
-              className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"
-              style={{
-                background: '#EDE5D8', color: '#756B61'
-              }}
-            >
-              Curtain Unroll • 60 FPS
-            </span>
-            <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E56B85] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E56B85]" />
-            </span>
-          </div>
+          <ChampagneDividerLine style={{ marginTop: '14px' }} delay={0.12} />
         </motion.div>
 
         {/* Nội dung sân khấu trồi lên với hiệu ứng Kinetic Stage Lift */}
         <motion.div
-          initial={{ opacity: 0, y: 45, scale: 0.98 }}
+          initial={{ opacity: 0, y: 24, scale: 0.99 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full pb-8 sm:pb-12"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full pb-6 sm:pb-8"
         >
           {children}
         </motion.div>

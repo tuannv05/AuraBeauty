@@ -79,6 +79,16 @@
   --transition-silk: 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Tabular Figures for Luxury Financial Alignment (Prices, Percentages, Counters, Ledger) */
+.tabular-nums,
+[data-tabular-nums="true"],
+.price-display,
+.ledger-amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
+}
+
 /* Haute Couture & Editorial Blush Utility Classes */
 .font-serif-luxury {
   font-family: var(--font-serif);
@@ -235,8 +245,8 @@ input[type="number"] {
 
 /* Stadium Pill Buttons */
 .btn-pill-primary {
-  background: linear-gradient(135deg, #1C1815 0%, #2D2520 100%);
-  color: #FCFAF6;
+  background: linear-gradient(135deg, #E56B85 0%, #D44D6C 100%);
+  color: #FFFFFF;
   padding: 11px 22px;
   border-radius: var(--radius-full);
   font-size: 14px;
@@ -246,12 +256,14 @@ input[type="number"] {
   justify-content: center;
   gap: 8px;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(28, 24, 21, 0.16);
+  box-shadow: 0 4px 14px rgba(229, 107, 133, 0.32);
   transition: all var(--transition-fast);
+  border: none;
 }
 
 .btn-pill-primary:hover {
-  background-color: var(--ink-soft);
+  background: linear-gradient(135deg, #D44D6C 0%, #C23855 100%);
+  box-shadow: 0 6px 20px rgba(229, 107, 133, 0.42);
   transform: translateY(-1px);
 }
 
@@ -738,6 +750,138 @@ input[type="number"] {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-faint);
+}
+
+/* Haute Couture Main Navigation Center-Out Silk Underline */
+.aura-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 6px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  color: #26201B;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aura-nav-item::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #C5A059 0%, #E56B85 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aura-nav-item:hover,
+.aura-nav-item[data-active="true"] {
+  color: #B8425E;
+}
+
+.aura-nav-item:hover::after,
+.aura-nav-item[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.aura-nav-item--sale {
+  color: #D14768;
+}
+
+.aura-nav-item--sale:hover {
+  color: #B02E4F;
+}
+
+/* Luxury Dual-Image Hover Cross-Fade & Specular Silk Sheen */
+.squircle-card,
+.aura-luxury-card {
+  position: relative;
+}
+
+.squircle-card::after,
+.aura-luxury-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 250, 240, 0.38) 48%,
+    rgba(212, 175, 55, 0.14) 52%,
+    transparent 76%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: inherit;
+}
+
+.squircle-card:hover::after,
+.aura-luxury-card:hover::after {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.squircle-card:hover .aura-product-img-primary,
+.aura-luxury-card:hover .aura-product-img-primary,
+.aura-product-swap-container:hover .aura-product-img-primary {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.squircle-card:hover .aura-product-img-secondary,
+.aura-luxury-card:hover .aura-product-img-secondary,
+.aura-product-swap-container:hover .aura-product-img-secondary {
+  opacity: 1 !important;
+  transform: scale(1.02) !important;
+}
+
+/* Champagne Shimmer Skeleton for Luxury Loading State */
+@keyframes auraChampagneShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.aura-shimmer-skeleton {
+  background: linear-gradient(
+    100deg,
+    #F3ECE1 25%,
+    #FCF8F1 45%,
+    rgba(212, 175, 55, 0.18) 50%,
+    #FCF8F1 55%,
+    #F3ECE1 75%
+  );
+  background-size: 200% 100%;
+  animation: auraChampagneShimmer 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* AR GPU Guard: Pause ambient decorative animations while VTO camera is active */
+[data-vto-active="true"] .aura-ambient-anim,
+[data-vto-active="true"] .aura-shimmer-skeleton {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squircle-card::after,
+  .aura-luxury-card::after,
+  .aura-shimmer-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Accessibility Focus Ring */

@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Sparkles, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -142,7 +142,10 @@ export default function VariantColorPicker({
     );
   }, [normalizedVariants, selectedVariant]);
 
+  const [rippleKey, setRippleKey] = useState(null);
+
   const handleSelect = (norm) => {
+    setRippleKey(`${norm.skuCode}-${Date.now()}`);
     if (onSelectVariant) {
       onSelectVariant(norm.raw, norm);
     }
@@ -303,6 +306,32 @@ export default function VariantColorPicker({
                   {cleanTitle}
                 </span>
 
+                {/* Color Swatch Ripple Sweep on Selection */}
+                <AnimatePresence>
+                  {isSelected && rippleKey && rippleKey.startsWith(norm.skuCode) && (
+                    <motion.span
+                      key={rippleKey}
+                      aria-hidden="true"
+                      initial={{ scale: 0.2, opacity: 0.55 }}
+                      animate={{ scale: 3.2, opacity: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                      style={{
+                        position: 'absolute',
+                        left: '16px',
+                        top: '50%',
+                        width: '28px',
+                        height: '28px',
+                        marginTop: '-14px',
+                        borderRadius: '50%',
+                        background: norm.hexColor || '#C5A059',
+                        pointerEvents: 'none',
+                        zIndex: 0
+                      }}
+                    />
+                  )}
+                </AnimatePresence>
+
                 {/* Aura Jewelry Diamond Notch khi được chọn */}
                 {isSelected && (
                   <div
@@ -370,7 +399,7 @@ export default function VariantColorPicker({
               title="Thử trực tiếp màu này trên gương AR MediaPipe 3D"
             >
               <Sparkles size={14} style={{ color: '#C5A059' }} />
-              <span>Thử Màu AR 60 FPS</span>
+              <span>Thử Màu AR 3D</span>
             </button>
           )}
         </div>

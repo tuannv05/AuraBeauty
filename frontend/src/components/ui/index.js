@@ -17,4 +17,12 @@ export { ShinyText } from './shiny-text';
 export { ModernDrawer } from './drawer';
 export { default as PresentationStage } from './PresentationStage';
 export { default as PresentationDeckNavigator } from './PresentationDeckNavigator';
+export { default as GlobalWallpaper } from './GlobalWallpaper';
+export { default as MicroservicesStatusIndicator } from './MicroservicesStatusIndicator';
+export { default as ScrollProgressBar } from './ScrollProgressBar';
+export { default as FlyToCartOverlay } from './FlyToCartOverlay';
+export { default as LuxuryHeartButton } from './LuxuryHeartButton';
+export { default as MagneticButton } from './MagneticButton';
+export { MaskedHeading, ChampagneDividerLine, CurtainImageReveal } from './EditorialReveal';
+export { default as InciQuickModal } from './InciQuickModal';
 

@@ -156,10 +156,10 @@ Dự án sử dụng Docker Compose để quản lý toàn bộ các thành ph�
 
 ```bash
 # Khởi động cụm dịch vụ ngầm (PostgreSQL, MongoDB, Kafka, Kafka UI)
-docker compose -f infra/docker/docker-compose.yml up -d
+docker compose -f infra/docker-compose.yml up -d
 
 # Kiểm tra trạng thái toàn bộ dịch vụ (tất cả phải ở trạng thái Up)
-docker compose -f infra/docker/docker-compose.yml ps
+docker compose -f infra/docker-compose.yml ps
 ```
 
 *Địa chỉ truy cập dịch vụ hạ tầng:*

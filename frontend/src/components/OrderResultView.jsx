@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   CheckCircle2, Copy, Clock, ArrowRight, ShieldCheck, ShoppingBag,
-  ExternalLink, Check, AlertCircle, RefreshCw, Zap
+  ExternalLink, Check, AlertCircle, RefreshCw, Zap, Truck
 } from 'lucide-react';
 import { confirmPaymentSimulation, expireOrderSimulation } from '../api';
 
@@ -175,19 +176,66 @@ export default function OrderResultView({
           <>
             <div
               style={{
-                width: '72px',
-                height: '72px',
+                position: 'relative',
+                width: '80px',
+                height: '80px',
                 borderRadius: '50%',
-                background: '#ecfdf5',
+                background: 'linear-gradient(135deg, #ecfdf5 0%, #fef9ee 100%)',
+                border: '1.5px solid rgba(197, 160, 89, 0.45)',
                 color: '#10b981',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                margin: '0 auto 16px',
-                animation: 'scaleUp 300ms ease'
+                margin: '0 auto 18px',
+                boxShadow: '0 10px 28px rgba(16, 185, 129, 0.18)'
               }}
             >
-              <CheckCircle2 size={42} />
+              {/* Animated SVG Stroke Checkmark */}
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <motion.circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="#C5A059"
+                  strokeWidth="1.4"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.path
+                  d="M7.5 12.5L10.5 15.5L16.5 9"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
+              {/* Subtle Champagne Gold Celebration Sparkles */}
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => {
+                const rad = (deg * Math.PI) / 180;
+                const dist = idx % 2 === 0 ? 52 : 44;
+                return (
+                  <motion.span
+                    key={deg}
+                    aria-hidden="true"
+                    initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                    animate={{
+                      x: Math.cos(rad) * dist,
+                      y: Math.sin(rad) * dist,
+                      scale: [0, 1.15, 0],
+                      opacity: [1, 0.9, 0]
+                    }}
+                    transition={{ duration: 1.15, delay: 0.2 + idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
+                    style={{
+                      position: 'absolute',
+                      width: idx % 2 === 0 ? '6px' : '4.5px',
+                      height: idx % 2 === 0 ? '6px' : '4.5px',
+                      borderRadius: '50%',
+                      background: idx % 2 === 0 ? '#D4AF37' : '#E56B85',
+                      pointerEvents: 'none'
+                    }}
+                  />
+                );
+              })}
             </div>
 
             <h2 style={{ fontSize: '26px', fontWeight: 800, marginBottom: '8px' }}>
@@ -346,6 +394,63 @@ export default function OrderResultView({
                   {isSimulating ? 'Đang gọi Webhook đối soát...' : '⚡ Giả Lập Khách Đã Chuyển Tiền (Webhook MoMo)'}
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Multi-Vendor Split Order Parcels Breakdown (Microservices Saga Choreography) */}
+        {orderData?.subOrders && orderData.subOrders.length > 0 && (
+          <div style={{ textAlign: 'left', borderTop: '1px solid var(--hairline)', paddingTop: '20px', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+              <h4 style={{ fontSize: '14.5px', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Truck size={16} style={{ color: '#C5A059' }} />
+                Phân Tách Đơn Hàng Con (Split Order Saga Bus)
+              </h4>
+              <span style={{ fontSize: '11px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '2px 8px', borderRadius: '9999px', fontWeight: 650 }}>
+                {orderData.subOrders.length} kiện hàng độc lập
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {orderData.subOrders.map((sub, sIdx) => (
+                <div
+                  key={sub.subOrderId || sIdx}
+                  style={{
+                    background: '#FAF9F6',
+                    border: '1px solid rgba(197, 160, 89, 0.22)',
+                    borderRadius: '12px',
+                    padding: '12px 16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '10px'
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#C5A059', fontSize: '13px' }}>
+                        {sub.subOrderId}
+                      </span>
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#1C1815' }}>
+                        • {sub.shopName}
+                      </span>
+                    </div>
+                    <p style={{ margin: '3px 0 0', fontSize: '11.5px', color: '#756B61' }}>
+                      {sub.items?.length || 0} sản phẩm • Vận đơn: {sub.trackingNumber} ({sub.carrierName})
+                    </p>
+                  </div>
+
+                  <div style={{ textAlign: 'right' }}>
+                    <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#1C1815' }} className="tabular-nums">
+                      {(sub.subTotal || 0).toLocaleString('vi-VN')} đ
+                    </span>
+                    <span style={{ display: 'block', fontSize: '10.5px', color: '#10B981', fontWeight: 600 }}>
+                      ✓ Giữ kho CAS nguyên tử
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}

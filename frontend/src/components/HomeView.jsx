@@ -369,7 +369,7 @@ export default function HomeView({
                         if (onSelectProduct) onSelectProduct(prod);
                       }}
                       style={{
-                        background: '#141416',
+                        background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)',
                         color: '#ffffff',
                         padding: '12px 28px',
                         borderRadius: '9999px',
@@ -377,10 +377,11 @@ export default function HomeView({
                         fontWeight: 750,
                         letterSpacing: '0.04em',
                         border: 'none',
+                        boxShadow: '0 4px 14px rgba(229, 107, 133, 0.38)',
                         cursor: 'pointer',
                         transition: 'all 200ms ease'
                       }}
-                      className="hover:scale-105 hover:bg-black shadow-md"
+                      className="hover:scale-105 hover:brightness-105 shadow-md"
                     >
                       MUA NGAY
                     </button>
@@ -497,7 +498,7 @@ export default function HomeView({
                     width: heroSlideIndex === idx ? '26px' : '8px',
                     height: '7px',
                     borderRadius: '9999px',
-                    background: heroSlideIndex === idx ? '#141416' : 'rgba(20, 20, 22, 0.25)',
+                    background: heroSlideIndex === idx ? '#E56B85' : 'rgba(229, 107, 133, 0.3)',
                     border: 'none',
                     cursor: 'pointer',
                     transition: 'all 300ms cubic-bezier(0.16, 1, 0.3, 1)'
@@ -809,7 +810,7 @@ export default function HomeView({
 
             <div style={{ flex: 1 }}>
               <div className="flex items-center justify-between mb-2">
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>GƯƠNG THỬ MÀU AR 60 FPS</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>GƯƠNG THỬ MÀU AR 3D</span>
                 <span style={{ fontSize: '11px', color: '#E56B85', fontWeight: 700 }}>Bấm để mở</span>
               </div>
 
@@ -911,7 +912,7 @@ export default function HomeView({
         totalActs="05"
         actTag="BEAUTY-TECH INNOVATION CAPSULE"
         actTitle="Hệ Sinh Thái Beauty-Tech Đột Phá Chuẩn Quốc Tế"
-        actSubtitle="Trải nghiệm thử son AR 60 FPS, AI Skin Scanner & Phác đồ Routine 28 ngày da liễu"
+        actSubtitle="Trải nghiệm thử son AR Thực tế ảo, AI Skin Scanner & Phác đồ Routine 28 ngày da liễu"
         theme="light"
         bgImage="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&auto=format&fit=crop&q=85"
         bgFallback="/products/PROD-CRW-102-main.jpg"
@@ -920,67 +921,71 @@ export default function HomeView({
         {/* =========================================================================
           ACT II: THE CURATED CAPSULE — BỘ SƯU TẬP GIỚI HẠN & BEAUTY-TECH
           ========================================================================= */}
-      <div style={{ textAlign: 'center', marginBottom: '28px', marginTop: '48px' }}>
-        <span style={{ fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C5A059', fontWeight: 700 }}>
-          ACT II ❖ THE CURATED CAPSULE
-        </span>
-        <h2 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.02em', marginTop: '6px' }}>
-          Hệ Sinh Thái Beauty-Tech & Tuyển Tập Độc Bản
-        </h2>
-      </div>
-
       {/* VÙNG B2: BENTO GRID HỆ SINH THÁI CÔNG NGHỆ LÀM ĐẸP BEAUTY-TECH QUỐC TẾ */}
-      <section style={{ marginBottom: '48px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-          <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#FAF5EB', color: '#C5A059', border: '1px solid rgba(197, 160, 89, 0.35)', padding: '4px 12px', borderRadius: '14px', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-              <Sparkles size={13} style={{ color: '#C5A059' }} /> Aura Beauty-Tech™ Innovation Suite
-            </div>
-            <h3 style={{ fontSize: '24px', fontWeight: 850, margin: 0, color: 'var(--ink)' }}>
-              Trải Nghiệm Làm Đẹp Đột Phá Chuẩn Quốc Tế
-            </h3>
-          </div>
-          <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-            Bố cục Asymmetrical Bento Grid • MediaPipe 3D • AI Deep Learning
-          </span>
-        </div>
-
+      <section style={{ marginBottom: '36px' }}>
         <BentoGrid className="auto-rows-[19rem]">
-          {/* Card 1 (Col Span 2): AR Virtual Try-On 60 FPS */}
+          {/* Card 1 (Col Span 2): AR Virtual Try-On Couture Studio */}
           <BentoCard
-            name="Buồng Thử Son & Cushion AR 60 FPS"
-            description="Ứng dụng MediaPipe nhận diện 478 điểm lưới 3D khuôn mặt, tái hiện lớp son môi satin/lì và cushion căng bóng thời gian thực qua Webcam."
-            cta="Thử màu trực tiếp trên gương AR"
-            badge="✨ Độc Quyền 478 Mesh 3D"
-            badgeClassName="bg-rose-500/25 text-rose-100 border-rose-400/50 font-bold"
-            iconClassName="bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/40 border border-rose-300/40"
-            titleClassName="text-white group-hover:text-rose-200"
-            descriptionClassName="text-rose-50/90 font-normal"
-            ctaClassName="text-rose-300 group-hover:text-white font-bold tracking-wider"
+            name="Buồng Thử Son, Má Hồng & Phấn Mắt AR 3D"
+            description="Thử 22 tông son, phấn má, phấn mắt & cushion chuẩn sắc độ với 4 layout trang điểm gợi ý và 3 ánh sáng studio."
+            cta="Mở gương thử màu AR 3D"
+            badge="✨ Couture AR 478 Mesh"
+            badgeClassName="bg-amber-200/15 text-amber-100 border-amber-300/40 font-bold"
+            iconClassName="bg-gradient-to-br from-rose-600 via-rose-700 to-amber-600 text-white shadow-lg shadow-rose-900/50 border border-amber-200/35"
+            titleClassName="text-white group-hover:text-amber-100"
+            descriptionClassName="text-stone-200/90 font-normal max-w-[66%]"
+            ctaClassName="text-amber-200 group-hover:text-white font-bold tracking-wider"
             Icon={Sparkles}
             onClick={() => onOpenTryOn && onOpenTryOn()}
-            className="md:col-span-2 bg-gradient-to-br from-[#1b0512] via-[#2f0820] to-[#12020b] border-rose-500/50 hover:border-rose-400 hover:shadow-2xl hover:shadow-rose-950/60"
+            className="md:col-span-2 bg-gradient-to-br from-[#160b0f] via-[#260b16] to-[#11080b] border-amber-300/30 hover:border-amber-200/70 hover:shadow-2xl hover:shadow-rose-950/70"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-500/35 via-rose-900/10 to-transparent opacity-90" />
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <img
+                  src="/models/model1_warm.jpg"
+                  alt="Aura AR Studio Preview"
+                  className="absolute right-0 top-0 h-full w-[54%] object-cover object-top opacity-75 transition-transform duration-700 group-hover:scale-105"
+                  style={{ maskImage: 'linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%)', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%)' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#14090c] via-[#1c0911]/85 to-transparent" />
+                <div className="absolute top-4 right-5 hidden sm:flex items-center gap-2 rounded-full bg-black/55 backdrop-blur-md border border-amber-200/30 px-3 py-1.5">
+                  <span className="h-3.5 w-3.5 rounded-full border border-white/70 shadow-sm" style={{ backgroundColor: '#A61124' }} />
+                  <span className="h-3.5 w-3.5 rounded-full border border-white/70 shadow-sm" style={{ backgroundColor: '#EC6860' }} />
+                  <span className="h-3.5 w-3.5 rounded-full border border-white/70 shadow-sm" style={{ backgroundColor: '#CFA03C' }} />
+                  <span className="h-3.5 w-3.5 rounded-full border border-white/70 shadow-sm" style={{ backgroundColor: '#BA5B78' }} />
+                  <span className="text-[10px] font-bold tracking-wider uppercase text-amber-100/90 ml-0.5">22 Tông Màu</span>
+                </div>
+              </div>
             }
           />
 
-          {/* Card 2 (Col Span 1): AI Skin Scanner */}
+          {/* Card 2 (Col Span 1): AI Clinical Skin Scanner */}
           <BentoCard
             name="AI Face Skin Scanner"
-            description="Chụp ảnh phân tích 5 chỉ số biểu bì da liễu: bã nhờn, mụn ẩn, thâm sạm và hàng rào lipid chuẩn y khoa."
-            cta="Quét & chấm điểm da"
-            badge="🔍 AI Vision Scanner"
-            badgeClassName="bg-emerald-500/25 text-emerald-100 border-emerald-400/50 font-bold"
-            iconClassName="bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/40 border border-emerald-300/40"
+            description="Chẩn đoán 5 chỉ số biểu bì chuẩn VISIA, biểu đồ radar, tuổi da sinh học & phác đồ hoạt chất INCI."
+            cta="Quét & chẩn đoán da"
+            badge="🔬 VISIA AI Vision"
+            badgeClassName="bg-emerald-400/15 text-emerald-100 border-emerald-300/40 font-bold"
+            iconClassName="bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-900/50 border border-emerald-200/35"
             titleClassName="text-white group-hover:text-emerald-200"
-            descriptionClassName="text-emerald-50/90 font-normal"
+            descriptionClassName="text-emerald-50/85 font-normal"
             ctaClassName="text-emerald-300 group-hover:text-white font-bold tracking-wider"
             Icon={Camera}
             onClick={() => onOpenSkinScanner && onOpenSkinScanner()}
-            className="md:col-span-1 bg-gradient-to-br from-[#021811] via-[#062c20] to-[#01100b] border-emerald-500/50 hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-950/60"
+            className="md:col-span-1 bg-gradient-to-br from-[#061411] via-[#0a231c] to-[#05100d] border-emerald-400/35 hover:border-emerald-300/80 hover:shadow-2xl hover:shadow-emerald-950/70"
             background={
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-emerald-500/35 via-emerald-900/10 to-transparent opacity-90" />
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <img
+                  src="/models/model2_fair.jpg"
+                  alt="Aura AI Skin Scanner"
+                  className="absolute right-0 top-0 h-full w-[65%] object-cover object-top opacity-45 transition-transform duration-700 group-hover:scale-105"
+                  style={{ maskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0) 100%)', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0) 100%)' }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#05110e] via-[#061713]/75 to-transparent" />
+                <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-400/35 px-2.5 py-1">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="text-[10px] font-extrabold text-emerald-200 tracking-wide">5-AXIS RADAR</span>
+                </div>
+              </div>
             }
           />
 
@@ -1100,7 +1105,7 @@ export default function HomeView({
         <span style={{ fontSize: '11px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#C5A059', fontWeight: 700 }}>
           ACT III ❖ THE CLINICAL CEREMONY
         </span>
-        <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#FAF8F5', letterSpacing: '-0.02em', marginTop: '6px' }}>
+        <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#1C1815', letterSpacing: '-0.02em', marginTop: '6px' }}>
           Tuyển Tập Độc Bản & Nghi Thức Làm Đẹp Chuẩn Y Khoa
         </h2>
       </div>
@@ -1141,15 +1146,15 @@ export default function HomeView({
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Clock size={15} style={{ color: '#C5A059' }} />
               <div style={{ display: 'flex', gap: '4px', fontSize: '12px', fontWeight: 600, fontFamily: 'monospace' }}>
-                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
+                <span style={{ background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)', color: '#FFFFFF', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, boxShadow: '0 2px 6px rgba(229, 107, 133, 0.3)' }}>
                   {String(timeLeft.hours).padStart(2, '0')}
                 </span>
                 <span style={{ color: '#C5A059' }}>:</span>
-                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
+                <span style={{ background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)', color: '#FFFFFF', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, boxShadow: '0 2px 6px rgba(229, 107, 133, 0.3)' }}>
                   {String(timeLeft.minutes).padStart(2, '0')}
                 </span>
                 <span style={{ color: '#C5A059' }}>:</span>
-                <span style={{ background: '#121212', color: '#FAF8F5', padding: '3px 8px', borderRadius: '4px' }}>
+                <span style={{ background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)', color: '#FFFFFF', padding: '3px 8px', borderRadius: '4px', fontWeight: 700, boxShadow: '0 2px 6px rgba(229, 107, 133, 0.3)' }}>
                   {String(timeLeft.seconds).padStart(2, '0')}
                 </span>
               </div>
@@ -1316,10 +1321,9 @@ export default function HomeView({
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        backgroundColor: '#1C1815',
+                        background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)', boxShadow: '0 4px 12px rgba(229, 107, 133, 0.35)',
                         borderRadius: '9999px',
-                        boxShadow: '0 2px 8px rgba(15, 23, 42, 0.25)',
-                        zIndex: -1
+                                                zIndex: -1
                       }}
                     />
                   )}
@@ -1355,7 +1359,7 @@ export default function HomeView({
                   whileHover={{ y: -5, scale: 1.01 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 25 }}
                   style={{
-                    position: 'relative', background: '#18120D', borderRadius: '16px', border: '1px solid rgba(197, 160, 89, 0.20)',
+                    position: 'relative', background: '#FCFAF6', borderRadius: '16px', border: '1px solid rgba(197, 160, 89, 0.25)', boxShadow: '0 4px 18px rgba(180, 160, 140, 0.08)',
                     overflow: 'hidden',
                     display: 'flex',
                     flexDirection: 'column',
@@ -1465,8 +1469,10 @@ export default function HomeView({
                         padding: '9px 12px',
                         fontSize: '13.5px',
                         fontWeight: 650,
-                        background: '#0f172a',
-                        color: '#ffffff'
+                        background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)',
+                        color: '#ffffff',
+                        border: 'none',
+                        boxShadow: '0 4px 12px rgba(229, 107, 133, 0.35)'
                       }}
                     >
                       <ShoppingBag size={14} /> Thêm giỏ
@@ -1475,7 +1481,7 @@ export default function HomeView({
                 </div>
 
                 <div style={{ padding: '16px' }}>
-                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#756B61', textTransform: 'uppercase', marginBottom: '4px' }}>
+                  <p style={{ fontSize: '12.5px', fontWeight: 700, color: '#8F6B20', textTransform: 'uppercase', marginBottom: '4px' }}>
                     {prod.brand}
                   </p>
                   <h4
@@ -1509,7 +1515,7 @@ export default function HomeView({
 
                   {/* Price */}
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                    <span style={{ fontSize: '16px', fontWeight: 750, color: 'var(--ink)' }}>
+                    <span style={{ fontSize: '16px', fontWeight: 750, color: '#822437' }}>
                       {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} đ
                     </span>
                     {(prod.variants?.[0]?.originalPrice || prod.originalPrice) && (

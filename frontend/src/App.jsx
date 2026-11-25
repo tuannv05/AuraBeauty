@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import { Toaster, toast as sonnerToast } from 'sonner';
 import { ShieldAlert, Store, ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -15,15 +16,17 @@ import SupportChat from './components/SupportChat';
 import ErrorBoundary from './components/ErrorBoundary';
 import { TopBarModals } from './components/TopBarModals';
 import { USER_ROLES, MOCK_PRODUCTS } from './api';
+import { triggerFlyToCart } from './lib/motionTokens';
+import { syncLenisWithGsap } from './lib/gsapStudio';
 import { useBrowserHistorySync } from './hooks/useBrowserHistorySync';
-import { AuraIntroOverlay } from './components/ui';
+import { AuraIntroOverlay, GlobalWallpaper, MicroservicesStatusIndicator, ScrollProgressBar, FlyToCartOverlay } from './components/ui';
 import FloatingSideBanners from './components/FloatingSideBanners';
 
 export default function App() {
   // Luxury Editorial Intro state: CHỈ xuất hiện đúng 1 lần duy nhất khi vừa mới vào web
   const [showIntro, setShowIntro] = useState(() => {
     try {
-      return !sessionStorage.getItem('aura_intro_shown');
+      return !sessionStorage.getItem('aura_cinema_intro_v10');
     } catch (e) {
       return false;
     }
@@ -122,21 +125,29 @@ export default function App() {
         smoothWheel: true,
         wheelMultiplier: 0.9,
         prevent: (node) => {
-          return (
+          if (!node) return false;
+          if (
             node?.hasAttribute?.('data-lenis-prevent') ||
-            Boolean(node?.closest?.('.modal-dialog, .modal-backdrop, [data-lenis-prevent], .drawer-right, .drawer-left, [role="dialog"]'))
-          );
+            Boolean(node?.closest?.('.modal-dialog, .modal-backdrop, [data-lenis-prevent], .drawer-right, .drawer-left, .drawer-bottom, [role="dialog"]'))
+          ) {
+            return true;
+          }
+          // Automatically allow native mouse-wheel scrolling inside any nested scrollable panel (e.g. Filter Sidebars, Dropdowns)
+          let el = node;
+          while (el && el !== document.body && el !== document.documentElement) {
+            const style = window.getComputedStyle(el);
+            if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 2) {
+              return true;
+            }
+            el = el.parentElement;
+          }
+          return false;
         }
       });
 
-      function raf(time) {
-        lenis?.raf(time);
-        requestAnimationFrame(raf);
-      }
-
-      const rafId = requestAnimationFrame(raf);
+      const unsyncGsap = syncLenisWithGsap(lenis);
       return () => {
-        cancelAnimationFrame(rafId);
+        unsyncGsap();
         lenis?.destroy();
       };
     } catch (e) {
@@ -309,14 +320,22 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--canvas)' }}>
+    <MotionConfig reducedMotion="user">
+    <div data-vto-active={isTryOnOpen || isSkinScannerOpen ? 'true' : 'false'} style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--canvas)', position: 'relative' }}>
+      {/* 0.00 Luxury Champagne Scroll Progress & Fly-to-Cart Arc Overlay */}
+      <ScrollProgressBar />
+      <FlyToCartOverlay />
+      {/* 0.0 Global Parallax Wallpaper (Nền hoa mẫu đơn & bokeh ấm áp cho khung trang) */}
+      <GlobalWallpaper />
+      {/* 0.1 Microservices Architecture Status HUD (Active monitoring for 7 Quarkus services) */}
+      <MicroservicesStatusIndicator />
       {/* 0. Luxury Editorial Brand Intro Overlay (chỉ xuất hiện đúng 1 lần duy nhất trong phiên) */}
       <AuraIntroOverlay
         isOpen={showIntro}
         onComplete={() => {
           setShowIntro(false);
           try {
-            sessionStorage.setItem('aura_intro_shown', 'true');
+            sessionStorage.setItem('aura_cinema_intro_v10', 'true');
           } catch (e) {}
         }}
       />
@@ -444,13 +463,21 @@ export default function App() {
       {/* 2.5 Floating Skyscraper Side Banners - KHAI TỬ VĨNH VIỄN THEO TIÊU CHUẨN THẨM MỸ QUỐC TẾ */}
 
       {/* 3. Main Content Area */}
-      <main className="container" style={{ flex: 1, paddingBottom: '40px' }}>
+      <main className="container" style={{ flex: 1, paddingBottom: '40px', position: 'relative' }}>
         <ErrorBoundary
           resetKey={activeView + '-' + (currentUser?.role || 'BUYER')}
           activeView={activeView}
           onReset={() => navigateTo({ view: 'home', category: '', search: '' })}
           onNavigateHome={() => navigateTo({ view: 'home', category: '', search: '' })}
         >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeView === 'profile' || activeView === 'admin' || activeView === 'seller' ? activeView : 'buyer-zone'}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
         {activeView === 'profile' ? (
           <div style={{ marginTop: '20px' }}>
             <AccountProfileView
@@ -578,6 +605,8 @@ export default function App() {
             setWishlistIds={setWishlistIds}
           />
         )}
+          </motion.div>
+        </AnimatePresence>
         </ErrorBoundary>
       </main>
 
@@ -601,6 +630,35 @@ export default function App() {
             setActiveView('order-tracking');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+          onNavigateAdmin={() => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'navigate', view: 'admin' });
+              setAuthContextMessage('Vui lòng đăng nhập tài khoản Quản Trị Viên Sàn để vào Kênh Admin.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập tài khoản Quản trị.' });
+              return;
+            }
+            if (currentUser.role !== 'ADMIN') {
+              addToast({ type: 'warning', message: 'Chỉ Quản Trị Viên Sàn (ADMIN) mới có quyền truy cập.' });
+              return;
+            }
+            navigateTo({ view: 'admin', adminTab: 'overview' });
+          }}
+          onNavigateSeller={(tab) => {
+            if (!currentUser) {
+              setPendingIntent({ type: 'navigate', view: 'seller' });
+              setAuthContextMessage('Vui lòng đăng nhập tài khoản Người Bán (Shop) để truy cập Kênh Quản Trị Gian Hàng.');
+              openModal('auth');
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập tài khoản Người Bán để vào Kênh Shop.' });
+              return;
+            }
+            if (currentUser.role !== 'SELLER' && currentUser.role !== 'ADMIN') {
+              addToast({ type: 'warning', message: 'Tài khoản của bạn chưa đăng ký làm Người Bán. Vui lòng mở gian hàng tại Aura Mall.' });
+              return;
+            }
+            navigateTo({ view: 'seller', sellerTab: typeof tab === 'string' ? tab : 'overview' });
+          }}
+          user={currentUser}
           onOpenSellerRegistration={() => {
             setAuthContextMessage('Đăng ký mở gian hàng đối tác kinh doanh mỹ phẩm chính hãng tại Aura Mall.');
             openModal('auth');
@@ -722,6 +780,7 @@ export default function App() {
               }
             ];
           });
+          triggerFlyToCart(null, product.image || product.images?.[0], '#C5A059');
           addToast({
             type: 'success',
             message: `Đã thêm "${product.name}" vào giỏ hàng thành công!`
@@ -729,5 +788,6 @@ export default function App() {
         }}
       />
     </div>
+    </MotionConfig>
   );
 }

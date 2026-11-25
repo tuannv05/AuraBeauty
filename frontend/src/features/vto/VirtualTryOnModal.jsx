@@ -1,5 +1,6 @@
 // frontend/src/features/vto/VirtualTryOnModal.jsx
-import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Sparkles,
   X,
@@ -7,17 +8,21 @@ import {
   Upload,
   ShoppingBag,
   Bot,
-  Check,
   ZoomIn,
   User,
   Sliders,
-  Sparkle
+  Sparkle,
+  RotateCcw,
+  Sun,
+  Moon,
+  SunMedium,
+  SplitSquareHorizontal,
+  Download,
+  Wand2
 } from 'lucide-react';
 import { apiSaveSkinProfile } from '../../api';
 import {
   renderCompleteMakeupLook,
-  analyzeSkinToneFromCanvas,
-  hexToRgba,
   FaceMeshJitterFilter
 } from './vtoEngine';
 import { LIP_OUTER_LOOP } from './faceLandmarks';
@@ -28,6 +33,7 @@ export const PRESET_MODELS = [
   {
     id: 'model-1-warm',
     name: 'Mẫu 1: Tone Ấm (Asian Warm)',
+    shortLabel: 'Tone Ấm',
     skinTone: 'WARM',
     skinHex: '#E8C6A8',
     itaAngle: 34.5,
@@ -38,6 +44,7 @@ export const PRESET_MODELS = [
   {
     id: 'model-2-fair',
     name: 'Mẫu 2: Tone Sáng (Fair Radiant)',
+    shortLabel: 'Tone Sáng',
     skinTone: 'COOL',
     skinHex: '#F6DDD0',
     itaAngle: 42.0,
@@ -48,6 +55,7 @@ export const PRESET_MODELS = [
   {
     id: 'model-3-medium',
     name: 'Mẫu 3: Tone Tự Nhiên (Neutral Medium)',
+    shortLabel: 'Tự Nhiên',
     skinTone: 'NEUTRAL',
     skinHex: '#E2B895',
     itaAngle: 28.5,
@@ -57,72 +65,143 @@ export const PRESET_MODELS = [
   }
 ];
 
-// Default Catalog for 4 categories
+const FINISH_VI = {
+  MATTE: 'Lì mịn',
+  VELVET: 'Nhung mềm',
+  GLOSSY: 'Căng bóng',
+  SATIN: 'Satin mịn',
+  SHIMMER: 'Ánh nhũ',
+  DEWY: 'Căng mọng'
+};
+
+const UNDERTONE_VI = {
+  ALL: 'Mọi tông da',
+  WARM: 'Da Ấm',
+  COOL: 'Da Lạnh',
+  NEUTRAL: 'Trung Tính'
+};
+
+// Calibrated Haute Couture VTO Catalog with rich, vivid, realistic shades
 export const DEFAULT_VTO_CATALOG = {
   LIPSTICK: {
     categoryName: 'Son môi',
-    icon: '💄',
+    shortName: 'Son môi',
     defaultProduct: {
       id: 'prod-vto-lip',
-      name: 'Son Lì Cao Cấp Velvet Matte Lip Tint',
-      price: 290000,
-      brand: 'Aura Cosmetics'
+      name: 'Son Lì Nhung Cao Cấp Aura Rouge Velvet',
+      price: 390000,
+      brand: 'Aura Couture'
     },
     shades: [
-      { skuCode: 'LIP-01', shadeName: '01 Ruby Matte (Đỏ Nhung)', hexColor: '#9B111E', finishType: 'MATTE', opacity: 0.85, glossiness: 0.05, shimmerIntensity: 0.0, bestUndertone: 'ALL' },
-      { skuCode: 'LIP-02', shadeName: '02 Brick Velvet (Đỏ Gạch)', hexColor: '#B84A39', finishType: 'VELVET', opacity: 0.82, glossiness: 0.15, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
-      { skuCode: 'LIP-03', shadeName: '03 Peach Gloss (Cam Đào Mọng)', hexColor: '#E06D77', finishType: 'GLOSSY', opacity: 0.75, glossiness: 0.85, shimmerIntensity: 0.2, bestUndertone: 'WARM' },
-      { skuCode: 'LIP-04', shadeName: '04 Berry Plum (Hồng Mận MLBB)', hexColor: '#722F37', finishType: 'SATIN', opacity: 0.82, glossiness: 0.40, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
-      { skuCode: 'LIP-05', shadeName: '05 Pomeloco (Cam San Hô)', hexColor: '#E8614D', finishType: 'MATTE', opacity: 0.80, glossiness: 0.10, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
-      { skuCode: 'LIP-06', shadeName: '06 Rosiental (Hoa Hồng Khô)', hexColor: '#C84B56', finishType: 'VELVET', opacity: 0.82, glossiness: 0.20, shimmerIntensity: 0.0, bestUndertone: 'ALL' }
+      { skuCode: 'LIP-01', shadeName: '01 Ruby Velvet (Đỏ Nhung)', hexColor: '#A61124', finishType: 'MATTE', opacity: 0.86, glossiness: 0.08, shimmerIntensity: 0.0, bestUndertone: 'ALL' },
+      { skuCode: 'LIP-02', shadeName: '02 Brick Terracotta (Đỏ Gạch)', hexColor: '#B83D2B', finishType: 'VELVET', opacity: 0.84, glossiness: 0.16, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
+      { skuCode: 'LIP-03', shadeName: '03 Peach Gloss (Cam Đào Mọng)', hexColor: '#E55B6E', finishType: 'GLOSSY', opacity: 0.80, glossiness: 0.88, shimmerIntensity: 0.18, bestUndertone: 'WARM' },
+      { skuCode: 'LIP-04', shadeName: '04 Berry Plum (Hồng Mận Tây)', hexColor: '#7A203E', finishType: 'SATIN', opacity: 0.85, glossiness: 0.42, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
+      { skuCode: 'LIP-05', shadeName: '05 Sunset Coral (Cam San Hô)', hexColor: '#E84F37', finishType: 'MATTE', opacity: 0.84, glossiness: 0.12, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
+      { skuCode: 'LIP-06', shadeName: '06 Rosewood MLBB (Hồng Đất)', hexColor: '#C84458', finishType: 'VELVET', opacity: 0.84, glossiness: 0.22, shimmerIntensity: 0.0, bestUndertone: 'ALL' }
     ]
   },
   BLUSH: {
     categoryName: 'Phấn má',
-    icon: '🌸',
+    shortName: 'Phấn má',
     defaultProduct: {
       id: 'prod-vto-blush',
-      name: 'Phấn Má Hồng Mịn Nhẹ Soft Glow',
-      price: 240000,
-      brand: 'Aura Cosmetics'
+      name: 'Phấn Má Lụa Tán Mịn Aura Silk Cheek',
+      price: 320000,
+      brand: 'Aura Couture'
     },
     shades: [
-      { skuCode: 'BLUSH-01', shadeName: '01 Coral Sunset', hexColor: '#F28482', finishType: 'MATTE', opacity: 0.38, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
-      { skuCode: 'BLUSH-02', shadeName: '02 Baby Pink', hexColor: '#F4978E', finishType: 'SATIN', opacity: 0.35, glossiness: 0.2, shimmerIntensity: 0.1, bestUndertone: 'COOL' },
-      { skuCode: 'BLUSH-03', shadeName: '03 Warm Terracotta', hexColor: '#CD6A51', finishType: 'MATTE', opacity: 0.34, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' }
-    ]
-  },
-  FOUNDATION: {
-    categoryName: 'Kem nền',
-    icon: '🧴',
-    defaultProduct: {
-      id: 'prod-vto-found',
-      name: 'Kem Nền Che Phủ Tự Nhiên Perfect Cover',
-      price: 450000,
-      brand: 'Aura Cosmetics'
-    },
-    shades: [
-      { skuCode: 'FND-21N', shadeName: '21N Ivory (Sáng)', hexColor: '#F3D6C6', finishType: 'SATIN', opacity: 0.28, glossiness: 0.1, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
-      { skuCode: 'FND-23W', shadeName: '23W Sand (Tự Nhiên)', hexColor: '#E5B899', finishType: 'MATTE', opacity: 0.32, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
-      { skuCode: 'FND-25N', shadeName: '25N Honey (Ấm)', hexColor: '#D8A47F', finishType: 'SATIN', opacity: 0.30, glossiness: 0.1, shimmerIntensity: 0.0, bestUndertone: 'WARM' }
+      { skuCode: 'BLUSH-01', shadeName: '01 Coral Sunset (Cam San Hô)', hexColor: '#EC6860', finishType: 'MATTE', opacity: 0.68, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
+      { skuCode: 'BLUSH-02', shadeName: '02 Rose Petal (Hồng Đào Pháp)', hexColor: '#E65886', finishType: 'SATIN', opacity: 0.66, glossiness: 0.2, shimmerIntensity: 0.25, bestUndertone: 'COOL' },
+      { skuCode: 'BLUSH-03', shadeName: '03 Warm Terracotta (Cam Đất)', hexColor: '#C6543E', finishType: 'MATTE', opacity: 0.68, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
+      { skuCode: 'BLUSH-04', shadeName: '04 Berry Flush (Hồng Mận)', hexColor: '#AF325B', finishType: 'VELVET', opacity: 0.64, glossiness: 0.1, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
+      { skuCode: 'BLUSH-05', shadeName: '05 Apricot Glow (Cam Mơ Nhũ)', hexColor: '#EE7B52', finishType: 'SHIMMER', opacity: 0.66, glossiness: 0.25, shimmerIntensity: 0.38, bestUndertone: 'WARM' },
+      { skuCode: 'BLUSH-06', shadeName: '06 Mauve Silk (Hồng Khô Tây)', hexColor: '#BA5672', finishType: 'SATIN', opacity: 0.66, glossiness: 0.15, shimmerIntensity: 0.20, bestUndertone: 'ALL' }
     ]
   },
   EYESHADOW: {
     categoryName: 'Phấn mắt',
-    icon: '✨',
+    shortName: 'Phấn mắt',
     defaultProduct: {
       id: 'prod-vto-eye',
-      name: 'Bảng Phấn Mắt 4 Ô Shimmer & Matte',
-      price: 320000,
-      brand: 'Aura Cosmetics'
+      name: 'Bảng Phấn Mắt Couture 6 Ô Nhũ & Lì',
+      price: 460000,
+      brand: 'Aura Couture'
     },
     shades: [
-      { skuCode: 'EYE-01', shadeName: '01 Bronze Gold', hexColor: '#A66E4E', finishType: 'SHIMMER', opacity: 0.50, glossiness: 0.3, shimmerIntensity: 0.8, bestUndertone: 'WARM' },
-      { skuCode: 'EYE-02', shadeName: '02 Dusty Rose', hexColor: '#C48B9F', finishType: 'MATTE', opacity: 0.50, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
-      { skuCode: 'EYE-03', shadeName: '03 Champagne Glow', hexColor: '#D4AF37', finishType: 'SHIMMER', opacity: 0.45, glossiness: 0.4, shimmerIntensity: 0.9, bestUndertone: 'ALL' }
+      { skuCode: 'EYE-01', shadeName: '01 Bronze Gold (Nâu Đồng Nhũ)', hexColor: '#9E5C32', finishType: 'SHIMMER', opacity: 0.78, glossiness: 0.3, shimmerIntensity: 0.75, bestUndertone: 'WARM' },
+      { skuCode: 'EYE-02', shadeName: '02 Dusty Rose (Hồng Đất Paris)', hexColor: '#BA5B78', finishType: 'MATTE', opacity: 0.76, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
+      { skuCode: 'EYE-03', shadeName: '03 Champagne Silk (Vàng Sâm Panh)', hexColor: '#CFA03C', finishType: 'SHIMMER', opacity: 0.74, glossiness: 0.4, shimmerIntensity: 0.85, bestUndertone: 'ALL' },
+      { skuCode: 'EYE-04', shadeName: '04 Smoky Plum (Tím Mận Khói)', hexColor: '#6E325C', finishType: 'SATIN', opacity: 0.80, glossiness: 0.2, shimmerIntensity: 0.45, bestUndertone: 'COOL' },
+      { skuCode: 'EYE-05', shadeName: '05 Peach Coral (Cam Đào Ánh Ngọc)', hexColor: '#DC7056', finishType: 'SHIMMER', opacity: 0.74, glossiness: 0.3, shimmerIntensity: 0.55, bestUndertone: 'WARM' },
+      { skuCode: 'EYE-06', shadeName: '06 Espresso Matte (Nâu Tây Sâu)', hexColor: '#5E3A2C', finishType: 'MATTE', opacity: 0.78, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'ALL' }
+    ]
+  },
+  FOUNDATION: {
+    categoryName: 'Cushion / Nền',
+    shortName: 'Kem nền',
+    defaultProduct: {
+      id: 'prod-vto-found',
+      name: 'Cushion Kiềm Dầu Căng Bóng Aura Lumière',
+      price: 540000,
+      brand: 'Aura Couture'
+    },
+    shades: [
+      { skuCode: 'FND-19C', shadeName: '19C Porcelain (Trắng Sứ)', hexColor: '#FCE8DC', finishType: 'SATIN', opacity: 0.42, glossiness: 0.2, shimmerIntensity: 0.0, bestUndertone: 'COOL' },
+      { skuCode: 'FND-21N', shadeName: '21N Ivory (Sáng Tự Nhiên)', hexColor: '#F3D4C0', finishType: 'DEWY', opacity: 0.40, glossiness: 0.3, shimmerIntensity: 0.0, bestUndertone: 'ALL' },
+      { skuCode: 'FND-23W', shadeName: '23W Sand (Trung Bình Ấm)', hexColor: '#E2B28E', finishType: 'MATTE', opacity: 0.42, glossiness: 0.0, shimmerIntensity: 0.0, bestUndertone: 'WARM' },
+      { skuCode: 'FND-25W', shadeName: '25W Honey (Nâu Mật Ong)', hexColor: '#CE956C', finishType: 'SATIN', opacity: 0.44, glossiness: 0.15, shimmerIntensity: 0.0, bestUndertone: 'WARM' }
     ]
   }
 };
+
+// One-Click Curated Signature Looks
+const CURATED_LOOKS = [
+  {
+    id: 'paris-muse',
+    name: 'Nàng Thơ Paris',
+    accent: '#C84458',
+    looks: {
+      LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.shades[5],
+      BLUSH: DEFAULT_VTO_CATALOG.BLUSH.shades[1],
+      EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.shades[1],
+      FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.shades[1]
+    }
+  },
+  {
+    id: 'red-carpet',
+    name: 'Thảm Đỏ Quyền Lực',
+    accent: '#A61124',
+    looks: {
+      LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.shades[0],
+      BLUSH: DEFAULT_VTO_CATALOG.BLUSH.shades[5],
+      EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.shades[3],
+      FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.shades[0]
+    }
+  },
+  {
+    id: 'seoul-glass',
+    name: 'Trong Veo Hàn Quốc',
+    accent: '#E55B6E',
+    looks: {
+      LIPSTICK: { ...DEFAULT_VTO_CATALOG.LIPSTICK.shades[2], lipStyle: 'gradient' },
+      BLUSH: DEFAULT_VTO_CATALOG.BLUSH.shades[4],
+      EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.shades[4],
+      FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.shades[1]
+    }
+  },
+  {
+    id: 'summer-bronze',
+    name: 'Nắng Hạ San Hô',
+    accent: '#E84F37',
+    looks: {
+      LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.shades[4],
+      BLUSH: DEFAULT_VTO_CATALOG.BLUSH.shades[0],
+      EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.shades[0],
+      FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.shades[2]
+    }
+  }
+];
 
 /**
  * Calculates macro bounding crop around lips and maps all landmarks to the cropped viewport.
@@ -163,34 +242,39 @@ export default function VirtualTryOnModal({
   onAddToCart = () => {},
   onAddToast = () => {}
 }) {
-  // Input mode: 'preset' (model photos) | 'camera' (webcam) | 'upload' (user photo)
+  // Input mode: 'preset' | 'camera' | 'upload'
   const [mode, setMode] = useState('preset');
   const [selectedModel, setSelectedModel] = useState(PRESET_MODELS[0]);
-  const [isMacroView, setIsMacroView] = useState(false); // Default to full portrait view so user sees complete look, easily toggleable!
+  const [isMacroView, setIsMacroView] = useState(false);
   const [uploadedImgUrl, setUploadedImgUrl] = useState(null);
   const [uploadedLandmarks, setUploadedLandmarks] = useState(null);
 
-  // Active Category tab: 'LIPSTICK' | 'BLUSH' | 'FOUNDATION' | 'EYESHADOW'
+  // Studio Lighting: 'natural' | 'evening' | 'daylight'
+  const [lightingMode, setLightingMode] = useState('natural');
+
+  // Active Category tab: 'LIPSTICK' | 'BLUSH' | 'EYESHADOW' | 'FOUNDATION'
   const [activeTab, setActiveTab] = useState('LIPSTICK');
 
-  // Active looks for multi-shop mix & match
+  // Active looks — start with a refined signature lip + subtle cheek so user immediately sees rich realism
   const [activeLooks, setActiveLooks] = useState({
     LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.shades[0],
-    BLUSH: null,
-    FOUNDATION: null,
-    EYESHADOW: null
+    BLUSH: DEFAULT_VTO_CATALOG.BLUSH.shades[1],
+    EYESHADOW: null,
+    FOUNDATION: null
   });
+  const [activePresetId, setActivePresetId] = useState(null);
 
   const [activeProducts, setActiveProducts] = useState({
     LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.defaultProduct,
     BLUSH: DEFAULT_VTO_CATALOG.BLUSH.defaultProduct,
-    FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.defaultProduct,
-    EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.defaultProduct
+    EYESHADOW: DEFAULT_VTO_CATALOG.EYESHADOW.defaultProduct,
+    FOUNDATION: DEFAULT_VTO_CATALOG.FOUNDATION.defaultProduct
   });
 
   // Split-slider (Before / After) comparison
   const [isSplitView, setIsSplitView] = useState(false);
-  const [splitPos, setSplitPos] = useState(50); // percentage 0 to 100
+  const [splitPos, setSplitPos] = useState(50);
+  const isDraggingSplitRef = useRef(false);
 
   // Skin Analysis Result
   const [detectedSkin, setDetectedSkin] = useState({
@@ -215,7 +299,7 @@ export default function VirtualTryOnModal({
   const jitterFilterRef = useRef(new FaceMeshJitterFilter(478, 1.0, 0.007));
   const [cameraError, setCameraError] = useState(null);
 
-  // GPU Optimization: Pause background animations ONLY while VTO Studio modal is actually OPEN
+  // GPU Optimization: Pause background animations ONLY while VTO Studio modal is OPEN
   useEffect(() => {
     if (!isOpen) {
       document.body.classList.remove('vto-active-no-anim');
@@ -238,14 +322,14 @@ export default function VirtualTryOnModal({
       const cat = DEFAULT_VTO_CATALOG[rawCat] ? rawCat : 'LIPSTICK';
       setActiveTab(cat);
 
-      // Match chosen variant if provided
       let targetShade = vto.shades[0];
       if (initialVariant) {
         const vSku = initialVariant.skuCode || initialVariant.sku;
         const vName = initialVariant.name || initialVariant.title || initialVariant.attributes?.Shade;
         const matched = vto.shades.find(
-          (s) => (vSku && s.skuCode === vSku) ||
-                 (vName && s.shadeName && (vName.includes(s.shadeName) || s.shadeName.includes(vName)))
+          (s) =>
+            (vSku && s.skuCode === vSku) ||
+            (vName && s.shadeName && (vName.includes(s.shadeName) || s.shadeName.includes(vName)))
         );
         if (matched) targetShade = matched;
       }
@@ -266,7 +350,6 @@ export default function VirtualTryOnModal({
         setActiveLooks(prev => ({ ...prev, [detectedCat]: DEFAULT_VTO_CATALOG[detectedCat].shades[0] }));
         setActiveProducts(prev => ({ ...prev, [detectedCat]: initialProduct }));
       } else {
-        // If product is skincare/bodycare, keep elegant default VTO lipstick
         setActiveTab('LIPSTICK');
         setActiveLooks(prev => ({ ...prev, LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.shades[0] }));
         setActiveProducts(prev => ({ ...prev, LIPSTICK: DEFAULT_VTO_CATALOG.LIPSTICK.defaultProduct }));
@@ -292,13 +375,12 @@ export default function VirtualTryOnModal({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const w = canvas.width || 500;
-    const h = canvas.height || 500;
+    const w = canvas.width || 560;
+    const h = canvas.height || 560;
     ctx.clearRect(0, 0, w, h);
 
     const splitRatio = isSplitView ? splitPos / 100 : 1.0;
 
-    // 1. Draw Background Image or Video
     if (mode === 'camera' && videoRef.current && videoRef.current.readyState >= 2) {
       ctx.save();
       ctx.translate(w, 0);
@@ -306,29 +388,24 @@ export default function VirtualTryOnModal({
       ctx.drawImage(videoRef.current, 0, 0, w, h);
       ctx.restore();
 
-      // In camera mode, if landmarker has results
       if (landmarkerRef.current) {
         try {
           const res = landmarkerRef.current.detectForVideo(videoRef.current, performance.now());
           if (res.faceLandmarks && res.faceLandmarks.length > 0) {
             const rawLandmarks = res.faceLandmarks[0];
-            // Mirror x coordinate because video is mirrored
             const mirrored = rawLandmarks.map(p => ({ x: 1 - p.x, y: p.y, z: p.z }));
-            // Apply 1€ Filter for real-time 60 FPS jitter-free tracking
             const smoothed = jitterFilterRef.current.filterLandmarks(mirrored);
-            renderCompleteMakeupLook(ctx, smoothed, w, h, activeLooks, splitRatio);
+            renderCompleteMakeupLook(ctx, smoothed, w, h, activeLooks, splitRatio, lightingMode);
           }
         } catch (e) {}
       }
     } else if (mode === 'upload' && cachedImgRef.current) {
       const img = cachedImgRef.current;
       ctx.drawImage(img, 0, 0, w, h);
-
       if (uploadedLandmarks) {
-        renderCompleteMakeupLook(ctx, uploadedLandmarks, w, h, activeLooks, splitRatio);
+        renderCompleteMakeupLook(ctx, uploadedLandmarks, w, h, activeLooks, splitRatio, lightingMode);
       }
     } else if (cachedImgRef.current && selectedModel) {
-      // PRESET MODEL MODE: Using exact 478 MediaPipe landmarks
       const img = cachedImgRef.current;
       const landmarks = selectedModel.landmarks || presetLandmarksData[selectedModel.fileName];
 
@@ -338,29 +415,27 @@ export default function VirtualTryOnModal({
       }
 
       if (isMacroView) {
-        // CẬN MÔI (MACRO CLOSE-UP LIP VIEW)
         const macro = computeMacroTransform(landmarks);
         if (macro) {
-          const naturalW = img.naturalWidth || 500;
-          const naturalH = img.naturalHeight || 500;
+          const naturalW = img.naturalWidth || 560;
+          const naturalH = img.naturalHeight || 560;
           const sx = macro.cropX * naturalW;
           const sy = macro.cropY * naturalH;
           const sw = macro.cropSize * naturalW;
           const sh = macro.cropSize * naturalH;
 
           ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-          renderCompleteMakeupLook(ctx, macro.macroLandmarks, w, h, activeLooks, splitRatio);
+          renderCompleteMakeupLook(ctx, macro.macroLandmarks, w, h, activeLooks, splitRatio, lightingMode);
         } else {
           ctx.drawImage(img, 0, 0, w, h);
-          renderCompleteMakeupLook(ctx, landmarks, w, h, activeLooks, splitRatio);
+          renderCompleteMakeupLook(ctx, landmarks, w, h, activeLooks, splitRatio, lightingMode);
         }
       } else {
-        // TOÀN MẶT (FULL PORTRAIT VIEW)
         ctx.drawImage(img, 0, 0, w, h);
-        renderCompleteMakeupLook(ctx, landmarks, w, h, activeLooks, splitRatio);
+        renderCompleteMakeupLook(ctx, landmarks, w, h, activeLooks, splitRatio, lightingMode);
       }
     }
-  }, [mode, selectedModel, isMacroView, isSplitView, splitPos, activeLooks, uploadedLandmarks]);
+  }, [mode, selectedModel, isMacroView, isSplitView, splitPos, activeLooks, uploadedLandmarks, lightingMode]);
 
   // Camera Management with 3-tier resilient constraints & leak-free track cleanup
   const startCamera = async () => {
@@ -368,21 +443,18 @@ export default function VirtualTryOnModal({
       setCameraError(null);
       let stream = null;
 
-      // Tier 1: Ideal 720p HD 16:9 for modern laptop webcams
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
           audio: false
         });
       } catch (tier1Err) {
-        // Tier 2: Flexible user-facing video
         try {
           stream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: 'user' },
             audio: false
           });
         } catch (tier2Err) {
-          // Tier 3: Basic unconstrained video
           stream = await navigator.mediaDevices.getUserMedia({
             video: true,
             audio: false
@@ -404,13 +476,13 @@ export default function VirtualTryOnModal({
       console.warn('Webcam connection error:', err);
       let message = 'Không thể mở Camera.';
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        message = 'Trình duyệt đang chặn quyền truy cập Camera. Vui lòng nhấn vào biểu tượng ổ khóa 🔒 trên thanh địa chỉ và chọn "Cho phép" (Allow Camera).';
+        message = 'Trình duyệt đang chặn quyền Camera. Vui lòng nhấn biểu tượng ổ khóa trên thanh địa chỉ và chọn "Cho phép".';
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        message = 'Không tìm thấy thiết bị Webcam trên laptop của bạn. Đã tự động chuyển sang chế độ Người mẫu chuẩn Studio.';
+        message = 'Không tìm thấy Webcam trên thiết bị. Đã tự động chuyển sang Người mẫu Studio.';
       } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
-        message = 'Webcam đang bị ứng dụng khác (Zoom, Teams, Meet) chiếm dụng. Đã tự động chuyển sang chế độ Người mẫu chuẩn Studio.';
+        message = 'Webcam đang được ứng dụng khác sử dụng. Đã chuyển sang Người mẫu Studio.';
       } else {
-        message = `Không thể kết nối camera (${err.message || 'Lỗi thiết bị'}). Đã chuyển sang chế độ Người mẫu chuẩn Studio.`;
+        message = `Không thể kết nối camera (${err.message || 'Lỗi thiết bị'}). Đã chuyển sang Người mẫu Studio.`;
       }
       setCameraError(message);
       setMode('preset');
@@ -428,20 +500,13 @@ export default function VirtualTryOnModal({
     }
   };
 
-  // Always release camera when modal is closed or unmounted
   useEffect(() => {
-    if (!isOpen) {
-      stopCamera();
-    }
-    return () => {
-      stopCamera();
-    };
+    if (!isOpen) stopCamera();
+    return () => stopCamera();
   }, [isOpen]);
 
-  // Image preloading without CORS restriction
   useEffect(() => {
-    if (!isOpen) return;
-    if (mode === 'camera') return;
+    if (!isOpen || mode === 'camera') return;
 
     const img = new Image();
     img.src = mode === 'upload' && uploadedImgUrl ? uploadedImgUrl : selectedModel.img;
@@ -455,7 +520,6 @@ export default function VirtualTryOnModal({
     }
   }, [isOpen, mode, selectedModel, uploadedImgUrl, renderCurrentFrame]);
 
-  // Render loop
   useEffect(() => {
     if (!isOpen) return;
     let animId;
@@ -473,7 +537,6 @@ export default function VirtualTryOnModal({
     };
   }, [isOpen, mode, renderCurrentFrame]);
 
-  // File Upload Handler
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -482,13 +545,10 @@ export default function VirtualTryOnModal({
       setMode('upload');
       setIsMacroView(false);
       stopCamera();
-
-      // Use model 1 landmarks as initial fallback for uploaded photo
       setUploadedLandmarks(presetLandmarksData['model1_warm.jpg']);
     }
   };
 
-  // Save detected skin tone to user account profile
   const handleSaveSkinProfile = async () => {
     setIsSavingSkin(true);
     setSkinSaveSuccess(false);
@@ -499,12 +559,10 @@ export default function VirtualTryOnModal({
         itaAngle: detectedSkin.itaAngle
       });
       setSkinSaveSuccess(true);
-      if (onAddToast) {
-        onAddToast({
-          type: 'success',
-          message: `Đã lưu hồ sơ da: Tone ${detectedSkin.undertone} (${detectedSkin.hexColor}) vào tài khoản!`
-        });
-      }
+      onAddToast?.({
+        type: 'success',
+        message: `Đã lưu hồ sơ tông da ${detectedSkin.undertone} (${detectedSkin.hexColor}) vào tài khoản!`
+      });
       setTimeout(() => setSkinSaveSuccess(false), 3000);
     } catch (err) {
       console.error('Failed to save skin profile:', err);
@@ -513,7 +571,6 @@ export default function VirtualTryOnModal({
     }
   };
 
-  // Launch AI Advisor SSE Stream for current shade
   const handleAskAiAdvisor = () => {
     const currentLook = activeLooks[activeTab];
     if (!currentLook) return;
@@ -521,7 +578,10 @@ export default function VirtualTryOnModal({
     setIsAiDrawerOpen(true);
     setIsAiStreaming(true);
 
-    const product = activeProducts[activeTab] || { name: DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.name || 'Son Môi', id: 'vto-item' };
+    const product = activeProducts[activeTab] || {
+      name: DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.name || 'Son Môi',
+      id: 'vto-item'
+    };
     setAiChatMessages([{ role: 'ASSISTANT', content: '' }]);
 
     const params = new URLSearchParams({
@@ -555,7 +615,6 @@ export default function VirtualTryOnModal({
     }, 12000);
   };
 
-  // Add all active look items to Cart
   const handleBuyActiveLook = () => {
     const itemsToAdd = [];
     Object.entries(activeLooks).forEach(([catKey, shade]) => {
@@ -577,23 +636,47 @@ export default function VirtualTryOnModal({
     if (itemsToAdd.length === 0) return;
 
     itemsToAdd.forEach(item => onAddToCart(item));
-    if (onAddToast) {
-      onAddToast({
-        type: 'success',
-        message: `Đã thêm trọn bộ ${itemsToAdd.length} món trang điểm AR vào giỏ hàng!`
-      });
-    }
+    onAddToast?.({
+      type: 'success',
+      message: `Đã thêm trọn bộ ${itemsToAdd.length} món trang điểm AR vào giỏ hàng!`
+    });
   };
 
   const selectShade = (catKey, shade) => {
-    setActiveLooks(prev => ({ ...prev, [catKey]: shade }));
+    setActivePresetId(null);
+    setActiveLooks(prev => ({ ...prev, [catKey]: { ...shade } }));
   };
 
   const removeShade = (catKey) => {
+    setActivePresetId(null);
     setActiveLooks(prev => ({ ...prev, [catKey]: null }));
   };
 
-  // Snapshot PNG export
+  const applyCuratedLook = (preset) => {
+    setActivePresetId(preset.id);
+    setIsMacroView(false);
+    setActiveLooks({
+      LIPSTICK: { ...preset.looks.LIPSTICK },
+      BLUSH: { ...preset.looks.BLUSH },
+      EYESHADOW: { ...preset.looks.EYESHADOW },
+      FOUNDATION: { ...preset.looks.FOUNDATION }
+    });
+  };
+
+  const handleResetAllLooks = () => {
+    setActivePresetId(null);
+    setActiveLooks({ LIPSTICK: null, BLUSH: null, EYESHADOW: null, FOUNDATION: null });
+  };
+
+  // Interactive direct drag on canvas when Split View is enabled
+  const updateSplitFromClientX = (clientX) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const pct = Math.max(2, Math.min(98, Math.round(((clientX - rect.left) / rect.width) * 100)));
+    setSplitPos(pct);
+  };
+
   const handleDownloadSnapshot = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -603,28 +686,36 @@ export default function VirtualTryOnModal({
       link.download = `aura-tryon-look-${Date.now()}.png`;
       link.href = dataUrl;
       link.click();
-      if (onAddToast) {
-        onAddToast({
-          type: 'success',
-          message: 'Đã lưu ảnh chân dung thử màu về thiết bị!'
-        });
-      }
+      onAddToast?.({
+        type: 'success',
+        message: 'Đã lưu ảnh chân dung thử màu chất lượng cao về thiết bị!'
+      });
     } catch (err) {
-      console.error('Snapshot export error:', err);
-      if (onAddToast) {
-        onAddToast({
-          type: 'error',
-          message: 'Không thể xuất ảnh do giới hạn bảo mật trình duyệt.'
-        });
-      }
+      onAddToast?.({
+        type: 'error',
+        message: 'Không thể xuất ảnh do giới hạn bảo mật trình duyệt.'
+      });
     }
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        stopCamera();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
-  const currentTabShades = (activeProducts[activeTab]?.vtoConfig?.shades)
-    || DEFAULT_VTO_CATALOG[activeTab]?.shades
-    || DEFAULT_VTO_CATALOG.LIPSTICK.shades;
+  const currentTabShades =
+    activeProducts[activeTab]?.vtoConfig?.shades ||
+    DEFAULT_VTO_CATALOG[activeTab]?.shades ||
+    DEFAULT_VTO_CATALOG.LIPSTICK.shades;
 
   const activeLookCount = Object.values(activeLooks).filter(Boolean).length;
   const totalActivePrice = Object.entries(activeLooks).reduce((sum, [catKey, shade]) => {
@@ -633,142 +724,164 @@ export default function VirtualTryOnModal({
     return sum + (p.price || (p.variants?.[0]?.price) || 290000);
   }, 0);
 
-  return (
+  const modalContent = (
     <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          stopCamera();
+          onClose();
+        }
+      }}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 1500,
-        backgroundColor: 'rgba(10, 15, 30, 0.88)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        zIndex: 99999,
+        backgroundColor: 'rgba(10, 7, 6, 0.88)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: '14px',
         animation: 'fadeIn 200ms ease'
       }}
     >
       <div
         style={{
           position: 'relative',
-          width: '1120px',
+          width: '1220px',
           maxWidth: '98vw',
-          height: '92vh',
-          maxHeight: '860px',
-          backgroundColor: '#0f172a',
-          border: '1px solid #334155',
-          borderRadius: '24px',
-          boxShadow: '0 25px 60px -15px rgba(0,0,0,0.7)',
+          height: '93vh',
+          maxHeight: '880px',
+          background: 'linear-gradient(155deg, #161110 0%, #0E0A09 55%, #140D10 100%)',
+          border: '1px solid rgba(212, 175, 106, 0.28)',
+          borderRadius: '26px',
+          boxShadow: '0 32px 80px -12px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,240,215,0.08)',
           overflow: 'hidden',
           display: 'flex',
-          flexDirection: 'column'
+          flexDirection: 'column',
+          color: '#FAF6F1'
         }}
       >
-        {/* Header Bar */}
+        {/* TOP HAUTE COUTURE STUDIO BAR */}
         <div
           style={{
-            padding: '14px 24px',
-            backgroundColor: '#020617',
-            borderBottom: '1px solid #1e293b',
+            padding: '13px 22px',
+            background: 'linear-gradient(90deg, rgba(24,18,16,0.98) 0%, rgba(16,11,10,0.98) 100%)',
+            borderBottom: '1px solid rgba(212, 175, 106, 0.18)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            color: '#ffffff'
+            gap: '12px',
+            flexWrap: 'wrap'
           }}
         >
+          {/* Brand Title */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
                 width: '38px',
                 height: '38px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #f43f5e 0%, #d97706 100%)',
+                background: 'linear-gradient(135deg, #D4AF6A 0%, #9E1B3A 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 14px rgba(244, 63, 94, 0.35)',
-                color: '#ffffff'
+                boxShadow: '0 6px 18px rgba(158, 27, 58, 0.35)',
+                color: '#FFFDF9'
               }}
             >
-              <Sparkles size={20} />
+              <Sparkles size={19} />
             </div>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h2 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#ffffff', letterSpacing: '-0.01em' }}>
-                  Aura Virtual Try-On
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <h2
+                  style={{
+                    fontFamily: '"Cormorant Garamond", "Playfair Display", Georgia, serif',
+                    fontSize: '21px',
+                    fontWeight: 700,
+                    margin: 0,
+                    color: '#FDF8F2',
+                    letterSpacing: '0.02em'
+                  }}
+                >
+                  Aura Beauty Atelier — AR 3D
                 </h2>
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: 750,
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
                     textTransform: 'uppercase',
-                    padding: '2px 8px',
+                    padding: '3px 9px',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(244, 63, 94, 0.2)',
-                    color: '#fda4af',
-                    border: '1px solid rgba(244, 63, 94, 0.35)'
+                    backgroundColor: 'rgba(212, 175, 106, 0.14)',
+                    color: '#E8CFA0',
+                    border: '1px solid rgba(212, 175, 106, 0.35)'
                   }}
                 >
-                  MediaPipe 478 3D AI
+                  478 Mesh PBR
                 </span>
               </div>
-              <p style={{ fontSize: '11.5px', color: '#94a3b8', margin: '2px 0 0 0' }}>
-                Khớp chuẩn từng đường viền môi & khuôn mặt • Không lem • Giữ nguyên vân môi tự nhiên
+              <p style={{ fontSize: '11.5px', color: '#B4A599', margin: '1px 0 0 0' }}>
+                Chuẩn sắc độ từng chất liệu son, má hồng, phấn mắt & nền • Không lem răng & nhãn cầu
               </p>
             </div>
           </div>
 
-          {/* Top Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {/* View Zoom Toggle (Toàn mặt vs Cận môi) */}
+          {/* Studio Header Controls */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            {/* View Zoom Toggle */}
             {mode === 'preset' && (
               <div
                 style={{
-                  backgroundColor: '#1e293b',
+                  backgroundColor: 'rgba(255,255,255,0.04)',
                   padding: '3px',
                   borderRadius: '10px',
                   display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  border: '1px solid #334155'
+                  gap: '3px',
+                  border: '1px solid rgba(212, 175, 106, 0.2)'
                 }}
               >
                 <button
+                  type="button"
                   onClick={() => setIsMacroView(false)}
                   style={{
-                    padding: '6px 12px',
+                    padding: '6px 11px',
                     borderRadius: '7px',
                     fontSize: '11.5px',
                     fontWeight: 650,
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: !isMacroView ? '#e11d48' : 'transparent',
-                    color: !isMacroView ? '#ffffff' : '#cbd5e1',
-                    boxShadow: !isMacroView ? '0 2px 8px rgba(225, 29, 72, 0.4)' : 'none',
+                    gap: '5px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: !isMacroView ? 'linear-gradient(135deg, #B91C47, #881337)' : 'transparent',
+                    color: !isMacroView ? '#FFFDF9' : '#B4A599',
                     transition: 'all 150ms ease'
                   }}
                 >
-                  <User size={13} /> 👤 Toàn Mặt
+                  <User size={13} /> Toàn Mặt
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIsMacroView(true)}
                   style={{
-                    padding: '6px 12px',
+                    padding: '6px 11px',
                     borderRadius: '7px',
                     fontSize: '11.5px',
                     fontWeight: 650,
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '4px',
-                    backgroundColor: isMacroView ? '#e11d48' : 'transparent',
-                    color: isMacroView ? '#ffffff' : '#cbd5e1',
-                    boxShadow: isMacroView ? '0 2px 8px rgba(225, 29, 72, 0.4)' : 'none',
+                    gap: '5px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    background: isMacroView ? 'linear-gradient(135deg, #B91C47, #881337)' : 'transparent',
+                    color: isMacroView ? '#FFFDF9' : '#B4A599',
                     transition: 'all 150ms ease'
                   }}
                 >
-                  <ZoomIn size={13} /> 🔍 Cận Môi
+                  <ZoomIn size={13} /> Cận Môi
                 </button>
               </div>
             )}
@@ -776,276 +889,423 @@ export default function VirtualTryOnModal({
             {/* Input Mode Selector */}
             <div
               style={{
-                backgroundColor: '#1e293b',
+                backgroundColor: 'rgba(255,255,255,0.04)',
                 padding: '3px',
                 borderRadius: '10px',
                 display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                border: '1px solid #334155'
+                gap: '3px',
+                border: '1px solid rgba(212, 175, 106, 0.2)'
               }}
             >
               <button
+                type="button"
                 onClick={() => { stopCamera(); setMode('preset'); }}
                 style={{
-                  padding: '6px 12px',
+                  padding: '6px 11px',
                   borderRadius: '7px',
                   fontSize: '11.5px',
                   fontWeight: 650,
-                  backgroundColor: mode === 'preset' ? '#e11d48' : 'transparent',
-                  color: mode === 'preset' ? '#ffffff' : '#cbd5e1',
-                  transition: 'all 150ms ease'
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: mode === 'preset' ? 'rgba(212, 175, 106, 0.22)' : 'transparent',
+                  color: mode === 'preset' ? '#F5E1B9' : '#B4A599'
                 }}
               >
-                🖼️ Ảnh Mẫu
+                Người Mẫu
               </button>
               <button
+                type="button"
                 onClick={startCamera}
                 style={{
-                  padding: '6px 12px',
+                  padding: '6px 11px',
                   borderRadius: '7px',
                   fontSize: '11.5px',
                   fontWeight: 650,
-                  backgroundColor: mode === 'camera' ? '#e11d48' : 'transparent',
-                  color: mode === 'camera' ? '#ffffff' : '#cbd5e1',
-                  transition: 'all 150ms ease'
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  background: mode === 'camera' ? 'linear-gradient(135deg, #B91C47, #881337)' : 'transparent',
+                  color: mode === 'camera' ? '#FFFDF9' : '#B4A599'
                 }}
               >
-                📹 Webcam
+                <Camera size={13} /> Webcam
               </button>
             </div>
 
-            {/* Before / After Split Toggle */}
+            {/* Split Compare */}
             <button
+              type="button"
               onClick={() => setIsSplitView(!isSplitView)}
               style={{
-                padding: '6px 12px',
+                padding: '7px 12px',
                 borderRadius: '10px',
                 fontSize: '11.5px',
                 fontWeight: 650,
-                border: isSplitView ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid #334155',
-                backgroundColor: isSplitView ? 'rgba(245, 158, 11, 0.15)' : '#1e293b',
-                color: isSplitView ? '#fcd34d' : '#cbd5e1',
+                border: isSplitView ? '1px solid rgba(212, 175, 106, 0.65)' : '1px solid rgba(255,255,255,0.12)',
+                backgroundColor: isSplitView ? 'rgba(212, 175, 106, 0.16)' : 'rgba(255,255,255,0.04)',
+                color: isSplitView ? '#F5E1B9' : '#D4C8BE',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                cursor: 'pointer',
-                transition: 'all 150ms ease'
+                cursor: 'pointer'
               }}
             >
-              ⬌ {isSplitView ? 'Tắt So Sánh' : 'So Sánh'}
+              <SplitSquareHorizontal size={14} />
+              {isSplitView ? 'Tắt So Sánh' : 'So Sánh Trước/Sau'}
             </button>
 
-            {/* Snapshot Download Button */}
+            {/* Snapshot */}
             <button
+              type="button"
               onClick={handleDownloadSnapshot}
               title="Lưu ảnh thử màu về máy"
               style={{
-                padding: '6px 12px',
+                padding: '7px 12px',
                 borderRadius: '10px',
                 fontSize: '11.5px',
                 fontWeight: 650,
-                border: '1px solid #334155',
-                backgroundColor: '#1e293b',
-                color: '#cbd5e1',
+                border: '1px solid rgba(255,255,255,0.12)',
+                backgroundColor: 'rgba(255,255,255,0.04)',
+                color: '#D4C8BE',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
-                cursor: 'pointer',
-                transition: 'all 150ms ease'
+                gap: '5px',
+                cursor: 'pointer'
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#334155'; e.currentTarget.style.color = '#ffffff'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1e293b'; e.currentTarget.style.color = '#cbd5e1'; }}
             >
-              📸 Chụp Ảnh
+              <Download size={13} /> Lưu Ảnh
             </button>
 
-            {/* Close Button */}
+            {/* Close */}
             <button
+              type="button"
               onClick={() => { stopCamera(); onClose(); }}
+              aria-label="Đóng buồng thử son AR"
+              title="Đóng (ESC)"
               style={{
-                width: '32px',
-                height: '32px',
+                width: '34px',
+                height: '34px',
                 borderRadius: '50%',
-                backgroundColor: '#1e293b',
-                border: '1px solid #334155',
-                color: '#cbd5e1',
+                backgroundColor: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(212, 175, 106, 0.25)',
+                color: '#FAF6F1',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                transition: 'all 150ms ease'
+                flexShrink: 0
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#334155'; e.currentTarget.style.color = '#ffffff'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1e293b'; e.currentTarget.style.color = '#cbd5e1'; }}
             >
-              <X size={16} />
+              <X size={17} />
             </button>
           </div>
         </div>
 
-        {/* Camera error notification if any */}
+        {/* Camera Error Banner */}
         {cameraError && (
           <div
             style={{
-              padding: '8px 20px',
-              backgroundColor: 'rgba(245, 158, 11, 0.15)',
-              borderBottom: '1px solid rgba(245, 158, 11, 0.3)',
-              color: '#fef3c7',
-              fontSize: '11.5px',
+              padding: '8px 22px',
+              backgroundColor: 'rgba(217, 119, 6, 0.14)',
+              borderBottom: '1px solid rgba(217, 119, 6, 0.3)',
+              color: '#FDE68A',
+              fontSize: '12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between'
             }}
           >
-            <span>⚠️ {cameraError}</span>
+            <span>{cameraError}</span>
             <button
+              type="button"
               onClick={() => setCameraError(null)}
-              style={{ textDecoration: 'underline', fontWeight: 650, color: '#fcd34d' }}
+              style={{ background: 'none', border: 'none', textDecoration: 'underline', fontWeight: 700, color: '#FDE68A', cursor: 'pointer' }}
             >
-              Đã hiểu
+              Đóng thông báo
             </button>
           </div>
         )}
 
-        {/* Main Workspace Body */}
-        <div style={{ position: 'relative', flex: 1, display: 'flex', overflow: 'hidden', backgroundColor: '#020617' }}>
-          {/* Left: Viewport */}
+        {/* MAIN WORKSPACE */}
+        <div style={{ position: 'relative', flex: 1, display: 'flex', overflow: 'hidden' }}>
+          {/* LEFT: MIRROR VIEWPORT STAGE */}
           <div
             style={{
               position: 'relative',
               flex: 1,
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '16px',
+              padding: '18px 20px',
               overflow: 'hidden',
-              backgroundColor: 'rgba(0, 0, 0, 0.5)'
+              background: 'radial-gradient(circle at 50% 42%, rgba(158, 27, 58, 0.12) 0%, rgba(14, 10, 9, 0.98) 70%)'
             }}
           >
-            {/* Hidden video stream */}
             <video ref={videoRef} playsInline muted style={{ display: 'none' }} />
 
-            {/* Canvas Viewport */}
+            {/* Studio Mirror Frame */}
             <div
               style={{
                 position: 'relative',
-                width: '500px',
-                maxWidth: '100%',
+                width: 'min(545px, 100%)',
                 aspectRatio: '1 / 1',
-                borderRadius: '20px',
+                maxHeight: 'calc(93vh - 150px)',
+                borderRadius: '22px',
                 overflow: 'hidden',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)',
-                border: '1px solid #1e293b',
-                backgroundColor: '#0f172a',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 106, 0.3)',
+                backgroundColor: '#120D0C',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
               }}
+              onPointerDown={(e) => {
+                if (!isSplitView) return;
+                isDraggingSplitRef.current = true;
+                updateSplitFromClientX(e.clientX);
+              }}
+              onPointerMove={(e) => {
+                if (!isSplitView || !isDraggingSplitRef.current) return;
+                updateSplitFromClientX(e.clientX);
+              }}
+              onPointerUp={() => { isDraggingSplitRef.current = false; }}
+              onPointerLeave={() => { isDraggingSplitRef.current = false; }}
             >
               <canvas
                 ref={canvasRef}
-                width={500}
-                height={500}
-                style={{ width: '100%', height: '100%', objectFit: 'contain', cursor: 'crosshair', display: 'block' }}
+                width={560}
+                height={560}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  cursor: isSplitView ? 'ew-resize' : 'default',
+                  display: 'block',
+                  userSelect: 'none'
+                }}
               />
 
-              {/* Floating Skin Tone Badge */}
+              {/* Top-Left Skin Tone Pill */}
               <div
                 style={{
                   position: 'absolute',
                   top: '12px',
                   left: '12px',
                   zIndex: 10,
-                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(51, 65, 85, 0.8)',
+                  backgroundColor: 'rgba(18, 13, 12, 0.86)',
+                  backdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(212, 175, 106, 0.28)',
                   borderRadius: '14px',
-                  padding: '8px 14px',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-                  color: '#ffffff',
+                  padding: '7px 12px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '10px'
+                  gap: '9px'
                 }}
               >
                 <div
                   style={{
-                    width: '20px',
-                    height: '20px',
+                    width: '18px',
+                    height: '18px',
                     borderRadius: '50%',
-                    border: '2px solid rgba(255, 255, 255, 0.8)',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+                    border: '2px solid #E8CFA0',
                     backgroundColor: detectedSkin.hexColor
                   }}
                 />
-                <div style={{ fontSize: '11px' }}>
-                  <div style={{ fontWeight: 600 }}>
-                    Tông da: <span style={{ color: '#fda4af', fontWeight: 800 }}>{detectedSkin.undertone}</span>
-                    <span style={{ color: '#94a3b8', fontWeight: 400, marginLeft: '4px' }}>({detectedSkin.itaAngle}°)</span>
+                <div style={{ fontSize: '11px', lineHeight: 1.25 }}>
+                  <div style={{ fontWeight: 700, color: '#FAF6F1' }}>
+                    Tông da: <span style={{ color: '#E8CFA0' }}>{UNDERTONE_VI[detectedSkin.undertone] || detectedSkin.undertone}</span>
                   </div>
-                  <div style={{ fontSize: '10px', color: '#94a3b8' }}>
-                    Mã màu: <code style={{ color: '#cbd5e1', fontFamily: 'monospace' }}>{detectedSkin.hexColor}</code>
+                  <div style={{ fontSize: '10px', color: '#A6978B' }}>
+                    ITA {detectedSkin.itaAngle}° • {detectedSkin.hexColor}
                   </div>
                 </div>
-
                 <button
+                  type="button"
                   onClick={handleSaveSkinProfile}
                   disabled={isSavingSkin}
                   style={{
-                    marginLeft: '8px',
-                    padding: '4px 10px',
-                    backgroundColor: skinSaveSuccess ? '#10b981' : '#e11d48',
-                    color: '#ffffff',
+                    marginLeft: '4px',
+                    padding: '4px 9px',
+                    background: skinSaveSuccess ? '#059669' : 'rgba(212, 175, 106, 0.2)',
+                    color: skinSaveSuccess ? '#FFFFFF' : '#F5E1B9',
+                    border: '1px solid rgba(212, 175, 106, 0.4)',
                     fontSize: '10.5px',
                     fontWeight: 700,
                     borderRadius: '8px',
-                    boxShadow: '0 2px 8px rgba(225, 29, 72, 0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
                     cursor: 'pointer'
                   }}
                 >
-                  {isSavingSkin ? 'Đang lưu...' : skinSaveSuccess ? '✓ Đã Lưu' : '💾 Lưu Hồ Sơ'}
+                  {isSavingSkin ? 'Đang lưu...' : skinSaveSuccess ? '✓ Đã lưu' : 'Lưu tông da'}
                 </button>
               </div>
 
-              {/* Split Slider Bar */}
+              {/* Top-Right Studio Lighting Switcher */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '12px',
+                  zIndex: 10,
+                  display: 'flex',
+                  gap: '4px',
+                  backgroundColor: 'rgba(18, 13, 12, 0.86)',
+                  backdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(212, 175, 106, 0.24)',
+                  borderRadius: '11px',
+                  padding: '4px'
+                }}
+              >
+                {[
+                  { id: 'natural', label: 'Tự nhiên', Icon: SunMedium },
+                  { id: 'evening', label: 'Ánh tiệc', Icon: Moon },
+                  { id: 'daylight', label: 'Nắng mai', Icon: Sun }
+                ].map(({ id, label, Icon }) => {
+                  const active = lightingMode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setLightingMode(id)}
+                      style={{
+                        padding: '4px 8px',
+                        borderRadius: '7px',
+                        border: 'none',
+                        fontSize: '10px',
+                        fontWeight: 650,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        backgroundColor: active ? 'rgba(212, 175, 106, 0.24)' : 'transparent',
+                        color: active ? '#F5E1B9' : '#9E8F84'
+                      }}
+                    >
+                      <Icon size={11} /> {label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Split Before/After Labels */}
               {isSplitView && (
+                <>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '62px',
+                      left: '14px',
+                      padding: '3px 9px',
+                      borderRadius: '999px',
+                      backgroundColor: 'rgba(14,10,9,0.72)',
+                      color: '#D4C8BE',
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      pointerEvents: 'none'
+                    }}
+                  >
+                    Mặt mộc
+                  </div>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '62px',
+                      right: '14px',
+                      padding: '3px 9px',
+                      borderRadius: '999px',
+                      backgroundColor: 'rgba(158, 27, 58, 0.85)',
+                      color: '#FFFDF9',
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      pointerEvents: 'none'
+                    }}
+                  >
+                    Đã trang điểm AR
+                  </div>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '14px',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      zIndex: 12,
+                      backgroundColor: 'rgba(18, 13, 12, 0.90)',
+                      backdropFilter: 'blur(8px)',
+                      border: '1px solid rgba(212, 175, 106, 0.35)',
+                      borderRadius: '999px',
+                      padding: '6px 14px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px'
+                    }}
+                  >
+                    <span style={{ fontSize: '10.5px', fontWeight: 650, color: '#B4A599' }}>Mộc</span>
+                    <input
+                      type="range"
+                      min="2"
+                      max="98"
+                      value={splitPos}
+                      onChange={(e) => setSplitPos(parseInt(e.target.value, 10))}
+                      style={{ width: '150px', accentColor: '#D4AF6A', cursor: 'pointer' }}
+                    />
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#E8CFA0' }}>Makeup</span>
+                  </div>
+                </>
+              )}
+
+              {/* Bottom-Left Active Layers Chips */}
+              {!isSplitView && activeLookCount > 0 && (
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: '16px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
+                    bottom: '12px',
+                    left: '12px',
                     zIndex: 10,
-                    backgroundColor: 'rgba(15, 23, 42, 0.92)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid #334155',
-                    borderRadius: '999px',
-                    padding: '8px 18px',
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    boxShadow: '0 8px 30px rgba(0,0,0,0.5)'
+                    flexWrap: 'wrap',
+                    gap: '6px',
+                    maxWidth: '58%'
                   }}
                 >
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8' }}>Mộc</span>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={splitPos}
-                    onChange={(e) => setSplitPos(parseInt(e.target.value))}
-                    style={{ width: '160px', accentColor: '#e11d48', cursor: 'pointer' }}
-                  />
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#fda4af' }}>Makeup</span>
+                  {Object.entries(activeLooks).map(([catKey, shade]) => {
+                    if (!shade) return null;
+                    return (
+                      <button
+                        key={catKey}
+                        type="button"
+                        onClick={() => removeShade(catKey)}
+                        title="Nhấn để gỡ lớp này"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          padding: '4px 9px',
+                          borderRadius: '999px',
+                          backgroundColor: 'rgba(18, 13, 12, 0.86)',
+                          backdropFilter: 'blur(8px)',
+                          border: '1px solid rgba(212, 175, 106, 0.3)',
+                          color: '#FAF6F1',
+                          fontSize: '10px',
+                          fontWeight: 650,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: shade.hexColor, border: '1px solid rgba(255,255,255,0.6)' }} />
+                        <span>{DEFAULT_VTO_CATALOG[catKey]?.shortName}</span>
+                        <span style={{ color: '#A6978B' }}>×</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
-              {/* Model Switcher Toolbar (Preset Mode) */}
-              {mode === 'preset' && (
+              {/* Bottom-Right Model Thumbnail Switcher */}
+              {mode === 'preset' && !isSplitView && (
                 <div
                   style={{
                     position: 'absolute',
@@ -1055,47 +1315,60 @@ export default function VirtualTryOnModal({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    backgroundColor: 'rgba(15, 23, 42, 0.90)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '5px 8px',
-                    borderRadius: '12px',
-                    border: '1px solid #334155',
-                    boxShadow: '0 4px 16px rgba(0,0,0,0.4)'
+                    backgroundColor: 'rgba(18, 13, 12, 0.88)',
+                    backdropFilter: 'blur(10px)',
+                    padding: '5px 7px',
+                    borderRadius: '14px',
+                    border: '1px solid rgba(212, 175, 106, 0.25)'
                   }}
                 >
-                  {PRESET_MODELS.map(m => (
-                    <button
-                      key={m.id}
-                      onClick={() => setSelectedModel(m)}
-                      style={{
-                        padding: '4px 10px',
-                        fontSize: '11px',
-                        borderRadius: '8px',
-                        fontWeight: 650,
-                        backgroundColor: selectedModel.id === m.id ? '#e11d48' : '#1e293b',
-                        color: selectedModel.id === m.id ? '#ffffff' : '#94a3b8',
-                        cursor: 'pointer',
-                        transition: 'all 120ms ease'
-                      }}
-                    >
-                      {m.name.split(':')[0]}
-                    </button>
-                  ))}
+                  {PRESET_MODELS.map(m => {
+                    const isSel = selectedModel.id === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setSelectedModel(m)}
+                        title={m.name}
+                        style={{
+                          padding: '3px 7px 3px 3px',
+                          borderRadius: '10px',
+                          border: isSel ? '1px solid #D4AF6A' : '1px solid transparent',
+                          backgroundColor: isSel ? 'rgba(212, 175, 106, 0.22)' : 'rgba(255,255,255,0.04)',
+                          color: isSel ? '#FDF8F2' : '#B4A599',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          fontSize: '10.5px',
+                          fontWeight: 650,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <img
+                          src={m.img}
+                          alt={m.shortLabel}
+                          style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover', border: `1.5px solid ${m.skinHex}` }}
+                        />
+                        <span>{m.shortLabel}</span>
+                      </button>
+                    );
+                  })}
                   <label
+                    title="Tải ảnh khuôn mặt của bạn"
                     style={{
                       cursor: 'pointer',
-                      padding: '4px 10px',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      borderRadius: '8px',
-                      backgroundColor: '#1e293b',
-                      color: '#cbd5e1',
+                      padding: '5px 8px',
+                      fontSize: '10.5px',
+                      fontWeight: 650,
+                      borderRadius: '10px',
+                      backgroundColor: 'rgba(255,255,255,0.07)',
+                      color: '#E8CFA0',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '4px'
                     }}
                   >
-                    <Upload size={12} /> Tải ảnh
+                    <Upload size={12} /> Ảnh bạn
                     <input type="file" accept="image/*" onChange={handleFileUpload} style={{ display: 'none' }} />
                   </label>
                 </div>
@@ -1103,162 +1376,253 @@ export default function VirtualTryOnModal({
             </div>
           </div>
 
-          {/* Right Panel: Categories, Shades & Controls */}
+          {/* RIGHT: COUTURE PALETTE & CONTROLS */}
           <div
             style={{
-              width: '380px',
-              maxWidth: '40%',
-              backgroundColor: 'rgba(15, 23, 42, 0.98)',
-              borderLeft: '1px solid #1e293b',
+              width: '430px',
+              maxWidth: '43%',
+              background: 'linear-gradient(180deg, #171110 0%, #110C0B 100%)',
+              borderLeft: '1px solid rgba(212, 175, 106, 0.2)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              padding: '16px',
+              padding: '16px 18px',
               overflowY: 'auto'
             }}
           >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {/* Category Tabs */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {/* 1. One-Click Signature Looks */}
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#94a3b8', marginBottom: '8px', display: 'block' }}>
-                  1. Chọn Vùng Trang Điểm (Mix & Match)
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', backgroundColor: '#020617', padding: '4px', borderRadius: '12px', border: '1px solid #1e293b' }}>
-                  {Object.entries(DEFAULT_VTO_CATALOG).map(([catKey, info]) => {
-                    const isActive = activeTab === catKey;
-                    const hasLook = !!activeLooks[catKey];
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D4AF6A', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <Wand2 size={12} /> Layout Trang Điểm Gợi Ý
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleResetAllLooks}
+                    disabled={activeLookCount === 0}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: activeLookCount === 0 ? '#5C504A' : '#C9B8AA',
+                      fontSize: '11px',
+                      fontWeight: 650,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      cursor: activeLookCount === 0 ? 'default' : 'pointer'
+                    }}
+                  >
+                    <RotateCcw size={11} /> Tẩy trang hết
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px' }}>
+                  {CURATED_LOOKS.map((preset) => {
+                    const isSel = activePresetId === preset.id;
                     return (
                       <button
-                        key={catKey}
-                        onClick={() => {
-                          setActiveTab(catKey);
-                          // For blush/foundation/eyeshadow, make sure full face is visible
-                          if (catKey !== 'LIPSTICK' && isMacroView) {
-                            setIsMacroView(false);
-                          }
-                        }}
+                        key={preset.id}
+                        type="button"
+                        onClick={() => applyCuratedLook(preset)}
                         style={{
-                          position: 'relative',
-                          padding: '8px 4px',
-                          textAlign: 'center',
-                          borderRadius: '8px',
-                          fontSize: '11px',
-                          fontWeight: 650,
-                          backgroundColor: isActive ? '#e11d48' : 'transparent',
-                          color: isActive ? '#ffffff' : '#cbd5e1',
+                          padding: '7px 10px',
+                          borderRadius: '10px',
+                          border: isSel ? '1px solid #D4AF6A' : '1px solid rgba(255,255,255,0.08)',
+                          background: isSel ? 'rgba(212, 175, 106, 0.16)' : 'rgba(255,255,255,0.03)',
                           display: 'flex',
-                          flexDirection: 'column',
                           alignItems: 'center',
-                          gap: '2px',
+                          justifyContent: 'space-between',
                           cursor: 'pointer',
-                          transition: 'all 150ms ease'
+                          transition: 'all 140ms ease'
                         }}
                       >
-                        <span style={{ fontSize: '15px' }}>{info.icon}</span>
-                        <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', maxWidth: '100%', fontSize: '10.5px' }}>{info.categoryName}</span>
-                        {hasLook && (
-                          <span style={{ position: 'absolute', top: '4px', right: '4px', width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                        )}
+                        <span style={{ fontSize: '11.5px', fontWeight: 650, color: isSel ? '#FDF8F2' : '#D4C8BE' }}>
+                          {preset.name}
+                        </span>
+                        <span style={{ display: 'flex', alignItems: 'center' }}>
+                          {[preset.looks.LIPSTICK.hexColor, preset.looks.BLUSH.hexColor, preset.looks.EYESHADOW.hexColor].map((hex, idx) => (
+                            <span
+                              key={idx}
+                              style={{
+                                width: '11px',
+                                height: '11px',
+                                borderRadius: '50%',
+                                backgroundColor: hex,
+                                border: '1.5px solid #171110',
+                                marginLeft: idx === 0 ? 0 : '-4px'
+                              }}
+                            />
+                          ))}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Current Product Info */}
+              {/* 2. Category Tabs */}
+              <div>
+                <label style={{ fontSize: '10.5px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#A6978B', marginBottom: '7px', display: 'block' }}>
+                  Chọn Vùng Phối Màu (Mix & Match)
+                </label>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(4, 1fr)',
+                    gap: '5px',
+                    backgroundColor: 'rgba(0,0,0,0.35)',
+                    padding: '4px',
+                    borderRadius: '12px',
+                    border: '1px solid rgba(212, 175, 106, 0.16)'
+                  }}
+                >
+                  {Object.entries(DEFAULT_VTO_CATALOG).map(([catKey, info]) => {
+                    const isActive = activeTab === catKey;
+                    const activeShade = activeLooks[catKey];
+                    return (
+                      <button
+                        key={catKey}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(catKey);
+                          if (catKey !== 'LIPSTICK' && isMacroView) setIsMacroView(false);
+                        }}
+                        style={{
+                          position: 'relative',
+                          padding: '9px 4px',
+                          borderRadius: '9px',
+                          border: isActive ? '1px solid rgba(212, 175, 106, 0.55)' : '1px solid transparent',
+                          background: isActive ? 'linear-gradient(135deg, #B91C47 0%, #831234 100%)' : 'transparent',
+                          color: isActive ? '#FFFDF9' : '#B4A599',
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          transition: 'all 140ms ease',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: '14px',
+                            height: '14px',
+                            borderRadius: '50%',
+                            backgroundColor: activeShade ? activeShade.hexColor : 'rgba(255,255,255,0.14)',
+                            border: activeShade ? '2px solid #FFFDF9' : '1px dashed rgba(255,255,255,0.35)'
+                          }}
+                        />
+                        <span style={{ whiteSpace: 'nowrap', fontSize: '10.5px' }}>{info.shortName}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Current Active Product Strip */}
               <div
                 style={{
-                  padding: '12px 14px',
-                  borderRadius: '14px',
-                  backgroundColor: '#020617',
-                  border: '1px solid #1e293b',
+                  padding: '10px 13px',
+                  borderRadius: '12px',
+                  backgroundColor: 'rgba(255,255,255,0.03)',
+                  border: '1px solid rgba(212, 175, 106, 0.16)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  gap: '10px'
                 }}
               >
-                <div style={{ minWidth: 0, flex: 1, marginRight: '8px' }}>
-                  <div style={{ fontSize: '10.5px', color: '#fda4af', fontWeight: 750, textTransform: 'uppercase' }}>
-                    {DEFAULT_VTO_CATALOG[activeTab]?.categoryName || 'Son môi'}
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: '10px', color: '#E8CFA0', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    {DEFAULT_VTO_CATALOG[activeTab]?.categoryName}
                   </div>
-                  <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {activeProducts[activeTab]?.name || DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.name || 'Son Lì Cao Cấp'}
+                  <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#FAF6F1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {activeProducts[activeTab]?.name || DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.name}
                   </div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8' }}>
-                    {(activeProducts[activeTab]?.price || activeProducts[activeTab]?.variants?.[0]?.price || DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.price || 290000)?.toLocaleString('vi-VN')} đ
+                  <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#F4A0B0', fontVariantNumeric: 'tabular-nums' }}>
+                    {(activeProducts[activeTab]?.price || activeProducts[activeTab]?.variants?.[0]?.price || DEFAULT_VTO_CATALOG[activeTab]?.defaultProduct?.price || 290000).toLocaleString('vi-VN')}&nbsp;đ
                   </div>
                 </div>
-
                 {activeLooks[activeTab] ? (
                   <button
+                    type="button"
                     onClick={() => removeShade(activeTab)}
                     style={{
                       fontSize: '11px',
-                      color: '#94a3b8',
-                      padding: '4px 8px',
-                      borderRadius: '6px',
-                      backgroundColor: '#1e293b',
-                      cursor: 'pointer'
+                      color: '#D4C8BE',
+                      padding: '5px 9px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                      backgroundColor: 'rgba(255,255,255,0.05)',
+                      cursor: 'pointer',
+                      flexShrink: 0
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#f43f5e'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = '#94a3b8'; }}
                   >
-                    Bỏ màu
+                    Gỡ lớp này
                   </button>
                 ) : (
-                  <span style={{ fontSize: '11px', color: '#64748b', fontStyle: 'italic' }}>Chưa chọn</span>
+                  <span style={{ fontSize: '11px', color: '#7D6E64', fontStyle: 'italic' }}>Chưa chọn màu</span>
                 )}
               </div>
 
-              {/* Shade Palette Selector */}
+              {/* 3. Vivid Shade Swatch Grid */}
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#94a3b8' }}>
-                    2. Chọn Sắc Độ & Chất Liệu
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px' }}>
+                  <label style={{ fontSize: '10.5px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#A6978B' }}>
+                    Bảng Màu Chuẩn Sắc ({currentTabShades.length} tông)
                   </label>
-                  <span style={{ fontSize: '10.5px', color: '#64748b' }}>
-                    {currentTabShades.length} mã màu
-                  </span>
+                  {activeLooks[activeTab] && (
+                    <span style={{ fontSize: '10.5px', color: '#E8CFA0', fontWeight: 650 }}>
+                      {FINISH_VI[activeLooks[activeTab].finishType] || activeLooks[activeTab].finishType}
+                    </span>
+                  )}
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', maxHeight: '200px', overflowY: 'auto', paddingRight: '4px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '7px', maxHeight: '215px', overflowY: 'auto', paddingRight: '3px' }}>
                   {currentTabShades.map((shade) => {
                     const isSelected = activeLooks[activeTab]?.skuCode === shade.skuCode;
                     return (
                       <button
                         key={shade.skuCode}
+                        type="button"
                         onClick={() => selectShade(activeTab, shade)}
                         style={{
-                          padding: '8px',
+                          padding: '8px 9px',
                           borderRadius: '12px',
-                          border: isSelected ? '2px solid #e11d48' : '1px solid #1e293b',
-                          backgroundColor: isSelected ? 'rgba(225, 29, 72, 0.15)' : '#020617',
+                          border: isSelected ? '1.5px solid #D4AF6A' : '1px solid rgba(255,255,255,0.08)',
+                          background: isSelected
+                            ? 'linear-gradient(135deg, rgba(185, 28, 71, 0.22), rgba(212, 175, 106, 0.14))'
+                            : 'rgba(255,255,255,0.025)',
                           textAlign: 'left',
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '8px',
+                          gap: '9px',
                           cursor: 'pointer',
                           transition: 'all 120ms ease'
                         }}
                       >
                         <div
                           style={{
-                            width: '24px',
-                            height: '24px',
+                            width: '28px',
+                            height: '28px',
                             borderRadius: '50%',
                             flexShrink: 0,
-                            border: '2px solid rgba(255,255,255,0.4)',
-                            backgroundColor: shade.hexColor
+                            border: isSelected ? '2px solid #F5E1B9' : '2px solid rgba(255,255,255,0.28)',
+                            background: shade.finishType === 'SHIMMER' || shade.finishType === 'GLOSSY'
+                              ? `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65) 0%, ${shade.hexColor} 45%, ${shade.hexColor} 100%)`
+                              : shade.hexColor,
+                            boxShadow: isSelected ? `0 0 12px ${shade.hexColor}99` : 'none'
                           }}
                         />
                         <div style={{ minWidth: 0, flex: 1 }}>
-                          <div style={{ fontSize: '11px', fontWeight: 750, color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#FAF6F1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {shade.shadeName}
                           </div>
-                          <div style={{ fontSize: '9.5px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                            <span style={{ color: '#cbd5e1' }}>{shade.finishType}</span>
+                          <div style={{ fontSize: '10px', color: '#A6978B', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
+                            <span style={{ color: '#D4C8BE' }}>{FINISH_VI[shade.finishType] || shade.finishType}</span>
                             <span>•</span>
-                            <span style={{ color: '#fda4af' }}>{shade.bestUndertone}</span>
+                            <span style={{ color: '#E8CFA0' }}>{UNDERTONE_VI[shade.bestUndertone] || shade.bestUndertone}</span>
                           </div>
                         </div>
                       </button>
@@ -1267,24 +1631,34 @@ export default function VirtualTryOnModal({
                 </div>
               </div>
 
-              {/* Fine-Tuning Sliders */}
+              {/* 4. Precision Intensity & Lip Style Sliders */}
               {activeLooks[activeTab] && (
-                <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: '#020617', border: '1px solid #1e293b', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ fontSize: '10.5px', fontWeight: 750, textTransform: 'uppercase', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Sliders size={12} /> Tinh chỉnh hoàn thiện
+                <div
+                  style={{
+                    padding: '11px 13px',
+                    borderRadius: '12px',
+                    backgroundColor: 'rgba(0,0,0,0.32)',
+                    border: '1px solid rgba(212, 175, 106, 0.16)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '9px'
+                  }}
+                >
+                  <div style={{ fontSize: '10.5px', fontWeight: 750, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#D4AF6A', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <Sliders size={12} /> Tinh Chỉnh Độ Lên Màu
                   </div>
 
                   <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', color: '#cbd5e1', marginBottom: '4px' }}>
-                      <span>Độ đậm (Opacity)</span>
-                      <span>{Math.round((activeLooks[activeTab].opacity || 0.78) * 100)}%</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#D4C8BE', marginBottom: '3px' }}>
+                      <span>Độ đậm sắc tố</span>
+                      <span style={{ fontWeight: 700, color: '#F5E1B9' }}>{Math.round((activeLooks[activeTab].opacity || 0.75) * 100)}%</span>
                     </div>
                     <input
                       type="range"
-                      min="0.1"
+                      min="0.15"
                       max="1.0"
                       step="0.05"
-                      value={activeLooks[activeTab].opacity || 0.78}
+                      value={activeLooks[activeTab].opacity || 0.75}
                       onChange={(e) => {
                         const val = parseFloat(e.target.value);
                         setActiveLooks(prev => ({
@@ -1292,16 +1666,16 @@ export default function VirtualTryOnModal({
                           [activeTab]: { ...prev[activeTab], opacity: val }
                         }));
                       }}
-                      style={{ width: '100%', accentColor: '#e11d48', cursor: 'pointer' }}
+                      style={{ width: '100%', accentColor: '#D4AF6A', cursor: 'pointer' }}
                     />
                   </div>
 
                   {activeTab === 'LIPSTICK' && (
                     <>
                       <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', color: '#cbd5e1', marginBottom: '4px' }}>
-                          <span>Độ bóng (Glossiness)</span>
-                          <span>{Math.round((activeLooks[activeTab].glossiness || 0.2) * 100)}%</span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#D4C8BE', marginBottom: '3px' }}>
+                          <span>Độ bóng căng mọng</span>
+                          <span style={{ fontWeight: 700, color: '#F5E1B9' }}>{Math.round((activeLooks[activeTab].glossiness || 0.2) * 100)}%</span>
                         </div>
                         <input
                           type="range"
@@ -1316,134 +1690,111 @@ export default function VirtualTryOnModal({
                               [activeTab]: { ...prev[activeTab], glossiness: val }
                             }));
                           }}
-                          style={{ width: '100%', accentColor: '#e11d48', cursor: 'pointer' }}
+                          style={{ width: '100%', accentColor: '#D4AF6A', cursor: 'pointer' }}
                         />
                       </div>
 
-                      {/* Lip Style Toggle: Full vs Ombre */}
-                      <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10.5px', color: '#cbd5e1', marginBottom: '6px' }}>
-                          <span>Kiểu thoa son</span>
-                          <span style={{ color: '#fda4af', fontWeight: 600 }}>
-                            {activeLooks[activeTab]?.lipStyle === 'gradient' ? 'Lòng môi Ombré' : 'Full môi quyến rũ'}
-                          </span>
-                        </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveLooks(prev => ({
-                                ...prev,
-                                LIPSTICK: { ...prev.LIPSTICK, lipStyle: 'full' }
-                              }));
-                            }}
-                            style={{
-                              padding: '5px 8px',
-                              borderRadius: '6px',
-                              fontSize: '10.5px',
-                              fontWeight: 650,
-                              border: (activeLooks[activeTab]?.lipStyle || 'full') === 'full' ? '1px solid #e11d48' : '1px solid #334155',
-                              backgroundColor: (activeLooks[activeTab]?.lipStyle || 'full') === 'full' ? 'rgba(225, 29, 72, 0.2)' : '#1e293b',
-                              color: (activeLooks[activeTab]?.lipStyle || 'full') === 'full' ? '#fda4af' : '#94a3b8',
-                              cursor: 'pointer',
-                              transition: 'all 120ms ease'
-                            }}
-                          >
-                            💋 Full Môi
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setActiveLooks(prev => ({
-                                ...prev,
-                                LIPSTICK: { ...prev.LIPSTICK, lipStyle: 'gradient' }
-                              }));
-                            }}
-                            style={{
-                              padding: '5px 8px',
-                              borderRadius: '6px',
-                              fontSize: '10.5px',
-                              fontWeight: 650,
-                              border: activeLooks[activeTab]?.lipStyle === 'gradient' ? '1px solid #e11d48' : '1px solid #334155',
-                              backgroundColor: activeLooks[activeTab]?.lipStyle === 'gradient' ? 'rgba(225, 29, 72, 0.2)' : '#1e293b',
-                              color: activeLooks[activeTab]?.lipStyle === 'gradient' ? '#fda4af' : '#94a3b8',
-                              cursor: 'pointer',
-                              transition: 'all 120ms ease'
-                            }}
-                          >
-                            🌸 Lòng Môi (Ombré)
-                          </button>
-                        </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+                        {[
+                          { id: 'full', label: 'Full Môi Quyến Rũ' },
+                          { id: 'gradient', label: 'Lòng Môi Ombré' }
+                        ].map((st) => {
+                          const isCur = (activeLooks.LIPSTICK?.lipStyle || 'full') === st.id;
+                          return (
+                            <button
+                              key={st.id}
+                              type="button"
+                              onClick={() => setActiveLooks(prev => ({ ...prev, LIPSTICK: { ...prev.LIPSTICK, lipStyle: st.id } }))}
+                              style={{
+                                padding: '6px 8px',
+                                borderRadius: '8px',
+                                fontSize: '11px',
+                                fontWeight: 650,
+                                border: isCur ? '1px solid #D4AF6A' : '1px solid rgba(255,255,255,0.1)',
+                                backgroundColor: isCur ? 'rgba(212, 175, 106, 0.18)' : 'rgba(255,255,255,0.03)',
+                                color: isCur ? '#FDF8F2' : '#A6978B',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              {st.label}
+                            </button>
+                          );
+                        })}
                       </div>
                     </>
                   )}
                 </div>
               )}
 
-              {/* Ask AI Advisor Button */}
+              {/* AI Consultant Button */}
               {activeLooks[activeTab] && (
                 <button
+                  type="button"
                   onClick={handleAskAiAdvisor}
                   style={{
                     width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)',
-                    color: '#ffffff',
+                    padding: '10px 13px',
+                    borderRadius: '11px',
+                    background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(79, 70, 229, 0.28) 100%)',
+                    border: '1px solid rgba(167, 139, 250, 0.35)',
+                    color: '#EDE9FE',
                     fontSize: '11.5px',
                     fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '6px',
-                    boxShadow: '0 4px 14px rgba(99, 102, 241, 0.3)',
+                    gap: '7px',
                     cursor: 'pointer'
                   }}
                 >
                   <Bot size={15} />
-                  <span>Hỏi AI: Màu này có hợp tông da {detectedSkin.undertone}?</span>
+                  <span>Hỏi Chuyên Gia AI: Màu này có hợp {UNDERTONE_VI[detectedSkin.undertone] || detectedSkin.undertone}?</span>
                 </button>
               )}
             </div>
 
-            {/* Bottom Actions: Active Look Summary & Buy All */}
-            <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #1e293b', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '11.5px', color: '#cbd5e1' }}>
-                <span>Đang thử:</span>
-                <span style={{ fontWeight: 750, color: '#ffffff' }}>
-                  {activeLookCount} món ({totalActivePrice.toLocaleString('vi-VN')} đ)
+            {/* BOTTOM CHECKOUT SUMMARY */}
+            <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(212, 175, 106, 0.18)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#C9B8AA' }}>
+                <span>Trọn bộ đang thử ({activeLookCount} món):</span>
+                <span style={{ fontWeight: 800, color: '#F5E1B9', fontSize: '14px', fontVariantNumeric: 'tabular-nums' }}>
+                  {totalActivePrice.toLocaleString('vi-VN')}&nbsp;đ
                 </span>
               </div>
 
               <button
+                type="button"
                 onClick={handleBuyActiveLook}
                 disabled={activeLookCount === 0}
                 style={{
                   width: '100%',
                   padding: '12px',
-                  backgroundColor: '#e11d48',
-                  color: '#ffffff',
+                  background: activeLookCount === 0
+                    ? 'rgba(255,255,255,0.08)'
+                    : 'linear-gradient(135deg, #C81E4F 0%, #8E1336 100%)',
+                  color: '#FFFDF9',
+                  border: '1px solid rgba(255, 220, 228, 0.22)',
                   borderRadius: '12px',
                   fontSize: '12px',
                   fontWeight: 800,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.03em',
+                  letterSpacing: '0.05em',
                   opacity: activeLookCount === 0 ? 0.5 : 1,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 16px rgba(225, 29, 72, 0.4)',
+                  boxShadow: activeLookCount === 0 ? 'none' : '0 8px 24px rgba(185, 28, 71, 0.42)',
                   cursor: activeLookCount === 0 ? 'not-allowed' : 'pointer'
                 }}
               >
                 <ShoppingBag size={16} />
-                <span>Thêm trọn bộ vào giỏ ({activeLookCount})</span>
+                <span>Thêm Trọn Bộ Vào Giỏ ({activeLookCount})</span>
               </button>
             </div>
           </div>
 
-          {/* AI Advisor SSE Chat Drawer Slide-over */}
+          {/* AI Advisor SSE Slide-over Drawer */}
           {isAiDrawerOpen && (
             <div
               style={{
@@ -1451,11 +1802,11 @@ export default function VirtualTryOnModal({
                 top: 0,
                 right: 0,
                 bottom: 0,
-                width: '380px',
+                width: '430px',
                 maxWidth: '100%',
-                backgroundColor: '#0f172a',
-                borderLeft: '1px solid #334155',
-                boxShadow: '-10px 0 30px rgba(0,0,0,0.5)',
+                backgroundColor: '#15100F',
+                borderLeft: '1px solid rgba(212, 175, 106, 0.28)',
+                boxShadow: '-12px 0 36px rgba(0,0,0,0.65)',
                 zIndex: 30,
                 display: 'flex',
                 flexDirection: 'column'
@@ -1463,48 +1814,49 @@ export default function VirtualTryOnModal({
             >
               <div
                 style={{
-                  padding: '12px 16px',
-                  backgroundColor: '#020617',
-                  borderBottom: '1px solid #1e293b',
+                  padding: '13px 16px',
+                  backgroundColor: '#1B1412',
+                  borderBottom: '1px solid rgba(212, 175, 106, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  color: '#ffffff'
+                  color: '#FAF6F1'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Bot size={18} style={{ color: '#a78bfa' }} />
-                  <div style={{ fontSize: '12px', fontWeight: 750 }}>Trợ Lý Da Liễu & AR Makeup AI</div>
+                  <Bot size={18} style={{ color: '#D4AF6A' }} />
+                  <div style={{ fontSize: '12.5px', fontWeight: 750 }}>Chuyên Gia Phối Màu & Da Liễu AI</div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsAiDrawerOpen(false)}
-                  style={{ color: '#94a3b8', fontSize: '11px', padding: '4px 8px', borderRadius: '6px', backgroundColor: '#1e293b', cursor: 'pointer' }}
+                  style={{ color: '#D4C8BE', fontSize: '11px', padding: '4px 9px', borderRadius: '7px', border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.05)', cursor: 'pointer' }}
                 >
                   Đóng ✕
                 </button>
               </div>
 
-              <div style={{ flex: 1, padding: '16px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12px', lineHeight: 1.6, color: '#e2e8f0' }}>
+              <div style={{ flex: 1, padding: '16px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', lineHeight: 1.65, color: '#EAE1D8' }}>
                 {aiChatMessages.map((msg, i) => (
                   <div
                     key={i}
                     style={{
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      backgroundColor: 'rgba(2, 6, 23, 0.85)',
-                      border: '1px solid #1e293b',
+                      backgroundColor: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(212, 175, 106, 0.16)',
                       whiteSpace: 'pre-wrap'
                     }}
                   >
                     {msg.content || (
-                      <span style={{ color: '#64748b', fontStyle: 'italic' }}>Đang phân tích sắc độ màu và cấu trúc da...</span>
+                      <span style={{ color: '#A6978B', fontStyle: 'italic' }}>Đang phân tích sắc tố & độ hài hòa màu sắc...</span>
                     )}
                   </div>
                 ))}
                 {isAiStreaming && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fda4af', fontSize: '11.5px', fontStyle: 'italic' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#E8CFA0', fontSize: '11.5px', fontStyle: 'italic' }}>
                     <Sparkle size={12} />
-                    <span>AI đang phân tích thời gian thực...</span>
+                    <span>AI đang phản hồi trực tiếp...</span>
                   </div>
                 )}
               </div>
@@ -1512,24 +1864,26 @@ export default function VirtualTryOnModal({
               <div
                 style={{
                   padding: '12px 16px',
-                  backgroundColor: '#020617',
-                  borderTop: '1px solid #1e293b',
+                  backgroundColor: '#1B1412',
+                  borderTop: '1px solid rgba(212, 175, 106, 0.18)',
                   fontSize: '11px',
-                  color: '#94a3b8',
+                  color: '#A6978B',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between'
                 }}
               >
-                <span>Dữ liệu pgvector SSE</span>
+                <span>Aura AI Beauty Advisor</span>
                 <button
+                  type="button"
                   onClick={handleAskAiAdvisor}
                   disabled={isAiStreaming}
                   style={{
-                    padding: '4px 10px',
-                    backgroundColor: '#1e293b',
-                    color: '#ffffff',
-                    borderRadius: '6px',
+                    padding: '5px 11px',
+                    backgroundColor: 'rgba(212, 175, 106, 0.2)',
+                    border: '1px solid rgba(212, 175, 106, 0.35)',
+                    color: '#FDF8F2',
+                    borderRadius: '7px',
                     cursor: isAiStreaming ? 'not-allowed' : 'pointer'
                   }}
                 >
@@ -1542,4 +1896,6 @@ export default function VirtualTryOnModal({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 }

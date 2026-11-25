@@ -7,6 +7,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
  * 2. Automatic multi-candidate fallback on error (images[0] -> images[1..N] -> Imperial SVG)
  * 3. Preserves aspect-ratio and styling across Catalog (4:5) and Cart/Checkout (1:1)
  * 4. Automatic leading-slash normalization for local assets (products/... -> /products/...)
+ * 5. Self-Healing Auto-Reconnect: tự động thử lại tải ảnh khi kết nối phục hồi sau server reload.
  */
 export function ProductImage({
   src,
@@ -21,6 +22,7 @@ export function ProductImage({
   productName = '',
   objectFit = 'contain',
   aspectRatio,
+  enableHoverSwap = true,
   ...props
 }) {
   // Normalize candidate image URLs from all possible property keys
@@ -51,13 +53,32 @@ export function ProductImage({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hasError, setHasError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const [secondaryError, setSecondaryError] = useState(false);
   const imgRef = useRef(null);
+
+  const secondaryUrl = enableHoverSwap && candidates.length > 1 ? candidates[1] : null;
 
   // Reset when candidates change
   useEffect(() => {
     setCurrentIndex(0);
     setHasError(candidates.length === 0);
+    setRetryCount(0);
+    setSecondaryError(false);
   }, [candidates]);
+
+  // Self-healing: Lắng nghe sự kiện kết nối lại của trình duyệt
+  useEffect(() => {
+    const handleOnline = () => {
+      if (hasError && candidates.length > 0) {
+        setHasError(false);
+        setCurrentIndex(0);
+        setRetryCount(0);
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [hasError, candidates]);
 
   const currentUrl = candidates[currentIndex] || '';
 
@@ -65,9 +86,25 @@ export function ProductImage({
     // Try next candidate image if available
     if (currentIndex + 1 < candidates.length) {
       setCurrentIndex((prev) => prev + 1);
+    } else if (retryCount < 2) {
+      // Tự động thử lại tải ảnh sau 1.5s nếu gặp sự cố mạng/server reload
+      setRetryCount((prev) => prev + 1);
+      setTimeout(() => {
+        setCurrentIndex(0);
+      }, 1500);
     } else {
       // All candidate images exhausted -> Fallback to Imperial SVG
       setHasError(true);
+    }
+  };
+
+  const handleManualRetry = (e) => {
+    if (onClick) onClick(e);
+    // Nếu đang bị lỗi fallback, click sẽ kích hoạt tải lại
+    if (hasError && candidates.length > 0) {
+      setHasError(false);
+      setCurrentIndex(0);
+      setRetryCount(0);
     }
   };
 
@@ -85,13 +122,13 @@ export function ProductImage({
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: '#FAF8F5',
-          cursor: onClick ? 'pointer' : 'default',
+          cursor: 'pointer',
           position: 'relative',
           overflow: 'hidden',
           ...style
         }}
-        onClick={onClick}
-        title={productName || alt}
+        onClick={handleManualRetry}
+        title={`${productName || alt} (Nhấn để tải lại ảnh)`}
         {...props}
       >
         <svg
@@ -156,12 +193,71 @@ export function ProductImage({
     );
   }
 
+  if (secondaryUrl && !secondaryError) {
+    return (
+      <div
+        className={`aura-product-swap-container ${className}`}
+        onClick={onClick}
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          aspectRatio: aspectRatio || undefined,
+          overflow: 'hidden',
+          cursor: onClick ? 'pointer' : 'default'
+        }}
+      >
+        <img
+          ref={imgRef}
+          src={currentUrl}
+          alt={alt || productName || 'Aura Beauty Product'}
+          onError={handleError}
+          loading="lazy"
+          className="aura-product-image aura-product-img-primary"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: objectFit,
+            padding: '6px',
+            display: 'block',
+            transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+            ...style
+          }}
+          {...props}
+        />
+        <img
+          src={secondaryUrl}
+          alt=""
+          aria-hidden="true"
+          onError={() => setSecondaryError(true)}
+          loading="lazy"
+          className="aura-product-image aura-product-img-secondary"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: objectFit,
+            padding: '6px',
+            display: 'block',
+            opacity: 0,
+            transform: 'scale(1.04)',
+            pointerEvents: 'none',
+            transition: 'transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+            ...style
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <img
       ref={imgRef}
       src={currentUrl}
       alt={alt || productName || 'Aura Beauty Product'}
       onError={handleError}
+      loading="lazy"
       className={`aura-product-image ${className}`}
       style={{
         width: '100%',
@@ -171,7 +267,7 @@ export function ProductImage({
         padding: '6px',
         display: 'block',
         cursor: onClick ? 'pointer' : 'default',
-        transition: 'transform 300ms cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'transform 480ms cubic-bezier(0.22, 1, 0.36, 1)',
         ...style
       }}
       onClick={onClick}

@@ -1,78 +1,261 @@
+// frontend/src/components/SkinScannerModal.jsx
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Camera,
   Upload,
   Sparkles,
-  ShieldCheck,
   CheckCircle2,
   AlertTriangle,
   RefreshCw,
   ShoppingBag,
-  TrendingUp,
-  Droplets,
-  Flame,
-  Award,
-  ArrowRight,
-  UserCheck
+  ShieldCheck,
+  ScanFace,
+  FlaskConical,
+  Ban,
+  ArrowRight
 } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
 import { PRESET_MODELS } from '../features/vto/VirtualTryOnModal';
 
-// Dedicated Clinical Dermatological Diagnostic Profiles for the 3 Standard Studio Models
+// Clinical VISIA-Grade Dermatological Diagnostic Profiles for the 3 Standard Studio Models
 const MODEL_DIAGNOSTIC_PROFILES = {
   'model-1-warm': {
+    profileKey: 'oily',
     skinScore: 78,
+    skinAge: 23,
     skinType: 'Da Hỗn Hợp Thiên Dầu (Oily-Dehydrated)',
-    skinConcerns: ['Mụn ẩn bã nhờn vùng chữ T', 'Thâm mụn sau viêm (PIE)', 'Lỗ chân lông vùng cánh mũi'],
+    summary: 'Tuyến bã nhờn hoạt động mạnh ở vùng chữ T gây bít tắc lỗ chân lông nhẹ; màng ẩm gò má ở mức ổn định.',
+    skinConcerns: ['Bã nhờn vùng chữ T', 'Thâm mụn sau viêm (PIE)', 'Lỗ chân lông cánh mũi'],
+    zones: [
+      { zone: 'Vùng chữ T (Trán & Mũi)', status: 'Cần kiềm dầu', level: 'warning', note: 'Lỗ chân lông giãn nhẹ, dầu thừa tập trung buổi trưa' },
+      { zone: 'Hai bên Gò má', status: 'Ổn định', level: 'good', note: 'Độ ẩm cân bằng, có vài nốt thâm đỏ PIE mờ' },
+      { zone: 'Vùng Cằm & Quai hàm', status: 'Lưu ý mụn ẩn', level: 'warning', note: 'Tích tụ sợi bã nhờn nhỏ, nên tẩy da chết BHA 2 lần/tuần' }
+    ],
+    inciRecommend: ['Niacinamide 5–10%', 'Salicylic Acid (BHA 2%)', 'Panthenol B5', 'Zinc PCA'],
+    inciAvoid: ['Dầu dừa (Comedogenic)', 'Cồn khô nồng độ cao', 'Hương liệu tổng hợp'],
     metrics: [
-      { name: 'Chỉ số bã nhờn (Sebum)', score: 72, level: 'Thừa dầu vùng T', status: 'warning', icon: '💧' },
-      { name: 'Mụn viêm & mụn ẩn', score: 65, level: 'Mức độ nhẹ - trung bình', status: 'warning', icon: '🌿' },
-      { name: 'Hàng rào màng ẩm (Barrier)', score: 84, level: 'Khá khỏe mạnh', status: 'good', icon: '🛡️' },
-      { name: 'Sắc tố thâm nám (Melanin)', score: 70, level: 'Vết thâm mới cần phục hồi', status: 'warning', icon: '✨' },
-      { name: 'Độ đàn hồi & Nếp nhăn', score: 92, level: 'Rất tốt (Dưới 25 tuổi)', status: 'good', icon: '🌸' }
+      { short: 'Bã nhờn', name: 'Chỉ số bã nhờn (Sebum)', score: 72, level: 'Thừa dầu vùng T', status: 'warning' },
+      { short: 'Mụn ẩn', name: 'Mụn viêm & mụn ẩn', score: 68, level: 'Nhẹ — trung bình', status: 'warning' },
+      { short: 'Màng ẩm', name: 'Hàng rào màng ẩm', score: 84, level: 'Khá khỏe mạnh', status: 'good' },
+      { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 74, level: 'Thâm đỏ mới mờ', status: 'warning' },
+      { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 92, level: 'Săn chắc tối ưu', status: 'good' }
     ],
     prescribedRoutine: [
-      MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0]
+      { stepLabel: 'Bước 1 • Thanh lọc', product: MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 2 • Đặc trị', product: MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 3 • Phục hồi', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0] }
     ]
   },
   'model-2-fair': {
+    profileKey: 'sensitive',
     skinScore: 85,
     skinType: 'Da Nhạy Cảm Sáng Màu (Sensitive & Fair)',
-    skinConcerns: ['Đỏ da mao mạch gò má', 'Dễ kích ứng khi đổi thời tiết', 'Cần tăng cường màng lipid B5'],
+    skinAge: 21,
+    summary: 'Bề mặt da mịn sáng, ít bã nhờn nhưng lớp sừng mỏng dễ ửng đỏ mao mạch khi thay đổi nhiệt độ.',
+    skinConcerns: ['Đỏ da mao mạch gò má', 'Màng lipid mỏng', 'Dễ mất nước qua biểu bì'],
+    zones: [
+      { zone: 'Vùng chữ T (Trán & Mũi)', status: 'Cân bằng tốt', level: 'good', note: 'Lỗ chân lông nhỏ mịn, ít bít tắc' },
+      { zone: 'Hai bên Gò má', status: 'Nhạy cảm nhẹ', level: 'warning', note: 'Xuất hiện ửng đỏ mao mạch, cần Ceramide & B5' },
+      { zone: 'Vùng Cằm & Quai hàm', status: 'Khỏe mạnh', level: 'good', note: 'Không ổ viêm, bề mặt đồng đều' }
+    ],
+    inciRecommend: ['Ceramide NP/EOP', 'Centella Asiatica (Cica)', 'Panthenol B5', 'Hyaluronic Acid'],
+    inciAvoid: ['AHA/BHA nồng độ cao', 'Retinol > 0.5%', 'Tinh dầu cam chanh'],
     metrics: [
-      { name: 'Chỉ số bã nhờn (Sebum)', score: 88, level: 'Rất cân bằng', status: 'good', icon: '💧' },
-      { name: 'Mụn viêm & mụn ẩn', score: 86, level: 'Làn da sạch mịn', status: 'good', icon: '🌿' },
-      { name: 'Hàng rào màng ẩm (Barrier)', score: 68, level: 'Cần phục hồi cấp ẩm B5', status: 'warning', icon: '🛡️' },
-      { name: 'Sắc tố thâm nám (Melanin)', score: 90, level: 'Sáng hồng, ít hắc tố', status: 'good', icon: '✨' },
-      { name: 'Độ đàn hồi & Nếp nhăn', score: 94, level: 'Rất săn chắc', status: 'good', icon: '🌸' }
+      { short: 'Bã nhờn', name: 'Chỉ số bã nhờn (Sebum)', score: 88, level: 'Rất cân bằng', status: 'good' },
+      { short: 'Mụn ẩn', name: 'Mụn viêm & mụn ẩn', score: 86, level: 'Làn da sạch mịn', status: 'good' },
+      { short: 'Màng ẩm', name: 'Hàng rào màng ẩm', score: 69, level: 'Cần củng cố B5', status: 'warning' },
+      { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 90, level: 'Sáng hồng đều màu', status: 'good' },
+      { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 94, level: 'Căng mịn xuất sắc', status: 'good' }
     ],
     prescribedRoutine: [
-      MOCK_PRODUCTS[2] || MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[3] || MOCK_PRODUCTS[1]
+      { stepLabel: 'Bước 1 • Làm dịu', product: MOCK_PRODUCTS[2] || MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 2 • Củng cố B5', product: MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 3 • Khóa ẩm', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[1] }
     ]
   },
   'model-3-medium': {
+    profileKey: 'normal',
     skinScore: 89,
-    skinType: 'Da Thường Khỏe Mạnh (Balanced & Healthy)',
-    skinConcerns: ['Bảo vệ chống oxy hóa', 'Duy trì màng bảo vệ tự nhiên', 'Cấp ẩm nhẹ ban đêm'],
+    skinAge: 20,
+    summary: 'Cấu trúc hàng rào lipid vững chắc, tỷ lệ dầu-nước lý tưởng. Ưu tiên chống oxy hóa và chống nắng phổ rộng.',
+    skinConcerns: ['Chống oxy hóa sớm', 'Duy trì độ sáng đều màu', 'Cấp ẩm nhẹ ban đêm'],
+    zones: [
+      { zone: 'Vùng chữ T (Trán & Mũi)', status: 'Lý tưởng', level: 'good', note: 'Tiết dầu ổn định, bề mặt sạch thoáng' },
+      { zone: 'Hai bên Gò má', status: 'Căng khỏe', level: 'good', note: 'Hàng rào lipid vững, đàn hồi cao' },
+      { zone: 'Vùng Cằm & Quai hàm', status: 'Sạch mịn', level: 'good', note: 'Không dấu hiệu kích ứng hay mụn ẩn' }
+    ],
+    inciRecommend: ['Vitamin C (L-AA / SAP)', 'Peptide Complex', 'Niacinamide 5%', 'Squalane'],
+    inciAvoid: ['Tẩy da chết vật lý hạt to', 'Xà phòng pH kiềm cao'],
     metrics: [
-      { name: 'Chỉ số bã nhờn (Sebum)', score: 85, level: 'Cân bằng lý tưởng', status: 'good', icon: '💧' },
-      { name: 'Mụn viêm & mụn ẩn', score: 88, level: 'Không có ổ viêm', status: 'good', icon: '🌿' },
-      { name: 'Hàng rào màng ẩm (Barrier)', score: 90, level: 'Màng lipid vững chắc', status: 'good', icon: '🛡️' },
-      { name: 'Sắc tố thâm nám (Melanin)', score: 82, level: 'Đều màu, sáng khỏe', status: 'good', icon: '✨' },
-      { name: 'Độ đàn hồi & Nếp nhăn', score: 91, level: 'Căng bóng tự nhiên', status: 'good', icon: '🌸' }
+      { short: 'Bã nhờn', name: 'Chỉ số bã nhờn (Sebum)', score: 85, level: 'Cân bằng lý tưởng', status: 'good' },
+      { short: 'Mụn ẩn', name: 'Mụn viêm & mụn ẩn', score: 88, level: 'Không có ổ viêm', status: 'good' },
+      { short: 'Màng ẩm', name: 'Hàng rào màng ẩm', score: 90, level: 'Màng lipid vững', status: 'good' },
+      { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 84, level: 'Đều màu sáng khỏe', status: 'good' },
+      { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 91, level: 'Căng bóng tự nhiên', status: 'good' }
     ],
     prescribedRoutine: [
-      MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0],
-      MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0]
+      { stepLabel: 'Bước 1 • Chống oxy hóa', product: MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 2 • Dưỡng sáng', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0] },
+      { stepLabel: 'Bước 3 • Bảo vệ UV', product: MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0] }
     ]
   }
 };
+
+/**
+ * Custom Clinical 5-Axis SVG Radar Chart
+ */
+function SkinRadarChart({ metrics = [] }) {
+  const size = 240;
+  const cx = size / 2;
+  const cy = size / 2 + 4;
+  const maxR = 76;
+  const levels = [0.25, 0.5, 0.75, 1.0];
+
+  const getPoint = (index, ratio) => {
+    const angle = (Math.PI * 2 * index) / metrics.length - Math.PI / 2;
+    return {
+      x: cx + Math.cos(angle) * maxR * ratio,
+      y: cy + Math.sin(angle) * maxR * ratio
+    };
+  };
+
+  const dataPoints = metrics.map((m, i) => getPoint(i, (m.score || 70) / 100));
+  const polygonStr = dataPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ display: 'block', margin: '0 auto', overflow: 'visible' }}>
+      <defs>
+        <radialGradient id="radarFill" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#059669" stopOpacity="0.12" />
+        </radialGradient>
+      </defs>
+
+      {/* Concentric pentagon grid */}
+      {levels.map((lvl, lIdx) => {
+        const ringPts = metrics.map((_, i) => getPoint(i, lvl)).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        return (
+          <polygon
+            key={lIdx}
+            points={ringPts}
+            fill="none"
+            stroke="rgba(16, 185, 129, 0.22)"
+            strokeWidth={lIdx === levels.length - 1 ? 1.2 : 0.8}
+            strokeDasharray={lIdx < levels.length - 1 ? '3 3' : undefined}
+          />
+        );
+      })}
+
+      {/* Axis spokes */}
+      {metrics.map((_, i) => {
+        const edge = getPoint(i, 1.0);
+        return (
+          <line
+            key={i}
+            x1={cx}
+            y1={cy}
+            x2={edge.x}
+            y2={edge.y}
+            stroke="rgba(16, 185, 129, 0.22)"
+            strokeWidth="0.9"
+          />
+        );
+      })}
+
+      {/* Data polygon */}
+      <polygon
+        points={polygonStr}
+        fill="url(#radarFill)"
+        stroke="#34d399"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+
+      {/* Vertices & Labels */}
+      {metrics.map((m, i) => {
+        const pt = dataPoints[i];
+        const lbl = getPoint(i, 1.26);
+        return (
+          <g key={i}>
+            <circle cx={pt.x} cy={pt.y} r="4" fill="#10b981" stroke="#ecfdf5" strokeWidth="1.8" />
+            <text
+              x={lbl.x}
+              y={lbl.y - 4}
+              textAnchor="middle"
+              fill="#e2f7ee"
+              fontSize="10.5"
+              fontWeight="700"
+            >
+              {m.short}
+            </text>
+            <text
+              x={lbl.x}
+              y={lbl.y + 9}
+              textAnchor="middle"
+              fill={m.status === 'good' ? '#34d399' : '#fbbf24'}
+              fontSize="10"
+              fontWeight="800"
+            >
+              {m.score}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/**
+ * Circular SVG Score Gauge
+ */
+function ScoreRing({ score }) {
+  const r = 36;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - Math.max(0, Math.min(100, score)) / 100);
+  return (
+    <div style={{ position: 'relative', width: '88px', height: '88px', flexShrink: 0 }}>
+      <svg width="88" height="88" viewBox="0 0 88 88" style={{ transform: 'rotate(-90deg)' }}>
+        <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(16, 185, 129, 0.18)" strokeWidth="7" />
+        <circle
+          cx="44"
+          cy="44"
+          r={r}
+          fill="none"
+          stroke="url(#scoreGrad)"
+          strokeWidth="7"
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+        />
+        <defs>
+          <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#34d399" />
+            <stop offset="100%" stopColor="#d4af6a" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+      >
+        <span style={{ fontSize: '23px', fontWeight: 900, color: '#FAF6F1', lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+          {score}
+        </span>
+        <span style={{ fontSize: '9px', fontWeight: 700, color: '#6EE7B7', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '2px' }}>
+          / 100
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function SkinScannerModal({
   isOpen,
@@ -82,23 +265,28 @@ export default function SkinScannerModal({
   onAddToast,
   onSelectProduct
 }) {
-  const [step, setStep] = useState('capture'); // 'capture', 'analyzing', 'result'
+  const [step, setStep] = useState('capture'); // 'capture' | 'analyzing' | 'result'
   const [analyzingProgress, setAnalyzingProgress] = useState(0);
-  const [analyzingStatus, setAnalyzingStatus] = useState('Khởi tạo mô hình AI...');
+  const [analyzingStatus, setAnalyzingStatus] = useState('Khởi tạo cảm biến quang học...');
   const [capturedImage, setCapturedImage] = useState(null);
+  const [previewModel, setPreviewModel] = useState(PRESET_MODELS[0]);
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState(null);
+  const [analysisResult, setAnalysisResult] = useState(null);
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const fileInputRef = useRef(null);
+  const timersRef = useRef([]);
 
-  // Mock analysis result based on scanning
-  const [analysisResult, setAnalysisResult] = useState(null);
+  const clearTimers = () => {
+    timersRef.current.forEach(t => clearTimeout(t));
+    timersRef.current = [];
+  };
 
-  // Stop camera tracks cleanly on unmount or when modal is closed
   useEffect(() => {
     return () => {
+      clearTimers();
       stopCamera();
     };
   }, []);
@@ -107,25 +295,16 @@ export default function SkinScannerModal({
     setCameraError(null);
     try {
       let stream = null;
-      // Tier 1: Ideal 720p 16:9 for modern laptop webcams
       try {
         stream = await navigator.mediaDevices.getUserMedia({
           video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
           audio: false
         });
       } catch (tier1Err) {
-        // Tier 2: Flexible user-facing video
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'user' },
-            audio: false
-          });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
         } catch (tier2Err) {
-          // Tier 3: Basic video true
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: true,
-            audio: false
-          });
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         }
       }
 
@@ -138,14 +317,13 @@ export default function SkinScannerModal({
         setIsCameraActive(true);
       }
     } catch (err) {
-      console.warn('Cannot open webcam:', err);
       let message = 'Không thể mở Camera.';
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        message = 'Trình duyệt chưa được cấp quyền Camera. Vui lòng nhấn vào biểu tượng ổ khóa 🔒 trên thanh địa chỉ và chọn "Cho phép" (Allow Camera).';
+        message = 'Trình duyệt chưa cấp quyền Camera. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ và chọn "Cho phép".';
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
-        message = 'Không tìm thấy thiết bị Webcam trên laptop/máy tính của bạn.';
+        message = 'Không tìm thấy Webcam trên thiết bị. Bạn có thể chọn Người mẫu chuẩn bên cạnh.';
       } else if (err.name === 'NotReadableError' || err.name === 'TrackStartError') {
-        message = 'Webcam đang bị phần mềm khác (Zoom, Teams, Meet hoặc tab khác) chiếm dụng.';
+        message = 'Webcam đang được ứng dụng khác (Zoom, Meet...) sử dụng.';
       } else {
         message = `Không thể kết nối webcam: ${err.message || 'Lỗi thiết bị'}.`;
       }
@@ -173,10 +351,9 @@ export default function SkinScannerModal({
     canvas.height = 640;
     const ctx = canvas.getContext('2d');
     ctx.drawImage(videoRef.current, 0, 0, 640, 640);
-    const dataUrl = canvas.toDataURL('image/jpeg');
-    setCapturedImage(dataUrl);
+    setCapturedImage(canvas.toDataURL('image/jpeg'));
     stopCamera();
-    startAnalysis();
+    startAnalysis(MODEL_DIAGNOSTIC_PROFILES['model-1-warm']);
   };
 
   const handleFileUpload = (e) => {
@@ -185,11 +362,12 @@ export default function SkinScannerModal({
       const url = URL.createObjectURL(file);
       setCapturedImage(url);
       stopCamera();
-      startAnalysis();
+      startAnalysis(MODEL_DIAGNOSTIC_PROFILES['model-2-fair']);
     }
   };
 
   const handleSelectModel = (model) => {
+    setPreviewModel(model);
     setCapturedImage(model.img);
     stopCamera();
     const profile = MODEL_DIAGNOSTIC_PROFILES[model.id] || MODEL_DIAGNOSTIC_PROFILES['model-1-warm'];
@@ -197,54 +375,59 @@ export default function SkinScannerModal({
   };
 
   const startAnalysis = (customResult = null) => {
+    clearTimers();
     setStep('analyzing');
-    setAnalyzingProgress(10);
-    setAnalyzingStatus('Đang quét lưới điểm gương mặt (Face Landmark 468)...');
+    setAnalyzingProgress(12);
+    setAnalyzingStatus('Lập bản đồ lưới 478 điểm giải phẫu khuôn mặt...');
 
-    setTimeout(() => {
-      setAnalyzingProgress(35);
-      setAnalyzingStatus('Đo đạc độ phản chiếu bã nhờn & lỗ chân lông vùng chữ T...');
-    }, 700);
+    timersRef.current.push(
+      setTimeout(() => {
+        setAnalyzingProgress(40);
+        setAnalyzingStatus('Đo độ phản chiếu bã nhờn & lỗ chân lông vùng chữ T...');
+      }, 600),
+      setTimeout(() => {
+        setAnalyzingProgress(72);
+        setAnalyzingStatus('Quét mật độ hắc tố Melanin & mao mạch dưới biểu bì...');
+      }, 1250),
+      setTimeout(() => {
+        setAnalyzingProgress(94);
+        setAnalyzingStatus('Thiết lập phác đồ hoạt chất INCI chuẩn Da liễu...');
+      }, 1900),
+      setTimeout(() => {
+        setAnalyzingProgress(100);
+        setAnalysisResult(customResult || MODEL_DIAGNOSTIC_PROFILES['model-1-warm']);
+        setStep('result');
+      }, 2400)
+    );
+  };
 
-    setTimeout(() => {
-      setAnalyzingProgress(65);
-      setAnalyzingStatus('Phân tích mật độ hắc tố Melanin & vi điểm thâm sưng viêm...');
-    }, 1400);
-
-    setTimeout(() => {
-      setAnalyzingProgress(90);
-      setAnalyzingStatus('Tổng hợp phác đồ dược mỹ phẩm chuẩn Y khoa...');
-    }, 2100);
-
-    setTimeout(() => {
-      setAnalyzingProgress(100);
-      setAnalysisResult(customResult || MODEL_DIAGNOSTIC_PROFILES['model-1-warm']);
-      setStep('result');
-    }, 2800);
+  const handleResetScan = () => {
+    clearTimers();
+    setStep('capture');
+    setAnalysisResult(null);
+    setAnalyzingProgress(0);
   };
 
   const handleApplyToSkinProfile = () => {
     if (onUpdateSkinProfile && analysisResult) {
       onUpdateSkinProfile({
-        skinType: 'oily',
-        concerns: ['acne', 'pores', 'dark_spots'],
-        sensitivity: 'medium',
+        skinType: analysisResult.profileKey || 'oily',
+        concerns: analysisResult.skinConcerns || [],
+        sensitivity: analysisResult.profileKey === 'sensitive' ? 'high' : 'medium',
         skinScore: analysisResult.skinScore
       });
     }
-    if (onAddToast) {
-      onAddToast({
-        type: 'success',
-        message: 'Đã cập nhật Hồ sơ làn da (Skin Profile) thành công từ kết quả AI Scanner!'
-      });
-    }
+    onAddToast?.({
+      type: 'success',
+      message: `Đã đồng bộ Hồ sơ làn da (${analysisResult?.skinScore}/100 điểm) từ AI Skin Scanner!`
+    });
     onClose();
   };
 
   const handleAddFullRoutineToCart = () => {
     if (!analysisResult?.prescribedRoutine) return;
-    analysisResult.prescribedRoutine.forEach((prod) => {
-      if (onAddToCart) {
+    analysisResult.prescribedRoutine.forEach(({ product: prod }) => {
+      if (prod && onAddToCart) {
         onAddToCart({
           id: prod.id,
           name: prod.name,
@@ -253,28 +436,45 @@ export default function SkinScannerModal({
           shopId: prod.shopId,
           price: prod.variants?.[0]?.price ?? prod.price ?? 0,
           quantity: 1,
-          image: prod.images[0]
+          image: prod.images?.[0]
         });
       }
     });
-    if (onAddToast) {
-      onAddToast({
-        type: 'success',
-        message: 'Đã thêm trọn bộ 3 sản phẩm theo phác đồ AI vào giỏ hàng thành công!'
-      });
-    }
+    onAddToast?.({
+      type: 'success',
+      message: 'Đã thêm trọn bộ 3 sản phẩm theo phác đồ Da liễu AI vào giỏ hàng!'
+    });
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        stopCamera();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  return (
+  const modalContent = (
     <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          stopCamera();
+          onClose();
+        }
+      }}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 1200,
-        backgroundColor: 'rgba(15, 23, 42, 0.85)',
-        backdropFilter: 'blur(8px)',
+        zIndex: 99999,
+        backgroundColor: 'rgba(6, 13, 12, 0.88)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -284,151 +484,173 @@ export default function SkinScannerModal({
     >
       <div
         style={{
-          width: '880px',
-          maxWidth: '100%',
-          maxHeight: '92vh',
-          backgroundColor: '#ffffff',
-          borderRadius: '24px',
-          boxShadow: '0 25px 60px -15px rgba(0,0,0,0.4)',
+          width: '980px',
+          maxWidth: '98vw',
+          maxHeight: '93vh',
+          background: 'linear-gradient(160deg, #0D1715 0%, #091110 60%, #0D1418 100%)',
+          border: '1px solid rgba(52, 211, 153, 0.28)',
+          borderRadius: '26px',
+          boxShadow: '0 32px 80px -12px rgba(0,0,0,0.85), inset 0 1px 0 rgba(167,243,208,0.1)',
           display: 'flex',
           flexDirection: 'column',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          color: '#F3FAF7'
         }}
       >
-        {/* Header */}
+        {/* CLINICAL LUXURY HEADER */}
         <div
           style={{
-            padding: '16px 24px',
-            borderBottom: '1px solid #f1f5f9',
+            padding: '15px 24px',
+            borderBottom: '1px solid rgba(52, 211, 153, 0.18)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-            color: '#ffffff'
+            background: 'linear-gradient(90deg, rgba(13,26,23,0.98) 0%, rgba(9,17,16,0.98) 100%)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '50%',
-                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                width: '40px',
+                height: '40px',
+                borderRadius: '13px',
+                background: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(16,185,129,0.4)'
+                boxShadow: '0 6px 18px rgba(16, 185, 129, 0.35)',
+                color: '#FFFFFF'
               }}
             >
-              <Sparkles size={20} style={{ color: '#ffffff' }} />
+              <ScanFace size={21} />
             </div>
             <div>
-              <h3 style={{ fontSize: '16px', fontWeight: 800, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                Aura AI Skin Scanner
-                <span style={{ fontSize: '11px', background: 'rgba(16,185,129,0.2)', color: '#34d399', padding: '2px 8px', borderRadius: '12px', border: '1px solid rgba(16,185,129,0.4)' }}>
-                  Computer Vision Da Liễu
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                <h3
+                  style={{
+                    fontFamily: '"Cormorant Garamond", "Playfair Display", Georgia, serif',
+                    fontSize: '21px',
+                    fontWeight: 700,
+                    margin: 0,
+                    color: '#F7FDFB',
+                    letterSpacing: '0.02em'
+                  }}
+                >
+                  Aura Clinical Skin Scanner
+                </h3>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    background: 'rgba(16, 185, 129, 0.16)',
+                    color: '#6EE7B7',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(52, 211, 153, 0.35)'
+                  }}
+                >
+                  Chẩn Đoán VISIA 5 Chỉ Số
                 </span>
-              </h3>
-              <p style={{ fontSize: '12px', color: '#94a3b8', margin: '2px 0 0 0' }}>
-                Phân tích tình trạng biểu bì, mụn, thâm, bã nhờn và đề xuất phác đồ chuẩn y khoa
+              </div>
+              <p style={{ fontSize: '11.5px', color: '#94B3A8', margin: '1px 0 0 0' }}>
+                Phân tích biểu bì theo phân vùng khuôn mặt, tuổi da sinh học & gợi ý hoạt chất INCI
               </p>
             </div>
           </div>
 
-          <button
-            onClick={() => {
-              stopCamera();
-              onClose();
-            }}
-            style={{
-              background: 'rgba(255,255,255,0.1)',
-              border: 'none',
-              borderRadius: '50%',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#cbd5e1',
-              cursor: 'pointer'
-            }}
-          >
-            <X size={18} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {step === 'result' && (
+              <button
+                type="button"
+                onClick={handleResetScan}
+                style={{
+                  padding: '7px 12px',
+                  borderRadius: '10px',
+                  backgroundColor: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(52, 211, 153, 0.25)',
+                  color: '#A7F3D0',
+                  fontSize: '11.5px',
+                  fontWeight: 650,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  cursor: 'pointer'
+                }}
+              >
+                <RefreshCw size={13} /> Quét lại
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => { stopCamera(); onClose(); }}
+              aria-label="Đóng máy soi da"
+              style={{
+                background: 'rgba(255,255,255,0.07)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: '50%',
+                width: '35px',
+                height: '35px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#D1FAE5',
+                cursor: 'pointer'
+              }}
+            >
+              <X size={17} />
+            </button>
+          </div>
         </div>
 
-        {/* Camera error notification banner */}
+        {/* Camera Error Banner */}
         {cameraError && (
           <div
             style={{
               padding: '10px 24px',
-              backgroundColor: 'rgba(239, 68, 68, 0.08)',
-              borderBottom: '1px solid rgba(239, 68, 68, 0.2)',
+              backgroundColor: 'rgba(239, 68, 68, 0.14)',
+              borderBottom: '1px solid rgba(239, 68, 68, 0.3)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '12px',
-              fontSize: '12.5px',
-              color: '#b91c1c'
+              fontSize: '12px',
+              color: '#FECACA'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <AlertTriangle size={16} style={{ color: '#ef4444', flexShrink: 0 }} />
+              <AlertTriangle size={15} style={{ color: '#F87171', flexShrink: 0 }} />
               <span>{cameraError}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <button
-                type="button"
-                onClick={startCamera}
-                style={{
-                  background: '#ef4444',
-                  color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '6px',
-                  padding: '3px 10px',
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
-              >
-                Thử lại
-              </button>
-              <button
-                type="button"
-                onClick={() => setCameraError(null)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#64748b',
-                  fontSize: '11px',
-                  cursor: 'pointer',
-                  textDecoration: 'underline'
-                }}
-              >
-                Bỏ qua
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setCameraError(null)}
+              style={{ background: 'none', border: 'none', color: '#FCA5A5', textDecoration: 'underline', fontSize: '11.5px', cursor: 'pointer' }}
+            >
+              Đóng
+            </button>
           </div>
         )}
 
-        {/* Body Content */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px' }}>
-          {/* STEP 1: CAPTURE / UPLOAD / SMART FALLBACK STUDIO */}
+        {/* BODY */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '22px 24px' }}>
+          {/* STEP 1: CAPTURE VIEWFINDER */}
           {step === 'capture' && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: '24px', alignItems: 'start' }}>
-              {/* Left Viewfinder */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: '24px', alignItems: 'stretch' }}>
+              {/* Left: Clinical HUD Viewfinder */}
               <div
                 style={{
-                  height: '380px',
-                  background: 'linear-gradient(135deg, #090d16 0%, #0f172a 100%)',
+                  minHeight: '390px',
+                  background: '#060C0B',
                   borderRadius: '20px',
                   position: 'relative',
                   overflow: 'hidden',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  border: '1px solid #1e293b',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
+                  border: '1px solid rgba(52, 211, 153, 0.28)',
+                  boxShadow: 'inset 0 0 40px rgba(16, 185, 129, 0.12)'
                 }}
               >
                 {isCameraActive ? (
@@ -439,68 +661,120 @@ export default function SkinScannerModal({
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scaleX(-1)' }}
                   />
                 ) : (
-                  <div style={{ textAlign: 'center', color: '#94a3b8', padding: '24px' }}>
-                    <div style={{ width: '110px', height: '140px', border: '2px dashed #ec4899', borderRadius: '50%', margin: '0 auto 16px auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Camera size={34} style={{ color: '#ec4899' }} />
-                    </div>
-                    <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#f1f5f9' }}>Khung Scan Biểu Bì Chuẩn 3D</div>
-                    <div style={{ fontSize: '11.5px', color: '#94a3b8', marginTop: '4px' }}>
-                      Bật webcam hoặc chọn người mẫu chuẩn bên phải để bắt đầu quét
-                    </div>
-                  </div>
+                  <>
+                    {/* Soft Portrait Preview behind HUD */}
+                    <img
+                      src={previewModel.img}
+                      alt={previewModel.name}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        opacity: 0.42,
+                        filter: 'contrast(1.06) saturate(0.9)'
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'radial-gradient(circle at 50% 45%, rgba(6, 18, 15, 0.15) 0%, rgba(6, 12, 11, 0.85) 85%)'
+                      }}
+                    />
+                  </>
                 )}
 
-                {/* Oval scanning guide overlay */}
+                {/* HUD Corner Brackets */}
+                {[
+                  { top: 16, left: 16, borderTop: '2px solid #34d399', borderLeft: '2px solid #34d399' },
+                  { top: 16, right: 16, borderTop: '2px solid #34d399', borderRight: '2px solid #34d399' },
+                  { bottom: 16, left: 16, borderBottom: '2px solid #34d399', borderLeft: '2px solid #34d399' },
+                  { bottom: 16, right: 16, borderBottom: '2px solid #34d399', borderRight: '2px solid #34d399' }
+                ].map((pos, idx) => (
+                  <div
+                    key={idx}
+                    style={{ position: 'absolute', width: '24px', height: '24px', borderRadius: '4px', pointerEvents: 'none', ...pos }}
+                  />
+                ))}
+
+                {/* Oval Clinical Face Guide */}
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '192px',
+                    height: '252px',
+                    border: '1.5px dashed rgba(110, 231, 183, 0.78)',
+                    borderRadius: '50%',
+                    boxShadow: '0 0 32px rgba(16, 185, 129, 0.28), inset 0 0 24px rgba(16, 185, 129, 0.14)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'flex-end',
+                    paddingBottom: '18px',
+                    pointerEvents: 'none',
+                    zIndex: 2
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 750,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      color: '#A7F3D0',
+                      backgroundColor: 'rgba(6, 18, 15, 0.78)',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      border: '1px solid rgba(52, 211, 153, 0.35)'
+                    }}
+                  >
+                    {isCameraActive ? 'Căn mặt vào khung bầu dục' : 'Sẵn sàng quét 5 chỉ số'}
+                  </span>
+                </div>
+
+                {/* Live Telemetry Top Badge */}
                 <div
                   style={{
                     position: 'absolute',
-                    width: '180px',
-                    height: '240px',
-                    border: '2px solid rgba(16, 185, 129, 0.65)',
-                    borderRadius: '50%',
-                    boxShadow: '0 0 24px rgba(16, 185, 129, 0.35)',
-                    pointerEvents: 'none'
+                    top: '14px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    background: 'rgba(6, 18, 15, 0.84)',
+                    backdropFilter: 'blur(8px)',
+                    color: '#6EE7B7',
+                    border: '1px solid rgba(52, 211, 153, 0.3)',
+                    borderRadius: '999px',
+                    padding: '4px 12px',
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    zIndex: 3
                   }}
-                />
-
-                {/* Live stream badge */}
-                {isCameraActive && (
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '12px',
-                      left: '12px',
-                      background: 'rgba(15, 23, 42, 0.85)',
-                      backdropFilter: 'blur(6px)',
-                      color: '#34d399',
-                      border: '1px solid rgba(16, 185, 129, 0.4)',
-                      borderRadius: '20px',
-                      padding: '4px 10px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px'
-                    }}
-                  >
-                    <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-                    Webcam Live HD
-                  </div>
-                )}
+                >
+                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981' }} />
+                  {isCameraActive ? 'Camera Trực Tiếp HD' : `Đang xem trước: ${previewModel.shortLabel}`}
+                </div>
               </div>
 
-              {/* Right Options & Smart Fallback Studio */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {/* Right: Scan Method & 3 Studio Models */}
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
                 <div>
-                  <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                    Phương thức quét phân tích làn da:
+                  <div style={{ fontSize: '10.5px', fontWeight: 750, color: '#D4AF6A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+                    Quy trình phân tích quang học
+                  </div>
+                  <h4 style={{ fontSize: '18px', fontWeight: 800, color: '#F7FDFB', margin: 0 }}>
+                    Chọn Nguồn Ảnh Phân Tích Làn Da
                   </h4>
-                  <p style={{ fontSize: '12.5px', color: '#64748b', lineHeight: 1.45, margin: '4px 0 0 0' }}>
-                    Thuật toán AI Computer Vision sẽ lập bản đồ 468 điểm tọa độ biểu bì để đo lường độ phản chiếu bã nhờn, mật độ melanin và vi điểm mụn ẩn.
+                  <p style={{ fontSize: '12.5px', color: '#94B3A8', lineHeight: 1.55, margin: '6px 0 0 0' }}>
+                    Hệ thống đo đạc độ bóng bã nhờn, mật độ hắc tố Melanin, vi điểm mụn ẩn và độ nguyên vẹn hàng rào lipid trên 3 phân vùng khuôn mặt.
                   </p>
                 </div>
 
-                {/* Primary Actions */}
+                {/* Camera / Upload CTAs */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {isCameraActive ? (
                     <button
@@ -510,42 +784,42 @@ export default function SkinScannerModal({
                         background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                         color: '#ffffff',
                         border: 'none',
-                        borderRadius: '12px',
+                        borderRadius: '13px',
                         padding: '13px',
                         fontSize: '13.5px',
-                        fontWeight: 750,
+                        fontWeight: 800,
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '8px',
-                        boxShadow: '0 4px 14px rgba(16,185,129,0.3)'
+                        boxShadow: '0 8px 24px rgba(16,185,129,0.35)'
                       }}
                     >
-                      <Camera size={18} /> Chụp & Bắt Đầu Phân Tích Ngay
+                      <Camera size={18} /> Chụp & Chẩn Đoán Ngay
                     </button>
                   ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: '10px' }}>
                       <button
                         type="button"
                         onClick={startCamera}
                         style={{
-                          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+                          background: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
                           color: '#ffffff',
-                          border: 'none',
+                          border: '1px solid rgba(167, 243, 208, 0.35)',
                           borderRadius: '12px',
                           padding: '12px',
-                          fontSize: '13px',
+                          fontSize: '12.5px',
                           fontWeight: 750,
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          gap: '8px',
-                          boxShadow: '0 4px 12px rgba(15,23,42,0.2)'
+                          gap: '7px',
+                          boxShadow: '0 6px 20px rgba(16, 185, 129, 0.28)'
                         }}
                       >
-                        <Camera size={16} /> Bật Webcam Laptop
+                        <Camera size={16} /> Bật Camera Soi Da
                       </button>
 
                       <button
@@ -554,10 +828,10 @@ export default function SkinScannerModal({
                         style={{
                           padding: '12px',
                           borderRadius: '12px',
-                          border: '1px solid #cbd5e1',
-                          background: '#ffffff',
-                          color: '#334155',
-                          fontSize: '13px',
+                          border: '1px solid rgba(255,255,255,0.16)',
+                          background: 'rgba(255,255,255,0.05)',
+                          color: '#E2F7EE',
+                          fontSize: '12.5px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
@@ -566,7 +840,7 @@ export default function SkinScannerModal({
                           gap: '6px'
                         }}
                       >
-                        <Upload size={16} /> Tải ảnh lên
+                        <Upload size={15} /> Tải Ảnh Mặt Mộc
                       </button>
                       <input
                         ref={fileInputRef}
@@ -580,33 +854,30 @@ export default function SkinScannerModal({
                 </div>
 
                 {/* Divider */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '4px 0' }}>
-                  <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
-                  <span style={{ fontSize: '11.5px', color: '#94a3b8', fontWeight: 650, textTransform: 'uppercase' }}>
-                    Hoặc chọn Người mẫu chuẩn Studio (Khuyên dùng)
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{ flex: 1, height: '1px', background: 'rgba(52, 211, 153, 0.18)' }} />
+                  <span style={{ fontSize: '10.5px', color: '#D4AF6A', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    Trải Nghiệm Nhanh Với Mẫu Studio
                   </span>
-                  <div style={{ flex: 1, height: '1px', background: '#e2e8f0' }} />
+                  <div style={{ flex: 1, height: '1px', background: 'rgba(52, 211, 153, 0.18)' }} />
                 </div>
 
-                {/* 3 PRESET MODELS STUDIO (ZERO-BLANK SCREEN GUARANTEE) */}
+                {/* 3 Studio Models Grid */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
                   {PRESET_MODELS.map((model) => {
-                    const isWarm = model.skinTone === 'WARM';
-                    const isCool = model.skinTone === 'COOL';
-                    const badgeBg = isWarm ? '#fef3c7' : isCool ? '#ede9fe' : '#e0f2fe';
-                    const badgeColor = isWarm ? '#b45309' : isCool ? '#6d28d9' : '#0369a1';
-                    const subDesc = isWarm ? 'Châu Á / Dầu mụn' : isCool ? 'Trắng hồng / Nhạy cảm' : 'Khỏe khoắn / Cân bằng';
-
+                    const prof = MODEL_DIAGNOSTIC_PROFILES[model.id];
+                    const isHover = previewModel.id === model.id;
                     return (
                       <button
                         key={model.id}
                         type="button"
+                        onMouseEnter={() => setPreviewModel(model)}
                         onClick={() => handleSelectModel(model)}
                         style={{
-                          padding: '10px 8px',
-                          borderRadius: '14px',
-                          border: '1.5px solid #e2e8f0',
-                          background: '#f8fafc',
+                          padding: '12px 9px',
+                          borderRadius: '15px',
+                          border: isHover ? '1.5px solid #34d399' : '1px solid rgba(255,255,255,0.1)',
+                          background: isHover ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255,255,255,0.03)',
                           cursor: 'pointer',
                           display: 'flex',
                           flexDirection: 'column',
@@ -615,44 +886,29 @@ export default function SkinScannerModal({
                           gap: '6px',
                           transition: 'all 150ms ease'
                         }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.borderColor = '#10b981';
-                          e.currentTarget.style.backgroundColor = '#ffffff';
-                          e.currentTarget.style.transform = 'translateY(-2px)';
-                          e.currentTarget.style.boxShadow = '0 6px 16px rgba(16,185,129,0.15)';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = '#e2e8f0';
-                          e.currentTarget.style.backgroundColor = '#f8fafc';
-                          e.currentTarget.style.transform = 'translateY(0)';
-                          e.currentTarget.style.boxShadow = 'none';
-                        }}
                       >
-                        <div style={{ position: 'relative', width: '54px', height: '54px', borderRadius: '50%', overflow: 'hidden', border: `2px solid ${model.skinHex}` }}>
-                          <img
-                            src={model.img}
-                            alt={model.name}
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
+                        <div style={{ width: '58px', height: '58px', borderRadius: '50%', overflow: 'hidden', border: `2px solid ${model.skinHex}` }}>
+                          <img src={model.img} alt={model.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        </div>
+                        <div style={{ fontSize: '12px', fontWeight: 750, color: '#F7FDFB' }}>
+                          {model.shortLabel}
+                        </div>
+                        <div style={{ fontSize: '10px', color: '#94B3A8', lineHeight: 1.3 }}>
+                          {model.id === 'model-1-warm' ? 'Hỗn hợp dầu • Mụn ẩn' : model.id === 'model-2-fair' ? 'Nhạy cảm • Đỏ mao mạch' : 'Da thường • Khỏe cân bằng'}
                         </div>
                         <span
                           style={{
+                            marginTop: '2px',
                             fontSize: '10px',
-                            fontWeight: 800,
-                            padding: '2px 6px',
-                            borderRadius: '8px',
-                            background: badgeBg,
-                            color: badgeColor
+                            fontWeight: 750,
+                            color: '#6EE7B7',
+                            background: 'rgba(16, 185, 129, 0.15)',
+                            padding: '2px 8px',
+                            borderRadius: '999px'
                           }}
                         >
-                          Tone {model.skinTone}
+                          Quét ngay →
                         </span>
-                        <div style={{ fontSize: '11.5px', fontWeight: 750, color: '#1e293b', lineHeight: 1.2 }}>
-                          {model.id === 'model-1-warm' ? 'Mẫu 1 (Ấm)' : model.id === 'model-2-fair' ? 'Mẫu 2 (Sáng)' : 'Mẫu 3 (Tự Nhiên)'}
-                        </div>
-                        <div style={{ fontSize: '10px', color: '#64748b' }}>
-                          {subDesc}
-                        </div>
                       </button>
                     );
                   })}
@@ -661,111 +917,117 @@ export default function SkinScannerModal({
             </div>
           )}
 
-          {/* STEP 2: ANALYZING ANIMATION */}
+          {/* STEP 2: CLINICAL LASER SCANNING ANIMATION */}
           {step === 'analyzing' && (
-            <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-              <div style={{ position: 'relative', width: '180px', height: '180px', margin: '0 auto 24px auto' }}>
+            <div style={{ textAlign: 'center', padding: '32px 20px' }}>
+              <div style={{ position: 'relative', width: '210px', height: '210px', margin: '0 auto 24px auto', borderRadius: '50%', overflow: 'hidden', border: '2px solid rgba(52, 211, 153, 0.65)', boxShadow: '0 0 40px rgba(16, 185, 129, 0.25)' }}>
                 <img
                   src={capturedImage}
-                  alt="Captured"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%', border: '4px solid #10b981' }}
+                  alt="Scanning"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08)' }}
                 />
-                {/* Laser scan line animation */}
+                {/* Geometric Face Mesh SVG Wireframe Overlay */}
+                <svg
+                  viewBox="0 0 200 200"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', opacity: 0.65 }}
+                >
+                  <ellipse cx="100" cy="100" rx="64" ry="82" fill="none" stroke="#34d399" strokeWidth="1" strokeDasharray="4 3" />
+                  <line x1="100" y1="18" x2="100" y2="182" stroke="#34d399" strokeWidth="0.7" />
+                  <line x1="36" y1="88" x2="164" y2="88" stroke="#34d399" strokeWidth="0.7" />
+                  <line x1="46" y1="132" x2="154" y2="132" stroke="#34d399" strokeWidth="0.7" />
+                  <polygon points="100,45 64,90 100,155 136,90" fill="none" stroke="#6ee7b7" strokeWidth="0.9" />
+                  {[[68, 86], [132, 86], [100, 108], [76, 126], [124, 126], [100, 146]].map(([x, y], i) => (
+                    <circle key={i} cx={x} cy={y} r="2.6" fill="#a7f3d0" />
+                  ))}
+                </svg>
+
+                {/* Moving Laser Beam */}
                 <div
                   style={{
                     position: 'absolute',
                     left: 0,
                     right: 0,
                     height: '3px',
-                    background: '#10b981',
-                    boxShadow: '0 0 12px #10b981',
+                    background: 'linear-gradient(90deg, transparent, #34d399, #d4af6a, #34d399, transparent)',
+                    boxShadow: '0 0 18px 3px rgba(52, 211, 153, 0.85)',
                     top: `${analyzingProgress}%`,
-                    transition: 'top 0.3s ease'
+                    transition: 'top 0.45s ease'
                   }}
                 />
               </div>
 
-              <h4 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
-                AI Đang Quét & Chẩn Đoán Làn Da...
+              <h4 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '24px', fontWeight: 700, color: '#F7FDFB', margin: '0 0 6px 0' }}>
+                AI Đang Phân Tích Cấu Trúc Biểu Bì
               </h4>
-              <p style={{ fontSize: '13px', color: '#10b981', fontWeight: 650, marginBottom: '20px' }}>
+              <p style={{ fontSize: '13px', color: '#6EE7B7', fontWeight: 600, marginBottom: '20px' }}>
                 {analyzingStatus}
               </p>
 
-              {/* Progress bar */}
-              <div style={{ width: '320px', height: '8px', background: '#e2e8f0', borderRadius: '999px', margin: '0 auto', overflow: 'hidden' }}>
+              <div style={{ width: '360px', maxWidth: '100%', height: '7px', background: 'rgba(255,255,255,0.08)', borderRadius: '999px', margin: '0 auto', overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${analyzingProgress}%`,
                     height: '100%',
-                    background: 'linear-gradient(90deg, #10b981, #059669)',
+                    background: 'linear-gradient(90deg, #10b981, #d4af6a)',
                     transition: 'width 0.4s ease'
                   }}
                 />
               </div>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', marginTop: '8px', display: 'block' }}>
-                {analyzingProgress}%
+              <span style={{ fontSize: '12px', fontWeight: 750, color: '#94B3A8', marginTop: '8px', display: 'block', fontVariantNumeric: 'tabular-nums' }}>
+                {analyzingProgress}% hoàn tất
               </span>
             </div>
           )}
 
-          {/* STEP 3: DETAILED MEDICAL RESULT */}
+          {/* STEP 3: CLINICAL VISIA DIAGNOSTIC REPORT */}
           {step === 'result' && analysisResult && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              {/* Top Banner: Score & Type */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {/* Top Diagnostic Banner */}
               <div
                 style={{
-                  padding: '20px 24px',
-                  borderRadius: '20px',
-                  background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-                  border: '1px solid #bbf7d0',
+                  padding: '18px 20px',
+                  borderRadius: '18px',
+                  background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(212, 175, 106, 0.08) 100%)',
+                  border: '1px solid rgba(52, 211, 153, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  gap: '20px'
+                  gap: '18px',
+                  flexWrap: 'wrap'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-                  <div
-                    style={{
-                      width: '72px',
-                      height: '72px',
-                      borderRadius: '50%',
-                      background: '#10b981',
-                      color: '#ffffff',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: '0 4px 14px rgba(16,185,129,0.35)'
-                    }}
-                  >
-                    <span style={{ fontSize: '24px', fontWeight: 900, lineHeight: 1 }}>{analysisResult.skinScore}</span>
-                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase' }}>Điểm da</span>
-                  </div>
-
+                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: 1, minWidth: '280px' }}>
+                  <ScoreRing score={analysisResult.skinScore} />
                   <div>
-                    <div style={{ fontSize: '12px', fontWeight: 750, color: '#047857', textTransform: 'uppercase' }}>
-                      Kết quả chẩn đoán AI:
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 750, color: '#6EE7B7', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                        Hồ Sơ Chẩn Đoán Da Liễu
+                      </span>
+                      <span style={{ fontSize: '10.5px', fontWeight: 750, color: '#F5E1B9', background: 'rgba(212,175,106,0.18)', border: '1px solid rgba(212,175,106,0.35)', padding: '2px 8px', borderRadius: '999px' }}>
+                        Tuổi da sinh học: {analysisResult.skinAge} tuổi
+                      </span>
                     </div>
-                    <h3 style={{ fontSize: '19px', fontWeight: 800, color: '#064e3b', margin: '2px 0 6px 0' }}>
+                    <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#F7FDFB', margin: '4px 0' }}>
                       {analysisResult.skinType}
                     </h3>
+                    <p style={{ fontSize: '12px', color: '#B5CEC4', margin: '0 0 8px 0', lineHeight: 1.45 }}>
+                      {analysisResult.summary}
+                    </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                       {analysisResult.skinConcerns.map((c, i) => (
                         <span
                           key={i}
                           style={{
-                            fontSize: '11px',
+                            fontSize: '10.5px',
                             fontWeight: 650,
-                            background: '#ffffff',
-                            color: '#065f46',
-                            padding: '2px 8px',
-                            borderRadius: '12px',
-                            border: '1px solid #a7f3d0'
+                            background: 'rgba(6, 18, 15, 0.7)',
+                            color: '#A7F3D0',
+                            padding: '3px 9px',
+                            borderRadius: '999px',
+                            border: '1px solid rgba(52, 211, 153, 0.28)'
                           }}
                         >
-                          • {c}
+                          {c}
                         </span>
                       ))}
                     </div>
@@ -776,159 +1038,240 @@ export default function SkinScannerModal({
                   type="button"
                   onClick={handleApplyToSkinProfile}
                   style={{
-                    background: '#047857',
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                     color: '#ffffff',
-                    border: 'none',
+                    border: '1px solid rgba(167, 243, 208, 0.4)',
                     borderRadius: '12px',
-                    padding: '10px 18px',
-                    fontSize: '12.5px',
+                    padding: '11px 16px',
+                    fontSize: '12px',
                     fontWeight: 750,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '6px',
+                    gap: '7px',
+                    boxShadow: '0 6px 18px rgba(16, 185, 129, 0.3)',
                     flexShrink: 0
                   }}
                 >
-                  <CheckCircle2 size={16} /> Đồng bộ vào Hồ Sơ Da
+                  <CheckCircle2 size={16} /> Đồng Bộ Hồ Sơ Da
                 </button>
               </div>
 
-              {/* 5 Clinical Metrics Grid */}
-              <div>
-                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', marginBottom: '12px' }}>
-                  Phân tích 5 chỉ số biểu bì da liễu:
-                </h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' }}>
-                  {analysisResult.metrics.map((m, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        padding: '12px',
-                        borderRadius: '14px',
-                        background: '#f8fafc',
-                        border: '1px solid #e2e8f0',
-                        textAlign: 'center'
-                      }}
-                    >
-                      <div style={{ fontSize: '20px', marginBottom: '4px' }}>{m.icon}</div>
-                      <div style={{ fontSize: '11.5px', fontWeight: 750, color: '#1e293b', marginBottom: '4px' }}>
-                        {m.name}
-                      </div>
-                      <div style={{ fontSize: '16px', fontWeight: 850, color: m.status === 'good' ? '#10b981' : '#f59e0b', marginBottom: '2px' }}>
-                        {m.score}/100
-                      </div>
-                      <div style={{ fontSize: '10px', color: '#64748b' }}>{m.level}</div>
+              {/* 2-Column Middle Section: 5-Axis Radar Chart + Zone-by-Zone & INCI Matrix */}
+              <div style={{ display: 'grid', gridTemplateColumns: '0.92fr 1.25fr', gap: '16px' }}>
+                {/* Left: SVG Radar Chart */}
+                <div
+                  style={{
+                    padding: '16px',
+                    borderRadius: '16px',
+                    background: 'rgba(255,255,255,0.025)',
+                    border: '1px solid rgba(52, 211, 153, 0.2)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 750, color: '#6EE7B7', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '6px', textAlign: 'center' }}>
+                    Biểu Đồ Radar 5 Chỉ Số Biểu Bì
+                  </div>
+                  <SkinRadarChart metrics={analysisResult.metrics} />
+                </div>
+
+                {/* Right: Zone Breakdown + INCI Recommend / Avoid */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {/* Zone-by-Zone */}
+                  <div style={{ padding: '14px 16px', borderRadius: '16px', background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 750, color: '#D4AF6A', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '9px' }}>
+                      Đánh Giá Từng Phân Vùng Khuôn Mặt
                     </div>
-                  ))}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {analysisResult.zones.map((z, idx) => (
+                        <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', paddingBottom: idx < 2 ? '8px' : 0, borderBottom: idx < 2 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+                          <div>
+                            <div style={{ fontSize: '12px', fontWeight: 750, color: '#F3FAF7' }}>{z.zone}</div>
+                            <div style={{ fontSize: '11px', color: '#94B3A8', marginTop: '2px' }}>{z.note}</div>
+                          </div>
+                          <span
+                            style={{
+                              fontSize: '10px',
+                              fontWeight: 750,
+                              padding: '3px 8px',
+                              borderRadius: '999px',
+                              whiteSpace: 'nowrap',
+                              background: z.level === 'good' ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.16)',
+                              color: z.level === 'good' ? '#6EE7B7' : '#FCD34D',
+                              border: z.level === 'good' ? '1px solid rgba(52, 211, 153, 0.3)' : '1px solid rgba(251, 191, 36, 0.3)'
+                            }}
+                          >
+                            {z.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* INCI Recommend / Avoid */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                    <div style={{ padding: '12px 13px', borderRadius: '14px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(52, 211, 153, 0.22)' }}>
+                      <div style={{ fontSize: '10.5px', fontWeight: 750, color: '#6EE7B7', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '7px' }}>
+                        <FlaskConical size={12} /> Hoạt Chất Nên Dùng
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        {analysisResult.inciRecommend.map((ing, i) => (
+                          <span key={i} style={{ fontSize: '10.5px', fontWeight: 650, color: '#ECFDF5', background: 'rgba(16,185,129,0.2)', padding: '2px 7px', borderRadius: '6px' }}>
+                            {ing}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div style={{ padding: '12px 13px', borderRadius: '14px', background: 'rgba(244, 63, 94, 0.08)', border: '1px solid rgba(244, 63, 94, 0.22)' }}>
+                      <div style={{ fontSize: '10.5px', fontWeight: 750, color: '#FDA4AF', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '7px' }}>
+                        <Ban size={12} /> Cần Hạn Chế
+                      </div>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        {analysisResult.inciAvoid.map((ing, i) => (
+                          <span key={i} style={{ fontSize: '10.5px', fontWeight: 650, color: '#FFE4E6', background: 'rgba(244,63,94,0.18)', padding: '2px 7px', borderRadius: '6px' }}>
+                            {ing}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Prescribed Routine Products */}
+              {/* 5 Metric Bars Row */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '9px' }}>
+                {analysisResult.metrics.map((m, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: '11px 12px',
+                      borderRadius: '14px',
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.08)'
+                    }}
+                  >
+                    <div style={{ fontSize: '11px', fontWeight: 700, color: '#D1EAE0', marginBottom: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {m.short}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '6px' }}>
+                      <span style={{ fontSize: '18px', fontWeight: 900, color: m.status === 'good' ? '#34d399' : '#fbbf24', fontVariantNumeric: 'tabular-nums' }}>
+                        {m.score}
+                      </span>
+                      <span style={{ fontSize: '10px', color: '#7D9B90' }}>/100</span>
+                    </div>
+                    <div style={{ height: '4px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden', marginBottom: '6px' }}>
+                      <div style={{ width: `${m.score}%`, height: '100%', background: m.status === 'good' ? '#10b981' : '#f59e0b' }} />
+                    </div>
+                    <div style={{ fontSize: '10px', color: '#94B3A8' }}>{m.level}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Prescribed 3-Step Clinical Routine */}
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                    Phác đồ 3 bước điều trị được AI đề xuất (Chính hãng CBMP):
-                  </h4>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', gap: '12px', flexWrap: 'wrap' }}>
+                  <div>
+                    <h4 style={{ fontSize: '14.5px', fontWeight: 800, color: '#F7FDFB', margin: 0, display: 'flex', alignItems: 'center', gap: '7px' }}>
+                      <ShieldCheck size={16} style={{ color: '#34d399' }} />
+                      Phác Đồ 3 Bước Dược Mỹ Phẩm Đề Xuất (Chuẩn CBMP)
+                    </h4>
+                  </div>
                   <button
                     type="button"
                     onClick={handleAddFullRoutineToCart}
                     style={{
-                      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                      color: '#ffffff',
+                      background: 'linear-gradient(135deg, #D4AF6A 0%, #B48A42 100%)',
+                      color: '#120E0B',
                       border: 'none',
                       borderRadius: '10px',
-                      padding: '6px 14px',
+                      padding: '8px 15px',
                       fontSize: '11.5px',
-                      fontWeight: 750,
+                      fontWeight: 800,
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '6px'
                     }}
                   >
-                    <ShoppingBag size={14} /> Thêm cả bộ vào giỏ hàng
+                    <ShoppingBag size={14} /> Thêm Cả Bộ 3 Bước Vào Giỏ
                   </button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px' }}>
-                  {analysisResult.prescribedRoutine.map((prod, pIdx) => (
-                    <div
-                      key={prod.id}
-                      style={{
-                        padding: '12px',
-                        borderRadius: '16px',
-                        border: '1px solid #e2e8f0',
-                        background: '#ffffff',
-                        display: 'flex',
-                        flexDirection: 'column'
-                      }}
-                    >
-                      <div style={{ position: 'relative', height: '140px', borderRadius: '10px', overflow: 'hidden', marginBottom: '8px' }}>
-                        <img
-                          src={prod.images[0]}
-                          alt={prod.name}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        />
-                        <span
-                          style={{
-                            position: 'absolute',
-                            top: '6px',
-                            left: '6px',
-                            background: '#0f172a',
-                            color: '#ffffff',
-                            fontSize: '10px',
-                            fontWeight: 800,
-                            padding: '2px 8px',
-                            borderRadius: '10px'
-                          }}
-                        >
-                          Bước {pIdx + 1}
-                        </span>
-                      </div>
-
-                      <div style={{ fontSize: '11px', fontWeight: 700, color: '#ec4899', textTransform: 'uppercase' }}>
-                        {prod.brand}
-                      </div>
-                      <h5
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '13px' }}>
+                  {analysisResult.prescribedRoutine.map(({ stepLabel, product: prod }, pIdx) => {
+                    if (!prod) return null;
+                    return (
+                      <div
+                        key={`${prod.id}-${pIdx}`}
                         style={{
-                          fontSize: '12px',
-                          fontWeight: 750,
-                          color: '#0f172a',
-                          margin: '2px 0 6px 0',
-                          lineHeight: 1.35,
-                          height: '32px',
-                          overflow: 'hidden'
+                          padding: '12px',
+                          borderRadius: '16px',
+                          border: '1px solid rgba(255,255,255,0.1)',
+                          background: 'rgba(255,255,255,0.03)',
+                          display: 'flex',
+                          flexDirection: 'column'
                         }}
                       >
-                        {prod.name}
-                      </h5>
-                      <div style={{ fontSize: '13px', fontWeight: 850, color: '#e11d48', marginTop: 'auto' }}>
-                        {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')} ₫
-                      </div>
+                        <div style={{ position: 'relative', height: '130px', borderRadius: '11px', overflow: 'hidden', marginBottom: '10px', backgroundColor: '#131D1B' }}>
+                          <img src={prod.images?.[0]} alt={prod.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <span
+                            style={{
+                              position: 'absolute',
+                              top: '7px',
+                              left: '7px',
+                              background: 'rgba(9, 17, 16, 0.88)',
+                              color: '#6EE7B7',
+                              border: '1px solid rgba(52, 211, 153, 0.35)',
+                              fontSize: '10px',
+                              fontWeight: 750,
+                              padding: '3px 8px',
+                              borderRadius: '999px'
+                            }}
+                          >
+                            {stepLabel}
+                          </span>
+                        </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onSelectProduct) onSelectProduct(prod);
-                          onClose();
-                        }}
-                        style={{
-                          marginTop: '8px',
-                          padding: '6px',
-                          background: '#f8fafc',
-                          border: '1px solid #cbd5e1',
-                          borderRadius: '8px',
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          color: '#334155',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        Xem chi tiết →
-                      </button>
-                    </div>
-                  ))}
+                        <div style={{ fontSize: '10px', fontWeight: 750, color: '#D4AF6A', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                          {prod.brand}
+                        </div>
+                        <h5 style={{ fontSize: '12.5px', fontWeight: 700, color: '#F7FDFB', margin: '3px 0 8px 0', lineHeight: 1.35, minHeight: '34px', overflow: 'hidden' }}>
+                          {prod.name}
+                        </h5>
+
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                          <span style={{ fontSize: '13.5px', fontWeight: 850, color: '#6EE7B7', fontVariantNumeric: 'tabular-nums' }}>
+                            {(prod.variants?.[0]?.price ?? prod.price ?? 0).toLocaleString('vi-VN')}&nbsp;đ
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onSelectProduct) onSelectProduct(prod);
+                              onClose();
+                            }}
+                            style={{
+                              padding: '5px 10px',
+                              background: 'rgba(255,255,255,0.07)',
+                              border: '1px solid rgba(255,255,255,0.14)',
+                              borderRadius: '8px',
+                              fontSize: '11px',
+                              fontWeight: 700,
+                              color: '#E2F7EE',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px'
+                            }}
+                          >
+                            Chi tiết <ArrowRight size={11} />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -937,4 +1280,6 @@ export default function SkinScannerModal({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 }

@@ -54,7 +54,7 @@ export default function ProductChatCard({
     } else if (onAddToast) {
       onAddToast({
         type: 'info',
-        message: `Khởi động camera AR Thử màu ${selectedShade ? selectedShade.name : '60 FPS'} cho ${product.name}!`
+        message: `Khởi động camera AR Thử màu ${selectedShade ? selectedShade.name : '3D'} cho ${product.name}!`
       });
     }
   };
@@ -388,7 +388,7 @@ export default function ProductChatCard({
             }}
           >
             <Camera size={13} />
-            <span>Thử AR 60 FPS</span>
+            <span>Thử AR 3D</span>
           </button>
         )}
 

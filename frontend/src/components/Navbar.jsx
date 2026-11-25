@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Heart, ShoppingBag, User, Menu, X, ChevronRight, ChevronDown, ArrowLeft,
   Sparkles, Camera, Mic, Trash2, ArrowUpRight, Flame, ShieldCheck, Grid, Zap,
@@ -387,145 +387,18 @@ export default function Navbar({
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      style={{ position: 'sticky', top: 0, zIndex: 900, background: 'var(--canvas, #0c0907)', boxShadow: isScrolled ? '0 2px 10px rgba(0,0,0,0.06)' : 'none', transition: 'box-shadow 200ms ease' }}
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 900,
+        background: isScrolled ? 'rgba(248, 244, 237, 0.86)' : 'var(--canvas, #F5EFE6)',
+        backdropFilter: isScrolled ? 'blur(22px) saturate(165%)' : 'none',
+        WebkitBackdropFilter: isScrolled ? 'blur(22px) saturate(165%)' : 'none',
+        boxShadow: isScrolled ? '0 10px 30px -10px rgba(28, 24, 21, 0.12), 0 1px 0 rgba(197, 160, 89, 0.32)' : 'none',
+        transition: 'background 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1)'
+      }}
     >
       
-      {/* =========================================================================
-          TẦNG 1: TOP BAR EDITORIAL BLUSH (3 CAM KẾT VÀNG)
-          - 🚚 MIỄN PHÍ VẬN CHUYỂN ĐƠN 199K | 🛡️ 100% CHÍNH HÃNG OFFICIAL CBMP | 💰 HOÀN TIỀN 200%
-          - Showroom & Hệ thống cửa hàng / Đa tiền tệ
-         ========================================================================= */}
-      <div
-        className="top-bar-wrapper"
-        style={{
-          background: '#EDE5D8', color: '#5C534A', height: '34px',
-          fontSize: '12px',
-          borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
-          fontWeight: 600,
-          letterSpacing: '0.02em'
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1720px',
-            width: '100%',
-            margin: '0 auto',
-            padding: '0 clamp(16px, 3.5vw, 48px)',
-            height: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
-        >
-        {/* Left: Hotline & Stores */}
-        <div className="top-bar-left hidden md:flex items-center gap-4 text-xs">
-          <div
-            onClick={() => onOpenTopBarModal && onOpenTopBarModal('hotline')}
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#1C1815' }}
-            title="Bấm để mở Trung tâm hỗ trợ 24/7"
-          >
-            <PhoneCall size={12} style={{ color: '#E56B85' }} />
-            <span>Hotline: <strong style={{ color: '#822437' }}>1900 6868</strong></span>
-          </div>
-          <div
-            onClick={onNavigateTracking}
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', color: '#4A4A4A' }}
-            className="hover:text-black transition"
-          >
-            <PackageCheck size={12} />
-            <span>Tra cứu đơn hàng</span>
-          </div>
-          {user?.role === 'SELLER' && (
-            <div
-              onClick={() => onNavigateSeller && onNavigateSeller('overview')}
-              style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#E56B85', fontWeight: 700, background: 'rgba(229,107,133,0.15)', padding: '2px 8px', borderRadius: '4px' }}
-              title="Chuyển đến Kênh Người Bán"
-            >
-              <Store size={12} />
-              <span>Kênh Người Bán</span>
-            </div>
-          )}
-          {user?.role === 'ADMIN' && (
-            <div
-              onClick={onNavigateAdmin}
-              style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer', color: '#92400E', fontWeight: 700, background: 'rgba(217,119,6,0.18)', padding: '2px 8px', borderRadius: '4px' }}
-              title="Chuyển đến Kênh Quản Trị Hệ Thống"
-            >
-              <ShieldCheck size={12} />
-              <span>Kênh Quản Trị</span>
-            </div>
-          )}
-        </div>
-
-        {/* Center: 3 Cam kết thương hiệu chuẩn ảnh mẫu */}
-        <div
-          onClick={() => {
-            if (onOpenTopBarModal) onOpenTopBarModal('authenticity');
-            else onNavigateCatalog();
-          }}
-          title="Bấm để xem chi tiết cam kết chính hãng"
-          style={{
-            flex: 1,
-            textAlign: 'center',
-            cursor: 'pointer',
-            fontSize: '11.5px',
-            fontWeight: 700,
-            color: '#1C1815',
-            letterSpacing: '0.04em',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '12px'
-          }}
-        >
-          <span className="flex items-center gap-1.5">
-            <span>🚚</span> MIỄN PHÍ VẬN CHUYỂN ĐƠN 199K
-          </span>
-          <span style={{ color: 'rgba(197, 160, 89, 0.35)' }}>|</span>
-          <span className="flex items-center gap-1.5">
-            <span>🛡️</span> 100% CHÍNH HÃNG OFFICIAL CBMP
-          </span>
-          <span style={{ color: 'rgba(197, 160, 89, 0.35)' }}>|</span>
-          <span className="flex items-center gap-1.5">
-            <span>💰</span> HOÀN TIỀN 200%
-          </span>
-        </div>
-
-        {/* Right: Hệ thống cửa hàng & Tiền tệ */}
-        <div className="top-bar-right hidden lg:flex items-center gap-3 text-xs" style={{ color: '#1C1815' }}>
-          <div
-            onClick={() => onOpenTopBarModal && onOpenTopBarModal('showrooms')}
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer' }}
-            title="Xem danh sách Showroom & Flagship Store"
-            className="hover:text-black transition"
-          >
-            <MapPin size={12} style={{ color: '#E56B85' }} />
-            <span>45+ Flagship Store</span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderLeft: '1px solid #F6D8DF', paddingLeft: '10px' }}>
-            <select
-              value={currency}
-              onChange={(e) => handleCurrencyChange(e.target.value)}
-              title="Đơn vị tiền tệ hiển thị"
-              style={{
-                background: 'transparent',
-                color: '#1C1815',
-                border: 'none',
-                fontSize: '11.5px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                outline: 'none'
-              }}
-            >
-              <option value="VND">₫ VND</option>
-              <option value="USD">$ USD</option>
-            </select>
-          </div>
-        </div>
-        </div>
-      </div>
-
       {/* =========================================================================
           TẦNG 2: MAIN HEADER (Tầng giữa - Trọng tâm)
           - Logo thương hiệu (bên trái)
@@ -536,7 +409,8 @@ export default function Navbar({
         className="main-header-wrapper"
         style={{
           borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
-          padding: '12px 0',
+          padding: isScrolled ? '8px 0' : '12px 0',
+          transition: 'padding 260ms cubic-bezier(0.22, 1, 0.36, 1)',
           background: 'var(--canvas, #0c0907)'
         }}
       >
@@ -631,24 +505,25 @@ export default function Navbar({
               <button
                 onClick={() => handleSearchSubmit()}
                 style={{
-                  background: '#121212',
-                  color: '#FAF8F5',
-                  border: '1px solid rgba(197, 160, 89, 0.35)',
+                  background: 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)',
+                  color: '#FFFFFF',
+                  border: 'none',
                   borderRadius: '9999px',
                   padding: '7px 20px',
                   fontSize: '13px',
-                  fontWeight: 600,
+                  fontWeight: 650,
                   cursor: 'pointer',
                   letterSpacing: '0.02em',
+                  boxShadow: '0 4px 12px rgba(229, 107, 133, 0.35)',
                   transition: 'all 200ms ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#262626';
-                  e.currentTarget.style.borderColor = '#C5A059';
+                  e.currentTarget.style.background = 'linear-gradient(135deg, #D44D6C 0%, #C23855 100%)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(229, 107, 133, 0.45)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#121212';
-                  e.currentTarget.style.borderColor = 'rgba(197, 160, 89, 0.35)';
+                  e.currentTarget.style.background = 'linear-gradient(135deg, #E56B85 0%, #D44D6C 100%)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(229, 107, 133, 0.35)';
                 }}
               >
                 Tìm kiếm
@@ -1105,6 +980,7 @@ export default function Navbar({
 
             {/* Cart Button */}
             <button
+              data-aura-cart-target="true"
               onClick={onOpenCart}
               style={{
                 display: 'flex',
@@ -1143,7 +1019,16 @@ export default function Navbar({
                     marginLeft: '4px'
                   }}
                 >
-                  {cartCount > 99 ? '99+' : cartCount}
+                  <motion.span
+                    key={cartCount}
+                    initial={{ scale: 1.5, rotate: -10 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 520, damping: 18 }}
+                    className="tabular-nums"
+                    style={{ display: 'inline-block' }}
+                  >
+                    {cartCount > 99 ? '99+' : cartCount}
+                  </motion.span>
                 </span>
               )}
             </button>
@@ -1165,7 +1050,11 @@ export default function Navbar({
       <nav
         className="main-navigation-bar"
         style={{
-          borderBottom: '1px solid rgba(197, 160, 89, 0.22)', background: 'rgba(248, 244, 237, 0.95)', backdropFilter: 'blur(20px)',
+          borderBottom: '1px solid rgba(197, 160, 89, 0.24)',
+          background: 'rgba(252, 249, 244, 0.94)',
+          backdropFilter: 'blur(24px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(160%)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.85)',
           position: 'relative'
         }}
       >
@@ -1179,13 +1068,11 @@ export default function Navbar({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            height: '46px'
+            height: '48px'
           }}
         >
-          {/* Main Menu Links */}
-          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '6px' }}>
-            
-            {/* 1. Danh mục sản phẩm (Mega Menu) */}
+          {/* ZONE 1: ANCHOR MEGA MENU BUTTON */}
+          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '18px', flexShrink: 0 }}>
             <div
               onMouseEnter={() => openNavDropdown('categories')}
               onMouseLeave={closeNavDropdownDelayed}
@@ -1196,65 +1083,69 @@ export default function Navbar({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
-                  background: hoveredNav === 'categories' ? 'rgba(212, 175, 55, 0.2)' : 'transparent',
-                  color: hoveredNav === 'categories' ? '#C5A059' : '#1C1815',
-                  border: 'none',
-                  borderRadius: '8px',
-                  padding: '7px 14px',
-                  fontSize: '13px',
+                  gap: '9px',
+                  background: hoveredNav === 'categories'
+                    ? 'linear-gradient(135deg, #1C1815 0%, #2D251F 100%)'
+                    : '#FFFFFF',
+                  color: hoveredNav === 'categories' ? '#F5E6C8' : '#1C1815',
+                  border: hoveredNav === 'categories'
+                    ? '1px solid rgba(212, 175, 55, 0.55)'
+                    : '1px solid rgba(197, 160, 89, 0.36)',
+                  borderRadius: '9999px',
+                  padding: '7px 17px',
+                  fontSize: '11.5px',
                   fontWeight: 750,
                   cursor: 'pointer',
-                  letterSpacing: '0.02em',
-                  transition: 'all 150ms ease'
+                  letterSpacing: '0.08em',
+                  boxShadow: hoveredNav === 'categories'
+                    ? '0 8px 20px -6px rgba(28, 24, 21, 0.32)'
+                    : '0 2px 8px rgba(28, 24, 21, 0.04)',
+                  transition: 'all 220ms cubic-bezier(0.22, 1, 0.36, 1)'
                 }}
               >
-                <Menu size={16} />
+                <Menu size={14} style={{ color: hoveredNav === 'categories' ? '#E2C582' : '#B58E43', transition: 'color 200ms ease' }} />
                 <span>DANH MỤC SẢN PHẨM</span>
-                <ChevronDown size={14} />
+                <ChevronDown size={13} style={{ opacity: 0.75, transform: hoveredNav === 'categories' ? 'rotate(180deg)' : 'none', transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)' }} />
               </button>
             </div>
 
-            {/* 2. Trang điểm */}
+            {/* Subtle Couture Vertical Hairline */}
+            <div style={{ width: '1px', height: '18px', background: 'linear-gradient(180deg, transparent, rgba(197, 160, 89, 0.42), transparent)' }} />
+          </div>
+
+          {/* ZONE 2: CENTER NAV HUB */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              height: '100%',
+              gap: 'clamp(10px, 1.6vw, 24px)',
+              flexWrap: 'nowrap',
+              overflow: 'hidden'
+            }}
+          >
+            {/* 1. Trang điểm */}
             <button
               onClick={() => onNavigateCategory('Trang điểm')}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 650,
-                color: '#1C1815',
-                cursor: 'pointer',
-                letterSpacing: '0.02em',
-                transition: 'color 150ms'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+              className="main-nav-link aura-nav-item"
             >
               TRANG ĐIỂM
             </button>
 
-            {/* 3. Chăm sóc da */}
+            {/* 2. Chăm sóc da */}
             <button
               onClick={() => onNavigateCategory('Chăm sóc da mặt')}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 650,
-                color: '#1C1815',
-                cursor: 'pointer',
-                letterSpacing: '0.02em',
-                transition: 'color 150ms'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+              className="main-nav-link aura-nav-item"
             >
               CHĂM SÓC DA
+            </button>
+
+            {/* 3. Nước hoa & Body */}
+            <button
+              onClick={() => onNavigateCategory('Nước hoa')}
+              className="main-nav-link aura-nav-item"
+            >
+              NƯỚC HOA &amp; BODY
             </button>
 
             {/* 4. Flash Sale */}
@@ -1263,23 +1154,10 @@ export default function Navbar({
                 if (onNavigateFlashSale) onNavigateFlashSale();
                 else { onSearchSubmit('Sale'); onNavigateCatalog(); }
               }}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 750,
-                color: '#1C1815',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+              className="main-nav-link aura-nav-item aura-nav-item--sale"
+              style={{ gap: '5px', fontWeight: 800 }}
             >
-              <Zap size={14} style={{ color: '#E56B85', fill: '#E56B85' }} />
+              <Zap size={13} style={{ color: '#D14768', fill: '#D14768' }} />
               <span>FLASH SALE</span>
             </button>
 
@@ -1291,17 +1169,8 @@ export default function Navbar({
             >
               <button
                 onClick={() => onNavigateCatalog()}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  padding: '0 14px',
-                  height: '100%',
-                  fontSize: '13px',
-                  fontWeight: 650,
-                  color: hoveredNav === 'brands' ? '#C5A059' : '#1C1815',
-                  cursor: 'pointer',
-                  letterSpacing: '0.02em'
-                }}
+                data-active={hoveredNav === 'brands' ? 'true' : 'false'}
+                className="main-nav-link aura-nav-item"
               >
                 <span>THƯƠNG HIỆU</span>
               </button>
@@ -1313,22 +1182,25 @@ export default function Navbar({
                 if (onOpenTryOn) onOpenTryOn();
                 else onNavigateCatalog();
               }}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 650,
-                color: '#1C1815',
-                cursor: 'pointer',
-                letterSpacing: '0.02em',
-                transition: 'color 150ms'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+              className="main-nav-link aura-nav-item"
+              style={{ gap: '6px' }}
             >
-              GƯƠNG AR VTO
+              <span>GƯƠNG AR VTO</span>
+              <span
+                style={{
+                  fontSize: '9px',
+                  fontWeight: 800,
+                  padding: '1.5px 6px',
+                  borderRadius: '999px',
+                  background: 'linear-gradient(135deg, #FFF1F4 0%, #FCE4EA 100%)',
+                  color: '#C84B68',
+                  border: '1px solid rgba(200, 75, 104, 0.28)',
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.2
+                }}
+              >
+                3D
+              </span>
             </button>
 
             {/* 7. Soi Da AI */}
@@ -1337,29 +1209,39 @@ export default function Navbar({
                 if (onOpenSkinScanner) onOpenSkinScanner(); else if (onOpenSkinProfile) onOpenSkinProfile();
                 else onNavigateCatalog();
               }}
-              style={{
-                background: 'none',
-                border: 'none',
-                padding: '0 14px',
-                height: '100%',
-                fontSize: '13px',
-                fontWeight: 650,
-                color: '#1C1815',
-                cursor: 'pointer',
-                letterSpacing: '0.02em',
-                transition: 'color 150ms'
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = '#E56B85')}
-              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink, #FAF6F0)')}
+              className="main-nav-link aura-nav-item"
+              style={{ gap: '6px' }}
             >
-              SOI DA AI
+              <span>SOI DA AI</span>
+              <span
+                style={{
+                  fontSize: '9px',
+                  fontWeight: 800,
+                  padding: '1.5px 6px',
+                  borderRadius: '999px',
+                  background: 'linear-gradient(135deg, #FCF6E8 0%, #F6E9C9 100%)',
+                  color: '#8F6B20',
+                  border: '1px solid rgba(197, 160, 89, 0.38)',
+                  letterSpacing: '0.06em',
+                  lineHeight: 1.2
+                }}
+              >
+                AI
+              </span>
             </button>
           </div>
 
-          {/* Right link: Cam kết hàng chính hãng */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#1C1815', fontWeight: 650 }}>
-            <ShieldCheck size={15} style={{ color: '#D4AF37' }} />
-            <span>100% Chính Hãng Official CBMP</span>
+          {/* ZONE 3: RIGHT SERVICE GUARANTEES */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '11.5px', color: '#4A4138', fontWeight: 650, letterSpacing: '0.015em', flexShrink: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <ShieldCheck size={14} style={{ color: '#B58E43' }} />
+              <span>100% Chính Hãng CBMP</span>
+            </div>
+            <span style={{ color: 'rgba(197, 160, 89, 0.45)', fontSize: '10px' }}>•</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#5A5047' }}>
+              <PackageCheck size={14} style={{ color: '#0F766E' }} />
+              <span>Freeship Đơn Từ 299K</span>
+            </div>
           </div>
         </div>
 
@@ -1369,8 +1251,13 @@ export default function Navbar({
             - Cột giữa: Toàn bộ các cột danh mục con chi tiết (51 submenus)
             - Cột phải: Visual Banner sang trọng theo ngành hàng tương ứng
            ========================================================================= */}
+        <AnimatePresence>
         {hoveredNav === 'categories' && (
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.995 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onMouseEnter={() => openNavDropdown('categories')}
             onMouseLeave={closeNavDropdownDelayed}
             style={{
@@ -1379,26 +1266,28 @@ export default function Navbar({
               left: 'clamp(16px, 3.5vw, 48px)',
               right: 'clamp(16px, 3.5vw, 48px)',
               maxWidth: '1620px',
-              margin: '8px auto 0',
-              background: 'rgba(255, 255, 255, 0.96)',
-              backdropFilter: 'blur(24px)',
-              WebkitBackdropFilter: 'blur(24px)',
-              border: '1px solid rgba(255, 255, 255, 0.9)',
+              margin: '10px auto 0',
+              background: 'rgba(255, 253, 250, 0.98)',
+              backdropFilter: 'blur(28px) saturate(160%)',
+              WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+              border: '1px solid rgba(197, 160, 89, 0.28)',
               borderRadius: '24px',
-              boxShadow: '0 25px 50px -12px rgba(229, 107, 133, 0.2), 0 0 0 1px rgba(246, 216, 223, 0.5)',
+              boxShadow: '0 30px 70px -18px rgba(28, 24, 21, 0.18), 0 8px 24px -8px rgba(197, 160, 89, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
               zIndex: 950,
-              overflow: 'hidden',
-              animation: 'fadeIn 200ms ease'
+              overflow: 'hidden'
             }}
           >
-            <div style={{ display: 'flex', minHeight: '430px' }}>
+            <div style={{ display: 'flex', minHeight: '436px' }}>
               {/* Cột trái: Danh sách các ngành hàng chính */}
               <div
                 style={{
-                  width: '260px',
-                  background: '#FCF9F8',
-                  borderRight: '1px solid #F6D8DF',
-                  padding: '16px 0',
+                  width: '268px',
+                  background: 'linear-gradient(180deg, #FAF6F0 0%, #F6EFE6 100%)',
+                  borderRight: '1px solid rgba(197, 160, 89, 0.2)',
+                  padding: '14px 12px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px',
                   flexShrink: 0
                 }}
               >
@@ -1413,50 +1302,84 @@ export default function Navbar({
                         setHoveredNav(null);
                       }}
                       style={{
-                        padding: '12px 20px',
+                        position: 'relative',
+                        padding: '11px 14px',
+                        borderRadius: '13px',
                         fontSize: '13px',
                         fontWeight: isActive ? 750 : 550,
-                        color: isActive ? '#E56B85' : '#141416',
-                        background: isActive ? '#FCE8EC' : 'transparent',
+                        color: isActive ? '#1C1815' : '#4A4138',
+                        background: isActive ? '#FFFFFF' : 'transparent',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
-                        borderLeft: isActive ? '3.5px solid #E56B85' : '3.5px solid transparent',
-                        transition: 'all 140ms ease'
+                        boxShadow: isActive ? '0 4px 14px rgba(28, 24, 21, 0.06), inset 0 0 0 1px rgba(197, 160, 89, 0.25)' : 'none',
+                        transition: 'all 180ms cubic-bezier(0.22, 1, 0.36, 1)'
                       }}
                     >
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span>{cat.icon}</span> {cat.name}
-                      </span>
-                      {cat.badge && (
-                        <span style={{ fontSize: '11px', background: '#FCE8EC', color: '#E56B85', border: '1px solid #F6D8DF', padding: '2px 7px', borderRadius: '9999px', fontWeight: 800 }}>
-                          {cat.badge}
-                        </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            position: 'absolute',
+                            left: '4px',
+                            top: '22%',
+                            bottom: '22%',
+                            width: '3px',
+                            borderRadius: '9999px',
+                            background: 'linear-gradient(180deg, #C5A059 0%, #E56B85 100%)'
+                          }}
+                        />
                       )}
-                      <ChevronRight size={14} style={{ color: isActive ? '#E56B85' : '#cbd5e1' }} />
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingLeft: isActive ? '6px' : '2px', transition: 'padding-left 180ms ease' }}>
+                        <span>{cat.icon}</span>
+                        <span>{cat.name}</span>
+                      </span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        {cat.badge && (
+                          <span style={{ fontSize: '10px', background: '#FFF1F4', color: '#C84B68', border: '1px solid rgba(200, 75, 104, 0.25)', padding: '1.5px 7px', borderRadius: '9999px', fontWeight: 800, letterSpacing: '0.03em' }}>
+                            {cat.badge}
+                          </span>
+                        )}
+                        <ChevronRight size={13} style={{ color: isActive ? '#C5A059' : '#B8ACA0', transform: isActive ? 'translateX(2px)' : 'none', transition: 'all 180ms ease' }} />
+                      </span>
                     </div>
                   );
                 })}
               </div>
 
               {/* Phần giữa: Các cột danh mục con chi tiết (51 submenus) */}
-              <div
+              <motion.div
+                key={activeCategoryIndex}
+                initial={{ opacity: 0.4, x: 6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   flex: 1,
                   padding: '28px 36px',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                   gap: '28px',
-                  background: '#ffffff'
+                  background: '#FFFFFF'
                 }}
               >
                 {MEGA_MENU_CATEGORIES[activeCategoryIndex]?.columns?.map((col, cIdx) => (
                   <div key={cIdx}>
-                    <h4 style={{ fontSize: '12.5px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '14px', borderBottom: '1px solid #F6D8DF', paddingBottom: '8px' }}>
+                    <h4
+                      style={{
+                        fontSize: '11.5px',
+                        fontWeight: 800,
+                        color: '#8F6B20',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.1em',
+                        marginBottom: '14px',
+                        paddingBottom: '9px',
+                        borderBottom: '1px solid rgba(197, 160, 89, 0.22)'
+                      }}
+                    >
                       {col.title}
                     </h4>
-                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '7px' }}>
                       {col.items.map((subItem, sIdx) => (
                         <li key={sIdx}>
                           <button
@@ -1464,14 +1387,17 @@ export default function Navbar({
                               onSearchSubmit(subItem);
                               setHoveredNav(null);
                             }}
-                            className="group relative flex items-center gap-1.5 py-1 text-left w-full text-[13px] text-slate-600 hover:text-rose-600 transition-all duration-200 outline-none"
+                            className="group relative flex items-center gap-2 py-1 text-left w-full text-[13px] font-medium text-[#3D352F] hover:text-[#B8425E] transition-all duration-200 outline-none"
                             style={{
                               background: 'none',
                               border: 'none',
                               cursor: 'pointer'
                             }}
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 flex-shrink-0" />
+                            <span
+                              className="w-1.5 h-1.5 rounded-full opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 flex-shrink-0"
+                              style={{ background: 'linear-gradient(135deg, #C5A059, #E56B85)' }}
+                            />
                             <span className="group-hover:translate-x-1 transition-transform duration-200">
                               {subItem}
                             </span>
@@ -1481,16 +1407,16 @@ export default function Navbar({
                     </ul>
                   </div>
                 ))}
-              </div>
+              </motion.div>
 
               {/* Cột phải: Visual Banner sản phẩm nổi bật theo ngành hàng */}
               {MEGA_MENU_CATEGORIES[activeCategoryIndex]?.banner && (
                 <div
                   style={{
-                    width: '310px',
+                    width: '316px',
                     padding: '24px',
-                    borderLeft: '1px solid #F6D8DF',
-                    background: 'linear-gradient(135deg, #FCF9F8 0%, #FCE8EC 100%)',
+                    borderLeft: '1px solid rgba(197, 160, 89, 0.2)',
+                    background: 'linear-gradient(155deg, #FCF9F4 0%, #F7EDE6 60%, #FBEAEF 100%)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -1498,22 +1424,40 @@ export default function Navbar({
                   }}
                 >
                   <div>
-                    <img
-                      src={MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.img}
-                      alt="Campaign Banner"
+                    <div
                       style={{
-                        width: '100%',
-                        height: '160px',
-                        borderRadius: '14px',
-                        objectFit: 'cover',
-                        marginBottom: '14px',
-                        boxShadow: '0 8px 20px rgba(229,107,133,0.12)'
+                        borderRadius: '16px',
+                        overflow: 'hidden',
+                        marginBottom: '16px',
+                        border: '1px solid rgba(197, 160, 89, 0.24)',
+                        boxShadow: '0 14px 30px -10px rgba(28, 24, 21, 0.16)'
                       }}
-                    />
-                    <h5 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '6px' }}>
+                    >
+                      <img
+                        src={MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.img}
+                        alt="Campaign Banner"
+                        className="hover:scale-105 transition-transform duration-700"
+                        style={{
+                          width: '100%',
+                          height: '168px',
+                          objectFit: 'cover',
+                          display: 'block'
+                        }}
+                      />
+                    </div>
+                    <h5
+                      style={{
+                        fontFamily: "var(--font-serif, 'Playfair Display', Georgia, serif)",
+                        fontSize: '16px',
+                        fontWeight: 700,
+                        color: '#1C1815',
+                        lineHeight: 1.35,
+                        marginBottom: '6px'
+                      }}
+                    >
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.title}
                     </h5>
-                    <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '12px', color: '#645A51', lineHeight: 1.55 }}>
                       {MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.desc}
                     </p>
                   </div>
@@ -1524,30 +1468,33 @@ export default function Navbar({
                     }}
                     style={{
                       marginTop: '16px',
-                      background: 'linear-gradient(135deg, #E56B85 0%, #D45873 100%)',
-                      color: '#ffffff',
-                      border: 'none',
+                      background: 'linear-gradient(135deg, #1C1815 0%, #302822 100%)',
+                      color: '#F5E6C8',
+                      border: '1px solid rgba(212, 175, 55, 0.45)',
                       borderRadius: '9999px',
                       padding: '10px 18px',
-                      fontSize: '12.5px',
-                      fontWeight: 700,
+                      fontSize: '12px',
+                      fontWeight: 750,
+                      letterSpacing: '0.05em',
+                      textTransform: 'uppercase',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '6px',
-                      boxShadow: '0 4px 14px rgba(229,107,133,0.25)'
+                      boxShadow: '0 10px 24px -8px rgba(28, 24, 21, 0.35)'
                     }}
                     className="hover:scale-[1.02] transition-transform"
                   >
                     <span>{MEGA_MENU_CATEGORIES[activeCategoryIndex].banner.actionText || 'Khám phá ngay'}</span>
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={14} style={{ color: '#E2C582' }} />
                   </button>
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
 
         {/* =========================================================================
             DROPDOWN 2: VẤN ĐỀ DA & HOẠT CHẤT (Shop by Skin Concern)
@@ -1649,43 +1596,63 @@ export default function Navbar({
             - Hot Brands
             - Phân khúc: Dược mỹ phẩm, Mỹ phẩm cao cấp, Mỹ phẩm thiên nhiên
            ========================================================================= */}
+        <AnimatePresence>
         {hoveredNav === 'brands' && (
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.995 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onMouseEnter={() => openNavDropdown('brands')}
             onMouseLeave={closeNavDropdownDelayed}
             style={{
               position: 'absolute',
               top: '100%',
-              left: 0,
-              right: 0,
-              background: '#ffffff',
-              borderBottom: '2px solid #e2e8f0',
-              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-              padding: '24px 0',
-              zIndex: 890
+              left: 'clamp(16px, 3.5vw, 48px)',
+              right: 'clamp(16px, 3.5vw, 48px)',
+              maxWidth: '1620px',
+              margin: '10px auto 0',
+              background: 'rgba(255, 253, 250, 0.98)',
+              backdropFilter: 'blur(28px) saturate(160%)',
+              WebkitBackdropFilter: 'blur(28px) saturate(160%)',
+              border: '1px solid rgba(197, 160, 89, 0.28)',
+              borderRadius: '24px',
+              boxShadow: '0 30px 70px -18px rgba(28, 24, 21, 0.18), 0 8px 24px -8px rgba(197, 160, 89, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+              padding: '24px 32px',
+              zIndex: 950
             }}
           >
-            <div style={{ maxWidth: '1720px', width: '100%', margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 48px)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* Lọc A-Z nhanh */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderBottom: '1px solid #f1f5f9', paddingBottom: '12px', overflowX: 'auto' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', marginRight: '6px' }}>LỌC A-Z:</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '5px', borderBottom: '1px solid rgba(197, 160, 89, 0.2)', paddingBottom: '14px', overflowX: 'auto' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: '#8F6B20', letterSpacing: '0.09em', marginRight: '8px', whiteSpace: 'nowrap' }}>LỌC A-Z:</span>
                 {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((char) => (
                   <button
                     key={char}
                     onClick={() => { onSearchSubmit(char); setHoveredNav(null); }}
                     style={{
-                      background: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '4px',
-                      width: '26px',
-                      height: '26px',
-                      fontSize: '12px',
+                      background: '#FAF6F0',
+                      border: '1px solid rgba(197, 160, 89, 0.24)',
+                      borderRadius: '8px',
+                      width: '28px',
+                      height: '28px',
+                      fontSize: '11.5px',
                       fontWeight: 700,
-                      color: '#475569',
-                      cursor: 'pointer'
+                      color: '#3D352F',
+                      cursor: 'pointer',
+                      flexShrink: 0,
+                      transition: 'all 160ms cubic-bezier(0.22, 1, 0.36, 1)'
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = '#ec4899'; e.currentTarget.style.color = '#fff'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = '#f8fafc'; e.currentTarget.style.color = '#475569'; }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = '#1C1815';
+                      e.currentTarget.style.color = '#F5E6C8';
+                      e.currentTarget.style.borderColor = '#C5A059';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = '#FAF6F0';
+                      e.currentTarget.style.color = '#3D352F';
+                      e.currentTarget.style.borderColor = 'rgba(197, 160, 89, 0.24)';
+                    }}
                   >
                     {char}
                   </button>
@@ -1694,32 +1661,43 @@ export default function Navbar({
 
               {/* Lưới các thương hiệu nổi bật */}
               <div>
-                <h4 style={{ fontSize: '13px', fontWeight: 750, color: '#1C1815', textTransform: 'uppercase', marginBottom: '12px' }}>
+                <h4 style={{ fontSize: '11.5px', fontWeight: 800, color: '#8F6B20', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px' }}>
                   ⭐ THƯƠNG HIỆU HÀNG ĐẦU ĐÃ ĐƯỢC KIỂM ĐỊNH
                 </h4>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '12px' }}>
                   {BRANDS_DATA.hotBrands.map((b, i) => (
                     <div
                       key={i}
                       onClick={() => { onSearchSubmit(b.name); setHoveredNav(null); }}
                       style={{
-                        padding: '10px 14px',
-                        borderRadius: '8px',
-                        border: '1px solid #e2e8f0',
+                        padding: '12px 15px',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(197, 160, 89, 0.22)',
+                        background: '#FCFAF6',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        transition: 'all 120ms ease'
+                        transition: 'all 180ms cubic-bezier(0.22, 1, 0.36, 1)'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#ec4899'; e.currentTarget.style.background = '#fdf2f8'; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#e2e8f0'; e.currentTarget.style.background = 'transparent'; }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = '#C5A059';
+                        e.currentTarget.style.background = '#FFFFFF';
+                        e.currentTarget.style.transform = 'translateY(-2px)';
+                        e.currentTarget.style.boxShadow = '0 10px 22px -10px rgba(28, 24, 21, 0.14)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = 'rgba(197, 160, 89, 0.22)';
+                        e.currentTarget.style.background = '#FCFAF6';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = 'none';
+                      }}
                     >
                       <div>
-                        <strong style={{ fontSize: '13px', color: '#1C1815' }}>{b.name}</strong>
-                        <p style={{ fontSize: '12px', color: '#475569' }}>Xuất xứ: {b.country}</p>
+                        <strong style={{ fontSize: '13px', color: '#1C1815', letterSpacing: '0.01em' }}>{b.name}</strong>
+                        <p style={{ fontSize: '11.5px', color: '#756B61', marginTop: '2px' }}>Xuất xứ: {b.country}</p>
                       </div>
-                      <span style={{ fontSize: '11.5px', background: '#f1f5f9', color: '#334155', padding: '2px 8px', borderRadius: '4px', fontWeight: 650 }}>
+                      <span style={{ fontSize: '10.5px', background: '#FAF5EB', color: '#8F6B20', border: '1px solid rgba(197, 160, 89, 0.3)', padding: '2.5px 8px', borderRadius: '9999px', fontWeight: 700 }}>
                         {b.badge}
                       </span>
                     </div>
@@ -1728,21 +1706,37 @@ export default function Navbar({
               </div>
 
               {/* Phân khúc thương hiệu */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', borderTop: '1px solid rgba(197, 160, 89, 0.2)', paddingTop: '16px' }}>
                 {BRANDS_DATA.categories.map((c, i) => (
                   <div
                     key={i}
                     onClick={() => { onSearchSubmit(c.title); setHoveredNav(null); }}
-                    style={{ padding: '10px 14px', background: '#f8fafc', borderRadius: '8px', cursor: 'pointer' }}
+                    style={{
+                      padding: '13px 16px',
+                      background: 'linear-gradient(135deg, #FAF6F0 0%, #FDFBF8 100%)',
+                      border: '1px solid rgba(197, 160, 89, 0.2)',
+                      borderRadius: '14px',
+                      cursor: 'pointer',
+                      transition: 'all 180ms ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = '#C5A059';
+                      e.currentTarget.style.background = '#FFFFFF';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'rgba(197, 160, 89, 0.2)';
+                      e.currentTarget.style.background = 'linear-gradient(135deg, #FAF6F0 0%, #FDFBF8 100%)';
+                    }}
                   >
-                    <h5 style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899', marginBottom: '4px' }}>{c.title}</h5>
-                    <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.45 }}>{c.desc}</p>
+                    <h5 style={{ fontSize: '13px', fontWeight: 750, color: '#B8425E', marginBottom: '4px' }}>{c.title}</h5>
+                    <p style={{ fontSize: '12px', color: '#645A51', lineHeight: 1.45 }}>{c.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </nav>
 
       

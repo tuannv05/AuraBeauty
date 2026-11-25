@@ -20,6 +20,7 @@ import BeautyPassModal from './BeautyPassModal';
 import RoutineSchedulerView from './RoutineSchedulerView';
 import { FlashSaleView } from './FlashSaleView';
 import { MOCK_PRODUCTS } from '../api';
+import { triggerFlyToCart } from '../lib/motionTokens';
 
 export default function BuyerZone({
   user,
@@ -179,6 +180,8 @@ export default function BuyerZone({
       type: 'success',
       message: `Đã thêm ${qty}x "${product.name.slice(0, 22)}..." (${targetTitle}) vào giỏ hàng!`
     });
+
+    triggerFlyToCart(null, targetImage, hexColor || '#C5A059');
 
     // Auto open mini-cart drawer as specified in 1.5 & 5.4
     setIsCartOpen(true);

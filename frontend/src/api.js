@@ -40505,7 +40505,7 @@ export const MOCK_COMBOS = [
     id: 'combo-001',
     name: 'Routine Sạch Sâu Kiềm Dầu & Ngừa Mụn 3 Bước',
     badge: 'Tiết kiệm 25%',
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-serum-apply.jpg',
     description: 'Bộ ba cứu tinh cho làn da bóng nhờn, bít tắc lỗ chân lông và nhiều mụn ẩn.',
     comboPrice: 850000,
     originalPrice: 1135000,
@@ -40575,7 +40575,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Hiểu đúng về Niacinamide: Nồng độ nào an toàn cho da mụn nhạy cảm?',
     date: '28/10/2026',
     readTime: '5 phút đọc',
-    image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-serum-drop.jpg',
     author: {
       name: 'BS.CKII Nguyễn Thu Hằng',
       title: 'Chuyên gia Da liễu Y khoa Aura',
@@ -40604,7 +40604,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Top 5 kem chống nắng phổ rộng bảo vệ hoàn hảo dưới nắng hè nhiệt đới',
     date: '26/10/2026',
     readTime: '6 phút đọc',
-    image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&auto=format&fit=crop&q=80',
+    image: '/products/prod-sunscreen-lrp-anthelios-50ml-real-1.jpg',
     author: {
       name: 'Dược sĩ Trần Quốc Bảo',
       title: 'Viện Nghiên cứu Dược Mỹ Phẩm',
@@ -40633,7 +40633,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Phục hồi hàng rào màng lipid da sau peel và laser: Những chất phải có',
     date: '24/10/2026',
     readTime: '5 phút đọc',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-cream-swirl.jpg',
     author: {
       name: 'ThS.BS Lê Hoàng Nam',
       title: 'Cố vấn Y khoa Thẩm mỹ Aura',
@@ -40662,7 +40662,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Cách dùng BHA và Retinol cho người mới bắt đầu: Tránh bùng mụn & bong tróc',
     date: '20/10/2026',
     readTime: '7 phút đọc',
-    image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-serum-apply.jpg',
     author: {
       name: 'BS.CKI Đặng Minh Châu',
       title: 'Hội Da Liễu Việt Nam',
@@ -40687,7 +40687,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Chăm sóc tóc rụng nhiều: Giải mã chu trình nuôi dưỡng nang tóc với Biotin & Vỏ bưởi',
     date: '18/10/2026',
     readTime: '5 phút đọc',
-    image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-hair-oil-drop.jpg',
     author: {
       name: 'Chuyên gia Vũ Thanh Tâm',
       title: 'Chuyên gia Da đầu & Nang tóc',
@@ -40712,7 +40712,7 @@ export const MOCK_BLOG_POSTS = [
     title: 'Nghệ thuật lưu hương nước hoa cả ngày: Bí quyết xịt đúng điểm mạch & tầng hương',
     date: '15/10/2026',
     readTime: '4 phút đọc',
-    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&auto=format&fit=crop&q=80',
+    image: '/products/macro-perfume-flacon.jpg',
     author: {
       name: 'Nghệ nhân Lê Viết Hùng',
       title: 'Fragrance Sommelier Quốc Tế',
@@ -40742,7 +40742,7 @@ export const MOCK_CUSTOMER_FEED = [
     skinType: 'Da Hỗn Hợp Thiên Dầu',
     rating: 5,
     quote: 'Chất serum Innisfree lỏng nhẹ thấm cực kỳ nhanh, dùng hết 1 tuần da mọng nước và bớt đổ dầu hẳn ở vùng mũi trán!',
-    photo: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&auto=format&fit=crop&q=80',
+    photo: '/products/macro-serum-angle.jpg',
     productName: 'Innisfree Green Tea Seed Hyaluronic Serum'
   },
   {
@@ -40752,7 +40752,7 @@ export const MOCK_CUSTOMER_FEED = [
     skinType: 'Da Dầu Nhạy Cảm',
     rating: 5,
     quote: 'Duo+M đúng là chân ái! Nốt mụn bọc sưng đỏ chấm qua 1 đêm là se cồi, không để lại vết thâm đậm như trước.',
-    photo: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80',
+    photo: '/products/macro-cream-gel.jpg',
     productName: 'La Roche-Posay Effaclar Duo+M'
   },
   {
@@ -40762,7 +40762,7 @@ export const MOCK_CUSTOMER_FEED = [
     skinType: 'Da Khô',
     rating: 5,
     quote: 'Chất son Romand màu 02 hồng khô siêu xinh, tán lên môi mịn mướt không hề bị lộ vân môi tí nào.',
-    photo: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600&auto=format&fit=crop&q=80',
+    photo: '/products/macro-lipstick-swatch.jpg',
     productName: 'Son Kem Lì Romand Blur Fudge Tint'
   }
 ];
@@ -40867,7 +40867,39 @@ export async function placeOrder(user, items, address, paymentMethod = 'COD', no
   const initialStatus = isOnline ? 'PENDING_PAYMENT' : 'CONFIRMED';
   const expiresAt = isOnline ? Date.now() + 15 * 60 * 1000 : null; // 15 phút đếm ngược
   
+  // Multi-vendor Split Order: partition items by shop/brand
+  const subOrderMap = {};
+  items.forEach(it => {
+    const sId = it.shopId || it.brand || 'shop-001';
+    if (!subOrderMap[sId]) {
+      subOrderMap[sId] = {
+        shopId: sId,
+        shopName: it.brand || 'Aura Flagship Boutique',
+        items: []
+      };
+    }
+    subOrderMap[sId].items.push(it);
+  });
+
+  const subOrders = Object.values(subOrderMap).map((grp, idx) => {
+    const subTotal = grp.items.reduce((s, i) => s + i.price * i.quantity, 0);
+    const subId = `SUB-${newOrderId.replace('ORD-', '')}-${idx + 1}`;
+    return {
+      subOrderId: subId,
+      masterOrderId: newOrderId,
+      shopId: grp.shopId,
+      shopName: grp.shopName,
+      items: grp.items,
+      subTotal: subTotal,
+      status: initialStatus,
+      trackingNumber: 'GHTK-' + Math.floor(10000000 + Math.random() * 90000000),
+      carrierName: 'Giao Hàng Tiết Kiệm (GHTK)'
+    };
+  });
+
   const createdOrder = {
+    subOrders: subOrders,
+    isSplitOrder: subOrders.length > 1,
     orderId: newOrderId,
     status: initialStatus,
     totalAmount: total,

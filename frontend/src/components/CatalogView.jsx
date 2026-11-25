@@ -8,7 +8,8 @@ import {
 import { MOCK_PRODUCTS } from '../api';
 import { getEnrichedCatalog, getSubmenuMetadata, searchAndFilterProducts } from '../lib/submenuCatalogMapper';
 import { searchCatalogProducts } from '../lib/searchEngine';
-import { AnimatedBadge, ProductImage } from './ui';
+import { AnimatedBadge, ProductImage, LuxuryHeartButton, InciQuickModal } from './ui';
+import { analyzeProductInci, QUICK_ACTIVE_FILTERS } from '../lib/inciQuickAnalyzer';
 import { isSameBrand } from '../lib/brandUtils';
 
 const QUICK_PRICES = [
@@ -176,6 +177,8 @@ export default function CatalogView({
   const [sortBy, setSortBy] = useState('popular'); // 'popular' | 'newest' | 'priceAsc' | 'priceDesc' | 'rating'
   const [gridCols, setGridCols] = useState(4); // 4 | 3 | 1 (list)
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [quickActiveFilter, setQuickActiveFilter] = useState('all');
+  const [inciModalProduct, setInciModalProduct] = useState(null);
 
   // Helper trích xuất hoạt chất khoa học cho Apothecary Lab mode
   const getApothecaryBioActives = (prod) => {
@@ -305,11 +308,11 @@ export default function CatalogView({
 
   const currentCurrency = typeof window !== 'undefined' ? (localStorage.getItem('aura_currency') || 'VND') : 'VND';
   const formatPrice = (amount) => {
-    if (!amount) return '0 đ';
+    if (!amount) return '0\u00A0đ';
     if (currentCurrency === 'USD') {
       return '$' + (amount / 25000).toFixed(2);
     }
-    return amount.toLocaleString('vi-VN') + ' đ';
+    return amount.toLocaleString('vi-VN') + '\u00A0đ';
   };
 
   // Multi-facet filtering logic dựa trên categoryPool
@@ -379,6 +382,14 @@ export default function CatalogView({
         return false;
       }
 
+      // Quick Active Filter (Chế độ Soi hoạt chất)
+      if (curationMode === 'apothecary' && quickActiveFilter !== 'all') {
+        const profile = analyzeProductInci(p);
+        if (!profile.actives.some((a) => a.key === quickActiveFilter)) {
+          return false;
+        }
+      }
+
       // Discount Filter
       if (onlyDiscount && !p.variants?.[0]?.originalPrice) {
         return false;
@@ -398,13 +409,13 @@ export default function CatalogView({
     categoryPool, selectedBrands, selectedPriceRange,
     selectedSkinTypes, selectedConcerns, selectedOrigins,
     selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating,
-    onlyInStock, onlyDiscount, sortBy
+    onlyInStock, onlyDiscount, sortBy, curationMode, quickActiveFilter
   ]);
 
   // Reset page to 1 when filters change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [initialCategory, initialSearch, selectedBrands, selectedPriceRange, selectedSkinTypes, selectedConcerns, selectedOrigins, selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating, onlyInStock, onlyDiscount, sortBy, activeSubChip]);
+  }, [initialCategory, initialSearch, selectedBrands, selectedPriceRange, selectedSkinTypes, selectedConcerns, selectedOrigins, selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating, onlyInStock, onlyDiscount, sortBy, activeSubChip, quickActiveFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const paginatedProducts = useMemo(() => {
@@ -437,6 +448,7 @@ export default function CatalogView({
     setMinRating(0);
     setOnlyInStock(false);
     setOnlyDiscount(false);
+    setQuickActiveFilter('all');
   };
 
   return (
@@ -577,6 +589,7 @@ export default function CatalogView({
                 setGridCols(3);
               }}
               style={{
+                position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
@@ -584,16 +597,29 @@ export default function CatalogView({
                 borderRadius: '9999px',
                 fontSize: '12px',
                 fontWeight: curationMode === 'lookbook' ? 700 : 500,
-                background: curationMode === 'lookbook' ? '#121212' : 'transparent',
+                background: 'transparent',
                 color: curationMode === 'lookbook' ? '#FAF9F6' : '#66615B',
                 border: 'none',
                 cursor: 'pointer',
-                transition: 'all 160ms ease'
+                transition: 'color 180ms ease'
               }}
-              title="Chế độ Lookbook Runway: Khung hình 3:4, typography Cormorant Garamond, phong cách tạp chí thời trang"
+              title="Chế độ Bộ sưu tập: Ảnh lớn tỷ lệ 3:4 chuẩn boutique mỹ phẩm cao cấp kèm nút Thử AR trực tiếp"
             >
-              <Sparkles size={13} style={{ color: curationMode === 'lookbook' ? '#C5A059' : '#888' }} />
-              <span>Lookbook Runway</span>
+              {curationMode === 'lookbook' && (
+                <motion.span
+                  layoutId="catalog-curation-pill"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '9999px',
+                    background: '#121212',
+                    zIndex: 0
+                  }}
+                />
+              )}
+              <Sparkles size={13} style={{ color: curationMode === 'lookbook' ? '#C5A059' : '#888', position: 'relative', zIndex: 1 }} />
+              <span style={{ position: 'relative', zIndex: 1 }}>Bộ sưu tập</span>
             </button>
 
             <button
@@ -603,6 +629,7 @@ export default function CatalogView({
                 setGridCols(3);
               }}
               style={{
+                position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
@@ -610,16 +637,29 @@ export default function CatalogView({
                 borderRadius: '9999px',
                 fontSize: '12px',
                 fontWeight: curationMode === 'apothecary' ? 700 : 500,
-                background: curationMode === 'apothecary' ? '#0F766E' : 'transparent',
+                background: 'transparent',
                 color: curationMode === 'apothecary' ? '#ffffff' : '#66615B',
                 border: 'none',
                 cursor: 'pointer',
-                transition: 'all 160ms ease'
+                transition: 'color 180ms ease'
               }}
-              title="Chế độ Apothecary Lab: Bảng hoạt chất INCI khoa học, nồng độ %, chỉ số an toàn EWG Green và pH 5.5"
+              title="Chế độ Soi hoạt chất: Hiển thị ngay thành phần INCI khoa học, nồng độ % và chỉ số an toàn da liễu"
             >
-              <FlaskConical size={13} style={{ color: curationMode === 'apothecary' ? '#5EEAD4' : '#888' }} />
-              <span>Apothecary Lab</span>
+              {curationMode === 'apothecary' && (
+                <motion.span
+                  layoutId="catalog-curation-pill"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '9999px',
+                    background: '#0F766E',
+                    zIndex: 0
+                  }}
+                />
+              )}
+              <FlaskConical size={13} style={{ color: curationMode === 'apothecary' ? '#5EEAD4' : '#888', position: 'relative', zIndex: 1 }} />
+              <span style={{ position: 'relative', zIndex: 1 }}>Soi hoạt chất</span>
             </button>
 
             <button
@@ -629,6 +669,7 @@ export default function CatalogView({
                 setGridCols(4);
               }}
               style={{
+                position: 'relative',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
@@ -636,16 +677,29 @@ export default function CatalogView({
                 borderRadius: '9999px',
                 fontSize: '12px',
                 fontWeight: curationMode === 'minimal' ? 700 : 500,
-                background: curationMode === 'minimal' ? '#121212' : 'transparent',
+                background: 'transparent',
                 color: curationMode === 'minimal' ? '#FAF9F6' : '#66615B',
                 border: 'none',
                 cursor: 'pointer',
-                transition: 'all 160ms ease'
+                transition: 'color 180ms ease'
               }}
-              title="Chế độ Haute Minimal: Tinh giản tuyệt đối, bố cục 4 cột sắc sảo, tối đa không gian packshot"
+              title="Chế độ Tiêu chuẩn: Lưới 4 cột gọn gàng, hiển thị đầy đủ đánh giá, lượt mua và giá ưu đãi"
             >
-              <Grid size={13} style={{ color: curationMode === 'minimal' ? '#C5A059' : '#888' }} />
-              <span>Haute Minimal</span>
+              {curationMode === 'minimal' && (
+                <motion.span
+                  layoutId="catalog-curation-pill"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '9999px',
+                    background: '#121212',
+                    zIndex: 0
+                  }}
+                />
+              )}
+              <Grid size={13} style={{ color: curationMode === 'minimal' ? '#C5A059' : '#888', position: 'relative', zIndex: 1 }} />
+              <span style={{ position: 'relative', zIndex: 1 }}>Tiêu chuẩn</span>
             </button>
           </div>
 
@@ -788,6 +842,7 @@ export default function CatalogView({
             overflowY: 'auto',
             overscrollBehavior: 'contain'
           }}
+          data-lenis-prevent
           className="desktop-filter-sidebar custom-scrollbar"
         >
           <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline-soft)', borderRadius: 'var(--radius-md)', padding: '20px' }}>
@@ -812,7 +867,7 @@ export default function CatalogView({
                 onChange={(e) => setBrandSearch(e.target.value)}
                 style={{ padding: '6px 10px', fontSize: '12px', marginBottom: '10px' }}
               />
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '160px', overflowY: 'auto' }}>
+              <div data-lenis-prevent style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '160px', overflowY: 'auto', overscrollBehavior: 'contain', paddingRight: '4px' }}>
                 {filteredBrands.map((b) => {
                   const count = brandCounts[b] || 0;
                   return (
@@ -1003,6 +1058,50 @@ export default function CatalogView({
 
         {/* 3.3 Product Grid Area */}
         <div style={{ flex: 1, minWidth: 0 }}>
+          {/* Thanh Lọc Nhanh Theo Hoạt Chất (chỉ hiện trong chế độ Soi hoạt chất) */}
+          {curationMode === 'apothecary' && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+                padding: '10px 14px',
+                marginBottom: '16px',
+                background: '#F0FDFA',
+                border: '1px solid #99F6E4',
+                borderRadius: '14px'
+              }}
+            >
+              <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#0F766E', display: 'inline-flex', alignItems: 'center', gap: '5px', marginRight: '4px' }}>
+                <FlaskConical size={13} /> Lọc hoạt chất:
+              </span>
+              {QUICK_ACTIVE_FILTERS.map((af) => {
+                const isAct = quickActiveFilter === af.id;
+                return (
+                  <button
+                    key={af.id}
+                    type="button"
+                    onClick={() => setQuickActiveFilter(af.id)}
+                    style={{
+                      padding: '4px 11px',
+                      borderRadius: '9999px',
+                      fontSize: '11.5px',
+                      fontWeight: isAct ? 700 : 550,
+                      border: isAct ? '1px solid #0F766E' : '1px solid #CCFBF1',
+                      background: isAct ? '#0F766E' : '#ffffff',
+                      color: isAct ? '#ffffff' : '#0F766E',
+                      cursor: 'pointer',
+                      transition: 'all 150ms ease'
+                    }}
+                  >
+                    {af.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {filteredProducts.length === 0 ? (
             <div className="squircle-card" style={{ padding: '48px 24px', textAlign: 'center' }}>
               <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--canvas-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
@@ -1037,13 +1136,14 @@ export default function CatalogView({
               {paginatedProducts.map((prod) => {
                 const isWish = wishlistIds.includes(prod.id);
                 const isMakeupOrLip = prod.vtoConfig?.supported || (prod.category && (prod.category.toLowerCase().includes('son') || prod.category.toLowerCase().includes('má') || prod.category.toLowerCase().includes('nền') || prod.category.toLowerCase().includes('mắt') || prod.category.toLowerCase().includes('makeup')));
-                const bioActives = curationMode === 'apothecary' ? getApothecaryBioActives(prod) : [];
+                const inciProfile = curationMode === 'apothecary' ? analyzeProductInci(prod) : null;
 
                 // 1. LOOKBOOK RUNWAY CARD
                 if (curationMode === 'lookbook') {
                   return (
                     <motion.div
                       key={prod.id}
+                      className="aura-luxury-card"
                       onClick={() => onSelectProduct(prod)}
                       style={{
                         cursor: 'pointer',
@@ -1111,37 +1211,23 @@ export default function CatalogView({
                                 boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
                               }}
                             >
-                              <Sparkles size={11} style={{ color: '#C5A059' }} /> Thử AR 60 FPS
+                              <Sparkles size={11} style={{ color: '#C5A059' }} /> Thử AR
                             </button>
                           )}
                         </div>
 
-                        {/* Wishlist Heart */}
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleWishlist(prod.id);
-                          }}
+                        {/* Wishlist Heart with Rose-Gold Sparkle Burst */}
+                        <LuxuryHeartButton
+                          active={isWish}
+                          onClick={() => onToggleWishlist(prod.id)}
+                          size={15}
                           style={{
                             position: 'absolute',
                             top: '12px',
                             right: '12px',
-                            background: 'rgba(255, 255, 255, 0.9)',
-                            backdropFilter: 'blur(4px)',
-                            color: isWish ? '#e11d48' : '#121212',
-                            width: '32px',
-                            height: '32px',
-                            borderRadius: '50%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-                            border: '1px solid rgba(197, 160, 89, 0.2)',
-                            zIndex: 2
+                            zIndex: 4
                           }}
-                        >
-                          <Heart size={15} fill={isWish ? '#e11d48' : 'none'} />
-                        </button>
+                        />
 
                         {/* Hover Quick Action */}
                         <div className="product-card-hover-actions" style={{ padding: '8px 12px' }}>
@@ -1187,14 +1273,14 @@ export default function CatalogView({
                           {prod.name}
                         </h4>
 
-                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(197, 160, 89, 0.18)', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: '16px', fontWeight: 800, color: '#121212' }}>
+                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid rgba(197, 160, 89, 0.18)', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px' }}>
+                          <span style={{ fontSize: '15.5px', fontWeight: 800, color: '#121212', whiteSpace: 'nowrap', flexShrink: 0 }}>
                             {prod.variants && prod.variants.length > 1
                               ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
                               : formatPrice(prod.variants?.[0]?.price ?? 0)}
                           </span>
-                          <span style={{ fontSize: '11.5px', color: '#C5A059', fontWeight: 600 }}>
-                            ★ {prod.rating || 4.9} ({prod.soldCount || 100} sở hữu)
+                          <span style={{ fontSize: '12px', color: '#B38E3F', fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>
+                            ★ {prod.rating || 4.9}
                           </span>
                         </div>
                       </div>
@@ -1207,6 +1293,7 @@ export default function CatalogView({
                   return (
                     <motion.div
                       key={prod.id}
+                      className="aura-luxury-card"
                       onClick={() => onSelectProduct(prod)}
                       style={{
                         cursor: 'pointer',
@@ -1236,48 +1323,38 @@ export default function CatalogView({
 
                         {/* Clinical Badges */}
                         <div style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <span style={{ background: '#CCFBF1', color: '#0F766E', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <ShieldCheck size={11} /> pH 5.5 Da Liễu
+                          <span style={{ background: '#CCFBF1', color: '#0F766E', padding: '2px 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 750, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                            <ShieldCheck size={11} /> Bít tắc {inciProfile.maxComedogenic}/5
                           </span>
-                          <span style={{ background: '#F0FDF4', color: '#166534', padding: '2px 8px', borderRadius: '4px', fontSize: '10.5px', fontWeight: 650 }}>
-                            ✓ EWG Green Safe
+                          <span style={{ background: '#F0FDF4', color: '#166534', padding: '2px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 650 }}>
+                            ✓ {inciProfile.safetyFlags[0]}
                           </span>
                         </div>
 
                         {/* Wishlist */}
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onToggleWishlist(prod.id);
-                          }}
+                        <LuxuryHeartButton
+                          active={isWish}
+                          onClick={() => onToggleWishlist(prod.id)}
+                          size={14}
                           style={{
                             position: 'absolute',
                             top: '10px',
                             right: '10px',
-                            background: '#ffffff',
-                            color: isWish ? '#e11d48' : '#64748B',
                             width: '30px',
                             height: '30px',
-                            borderRadius: '50%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            border: '1px solid #E2E8F0',
-                            zIndex: 2
+                            zIndex: 4
                           }}
-                        >
-                          <Heart size={14} fill={isWish ? '#e11d48' : 'none'} />
-                        </button>
+                        />
                       </div>
 
                       {/* Apothecary Scientific Content */}
-                      <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                      <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginBottom: '4px' }}>
                           <span style={{ fontSize: '11px', fontWeight: 750, color: '#0F766E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             {prod.brand}
                           </span>
-                          <span style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600 }}>
-                            Mã CBMP: {prod.registrationNumber || 'BHYT-Pass'}
+                          <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '58%' }}>
+                            {inciProfile.cbmp ? `CBMP: ${inciProfile.cbmp}` : `Hợp: ${inciProfile.skinFit}`}
                           </span>
                         </div>
 
@@ -1297,31 +1374,36 @@ export default function CatalogView({
                           {prod.name}
                         </h4>
 
-                        {/* Scientific INCI Bio-Actives Badges */}
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '12px' }}>
-                          {bioActives.map((act, actIdx) => (
-                            <span
+                        {/* Danh sách hoạt chất nổi bật + Công dụng siêu gọn */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '12px' }}>
+                          {inciProfile.topActives.map((act, actIdx) => (
+                            <div
                               key={actIdx}
                               style={{
-                                background: '#F1F5F9',
-                                color: '#334155',
-                                padding: '2px 8px',
-                                borderRadius: '4px',
-                                fontSize: '10.5px',
-                                fontWeight: 600,
+                                background: '#F8FAFC',
                                 border: '1px solid #E2E8F0',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '3px'
+                                borderRadius: '7px',
+                                padding: '5px 8px',
+                                display: 'flex',
+                                alignItems: 'baseline',
+                                justifyContent: 'space-between',
+                                gap: '6px',
+                                fontSize: '11px'
                               }}
                             >
-                              <FlaskConical size={10} style={{ color: '#0F766E' }} /> {act}
-                            </span>
+                              <span style={{ fontWeight: 700, color: '#0F172A', display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap' }}>
+                                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: act.safety === 'CAUTION' ? '#F59E0B' : '#10B981', flexShrink: 0 }} />
+                                {act.name}
+                              </span>
+                              <span style={{ color: '#475569', fontSize: '10.5px', textAlign: 'right', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                {act.benefit}
+                              </span>
+                            </div>
                           ))}
                         </div>
 
-                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>
+                        <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          <span className="tabular-nums" style={{ fontSize: '15px', fontWeight: 800, color: '#0F172A', whiteSpace: 'nowrap', flexShrink: 0 }}>
                             {prod.variants && prod.variants.length > 1
                               ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
                               : formatPrice(prod.variants?.[0]?.price ?? 0)}
@@ -1330,20 +1412,21 @@ export default function CatalogView({
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onSelectProduct(prod);
+                              setInciModalProduct(prod);
                             }}
                             style={{
                               background: '#F0FDFA',
                               color: '#0F766E',
                               border: '1px solid #99F6E4',
-                              borderRadius: '6px',
-                              padding: '4px 10px',
+                              borderRadius: '8px',
+                              padding: '5px 10px',
                               fontSize: '11px',
-                              fontWeight: 700,
-                              cursor: 'pointer'
+                              fontWeight: 750,
+                              cursor: 'pointer',
+                              whiteSpace: 'nowrap'
                             }}
                           >
-                            Phác đồ INCI →
+                            Soi chi tiết →
                           </button>
                         </div>
                       </div>
@@ -1491,14 +1574,14 @@ export default function CatalogView({
                       </div>
 
                       {/* Price */}
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                        <span style={{ fontSize: '16px', fontWeight: 750, color: 'var(--ink)' }}>
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '16px', fontWeight: 750, color: 'var(--ink)', whiteSpace: 'nowrap', flexShrink: 0 }}>
                           {prod.variants && prod.variants.length > 1
                             ? `Từ ${formatPrice(prod.variants?.[0]?.price ?? prod.price ?? 0)}`
                             : formatPrice(prod.variants?.[0]?.price ?? 0)}
                         </span>
                         {prod.variants?.[0]?.originalPrice && (
-                          <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'line-through', whiteSpace: 'nowrap' }}>
                             {formatPrice(prod.variants?.[0]?.originalPrice || prod.originalPrice)}
                           </span>
                         )}
@@ -1575,7 +1658,7 @@ export default function CatalogView({
               <button onClick={() => setIsMobileFilterOpen(false)} style={{ color: 'var(--text-muted)' }}><X size={20} /></button>
             </div>
 
-            <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px' }}>
+            <div data-lenis-prevent style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', padding: '16px 20px' }}>
               {/* Quick Brand */}
               <div style={{ marginBottom: '18px' }}>
                 <p style={{ fontSize: '13px', fontWeight: 650, marginBottom: '8px' }}>Thương hiệu</p>
@@ -1626,6 +1709,14 @@ export default function CatalogView({
           </div>
         </div>
       )}
+
+      {/* Quick INCI Inspector Modal */}
+      <InciQuickModal
+        product={inciModalProduct}
+        onClose={() => setInciModalProduct(null)}
+        onSelectProduct={onSelectProduct}
+        onAddToCart={onAddToCart}
+      />
 
       <style>{`
         @media (max-width: 900px) {

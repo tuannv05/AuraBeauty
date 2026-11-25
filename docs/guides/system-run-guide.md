@@ -11,10 +11,10 @@ Yêu cầu tiên quyết: Docker Desktop đang chạy.
 
 ```bash
 # 1. Khởi chạy 4 container hạ tầng (PostgreSQL pgvector, MongoDB 7, Kafka 3.8, Kafka UI)
-docker compose -f infra/docker/docker-compose.yml up -d
+docker compose -f infra/docker-compose.yml up -d
 
 # 2. Kiểm tra trạng thái các container
-docker compose -f infra/docker/docker-compose.yml ps
+docker compose -f infra/docker-compose.yml ps
 ```
 
 Các cổng dịch vụ hạ tầng:
