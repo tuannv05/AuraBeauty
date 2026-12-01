@@ -85,10 +85,10 @@ export default function SellerProductSynergyGraph({ onAddToast }) {
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
               <Sparkles className="text-emerald-500" size={19} />
-              Đồ Thị Gợi Ý Mua Kèm Deal Sốc (Cross-Sell Synergy Graph)
+              Đồ Thị Gợi Ý Mua Kèm Deal Sốc
             </h3>
             <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded-full border border-emerald-200">
-              GRAPHIFY SELLER AI
+              GỢI Ý BÁN KÈM
             </span>
           </div>
           <p className="text-xs text-slate-500">

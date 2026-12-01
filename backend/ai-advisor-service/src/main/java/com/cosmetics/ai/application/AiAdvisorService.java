@@ -1,19 +1,21 @@
 package com.cosmetics.ai.application;
 
+import com.cosmetics.ai.adapter.out.llm.GeminiApiClient;
 import com.cosmetics.ai.adapter.out.persistence.ChatMessageEntity;
 import com.cosmetics.ai.adapter.out.persistence.ChatMessageRepository;
 import com.cosmetics.ai.adapter.out.persistence.VectorStoreRepository;
+import com.cosmetics.ai.adapter.out.tools.MicroserviceToolClient;
 import com.cosmetics.ai.domain.*;
 import com.cosmetics.ai.domain.model.graph.KnowledgeGraphDto;
 import com.cosmetics.ai.domain.model.graph.KnowledgeGraphEdge;
 import com.cosmetics.ai.domain.model.graph.KnowledgeGraphNode;
 import com.cosmetics.ai.domain.model.graph.SkinRoutineGraphAnalysis;
 import com.cosmetics.common.events.payloads.ProductPublishedPayload;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.runtime.StartupEvent;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
+import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Flux;
@@ -33,6 +35,8 @@ public class AiAdvisorService {
     private final ChatMessageRepository chatMessageRepository;
     private final EmbeddingModelService embeddingModelService;
     private final ObjectMapper objectMapper;
+    private final GeminiApiClient geminiApiClient;
+    private final MicroserviceToolClient microserviceToolClient;
 
     private final Map<String, KnowledgeGraphNode> graphNodes = new ConcurrentHashMap<>();
     private final List<KnowledgeGraphEdge> graphEdges = new CopyOnWriteArrayList<>();
@@ -49,16 +53,49 @@ public class AiAdvisorService {
             String productName
     ) {}
 
+    private record HybridStreamBundle(
+            AdaptiveChatResult result,
+            Map<String, Object> observabilityMeta
+    ) {}
+
     public AiAdvisorService(
             VectorStoreRepository vectorStoreRepository,
             ChatMessageRepository chatMessageRepository,
             EmbeddingModelService embeddingModelService,
             ObjectMapper objectMapper
     ) {
+        this(vectorStoreRepository, chatMessageRepository, embeddingModelService, objectMapper, null, null);
+    }
+
+    @Inject
+    public AiAdvisorService(
+            VectorStoreRepository vectorStoreRepository,
+            ChatMessageRepository chatMessageRepository,
+            EmbeddingModelService embeddingModelService,
+            ObjectMapper objectMapper,
+            GeminiApiClient geminiApiClient,
+            MicroserviceToolClient microserviceToolClient
+    ) {
         this.vectorStoreRepository = vectorStoreRepository;
         this.chatMessageRepository = chatMessageRepository;
         this.embeddingModelService = embeddingModelService;
         this.objectMapper = objectMapper;
+        this.geminiApiClient = geminiApiClient;
+        this.microserviceToolClient = microserviceToolClient;
+    }
+
+    public Map<String, Object> getServiceStatus() {
+        boolean llmConfigured = geminiApiClient != null && geminiApiClient.isConfigured();
+        Map<String, Object> status = new LinkedHashMap<>();
+        status.put("llmConfigured", llmConfigured);
+        status.put("llmMode", llmConfigured ? "GEMINI_2_5_FLASH" : "CLINICAL_DETERMINISTIC_FALLBACK");
+        status.put("chatModel", geminiApiClient != null ? geminiApiClient.getChatModel() : "gemini-2.5-flash");
+        status.put("embeddingModel", geminiApiClient != null ? geminiApiClient.getEmbeddingModel() : "text-embedding-004");
+        status.put("embeddingDim", EmbeddingModelService.VECTOR_DIM);
+        status.put("retrievalMode", "HYBRID_3WAY_RRF");
+        status.put("graphNodes", graphNodes.size());
+        status.put("graphEdges", graphEdges.size());
+        return status;
     }
 
     void onStart(@Observes StartupEvent ev) {
@@ -291,24 +328,39 @@ public class AiAdvisorService {
             List<String> allergies,
             VtoChatContext vtoContext
     ) {
+        return streamAdvisorChatEvents(conversationId, query, skinType, allergies, vtoContext, null);
+    }
+
+    public Flux<AdvisorStreamEvent> streamAdvisorChatEvents(
+            UUID conversationId,
+            String query,
+            String skinType,
+            List<String> allergies,
+            VtoChatContext vtoContext,
+            UUID userId
+    ) {
         String effectiveQuery = (query != null && !query.isBlank())
                 ? query
                 : (vtoContext != null ? "Tư vấn màu sắc " + vtoContext.shadeName() + " " + vtoContext.productName() : "Tư vấn mỹ phẩm");
 
-        // 1. Save user query asynchronously
+        // 1. Save user query asynchronously (resilient on offline DB tests)
         UUID userMsgId = UUID.randomUUID();
-        Mono<ChatMessageEntity> saveUserMsg = chatMessageRepository.save(
+        Mono<Void> saveUserMsg = chatMessageRepository.save(
                 new ChatMessageEntity(userMsgId, conversationId, "USER", effectiveQuery, "")
-        );
+        ).then().onErrorResume(err -> {
+            log.debug("Could not persist user chat message: {}", err.getMessage());
+            return Mono.empty();
+        });
 
-        // 2. Adaptive Cognitive Intent Routing & Proportional Streaming
+        // 2. Hybrid 3-Way GraphRAG + Live Tool Calling + Grounded Gemini / Deterministic Streaming
         return saveUserMsg.thenMany(
-                Mono.fromCallable(() -> generateAdaptiveResult(effectiveQuery, skinType, allergies, vtoContext))
-                        .flatMapMany(result -> {
+                generateHybridAdaptiveResult(conversationId, effectiveQuery, skinType, allergies, vtoContext, userId)
+                        .flatMapMany(bundle -> {
+                            AdaptiveChatResult result = bundle.result();
                             List<AdvisorStreamEvent> events = new ArrayList<>();
 
-                            // 2.1 Emit Intent Meta & Blueprint
-                            Map<String, Object> metaMap = new LinkedHashMap<>();
+                            // 2.1 Emit Intent Meta & Blueprint + Hybrid GraphRAG Observability
+                            Map<String, Object> metaMap = new LinkedHashMap<>(bundle.observabilityMeta());
                             metaMap.put("intentMode", result.intent().modeName());
                             metaMap.put("blueprint", result.blueprint());
                             metaMap.put("thinkingSteps", result.blueprint().thinkingSteps());
@@ -364,10 +416,475 @@ public class AiAdvisorService {
                             );
 
                             return Flux.fromIterable(events)
-                                    .delayElements(Duration.ofMillis(18))
-                                    .doOnComplete(() -> chatMessageRepository.save(assistantMsg).subscribe());
+                                    .delayElements(Duration.ofMillis(14))
+                                    .doOnComplete(() -> chatMessageRepository.save(assistantMsg).subscribe(
+                                            ok -> {},
+                                            err -> log.debug("Assistant history persist skipped: {}", err.getMessage())
+                                    ));
                         })
         );
+    }
+
+    private Mono<HybridStreamBundle> generateHybridAdaptiveResult(
+            UUID conversationId,
+            String query,
+            String skinType,
+            List<String> allergies,
+            VtoChatContext vtoContext,
+            UUID userId
+    ) {
+        String effectiveSkinType = skinType != null && !skinType.isBlank() ? skinType : "NORMAL";
+        boolean isVto = (vtoContext != null && (vtoContext.hexColor() != null || vtoContext.shadeName() != null));
+
+        // 1. Load Conversation Memory Window & parallel Hybrid Retrieval + Order Tool
+        Mono<List<ChatMessageEntity>> recentHistoryMono = chatMessageRepository
+                .findByConversationIdOrderByCreatedAtAsc(conversationId)
+                .takeLast(6)
+                .collectList()
+                .onErrorReturn(List.of());
+
+        Mono<List<KnowledgeChunk>> denseMono = embeddingModelService.generateEmbeddingReactive(query)
+                .flatMapMany(vec -> vectorStoreRepository.findTopKSimilar(vec, 8))
+                .collectList()
+                .onErrorReturn(List.of());
+
+        Mono<List<KnowledgeChunk>> lexicalMono = vectorStoreRepository.findTopKLexical(query, 8)
+                .collectList()
+                .onErrorReturn(List.of());
+
+        List<String> mentionedActives = HybridGraphRagEngine.extractMentionedActives(query);
+        var inciConflicts = DeterministicInciConflictEngine.checkConflicts(mentionedActives, effectiveSkinType);
+        List<String> graphProductIds = findGraphCandidateProductIds(query, mentionedActives, effectiveSkinType);
+
+        // Route early to decide whether to invoke Buyer Order Tool
+        ConversationIntent preliminaryIntent = CognitiveIntentRouter.route(query, ConversationMemoryWindow.empty(), effectiveSkinType, isVto);
+        boolean shouldQueryOrders = (userId != null && preliminaryIntent instanceof ConversationIntent.OrderAndStoreCopilot && microserviceToolClient != null);
+        Mono<List<Map<String, Object>>> ordersMono = shouldQueryOrders
+                ? microserviceToolClient.fetchBuyerRecentOrders(userId).onErrorReturn(List.of())
+                : Mono.just(List.of());
+
+        return Mono.zip(recentHistoryMono, denseMono, lexicalMono, ordersMono)
+                .flatMap(tuple -> {
+                    List<ChatMessageEntity> historyEntities = tuple.getT1();
+                    List<KnowledgeChunk> denseChunks = tuple.getT2();
+                    List<KnowledgeChunk> lexicalChunks = tuple.getT3();
+                    List<Map<String, Object>> recentOrders = tuple.getT4();
+
+                    List<ChatMessage> recentMsgs = historyEntities.stream()
+                            .map(e -> new ChatMessage(e.getId(), e.getConversationId(), e.getRole(), e.getContent(), e.getCitations()))
+                            .toList();
+                    ConversationMemoryWindow memoryWindow = ConversationMemoryWindow.of(
+                            recentMsgs,
+                            vtoContext != null ? vtoContext.productId() : null,
+                            vtoContext != null ? vtoContext.hexColor() : null,
+                            List.of(),
+                            allergies
+                    );
+
+                    ConversationIntent intent = CognitiveIntentRouter.route(query, memoryWindow, effectiveSkinType, isVto);
+                    ResponseBlueprint bp = intent.blueprint();
+
+                    List<String> denseIds = denseChunks.stream().map(KnowledgeChunk::getProductId).toList();
+                    List<String> lexicalIds = lexicalChunks.stream().map(KnowledgeChunk::getProductId).toList();
+                    var rrfRanked = HybridGraphRagEngine.fuseCandidates(denseIds, lexicalIds, graphProductIds);
+
+                    List<String> topProductIds = rrfRanked.stream()
+                            .map(ReciprocalRankFusion.RankedItem::item)
+                            .limit(6)
+                            .toList();
+
+                    Mono<List<Map<String, Object>>> liveCatalogMono = (microserviceToolClient != null && !topProductIds.isEmpty())
+                            ? microserviceToolClient.fetchCatalogProductsBatch(topProductIds).onErrorReturn(List.of())
+                            : Mono.just(List.of());
+
+                    return liveCatalogMono.flatMap(liveCatalogDocs -> {
+                        AdaptiveChatResult baseResult = generateAdaptiveResult(query, effectiveSkinType, allergies, vtoContext);
+
+                        List<String> toolsCalled = new ArrayList<>();
+                        toolsCalled.add("pgvector_hnsw");
+                        toolsCalled.add("postgres_fts");
+                        toolsCalled.add("graphify_2hop");
+                        if (!liveCatalogDocs.isEmpty()) {
+                            toolsCalled.add("catalog_service");
+                        }
+                        if (shouldQueryOrders) {
+                            toolsCalled.add("order_service");
+                        }
+
+                        // Build clinically audited products from live MongoDB catalog (with fallback to verified baseline)
+                        List<Map<String, Object>> groundedProducts = buildAuditedProductsFromCatalog(
+                                bp,
+                                liveCatalogDocs,
+                                baseResult.recommendedProducts(),
+                                effectiveSkinType,
+                                allergies,
+                                mentionedActives
+                        );
+
+                        // Dynamic INCI graph reflecting real mentioned actives and conflicts
+                        Map<String, Object> dynamicGraphInsight = bp.shouldShowInciGraph()
+                                ? buildDynamicGraphInsight(mentionedActives, inciConflicts, baseResult.graphInsight())
+                                : baseResult.graphInsight();
+
+                        // Compose enriched clinical baseline response (orders + INCI conflicts + memory + retrieved products)
+                        String groundedBaselineText = enrichBaselineWithLiveTools(
+                                baseResult.fullFormattedResponse(),
+                                intent,
+                                inciConflicts,
+                                recentOrders,
+                                groundedProducts,
+                                memoryWindow
+                        );
+
+                        // Call Gemini 2.5 Flash grounded generation if API key configured, else instant deterministic response
+                        Mono<AbstractMap.SimpleEntry<String, Boolean>> finalProseMono;
+                        if (geminiApiClient != null && geminiApiClient.isConfigured()) {
+                            String systemPrompt = buildGeminiSystemPrompt(effectiveSkinType, allergies);
+                            String userPrompt = buildGeminiUserPrompt(query, intent, groundedBaselineText, denseChunks, lexicalChunks, groundedProducts, inciConflicts, recentOrders, memoryWindow);
+                            finalProseMono = geminiApiClient.generateGroundedResponse(systemPrompt, userPrompt)
+                                    .map(llmText -> new AbstractMap.SimpleEntry<>(llmText, Boolean.TRUE))
+                                    .switchIfEmpty(Mono.just(new AbstractMap.SimpleEntry<>(groundedBaselineText, Boolean.FALSE)));
+                        } else {
+                            finalProseMono = Mono.just(new AbstractMap.SimpleEntry<>(groundedBaselineText, Boolean.FALSE));
+                        }
+
+                        return finalProseMono.map(prosePair -> {
+                            String finalText = prosePair.getKey();
+                            boolean usedGemini = Boolean.TRUE.equals(prosePair.getValue());
+                            if (usedGemini) {
+                                toolsCalled.add("gemini_2_5_flash");
+                            }
+                            List<String> tokens = Arrays.stream(finalText.split("(?<=\\s+)|(?<=\\n)"))
+                                    .filter(s -> !s.isEmpty())
+                                    .toList();
+
+                            AdaptiveChatResult hybridResult = new AdaptiveChatResult(
+                                    baseResult.intent(),
+                                    bp,
+                                    finalText,
+                                    tokens,
+                                    bp.shouldShowProducts() ? groundedProducts : List.of(),
+                                    baseResult.comparisonMatrix(),
+                                    dynamicGraphInsight,
+                                    baseResult.routine28Days(),
+                                    baseResult.actionCards()
+                            );
+
+                            Map<String, Object> obsMeta = new LinkedHashMap<>();
+                            obsMeta.put("ragEngine", "HYBRID_GRAPH_RAG_3WAY_RRF");
+                            obsMeta.put("llmMode", usedGemini ? "GEMINI_2_5_FLASH" : "CLINICAL_DETERMINISTIC_FALLBACK");
+                            obsMeta.put("toolsCalled", toolsCalled);
+                            obsMeta.put("retrievedDenseCount", denseChunks.size());
+                            obsMeta.put("retrievedLexicalCount", lexicalChunks.size());
+                            obsMeta.put("retrievedGraphCount", graphProductIds.size());
+                            obsMeta.put("fusedCount", rrfRanked.size());
+                            obsMeta.put("conflictsDetected", inciConflicts.size());
+                            obsMeta.put("conversationTurnCount", historyEntities.size());
+                            return new HybridStreamBundle(hybridResult, obsMeta);
+                        });
+                    });
+                });
+    }
+
+    private List<String> findGraphCandidateProductIds(String query, List<String> mentionedActives, String skinType) {
+        if (graphNodes.isEmpty() || graphEdges.isEmpty()) {
+            return List.of();
+        }
+        String qLower = query != null ? query.toLowerCase(Locale.ROOT) : "";
+        Set<String> targetIngredientNodeIds = new LinkedHashSet<>();
+
+        for (String active : mentionedActives) {
+            String activeUpper = active.toUpperCase(Locale.ROOT);
+            for (KnowledgeGraphNode node : graphNodes.values()) {
+                if ("ACTIVE_INGREDIENT".equalsIgnoreCase(node.type()) || node.id().startsWith("ING:")) {
+                    String labelUpper = node.label() != null ? node.label().toUpperCase(Locale.ROOT) : "";
+                    String idUpper = node.id().toUpperCase(Locale.ROOT);
+                    if (labelUpper.contains(activeUpper) || idUpper.contains(activeUpper.replace(" ", "_"))) {
+                        targetIngredientNodeIds.add(node.id());
+                    }
+                }
+            }
+        }
+
+        // 1-hop SYNERGY_WITH expansion on ingredient graph
+        Set<String> expandedIngredientNodeIds = new LinkedHashSet<>(targetIngredientNodeIds);
+        for (KnowledgeGraphEdge edge : graphEdges) {
+            if ("SYNERGY_WITH".equalsIgnoreCase(edge.relationship())) {
+                if (targetIngredientNodeIds.contains(edge.source())) expandedIngredientNodeIds.add(edge.target());
+                if (targetIngredientNodeIds.contains(edge.target())) expandedIngredientNodeIds.add(edge.source());
+            }
+        }
+
+        Map<String, Integer> scoreByProduct = new LinkedHashMap<>();
+        for (KnowledgeGraphEdge edge : graphEdges) {
+            if ("CONTAINS_ACTIVE".equalsIgnoreCase(edge.relationship()) && expandedIngredientNodeIds.contains(edge.target())) {
+                String pid = edge.source().startsWith("PRODUCT:") ? edge.source().substring("PRODUCT:".length()) : edge.source();
+                int boost = targetIngredientNodeIds.contains(edge.target()) ? 3 : 1;
+                scoreByProduct.merge(pid, boost, Integer::sum);
+            }
+        }
+
+        // Direct product label match & skinType match boost
+        String skinUpper = skinType != null ? skinType.toUpperCase(Locale.ROOT) : "";
+        for (KnowledgeGraphNode node : graphNodes.values()) {
+            if (node.id().startsWith("PRODUCT:")) {
+                String pid = node.id().substring("PRODUCT:".length());
+                String lbl = node.label() != null ? node.label().toLowerCase(Locale.ROOT) : "";
+                for (String token : qLower.split("\\s+")) {
+                    if (token.length() >= 3 && lbl.contains(token)) {
+                        scoreByProduct.merge(pid, 2, Integer::sum);
+                    }
+                }
+                if (!skinUpper.isBlank() && node.metadata() != null) {
+                    Object skins = node.metadata().get("suitableSkinTypes");
+                    if (skins != null && skins.toString().toUpperCase(Locale.ROOT).contains(skinUpper)) {
+                        scoreByProduct.merge(pid, 1, Integer::sum);
+                    }
+                }
+            }
+        }
+
+        return scoreByProduct.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+                .limit(10)
+                .map(Map.Entry::getKey)
+                .toList();
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> buildAuditedProductsFromCatalog(
+            ResponseBlueprint bp,
+            List<Map<String, Object>> liveCatalogDocs,
+            List<Map<String, Object>> fallbackProducts,
+            String skinType,
+            List<String> allergies,
+            List<String> mentionedActives
+    ) {
+        if (!bp.shouldShowProducts()) {
+            return List.of();
+        }
+        int maxProds = Math.max(1, bp.maxProductCount());
+        List<Map<String, Object>> audited = new ArrayList<>();
+        Set<String> seenIds = new HashSet<>();
+
+        for (Map<String, Object> doc : liveCatalogDocs) {
+            if (audited.size() >= maxProds) break;
+            String pid = doc.get("id") != null ? String.valueOf(doc.get("id")) : null;
+            if (pid == null || !seenIds.add(pid)) continue;
+
+            String name = doc.get("name") != null ? String.valueOf(doc.get("name")) : pid;
+            String brand = doc.get("brand") != null ? String.valueOf(doc.get("brand")) : "Aura Mall";
+            String category = doc.get("category") != null ? String.valueOf(doc.get("category")) : "Skincare";
+            String regNo = doc.get("registrationNo") != null ? String.valueOf(doc.get("registrationNo")) : "CBMP-QLD";
+
+            List<String> ingNames = new ArrayList<>();
+            Object rawIngs = doc.get("ingredients");
+            if (rawIngs instanceof List<?> list) {
+                for (Object item : list) {
+                    if (item instanceof Map<?, ?> m && m.get("inciName") != null) {
+                        ingNames.add(String.valueOf(m.get("inciName")));
+                    } else if (item != null) {
+                        ingNames.add(String.valueOf(item));
+                    }
+                }
+            }
+
+            List<String> concerns = doc.get("skinConcerns") instanceof List<?> cl
+                    ? cl.stream().map(Object::toString).toList() : List.of();
+
+            var audit = DeterministicDermatologyGuardrail.auditProduct(
+                    name, category, ingNames, skinType, concerns, allergies, mentionedActives
+            );
+            if (!audit.isSafe()) {
+                continue;
+            }
+
+            long price = 320000L;
+            long originalPrice = 390000L;
+            if (doc.get("variants") instanceof List<?> variants && !variants.isEmpty() && variants.get(0) instanceof Map<?, ?> v0) {
+                if (v0.get("price") instanceof Number np) price = np.longValue();
+                if (v0.get("originalPrice") instanceof Number nop) originalPrice = nop.longValue();
+            }
+
+            String image = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop";
+            if (doc.get("images") instanceof List<?> imgs && !imgs.isEmpty() && imgs.get(0) != null) {
+                image = String.valueOf(imgs.get(0));
+            }
+
+            List<String> badges = doc.get("safetyEthicsBadges") instanceof List<?> bl
+                    ? bl.stream().map(Object::toString).limit(2).toList()
+                    : List.of("Chính Hãng CBMP");
+
+            Map<String, Object> prodMap = new LinkedHashMap<>();
+            prodMap.put("id", pid);
+            prodMap.put("name", name);
+            prodMap.put("brand", brand);
+            prodMap.put("category", category);
+            prodMap.put("price", price);
+            prodMap.put("originalPrice", originalPrice);
+            prodMap.put("registrationNumber", regNo);
+            prodMap.put("image", image);
+            prodMap.put("badges", badges);
+            prodMap.put("compatibilityScore", audit.compatibilityScore());
+            prodMap.put("whyThisMatchesYou", audit.whyThisMatchesYou());
+            prodMap.put("cautionNote", audit.cautionNote());
+            audited.add(prodMap);
+        }
+
+        if (audited.isEmpty() && fallbackProducts != null) {
+            return fallbackProducts.stream().limit(maxProds).toList();
+        }
+        return audited;
+    }
+
+    private Map<String, Object> buildDynamicGraphInsight(
+            List<String> mentionedActives,
+            List<DeterministicInciConflictEngine.InciConflict> conflicts,
+            Map<String, Object> defaultGraph
+    ) {
+        if ((mentionedActives == null || mentionedActives.isEmpty()) && (conflicts == null || conflicts.isEmpty())) {
+            return defaultGraph;
+        }
+        List<Map<String, Object>> nodes = new ArrayList<>();
+        Set<String> seenNodeIds = new HashSet<>();
+        for (String active : mentionedActives) {
+            String nodeId = "ING:" + active.replaceAll("[^A-Z0-9]+", "_");
+            if (seenNodeIds.add(nodeId)) {
+                nodes.add(Map.of("id", nodeId, "label", active, "type", "ACTIVE_INGREDIENT"));
+            }
+        }
+        if (nodes.isEmpty()) {
+            return defaultGraph;
+        }
+
+        List<Map<String, Object>> edges = new ArrayList<>();
+        if (conflicts != null && !conflicts.isEmpty()) {
+            for (var c : conflicts) {
+                String src = "ING:" + c.active1().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]+", "_");
+                String tgt = "ING:" + c.active2().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]+", "_");
+                if (seenNodeIds.add(src)) nodes.add(Map.of("id", src, "label", c.active1(), "type", "ACTIVE_INGREDIENT"));
+                if (seenNodeIds.add(tgt)) nodes.add(Map.of("id", tgt, "label", c.active2(), "type", "ACTIVE_INGREDIENT"));
+                edges.add(Map.of(
+                        "source", src,
+                        "target", tgt,
+                        "relationship", "CONFLICTS_WITH",
+                        "severity", c.severity(),
+                        "description", c.reasonVi() + " → " + c.suggestionVi()
+                ));
+            }
+        } else if (nodes.size() >= 2) {
+            edges.add(Map.of(
+                    "source", String.valueOf(nodes.get(0).get("id")),
+                    "target", String.valueOf(nodes.get(1).get("id")),
+                    "relationship", "SYNERGY_WITH",
+                    "description", "Các hoạt chất tương thích tốt theo phân tích đồ thị INCI."
+            ));
+        }
+
+        Map<String, Object> insight = new LinkedHashMap<>();
+        insight.put("centerActive", mentionedActives.get(0));
+        insight.put("nodes", nodes);
+        insight.put("edges", edges);
+        insight.put("isSafe", conflicts == null || conflicts.isEmpty());
+        insight.put("conflicts", conflicts != null ? conflicts : List.of());
+        return insight;
+    }
+
+    private String enrichBaselineWithLiveTools(
+            String baselineText,
+            ConversationIntent intent,
+            List<DeterministicInciConflictEngine.InciConflict> conflicts,
+            List<Map<String, Object>> recentOrders,
+            List<Map<String, Object>> groundedProducts,
+            ConversationMemoryWindow memoryWindow
+    ) {
+        StringBuilder sb = new StringBuilder();
+        if (conflicts != null && !conflicts.isEmpty() && !(intent instanceof ConversationIntent.DeepIngredientAndGraphAnalysis)) {
+            sb.append("🚨 **Cảnh Báo Tương Tác INCI Tự Động**: ");
+            for (var c : conflicts) {
+                sb.append("Phát hiện xung đột **").append(c.active1()).append(" + ").append(c.active2())
+                  .append("** (Mức độ ").append(c.severity()).append("): ").append(c.reasonVi())
+                  .append(" *Giải pháp:* ").append(c.suggestionVi()).append("\n\n");
+            }
+        }
+
+        if (recentOrders != null && !recentOrders.isEmpty()) {
+            sb.append("📦 **Đơn Hàng Gần Nhất Của Bạn (Truy xuất trực tiếp từ Order Service)**:\n");
+            for (int i = 0; i < Math.min(3, recentOrders.size()); i++) {
+                Map<String, Object> ord = recentOrders.get(i);
+                sb.append("• Mã đơn `").append(ord.get("id")).append("` — Trạng thái: **")
+                  .append(ord.get("status")).append("** | Tổng thanh toán: **")
+                  .append(ord.get("totalAmount")).append(" ₫**");
+                if (ord.get("voucherCode") != null) {
+                    sb.append(" (Voucher `").append(ord.get("voucherCode")).append("`)");
+                }
+                sb.append("\n");
+            }
+            sb.append("\n");
+        }
+
+        sb.append(baselineText);
+        return sb.toString();
+    }
+
+    private String buildGeminiSystemPrompt(String skinType, List<String> allergies) {
+        String allergyStr = (allergies == null || allergies.isEmpty()) ? "Không khai báo" : String.join(", ", allergies);
+        return """
+                Bạn là Dược Sĩ Da Liễu AI chuyên nghiệp của sàn Aura Beauty Mall.
+                NGUYÊN TẮC TỐI THƯỢNG:
+                1. Chỉ trả lời dựa trên GROUNDED CONTEXT được cung cấp (sản phẩm thật, số CBMP, xung đột INCI, đơn hàng thật). TUYỆT ĐỐI không bịa đặt tên sản phẩm hoặc mã sản phẩm ngoài danh sách đã xác thực.
+                2. Luôn ưu tiên cảnh báo xung đột hoạt chất INCI lâm sàng và thành phần dị ứng của khách (Loại da: %s | Dị ứng: %s).
+                3. Trình bày bằng tiếng Việt chuẩn y khoa, rõ ràng bằng bullet ngắn, không dùng ký hiệu LaTeX.
+                """.formatted(skinType, allergyStr);
+    }
+
+    private String buildGeminiUserPrompt(
+            String query,
+            ConversationIntent intent,
+            String baselineText,
+            List<KnowledgeChunk> denseChunks,
+            List<KnowledgeChunk> lexicalChunks,
+            List<Map<String, Object>> groundedProducts,
+            List<DeterministicInciConflictEngine.InciConflict> conflicts,
+            List<Map<String, Object>> recentOrders,
+            ConversationMemoryWindow memoryWindow
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Câu hỏi khách hàng: ").append(query).append("\n");
+        sb.append("Intent Mode: ").append(intent.modeName()).append("\n");
+        String ctx = memoryWindow.buildContextSummary();
+        if (!ctx.isBlank()) {
+            sb.append("Ngữ cảnh phiên: ").append(ctx).append("\n");
+        }
+        if (conflicts != null && !conflicts.isEmpty()) {
+            sb.append("\n[XUNG ĐỘT INCI ĐÃ PHÁT HIỆN]:\n");
+            for (var c : conflicts) {
+                sb.append("- ").append(c.active1()).append(" vs ").append(c.active2())
+                  .append(" (").append(c.severity()).append("): ").append(c.suggestionVi()).append("\n");
+            }
+        }
+        if (recentOrders != null && !recentOrders.isEmpty()) {
+            sb.append("\n[ĐƠN HÀNG THẬT CỦA KHÁCH]: ").append(toJson(recentOrders)).append("\n");
+        }
+        if (groundedProducts != null && !groundedProducts.isEmpty()) {
+            sb.append("\n[SẢN PHẨM ĐÃ KIỂM ĐỊNH CBMP]:\n");
+            for (var p : groundedProducts) {
+                sb.append("- ").append(p.get("id")).append(": ").append(p.get("name"))
+                  .append(" (").append(p.get("registrationNumber")).append(", Giá ").append(p.get("price")).append("đ)\n");
+            }
+        }
+        sb.append("\n[CHUNKS TRUY XUẤT]:\n");
+        int count = 0;
+        for (KnowledgeChunk c : denseChunks) {
+            if (count++ >= 4) break;
+            sb.append("- [").append(c.getProductId()).append("] ").append(c.getContent()).append("\n");
+        }
+        for (KnowledgeChunk c : lexicalChunks) {
+            if (count++ >= 7) break;
+            sb.append("- [").append(c.getProductId()).append("] ").append(c.getContent()).append("\n");
+        }
+        sb.append("\n[KHUNG THÔNG TIN THAM CHIẾU]:\n").append(baselineText);
+        return sb.toString();
     }
 
     public record AdaptiveChatResult(

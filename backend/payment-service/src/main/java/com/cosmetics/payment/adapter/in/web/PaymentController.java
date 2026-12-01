@@ -40,12 +40,23 @@ public class PaymentController {
     }
 
     @POST
+    @Path("/webhook/sandbox-sign")
+    public Uni<ApiResponse<Map<String, Object>>> sandboxSignWebhook(Map<String, Object> payload) {
+        return Uni.createFrom().item(() -> ApiResponse.ok(paymentService.signSandboxWebhook(payload)));
+    }
+
+    @POST
     @Path("/webhook/{gateway}")
     public Uni<ApiResponse<Map<String, Object>>> handleWebhook(
             @PathParam("gateway") String gateway,
+            @jakarta.ws.rs.HeaderParam("X-Aura-Signature") String signature,
+            @jakarta.ws.rs.HeaderParam("X-Webhook-Event-Id") String webhookEventId,
             Map<String, Object> payload
     ) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.processWebhook(gateway, payload))
+        return Uni.createFrom().converter(
+                        UniReactorConverters.fromMono(),
+                        paymentService.processWebhook(gateway, payload, signature, webhookEventId)
+                )
                 .map(ApiResponse::ok);
     }
 

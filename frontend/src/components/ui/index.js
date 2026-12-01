@@ -25,4 +25,5 @@ export { default as LuxuryHeartButton } from './LuxuryHeartButton';
 export { default as MagneticButton } from './MagneticButton';
 export { MaskedHeading, ChampagneDividerLine, CurtainImageReveal } from './EditorialReveal';
 export { default as InciQuickModal } from './InciQuickModal';
+export { default as ErrorRecoveryCard } from './ErrorRecoveryCard';
 

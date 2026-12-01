@@ -76,7 +76,7 @@ export function findProductById(id) {
   } catch (e) {
     console.error('Error resolving product by id:', e);
   }
-  return MOCK_PRODUCTS.find((p) => p.id === id) || MOCK_PRODUCTS[0];
+  return MOCK_PRODUCTS.find((p) => p.id === id) || null;
 }
 
 export function useBrowserHistorySync() {
@@ -118,6 +118,21 @@ export function useBrowserHistorySync() {
   });
 
   const isPopStateRef = useRef(false);
+  const unresolvedId = activeView === 'product-detail' && !selectedProduct ? currentSnapshotRef.current.productId : null;
+  useEffect(() => {
+    if (!unresolvedId) return;
+    const controller = new AbortController();
+    fetch('/api/products/' + encodeURIComponent(unresolvedId), { signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) return;
+        const { data } = await response.json();
+        if (data?.id === unresolvedId && currentSnapshotRef.current.productId === unresolvedId) {
+          setSelectedProduct(data);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [unresolvedId]);
 
   const applySnapshot = useCallback((snapshot) => {
     currentSnapshotRef.current = {
@@ -217,7 +232,7 @@ export function useBrowserHistorySync() {
 
     const nextView = next.view !== undefined ? next.view : cur.view;
     const nextProduct = next.product || (next.productId ? findProductById(next.productId) : (nextView === 'product-detail' ? selectedProduct : null));
-    const nextProductId = nextProduct?.id || (nextView === 'product-detail' ? cur.productId : null);
+    const nextProductId = nextProduct?.id || next.productId || (nextView === 'product-detail' ? cur.productId : null);
     const nextCategory = next.category !== undefined ? next.category : (nextView === 'catalog' ? cur.category : '');
     const nextSearch = next.search !== undefined ? next.search : (nextView === 'catalog' ? cur.search : '');
     // Khi điều hướng vào danh mục hoặc catalog hoặc tìm kiếm, KHÔNG pick sẵn thương hiệu cũ

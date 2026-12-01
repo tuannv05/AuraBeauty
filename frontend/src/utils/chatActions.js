@@ -7,7 +7,7 @@ export function stripActionTags(text) {
   if (!text) return '';
   return text
     .replace(/\[ACTION:[A-Za-z0-9_-]+\|[^\]]+\]/g, '')
-    .replace(/\[(Yêu Cầu Hoàn Tiền|Xem Lộ Trình Vận Đơn|Thử Màu AR 60 FPS|Xem Phác Đồ Phục Hồi 72H|Hotline CSKH 1900 6868|Vào Kênh Người Bán)\]/g, '')
+    .replace(/\[(Yêu Cầu Hoàn Tiền|Xem Lộ Trình Vận Đơn|Thử Màu AR 60 FPS|Thử Màu Trực Tiếp|Xem Phác Đồ Phục Hồi 72H|Hotline CSKH 1900 6868|Vào Kênh Người Bán)\]/g, '')
     .trim();
 }
 
@@ -74,7 +74,7 @@ export function parseActionsFromMessage(text, structuredActions = []) {
   const bracketedPatterns = [
     { regex: /\[Yêu Cầu Hoàn Tiền\]/i, type: 'REFUND_REQUEST', label: 'Yêu Cầu Hoàn Tiền' },
     { regex: /\[Xem Lộ Trình Vận Đơn\]/i, type: 'ORDER_TRACKING', label: 'Xem Lộ Trình Vận Đơn' },
-    { regex: /\[Thử Màu AR 60 FPS\]/i, type: 'AR_TRYON', label: 'Thử Màu AR 60 FPS' },
+    { regex: /\[Thử Màu (?:AR 60 FPS|Trực Tiếp)\]/i, type: 'AR_TRYON', label: 'Thử Màu Trực Tiếp' },
     { regex: /\[Xem Phác Đồ Phục Hồi 72H\]/i, type: 'RECOVERY_72H', label: 'Xem Phác Đồ Phục Hồi 72H' },
     { regex: /\[Hotline CSKH 1900 6868\]/i, type: 'HOTLINE_SUPPORT', label: 'Hotline CSKH 1900 6868' },
     { regex: /\[Vào Kênh Người Bán\]/i, type: 'SELLER_CENTER', label: 'Vào Kênh Người Bán' }

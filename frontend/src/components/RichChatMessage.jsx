@@ -124,7 +124,7 @@ export default function RichChatMessage({
                   gap: '3px'
                 }}
               >
-                <Sparkles size={10} /> DƯỢC SĨ DA LIỄU AI
+                <Sparkles size={10} /> CHUYÊN GIA DA LIỄU
               </span>
               <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>
                 Aura Beauty Clinic
@@ -142,8 +142,10 @@ export default function RichChatMessage({
                 alignItems: 'center',
                 gap: '3px'
               }}
+              title="Đã đối chiếu kiến thức da liễu chuyên môn"
             >
-              <CheckCircle2 size={10} /> RAG Verified
+              <CheckCircle2 size={10} />{' '}
+              Chuẩn Chuyên Môn
             </span>
           </div>
 
@@ -214,7 +216,7 @@ export default function RichChatMessage({
           {isStreaming && isLast && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#ec4899', fontSize: '12px', fontStyle: 'italic', padding: '4px 0' }}>
               <span className="animate-spin">⚡</span>
-              <span>Dược sĩ AI đang phân tích dữ liệu y khoa & tìm kiếm giải pháp...</span>
+              <span>Chuyên gia đang phân tích và tìm giải pháp phù hợp...</span>
             </div>
           )}
 

@@ -17,10 +17,10 @@ export function DataAnalyticsViews({ subTab = 'sales-analytics', currentShop, on
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <BarChart2 className="text-pink-600" size={24} />
-              Phân Tích Bán Hàng &amp; Chuyển Đổi Gương AR
+              Phân Tích Bán Hàng &amp; Chuyển Đổi Gương Thử Màu
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Dữ liệu phân tích hành vi khách hàng từ Gương thử màu ảo AR 60 FPS sang tỷ lệ chốt đơn thực tế.
+              Dữ liệu phân tích hành vi khách hàng từ Gương thử màu trực tuyến sang tỷ lệ chốt đơn thực tế.
             </p>
           </div>
           <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
@@ -39,15 +39,15 @@ export function DataAnalyticsViews({ subTab = 'sales-analytics', currentShop, on
           </MotionCard>
 
           <MotionCard hoverScale={1.02} className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-xs text-slate-500 font-semibold">Lượt thử màu trên Gương AR</span>
+            <span className="text-xs text-slate-500 font-semibold">Lượt thử màu trên Gương</span>
             <div className="text-2xl font-extrabold text-pink-600 mt-1">
               <NumberTicker value={18420} suffix=" lượt" />
             </div>
-            <span className="text-[11px] text-pink-600 font-bold mt-1 block">478 điểm 3D Canvas 60 FPS</span>
+            <span className="text-[11px] text-pink-600 font-bold mt-1 block">Trực tiếp trên màn hình</span>
           </MotionCard>
 
           <MotionCard hoverScale={1.02} className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-xs text-slate-500 font-semibold">Tỷ lệ chốt đơn sau khi thử AR</span>
+            <span className="text-xs text-slate-500 font-semibold">Tỷ lệ chốt đơn sau khi thử màu</span>
             <div className="text-2xl font-extrabold text-purple-600 mt-1">14.8%</div>
             <span className="text-[11px] text-purple-600 font-bold mt-1 block">Cao gấp 3.2 lần sản phẩm thường</span>
           </MotionCard>
@@ -68,7 +68,7 @@ export function DataAnalyticsViews({ subTab = 'sales-analytics', currentShop, on
             {[
               { cat: 'Serum & Tinh chất đặc trị', gmv: '68.400.000₫', percent: '48%', color: 'bg-pink-600' },
               { cat: 'Kem dưỡng ẩm & Phục hồi da', gmv: '42.100.000₫', percent: '30%', color: 'bg-emerald-500' },
-              { cat: 'Son môi & Trang điểm AR', gmv: '24.300.000₫', percent: '17%', color: 'bg-purple-600' },
+              { cat: 'Son môi & Trang điểm', gmv: '24.300.000₫', percent: '17%', color: 'bg-purple-600' },
               { cat: 'Mặt nạ & Làm sạch', gmv: '7.800.000₫', percent: '5%', color: 'bg-blue-500' }
             ].map((item, idx) => (
               <div key={idx} className="space-y-1 text-xs">
@@ -112,7 +112,7 @@ export function DataAnalyticsViews({ subTab = 'sales-analytics', currentShop, on
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         {[
           { title: 'Tỷ lệ đơn giao trễ hạn', value: '0.2%', target: '< 1.5%', status: 'TỐT' },
-          { title: 'Tỷ lệ hủy đơn do hết hàng', value: '0.0%', target: '< 1.0%', status: 'XUẤT SẮC (CAS chuẩn)' },
+          { title: 'Tỷ lệ hủy đơn do hết hàng', value: '0.0%', target: '< 1.0%', status: 'XUẤT SẮC (Chuẩn tồn kho)' },
           { title: 'Tỷ lệ phản hồi tin nhắn', value: '98.5%', target: '> 90%', status: 'TỐT' },
           { title: 'Vi phạm kiểm duyệt CBMP / INCI', value: '0 vi phạm', target: '0 vi phạm', status: 'CHUẨN MALL' }
         ].map((item, idx) => (

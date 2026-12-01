@@ -44,28 +44,28 @@ export default function AdminGraphifyExplorer({ initialTab = 'antifraud' }) {
 
   // 2. Microservices Topology Dataset
   const topologyNodes = [
-    { id: 'SVC:GATEWAY', label: 'api-gateway (8080)', type: 'GATEWAY', color: '#4F46E5', val: 28, description: 'Cổng điều hướng tập trung, xác thực JWT & bảo vệ Rate Limiting.' },
-    { id: 'SVC:ACCOUNT', label: 'account-service (8081)', type: 'SERVICE', color: '#0EA5E9', val: 22, description: 'Quản lý tài khoản, danh tính RBAC, hồ sơ shop & người mua.' },
-    { id: 'SVC:CATALOG', label: 'catalog-service (8082)', type: 'SERVICE', color: '#10B981', val: 24, description: 'Quản lý 157 sản phẩm, danh mục 51 sub-menus & INCI specs.' },
-    { id: 'SVC:INVENTORY', label: 'inventory-service (8083)', type: 'SERVICE', color: '#F59E0B', val: 24, description: 'Giữ hàng nguyên tử CAS Concurrency & quản lý hạn dùng FEFO.' },
-    { id: 'SVC:ORDER', label: 'order-service (8084)', type: 'SERVICE', color: '#8B5CF6', val: 24, description: 'Điều phối Saga Split Order, tách đơn đa người bán tự động.' },
-    { id: 'SVC:PAYMENT', label: 'payment-service (8085)', type: 'SERVICE', color: '#EC4899', val: 24, description: 'Sổ cái kép Double-Entry Ledger, ký quỹ Escrow 10% sàn / 90% seller.' },
-    { id: 'SVC:AI_ADVISOR', label: 'ai-advisor-service (8086)', type: 'SERVICE', color: '#F43F5E', val: 24, description: 'Động cơ Graphify Knowledge Graph RAG & tư vấn mỹ phẩm SSE.' },
-    { id: 'INFRA:KAFKA', label: 'Kafka Event Bus (9092)', type: 'BROKER', color: '#334155', val: 26, description: 'Truyền thông phi đồng bộ sự kiện Outbox Relay bảo toàn tính nhất quán.' },
-    { id: 'INFRA:POSTGRES', label: 'PostgreSQL pgvector (5432)', type: 'DATABASE', color: '#0284C7', val: 20, description: 'R2DBC Non-blocking DB lưu trữ sổ cái, đơn hàng & vector embeddings.' },
-    { id: 'INFRA:MONGO', label: 'MongoDB Reactive (27017)', type: 'DATABASE', color: '#059669', val: 20, description: 'Lưu trữ tài liệu ProductDocument 157 sản phẩm & VTO configurations.' }
+    { id: 'SVC:GATEWAY', label: 'Cổng Điều Hướng', type: 'GATEWAY', color: '#4F46E5', val: 28, description: 'Điều hướng truy cập, xác thực đăng nhập và bảo vệ lưu lượng.' },
+    { id: 'SVC:ACCOUNT', label: 'Tài Khoản & Hồ Sơ', type: 'SERVICE', color: '#0EA5E9', val: 22, description: 'Quản lý tài khoản, phân quyền nhân sự, hồ sơ shop & người mua.' },
+    { id: 'SVC:CATALOG', label: 'Danh Mục Sản Phẩm', type: 'SERVICE', color: '#10B981', val: 24, description: 'Quản lý sản phẩm, danh mục ngành hàng & bảng thành phần INCI.' },
+    { id: 'SVC:INVENTORY', label: 'Kho Vận & Hạn Dùng', type: 'SERVICE', color: '#F59E0B', val: 24, description: 'Kiểm soát tồn kho khả dụng & quản lý lô hạn sử dụng.' },
+    { id: 'SVC:ORDER', label: 'Điều Phối Đơn Hàng', type: 'SERVICE', color: '#8B5CF6', val: 24, description: 'Tách đơn đa gian hàng tự động và theo dõi giao nhận.' },
+    { id: 'SVC:PAYMENT', label: 'Thanh Toán & Công Nợ', type: 'SERVICE', color: '#EC4899', val: 24, description: 'Đối soát thanh toán minh bạch 10% sàn / 90% gian hàng.' },
+    { id: 'SVC:AI_ADVISOR', label: 'Tư Vấn Da Liễu', type: 'SERVICE', color: '#F43F5E', val: 24, description: 'Tư vấn chăm sóc da và kiểm tra tương tác hoạt chất INCI.' },
+    { id: 'INFRA:KAFKA', label: 'Luồng Đồng Bộ Sự Kiện', type: 'BROKER', color: '#334155', val: 26, description: 'Truyền tải đồng bộ dữ liệu giữa các bộ phận xử lý đơn.' },
+    { id: 'INFRA:POSTGRES', label: 'Kho Dữ Liệu Giao Dịch', type: 'DATABASE', color: '#0284C7', val: 20, description: 'Lưu trữ lịch sử đơn hàng, công nợ và đối soát thanh toán.' },
+    { id: 'INFRA:MONGO', label: 'Kho Dữ Liệu Sản Phẩm', type: 'DATABASE', color: '#059669', val: 20, description: 'Lưu trữ thông tin chi tiết 157 sản phẩm và bảng màu sắc.' }
   ];
 
   const topologyEdges = [
-    { source: 'SVC:GATEWAY', target: 'SVC:ACCOUNT', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Định tuyến HTTP Non-blocking' },
-    { source: 'SVC:GATEWAY', target: 'SVC:CATALOG', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Định tuyến HTTP Non-blocking' },
-    { source: 'SVC:GATEWAY', target: 'SVC:ORDER', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Định tuyến HTTP Non-blocking' },
-    { source: 'SVC:GATEWAY', target: 'SVC:AI_ADVISOR', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Định tuyến HTTP Non-blocking' },
-    { source: 'SVC:ORDER', target: 'INFRA:KAFKA', relationship: 'OUTBOX_EVENT', color: '#8B5CF6', description: 'Phát sự kiện OrderCreatedEvent' },
-    { source: 'INFRA:KAFKA', target: 'SVC:INVENTORY', relationship: 'CONSUMES_EVENT', color: '#F59E0B', description: 'Kích hoạt giữ kho nguyên tử CAS' },
-    { source: 'INFRA:KAFKA', target: 'SVC:PAYMENT', relationship: 'CONSUMES_EVENT', color: '#EC4899', description: 'Ghi sổ cái kép Debit = Credit' },
-    { source: 'SVC:CATALOG', target: 'INFRA:MONGO', relationship: 'REACTIVE_STREAMS', color: '#059669', description: 'Đọc/Ghi danh mục MongoDB' },
-    { source: 'SVC:PAYMENT', target: 'INFRA:POSTGRES', relationship: 'R2DBC_TRANSACTION', color: '#0284C7', description: 'Giao dịch sổ cái Non-blocking' }
+    { source: 'SVC:GATEWAY', target: 'SVC:ACCOUNT', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Kết nối xác thực người dùng' },
+    { source: 'SVC:GATEWAY', target: 'SVC:CATALOG', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Kết nối danh mục sản phẩm' },
+    { source: 'SVC:GATEWAY', target: 'SVC:ORDER', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Kết nối xử lý đơn hàng' },
+    { source: 'SVC:GATEWAY', target: 'SVC:AI_ADVISOR', relationship: 'ROUTES_HTTP', color: '#6366F1', description: 'Kết nối tư vấn da liễu' },
+    { source: 'SVC:ORDER', target: 'INFRA:KAFKA', relationship: 'OUTBOX_EVENT', color: '#8B5CF6', description: 'Phát thông báo đơn hàng mới' },
+    { source: 'INFRA:KAFKA', target: 'SVC:INVENTORY', relationship: 'CONSUMES_EVENT', color: '#F59E0B', description: 'Giữ hàng tại kho tự động' },
+    { source: 'INFRA:KAFKA', target: 'SVC:PAYMENT', relationship: 'CONSUMES_EVENT', color: '#EC4899', description: 'Ghi nhận đối soát thanh toán' },
+    { source: 'SVC:CATALOG', target: 'INFRA:MONGO', relationship: 'REACTIVE_STREAMS', color: '#059669', description: 'Đọc/Ghi danh mục sản phẩm' },
+    { source: 'SVC:PAYMENT', target: 'INFRA:POSTGRES', relationship: 'R2DBC_TRANSACTION', color: '#0284C7', description: 'Lưu giao dịch thanh toán' }
   ];
 
   const currentNodes = activeTab === 'antifraud' ? antiFraudNodes : topologyNodes;
@@ -78,10 +78,10 @@ export default function AdminGraphifyExplorer({ initialTab = 'antifraud' }) {
         <div>
           <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
             <Network className="text-rose-500" size={20} />
-            Graphify Admin Intelligence Explorer
+            Trung Tâm Phân Tích Mạng Lưới Vận Hành
           </h3>
           <p className="text-xs text-slate-500">
-            Trực quan hóa mạng lưới liên kết thiết bị gian lận & giám sát luồng sự kiện 7 microservices
+            Theo dõi mạng lưới phòng chống gian lận &amp; luồng xử lý đồng bộ toàn hệ thống
           </p>
         </div>
 
@@ -106,7 +106,7 @@ export default function AdminGraphifyExplorer({ initialTab = 'antifraud' }) {
             }`}
           >
             <Server size={15} />
-            Kiến Trúc 7 Microservices & Saga ({topologyNodes.length} nút)
+            Sơ Đồ Vận Hành Hệ Thống ({topologyNodes.length} phân hệ)
           </button>
         </div>
       </div>

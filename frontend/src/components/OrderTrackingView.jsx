@@ -7,6 +7,7 @@ import { lookupOrder } from '../api';
 
 export default function OrderTrackingView({
   initialOrderId = '',
+  user,
   initialPhone = '',
   onOpenSupportChat,
   onAddToast,
@@ -16,7 +17,6 @@ export default function OrderTrackingView({
   const [phone, setPhone] = useState(initialPhone || '');
   const [loading, setLoading] = useState(false);
   const [trackingResult, setTrackingResult] = useState(null);
-  const [searchAttempts, setSearchAttempts] = useState(0);
   
   // Return & Dispute State
   const [isReturnModalOpen, setIsReturnModalOpen] = useState(false);
@@ -40,15 +40,10 @@ export default function OrderTrackingView({
       return;
     }
 
-    if (searchAttempts >= 5) {
-      onAddToast({ type: 'error', message: 'Bạn đã tra cứu quá 5 lần trong thời gian ngắn. Vui lòng thử lại sau 10 phút.' });
-      return;
-    }
 
     setLoading(true);
-    const res = await lookupOrder(id, ph);
+    const res = await lookupOrder(id, ph, user);
     setLoading(false);
-    setSearchAttempts((prev) => prev + 1);
 
     if (res.success && res.data) {
       setTrackingResult(res.data);
@@ -75,7 +70,7 @@ export default function OrderTrackingView({
           Tra Cứu Lộ Trình Đơn Hàng (Không Cần Đăng Nhập)
         </h2>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '24px' }}>
-          Nhập Mã đơn hàng (ví dụ: ORD-882341) và Số điện thoại đã đặt hàng để kiểm tra trạng thái vận chuyển theo thời gian thực.
+          Nhập mã trên xác nhận đặt hàng. Nếu chưa đăng nhập, hãy nhập thêm số điện thoại nhận hàng.
         </p>
 
         <form
@@ -86,7 +81,7 @@ export default function OrderTrackingView({
             <label style={{ fontSize: '12px', fontWeight: 650, display: 'block', marginBottom: '4px' }}>Mã đơn hàng *</label>
             <input
               type="text"
-              placeholder="Ví dụ: ORD-882341"
+              placeholder="Mã trên xác nhận đặt hàng"
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
             />
@@ -122,7 +117,7 @@ export default function OrderTrackingView({
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
                 <h3 style={{ fontSize: '20px', fontWeight: 750 }}>{trackingResult.orderId}</h3>
                 <span className="badge-pill badge-green">
-                  {trackingResult.status === 'PAID' || trackingResult.status === 'CONFIRMED' ? 'Đã xác nhận' : 'Đang xử lý'}
+                  {trackingResult.status}
                 </span>
               </div>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Thời gian đặt: {trackingResult.orderDate}</p>
@@ -131,13 +126,13 @@ export default function OrderTrackingView({
             <div style={{ textAlign: 'right' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Mã vận đơn:</span>
-                <strong style={{ fontSize: '14px', color: 'var(--accent)' }}>{trackingResult.trackingNumber}</strong>
-                <button onClick={() => handleCopy(trackingResult.trackingNumber)} style={{ color: 'var(--text-muted)' }}>
+                <strong style={{ fontSize: '14px', color: 'var(--accent)' }}>{trackingResult.trackingNumber || 'Chưa cấp'}</strong>
+                <button disabled={!trackingResult.trackingNumber} onClick={() => handleCopy(trackingResult.trackingNumber)} style={{ color: 'var(--text-muted)' }}>
                   <Copy size={13} />
                 </button>
               </div>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Đơn vị vận chuyển: {trackingResult.carrierName}
+                Đơn vị vận chuyển: {trackingResult.carrierName || 'Chưa phân công'}
               </p>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, FlaskConical, ShieldCheck, AlertTriangle, ShoppingBag, ArrowRight } from 'lucide-react';
+import { X, FlaskConical, ShieldCheck, ShoppingBag, ArrowRight, ExternalLink } from 'lucide-react';
 import { analyzeProductInci } from '../../lib/inciQuickAnalyzer';
 
 /**
@@ -71,11 +71,6 @@ export default function InciQuickModal({
                   <span style={{ fontSize: '11px', fontWeight: 800, color: '#0F766E', background: '#CCFBF1', padding: '2px 8px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <FlaskConical size={11} /> SOI HOẠT CHẤT INCI
                   </span>
-                  {profile.cbmp && (
-                    <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>
-                      CBMP: {profile.cbmp}
-                    </span>
-                  )}
                 </div>
                 <h3 style={{ fontSize: '15px', fontWeight: 750, color: '#0F172A', margin: 0, lineHeight: 1.35 }}>
                   {product.name}
@@ -93,24 +88,24 @@ export default function InciQuickModal({
 
             {/* Body */}
             <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '65vh', overflowY: 'auto' }}>
-              {/* Quick Summary Strip */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-                <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#065F46', background: '#ECFDF5', border: '1px solid #A7F3D0', padding: '3px 9px', borderRadius: '9999px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <ShieldCheck size={12} /> Bít tắc: {profile.maxComedogenic}/5
-                </span>
-                <span style={{ fontSize: '11.5px', fontWeight: 650, color: '#334155', background: '#F1F5F9', padding: '3px 9px', borderRadius: '9999px' }}>
-                  Hợp: {profile.skinFit}
-                </span>
-                {profile.safetyFlags.map((flag, idx) => (
-                  <span key={idx} style={{ fontSize: '11px', fontWeight: 650, color: '#0F766E', background: '#F0FDFA', border: '1px solid #CCFBF1', padding: '3px 8px', borderRadius: '9999px' }}>
-                    ✓ {flag}
-                  </span>
-                ))}
-              </div>
+              {/* Only display ingredient names backed by the linked manufacturer source. */}
+              {profile.evidenceUrl ? (
+                <a
+                  href={profile.evidenceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '5px', color: '#0F766E', fontSize: '11.5px', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  <ShieldCheck size={13} /> Đối chiếu theo công bố của hãng <ExternalLink size={12} />
+                </a>
+              ) : (
+                <p style={{ margin: 0, color: '#92400E', fontSize: '12px', lineHeight: 1.5 }}>
+                  Sản phẩm chưa có nguồn thành phần từ hãng được đối chiếu; em không suy đoán hoạt chất.
+                </p>
+              )}
 
-              {/* Active Ingredients Concise List */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {profile.actives.map((act, i) => (
+                {profile.actives.length > 0 ? profile.actives.map((act, i) => (
                   <div
                     key={i}
                     style={{
@@ -124,49 +119,19 @@ export default function InciQuickModal({
                       borderRadius: '10px'
                     }}
                   >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span
-                          style={{
-                            width: '7px',
-                            height: '7px',
-                            borderRadius: '50%',
-                            background: act.safety === 'CAUTION' ? '#F59E0B' : '#10B981',
-                            flexShrink: 0
-                          }}
-                        />
-                        <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#0F172A' }}>
-                          {act.name}
-                        </span>
-                      </div>
-                      <p style={{ margin: '2px 0 0 13px', fontSize: '11.5px', color: '#475569' }}>
-                        {act.benefit}
-                      </p>
-                    </div>
-                    <span
-                      style={{
-                        fontSize: '10.5px',
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        borderRadius: '9999px',
-                        whiteSpace: 'nowrap',
-                        background: act.safety === 'CAUTION' ? '#FEF3C7' : '#DCFCE7',
-                        color: act.safety === 'CAUTION' ? '#B45309' : '#166534'
-                      }}
-                    >
-                      {act.safety === 'CAUTION' ? 'Lưu ý liều' : 'An toàn'}
+                    <span style={{ fontSize: '12.5px', fontWeight: 750, color: '#0F172A' }}>
+                      {act.name}
+                    </span>
+                    <span style={{ fontSize: '10.5px', color: '#64748B', whiteSpace: 'nowrap' }}>
+                      Có trong danh sách INCI
                     </span>
                   </div>
-                ))}
+                )) : (
+                  <p style={{ margin: 0, color: '#64748B', fontSize: '12px' }}>
+                    Chưa có thành phần nào được xác minh để hiển thị.
+                  </p>
+                )}
               </div>
-
-              {/* Concise Conflict Warning (only if applicable) */}
-              {profile.conflictNote && (
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '9px 12px', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', fontSize: '11.5px', color: '#92400E' }}>
-                  <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px', color: '#D97706' }} />
-                  <span><strong>Lưu ý kết hợp:</strong> Tránh dùng chung với {profile.conflictNote}.</span>
-                </div>
-              )}
             </div>
 
             {/* Footer Actions */}

@@ -43,7 +43,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
             type: 'success',
             title: 'Phán quyết trọng tài thành công',
             message: decision === 'REFUNDED_TO_BUYER' 
-              ? 'Đã chấp thuận hoàn tiền Escrow cho khách hàng.' 
+              ? 'Đã chấp thuận hoàn tiền cho khách hàng.' 
               : 'Đã bảo vệ người bán và giải ngân doanh thu cho Shop.'
           });
         }
@@ -77,8 +77,8 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
   // Filtered disputes
   const filteredDisputes = (disputes || []).filter((d) => {
     const matchStatus = disputeStatusFilter === 'ALL' || d.status === disputeStatusFilter;
-    const matchSearch = !searchTerm ||
-      (d.id || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    const matchSearch = !searchTerm || 
+      (d.disputeId || d.id || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (d.orderId || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (d.shopName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (d.buyerName || '').toLowerCase().includes(searchTerm.toLowerCase());
@@ -145,7 +145,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
               }}
             >
               <Scale size={15} />
-              <span>Tòa Trọng Tài Tranh Chấp Escrow</span>
+              <span>Tòa Trọng Tài Tranh Chấp Sàn</span>
               {disputes.filter(d => d.status === 'ARBITRATION_PENDING' || d.status === 'UNDER_REVIEW').length > 0 && (
                 <span style={{ fontSize: '11px', background: '#DC2626', color: '#fff', padding: '1px 6px', borderRadius: '9999px', fontWeight: 800 }}>
                   {disputes.filter(d => d.status === 'ARBITRATION_PENDING' || d.status === 'UNDER_REVIEW').length}
@@ -256,7 +256,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredOrders.map((ord) => {
+                    {filteredOrders.map((ord, idx) => {
                       const total = ord.totalAmount || 0;
                       const fee = ord.commissionAmount || Math.round(total * 0.1);
                       const sellerPayout = ord.sellerAmount || (total - fee);
@@ -267,7 +267,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                         ord.status === 'CANCELLED' ? '#EF4444' : '#64748B';
 
                       return (
-                        <tr key={ord.subOrderId || ord.orderId || Math.random()} style={{ borderBottom: '1px solid #F8FAFC' }}>
+                        <tr key={ord.subOrderId || ord.orderId || `ord-${idx}`} style={{ borderBottom: '1px solid #F8FAFC' }}>
                           <td style={{ padding: '10px 8px', fontWeight: 750, color: '#1C1815' }}>
                             {ord.subOrderId || ord.orderId || 'ORD-AURA'}
                           </td>
@@ -336,7 +336,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                   Tòa Trọng Tài Phán Quyết Khiếu Nại Sàn (Dispute Arbitration Tribunal)
                 </h3>
                 <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
-                  Phán quyết công bằng — Tiền hoàn được trích trực tiếp từ tài khoản Ký quỹ Escrow
+                  Phán quyết công bằng — Tiền hoàn được trích trực tiếp từ quỹ tạm giữ bảo vệ người mua
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '6px' }}>
@@ -371,11 +371,12 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {filteredDisputes.map((disp) => {
+                {filteredDisputes.map((disp, idx) => {
+                  const dispId = disp.disputeId || disp.id || `disp-${idx}`;
                   const isPending = disp.status === 'ARBITRATION_PENDING' || disp.status === 'UNDER_REVIEW';
                   return (
                     <div
-                      key={disp.id}
+                      key={dispId}
                       style={{
                         padding: '16px',
                         borderRadius: '14px',
@@ -388,7 +389,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815' }}>{disp.id}</span>
+                          <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815' }}>{dispId}</span>
                           <span style={{ fontSize: '11px', color: '#64748B' }}>Mã đơn: <strong>{disp.orderId}</strong></span>
                           <span style={{ fontSize: '11px', color: '#64748B' }}>Gian hàng: <strong>{disp.shopName || disp.sellerStore}</strong></span>
                         </div>
@@ -419,14 +420,14 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                       {isPending && (
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '4px' }}>
                           <button
-                            onClick={() => handleResolveDispute(disp.id, 'REFUNDED_TO_BUYER')}
+                            onClick={() => handleResolveDispute(dispId, 'REFUNDED_TO_BUYER')}
                             className="btn-pill-primary"
                             style={{ fontSize: '12px', padding: '8px 18px', background: '#DC2626' }}
                           >
                             ✓ Phán quyết: Hoàn tiền cho Khách
                           </button>
                           <button
-                            onClick={() => handleResolveDispute(disp.id, 'SETTLED_TO_SELLER')}
+                            onClick={() => handleResolveDispute(dispId, 'SETTLED_TO_SELLER')}
                             className="btn-pill-soft"
                             style={{ fontSize: '12px', padding: '8px 18px', background: '#fff', border: '1px solid #CBD5E1', color: '#166534', fontWeight: 750 }}
                           >

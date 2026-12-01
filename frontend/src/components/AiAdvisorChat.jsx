@@ -24,7 +24,7 @@ export default function AiAdvisorChat({
   const [messages, setMessages] = useState([
     {
       sender: 'ai',
-      text: 'Xin chào! Tôi là Trợ lý AI Cố vấn Mỹ phẩm (RAG + INCI Analysis). Tôi có thể giúp bạn kiểm tra thành phần mỹ phẩm, phân tích kích ứng và gợi ý sản phẩm phù hợp với làn da của bạn.',
+      text: 'Xin chào! Tôi là Chuyên gia tư vấn mỹ phẩm của Aura Beauty Mall. Tôi có thể giúp bạn kiểm tra thành phần, đánh giá độ lành tính và gợi ý sản phẩm phù hợp với làn da của bạn.',
       actionCards: []
     }
   ]);
@@ -86,7 +86,7 @@ export default function AiAdvisorChat({
           if (onAddToast) {
             onAddToast({
               type: 'info',
-              message: `Đang khởi động camera AR Thử màu son 60 FPS cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
+              message: `Đang mở gương thử màu son cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
             });
           }
         }
@@ -136,14 +136,19 @@ export default function AiAdvisorChat({
     streamAdvisorChat(
       query,
       skinProfile,
-      (partialChunk) => {
+      (partialChunk, intentMeta) => {
         setMessages(prev => {
           const updated = [...prev];
-          updated[currentResponseIndex] = { sender: 'ai', text: partialChunk, actionCards: [] };
+          updated[currentResponseIndex] = {
+            sender: 'ai',
+            text: partialChunk,
+            intentMeta: intentMeta || updated[currentResponseIndex]?.intentMeta || null,
+            actionCards: []
+          };
           return updated;
         });
       },
-      (finalText, matchedProducts, actionCards) => {
+      (finalText, matchedProducts, actionCards, metaPayload) => {
         setIsStreaming(false);
         setMessages(prev => {
           const updated = [...prev];
@@ -151,7 +156,9 @@ export default function AiAdvisorChat({
             sender: 'ai',
             text: finalText,
             recommendedProducts: matchedProducts || [],
-            actionCards: actionCards || []
+            actionCards: actionCards || [],
+            metaPayload: metaPayload || null,
+            intentMeta: metaPayload?.intentMeta || updated[currentResponseIndex]?.intentMeta || null
           };
           return updated;
         });
@@ -160,7 +167,7 @@ export default function AiAdvisorChat({
         setIsStreaming(false);
         setMessages(prev => [
           ...prev,
-          { sender: 'ai', text: 'Có lỗi xảy ra khi kết nối tới dịch vụ AI Advisor.', actionCards: [] }
+          { sender: 'ai', text: 'Không thể kết nối tới chuyên gia tư vấn lúc này. Vui lòng thử lại sau.', actionCards: [] }
         ]);
       }
     );
@@ -170,7 +177,7 @@ export default function AiAdvisorChat({
     'Tôi bị đỏ rát và kích ứng sau khi dùng BHA và Retinol, cần làm gì ngay?',
     'Đơn hàng ORD-882341 của tôi bao giờ giao tới nơi?',
     'Màu son Romand nào hợp với da warm undertone?',
-    'Chính sách hoàn tiền 100% Escrow bảo vệ người mua như thế nào?'
+    'Chính sách hoàn tiền 100% bảo vệ người mua như thế nào?'
   ];
 
   return (
@@ -190,7 +197,7 @@ export default function AiAdvisorChat({
           }}
           onClick={() => setIsOpen(true)}
         >
-          <span>🤖 Trợ Lý AI Mỹ Phẩm (RAG SSE)</span>
+          <span>✨ Chuyên Gia Tư Vấn Mỹ Phẩm</span>
         </button>
       )}
 
@@ -221,7 +228,7 @@ export default function AiAdvisorChat({
             }}
           >
             <div>
-              <h3 style={{ fontSize: '15px', fontWeight: 'bold', margin: 0 }}>Cosmetic AI Advisor</h3>
+              <h3 style={{ fontSize: '15px', fontWeight: 'bold', margin: 0 }}>Chuyên Gia Tư Vấn Da Liễu</h3>
               <p style={{ fontSize: '11px', opacity: 0.9, margin: '2px 0 0 0' }}>
                 Hồ sơ da: <strong>{skinProfile?.skinType || 'Chưa thiết lập'}</strong>
               </p>

@@ -7,7 +7,8 @@ import {
   Award, Store, Palette, Moon, ShieldAlert, ChevronDown, ChevronRight,
   Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle, Search
 } from 'lucide-react';
-import { DEMO_SHOPS, crossZoneSync } from '../lib/crossZoneSync';
+import { useManagementQuery } from '../features/catalog/managementApi';
+import { crossZoneSync } from '../lib/crossZoneSync';
 import {
   OrderManagementViews,
   ProductManagementViews,
@@ -42,9 +43,9 @@ const SELLER_NAVIGATION = [
     icon: ShoppingBag,
     submenus: [
       { id: 'products/all', label: 'Tất cả sản phẩm & Lô date' },
-      { id: 'products/add', label: '+ Thêm sản phẩm & VTO AR' },
+      { id: 'products/add', label: '+ Thêm sản phẩm & Thử màu' },
       { id: 'products/standard', label: 'Sản phẩm tiêu chuẩn Aura Mall' },
-      { id: 'products/ai-optimizer', label: 'Công cụ tối ưu AI & Graphify', highlight: true }
+      { id: 'products/ai-optimizer', label: 'Gợi ý Combo bán chéo', highlight: true }
     ]
   },
   {
@@ -70,7 +71,7 @@ const SELLER_NAVIGATION = [
     icon: MessageSquare,
     submenus: [
       { id: 'cs/chat', label: 'Quản lý Chat & Skin Profile', badgeKey: 'unreadChat' },
-      { id: 'cs/ai-assistant', label: 'Trợ lý Chat AI tư vấn da' },
+      { id: 'cs/ai-assistant', label: 'Trợ lý tư vấn da 24/7' },
       { id: 'cs/broadcast', label: 'Tin nhắn quảng bá' },
       { id: 'cs/reviews', label: 'Quản lý đánh giá' }
     ]
@@ -90,7 +91,7 @@ const SELLER_NAVIGATION = [
     title: '6. Dữ Liệu',
     icon: BarChart2,
     submenus: [
-      { id: 'data/sales-analytics', label: 'Phân tích bán hàng & VTO' },
+      { id: 'data/sales-analytics', label: 'Phân tích bán hàng & Thử màu' },
       { id: 'data/operation-performance', label: 'Hiệu quả hoạt động & Sao Quả Tạ' }
     ]
   },
@@ -140,8 +141,12 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
     }
   };
 
-  // Current Shop State (Support Switching between Demo Shops)
-  const [currentShop, setCurrentShop] = useState(DEMO_SHOPS[0]);
+  const ownedShops = useManagementQuery(user, '/shops/my');
+  const [selectedShopId, setSelectedShopId] = useState('');
+  const shops = (ownedShops.data || []).filter(shop => shop.status === 'APPROVED').map(shop => ({
+    ...shop, name: shop.shopName, brand: shop.shopName, logo: '/favicon.svg'
+  }));
+  const currentShop = shops.find(shop => shop.id === selectedShopId) || shops[0];
   const [showShopDropdown, setShowShopDropdown] = useState(false);
 
   // Accordion open state for sidebar
@@ -171,13 +176,14 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
   });
 
   useEffect(() => {
+    if (!currentShop) return;
     return crossZoneSync.subscribe(() => {
       const orders = crossZoneSync.getOrders(currentShop.id);
       const pending = orders.filter((o) => o.status === 'PENDING_CONFIRMATION').length;
       const refund = orders.filter((o) => o.status === 'RETURN_REQUESTED').length;
       setBadgeCounters((prev) => ({ ...prev, ordersPending: pending, ordersRefund: refund }));
     });
-  }, [currentShop.id]);
+  }, [currentShop?.id]);
 
   // Derive active section & sub-menu label for Dynamic Breadcrumb
   const { currentSectionTitle, currentSubmenuLabel } = useMemo(() => {
@@ -206,8 +212,16 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
     }
   }, [secPrefix]);
 
+  if (!currentShop) return (
+    <section className="p-6 space-y-3" aria-live="polite">
+      {ownedShops.loading ? <p>Đang tải gian hàng…</p> : <p>{ownedShops.error || 'Bạn chưa có gian hàng được duyệt để quản lý.'}</p>}
+      {!ownedShops.loading && <button className="btn-pill-soft" onClick={ownedShops.reload}>Thử lại</button>}
+      <button className="btn-pill-soft" onClick={onNavigateHome}>Về trang chủ</button>
+    </section>
+  );
+
   return (
-    <div className="min-h-screen bg-[#FAF9F8] text-slate-800 -mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
+    <div className="min-h-screen bg-[#FAF9F8] text-slate-800 -mx-4 -mt-6 sm:-mx-6 lg:-mx-8 overflow-x-hidden max-w-full">
       {/* =====================================================================
           1. TOP NAVIGATION BAR (HEADER KÊNH NGƯỜI BÁN)
           ===================================================================== */}
@@ -325,13 +339,13 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                   className="absolute right-0 mt-2 w-72 bg-white rounded-2xl border border-slate-200 shadow-xl p-2 z-50 text-xs"
                 >
                   <div className="px-3 py-2 font-bold text-slate-400 text-xs border-b border-slate-100">
-                    CHỌN GIAN HÀNG THỬ NGHIỆM SPLIT ORDER:
+                    Chọn gian hàng của bạn
                   </div>
-                  {DEMO_SHOPS.map((shop) => (
+                  {shops.map((shop) => (
                     <div
                       key={shop.id}
                       onClick={() => {
-                        setCurrentShop(shop);
+                        setSelectedShopId(shop.id);
                         setShowShopDropdown(false);
                         onAddToast?.({
                           type: 'info',
@@ -488,7 +502,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
         </aside>
 
         {/* RIGHT CONTENT WORKSPACE */}
-        <main className="flex-1 p-4 lg:p-8 overflow-x-hidden min-h-[calc(100vh-57px)]">
+        <main className="flex-1 min-w-0 p-4 lg:p-8 overflow-x-hidden min-h-[calc(100vh-57px)]">
           {/* RENDER VIEW THEO ACTIVE ROUTE KEY */}
           {secPrefix === 'orders' && (
             <OrderManagementViews
@@ -501,6 +515,8 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
 
           {secPrefix === 'products' && (
             <ProductManagementViews
+              key={currentShop.id}
+              user={user}
               subTab={subPart}
               currentShop={currentShop}
               onAddToast={onAddToast}
@@ -572,11 +588,11 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             background: 'linear-gradient(135deg, #e11d48 0%, #db2777 100%)',
             boxShadow: '0 4px 14px rgba(225, 29, 72, 0.35)'
           }}
-          title="Trợ lý AI Người Bán"
+          title="Trợ lý Tư Vấn Người Bán"
         >
           <Bot size={22} />
           <span className="absolute right-14 bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none shadow-md">
-            Trợ lý AI Người Bán
+            Trợ lý Tư Vấn Người Bán
           </span>
         </button>
 
@@ -641,9 +657,9 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                 </div>
                 <div className="space-y-3 mt-4 text-xs">
                   {[
-                    { title: 'Báo cáo doanh thu & Sổ cái kép (CSV)', desc: 'Chi tiết hoa hồng sàn 10% & thực nhận 90% theo từng mã đơn con.' },
-                    { title: 'Danh sách tồn kho CAS & Hạn dùng FEFO', desc: 'Kiểm soát hạn sử dụng, số lượng giữ hàng và cảnh báo cận date.' },
-                    { title: 'Báo cáo tỷ lệ chuyển đổi Gương AR VTO', desc: 'Phân tích số lượt khách thử màu trên camera 60 FPS sang đơn hàng.' }
+                    { title: 'Báo cáo doanh thu & Đối soát công nợ (CSV)', desc: 'Chi tiết hoa hồng sàn 10% & thực nhận 90% theo từng mã đơn con.' },
+                    { title: 'Danh sách tồn kho & Hạn sử dụng theo lô', desc: 'Kiểm soát hạn sử dụng, số lượng giữ hàng và cảnh báo cận date.' },
+                    { title: 'Báo cáo hiệu quả Gương Thử Màu', desc: 'Phân tích số lượt khách thử màu trực tuyến sang đơn hàng.' }
                   ].map((rep, i) => (
                     <div key={i} className="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white transition flex items-center justify-between">
                       <div>
@@ -688,10 +704,10 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             </div>
             <div className="grid grid-cols-2 gap-2 mt-3">
               {[
-                { label: 'Gương Thử AR 3D', desc: 'Thử màu son 60 FPS', action: () => onNavigateHome() },
-                { label: 'AI Optimizer', desc: 'Tối ưu nội dung SKU', action: () => setActiveRouteKey('products/ai-optimizer') },
-                { label: 'Đồ Thị Graphify', desc: 'Hiệp đồng hoạt chất', action: () => setActiveRouteKey('products/ai-optimizer') },
-                { label: 'Kênh Sỉ Lumelle', desc: 'B2B Wholesale Pipeline', action: () => setActiveRouteKey('wholesale') }
+                { label: 'Gương Thử Màu', desc: 'Thử màu son trực tuyến', action: () => onNavigateHome() },
+                { label: 'Tối ưu Combo', desc: 'Gợi ý bán kèm thông minh', action: () => setActiveRouteKey('products/ai-optimizer') },
+                { label: 'Liên kết Hoạt chất', desc: 'Hiệp đồng hoạt chất', action: () => setActiveRouteKey('products/ai-optimizer') },
+                { label: 'Kênh Sỉ Lumelle', desc: 'Bán sỉ B2B đối tác', action: () => setActiveRouteKey('wholesale') }
               ].map((app, i) => (
                 <div
                   key={i}
@@ -731,9 +747,9 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
               </div>
               <div className="space-y-2.5">
                 {[
-                  { title: 'Khóa học: Tích hợp Gương Thử Son AR 60 FPS tăng x3 tỷ lệ chốt đơn', duration: '15 phút' },
+                  { title: 'Khóa học: Tích hợp Gương Thử Màu Son tăng x3 tỷ lệ chốt đơn', duration: '15 phút' },
                   { title: 'Hướng dẫn pháp lý: Đăng ký số công bố mỹ phẩm (CBMP) chuẩn Bộ Y Tế', duration: '20 phút' },
-                  { title: 'Chiến thuật: Quản lý tồn kho nguyên tử CAS & xuất kho FEFO không âm', duration: '12 phút' }
+                  { title: 'Chiến thuật: Quản lý tồn kho chuẩn xác & xuất kho theo hạn dùng', duration: '12 phút' }
                 ].map((l, i) => (
                   <div key={i} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                     <div>
@@ -791,7 +807,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                   <span className="text-amber-600">Yêu cầu trả hàng</span>
                   <span className="text-xs text-slate-400">10p trước</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">Có {badgeCounters.ordersRefund} khiếu nại trả hàng cần xử lý bảo chứng Escrow.</p>
+                <p className="text-xs text-slate-500 mt-0.5">Có {badgeCounters.ordersRefund} khiếu nại trả hàng cần xem xét xử lý.</p>
               </div>
 
               <div
@@ -799,7 +815,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                 className="p-2.5 rounded-xl hover:bg-emerald-50/60 cursor-pointer transition border border-slate-100"
               >
                 <div className="flex items-center justify-between font-bold text-slate-800">
-                  <span className="text-emerald-600">Cảnh báo tồn kho FEFO</span>
+                  <span className="text-emerald-600">Cảnh báo lô hàng cận hạn</span>
                   <span className="text-xs text-slate-400">1h trước</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-0.5">Lô Serum Green Tea sắp chạm ngưỡng cận date, khuyến nghị tạo Flash Sale.</p>

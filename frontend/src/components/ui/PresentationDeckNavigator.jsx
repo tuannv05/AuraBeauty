@@ -4,7 +4,7 @@ import { Sparkles } from 'lucide-react';
 
 const ACTS = [
   { id: 'act-01', num: '01', title: 'Haute Editorial & Kiệt Tác' },
-  { id: 'act-02', num: '02', title: 'Beauty-Tech Suite AR' },
+  { id: 'act-02', num: '02', title: 'Trải Nghiệm Làm Đẹp' },
   { id: 'act-03', num: '03', title: 'Private Collection Gala' },
   { id: 'act-04', num: '04', title: 'Bộ Sưu Tập Tuyển Chọn' },
   { id: 'act-05', num: '05', title: 'Cẩm Nang Skincare Y Khoa' }

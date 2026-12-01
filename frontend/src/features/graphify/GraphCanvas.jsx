@@ -426,7 +426,7 @@ export default function GraphCanvas({
       {isArActive && (
         <div className="absolute top-3 left-3 z-10 flex items-center gap-2 bg-emerald-500/90 text-white text-xs px-3 py-1.5 rounded-full shadow-sm animate-pulse">
           <Sparkles size={14} />
-          <span>Vật lý đồ thị tạm dừng (Bảo vệ 60 FPS cho AR Camera)</span>
+          <span>Sơ đồ tạm dừng khi đang mở camera</span>
         </div>
       )}
 

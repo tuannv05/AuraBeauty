@@ -302,7 +302,7 @@ export function MarketingViews({ subTab = 'center', currentShop, onAddToast, onN
               Flash Sale Của Shop
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Tạo khung giờ giảm giá sốc với số lượng tồn kho giới hạn (giữ kho CAS tự động).
+              Tạo khung giờ giảm giá sốc với số lượng tồn kho giới hạn (tự động giữ hàng chính xác).
             </p>
           </div>
           <button
@@ -329,7 +329,7 @@ export function MarketingViews({ subTab = 'center', currentShop, onAddToast, onN
             </div>
           </div>
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Phân bổ tồn kho CAS: 50 chai</span>
+            <span>Phân bổ tồn kho: 50 chai</span>
             <strong className="text-emerald-600">Đã bán 38 chai (76%)</strong>
           </div>
         </div>

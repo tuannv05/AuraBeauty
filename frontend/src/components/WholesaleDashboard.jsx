@@ -44,7 +44,7 @@ const INITIAL_ORDERS = [
     stage: 'APPROVED',
     createdAt: 'Hôm qua, 14:20',
     contactPerson: 'Ms. Hà My',
-    notes: 'Đã nhận cọc 30% (42.600.000 ₫). Giữ kho nguyên tử CAS.'
+    notes: 'Đã nhận cọc 30% (42.600.000 ₫). Đã giữ đủ hàng trong kho.'
   },
   {
     id: 'WS-2024-004',
@@ -80,7 +80,7 @@ const INITIAL_ORDERS = [
     stage: 'FULFILLMENT',
     createdAt: '4 ngày trước',
     contactPerson: 'Ms. Kim Ngân',
-    notes: 'Đang đóng gói pallet thùng carton 3 lớp, xuất kho FEFO Lot 2024'
+    notes: 'Đang đóng gói pallet thùng carton 3 lớp, xuất kho Lô 2024'
   },
   {
     id: 'WS-2024-007',
@@ -238,7 +238,7 @@ const WHOLESALE_PARTNERS = [
 const PIPELINE_STAGES = [
   { key: 'INQUIRY', label: '1. Báo Giá & Tiếp Nhận', bg: '#fffbeb', border: '#fef3c7', text: '#b45309' },
   { key: 'APPROVED', label: '2. Đã Chốt & Nhận Cọc', bg: '#eff6ff', border: '#dbeafe', text: '#1d4ed8' },
-  { key: 'FULFILLMENT', label: '3. Soạn Hàng & FEFO', bg: '#faf5ff', border: '#f3e8ff', text: '#7e22ce' },
+  { key: 'FULFILLMENT', label: '3. Soạn Hàng & Đóng Gói', bg: '#faf5ff', border: '#f3e8ff', text: '#7e22ce' },
   { key: 'INVOICED', label: '4. Đã Xuất HĐ / Net 30', bg: '#fff1f2', border: '#ffe4e6', text: '#e11d48' },
   { key: 'DELIVERED', label: '5. Hoàn Tất Bàn Giao', bg: '#ecfdf5', border: '#d1fae5', text: '#047857' }
 ];

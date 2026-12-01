@@ -76,7 +76,7 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
       buyerName: 'Trần Minh Tâm',
       rating: 5,
       productName: 'Son Kem Lì Mịn Môi Innisfree Airy Matte Tint',
-      comment: 'Thử màu son trên camera AR của web thấy chuẩn màu y chang ngoài đời thật luôn, son lên môi nhẹ tênh!',
+      comment: 'Thử màu son trực tiếp trên web thấy chuẩn màu y chang ngoài đời thật luôn, son lên môi nhẹ tênh!',
       reply: null,
       date: '09/11/2026'
     }
@@ -104,7 +104,7 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
               Quản Lý Trò Chuyện Trực Tuyến &amp; Hồ Sơ Da
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Xem nhanh Skin Profile (loại da, tông da AR, tiền sử dị ứng) để tư vấn mỹ phẩm chuẩn xác.
+              Xem nhanh Hồ sơ da (loại da, tông da, tiền sử dị ứng) để tư vấn mỹ phẩm chuẩn xác.
             </p>
           </div>
           <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 flex items-center gap-1.5">
@@ -195,7 +195,7 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
                   <strong className="text-slate-800">{activeConv.skinProfile.skinType}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 text-[10px] block">SẮC ĐỘ DA (AR VTO):</span>
+                  <span className="text-slate-400 text-[10px] block">SẮC ĐỘ DA:</span>
                   <span className="px-2 py-0.5 rounded bg-pink-50 text-pink-700 font-bold text-[11px]">
                     {activeConv.skinProfile.skinUndertone}
                   </span>
@@ -246,10 +246,10 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <Bot className="text-pink-600" size={24} />
-              Trợ Lý Chat AI Dược Mỹ Phẩm (Hybrid RAG + SSE)
+              Trợ Lý Tư Vấn Dược Mỹ Phẩm 24/7
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Tự động trực chat 24/7, tra cứu bảng thành phần INCI và tư vấn chọn son trên camera AR cho khách hàng.
+              Tự động trực chat 24/7, tra cứu bảng thành phần INCI và tư vấn chọn màu son phù hợp cho khách hàng.
             </p>
           </div>
           <span className="px-3 py-1 text-xs font-bold bg-emerald-100 text-emerald-800 rounded-full">
@@ -261,7 +261,7 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
           <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <h4 className="font-bold text-slate-900">Kịch Bản Tự Động Trả Lời</h4>
             <div className="p-3 bg-slate-50 rounded-xl text-slate-600">
-              "Chào bạn! Cảm ơn bạn đã nhắn tin cho Innisfree Official Store. Chuyên viên tư vấn da liễu hoặc trợ lý AI đang phân tích câu hỏi của bạn..."
+              "Chào bạn! Cảm ơn bạn đã nhắn tin cho Innisfree Official Store. Chuyên viên tư vấn da liễu đang xem xét câu hỏi của bạn..."
             </div>
             <button
               onClick={() => onAddToast?.({ type: 'success', message: 'Đã cập nhật câu trả lời tự động!' })}
@@ -272,9 +272,9 @@ export function CustomerServiceViews({ subTab = 'chat', currentShop, onAddToast,
           </div>
 
           <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <h4 className="font-bold text-slate-900">Trí Thông Minh Nhân Tạo (ai-advisor-service)</h4>
+            <h4 className="font-bold text-slate-900">Tư Vấn Chuẩn Hóa Dược Mỹ Phẩm</h4>
             <p className="text-slate-500">
-              Tích hợp cơ sở tri thức pgvector và chuẩn hóa danh pháp INCI quốc tế. Khi khách hỏi về mẹ bầu, da treatment hay chất cấm, AI sẽ đưa ra câu trả lời đã qua thẩm định y khoa.
+              Chuẩn hóa danh pháp INCI quốc tế. Khi khách hỏi về mẹ bầu, da treatment hay chất cấm, hệ thống đưa ra câu trả lời đã qua thẩm định chuyên môn.
             </p>
             <span className="inline-block text-[11px] font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-lg">
               Độ chính xác dược học: 99.8%

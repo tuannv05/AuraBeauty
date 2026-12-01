@@ -11,39 +11,41 @@ import java.util.regex.Pattern;
  */
 public final class CognitiveIntentRouter {
 
+    private static final int FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS;
+
     private static final Pattern GREETING_PATTERN = Pattern.compile(
             "\\b(xin chào|chào bạn|chào shop|chào em|hello|hi bot|hi shop|good morning|cảm ơn|cam on|thank you|thanks|tks)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern VAGUE_CONCERN_PATTERN = Pattern.compile(
             "(da.*(xấu quá|tệ quá|chán quá|không đẹp|bị mụn|có vấn đề|khó chịu|sạm quá)|mặt.*(mụn|xấu|chán)|chán da)",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern COMPARISON_PATTERN = Pattern.compile(
             "\\b(so sánh|so sanh|khác nhau|khac nhau|nên chọn|nen chon|giữa .* và|hay là|versus|\\bvs\\b)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern ROUTINE_28D_PATTERN = Pattern.compile(
             "\\b(lộ trình|lo trinh|chu trình|chu trinh|routine|skin cycling|phác đồ 28 ngày|phac do 28|lịch dưỡng da|lich duong da|các bước sáng tối|sang toi|4 đêm)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern VTO_COLOR_PATTERN = Pattern.compile(
             "\\b(son|màu son|mau son|lipstick|undertone|ita|phấn má|phan ma|kem nền|kem nen|thử màu|thu mau|tone cam|tone đỏ|swatch|gương ar|guong ar|hợp da ngăm)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern INCI_GRAPH_PATTERN = Pattern.compile(
             "\\b(niacinamide|vitamin c|retinol|retinal|tretinoin|bha|aha|salicylic|glycolic|lactic|hyaluronic|ceramide|panthenol|b5|corticoid|thủy ngân|paraben|có cồn không|co con khong|kết hợp|ket hop|xung đột|tương tác|tuong tac|bảng thành phần|bang thanh phan|inci)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            FLAGS
     );
 
     private static final Pattern ORDER_STORE_PATTERN = Pattern.compile(
-            "\\b(đơn hàng|don hang|vận chuyển|van chuyen|freeship|tra cứu|tra cuu|đổi trả|doi tra|hoàn tiền|hoan tien|hạn sử dụng|han su dung|fefo|lô hàng|lo hang|voucher|mã giảm giá|ma giam gia|ký quỹ|ky quy|escrow)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            "\\b(đơn hàng|don hang|vận chuyển|van chuyen|freeship|tra cứu|tra cuu|đổi trả|doi tra|hoàn tiền|hoan tien|hạn sử dụng|han su dung|fefo|lô hàng|lo hang|voucher|mã giảm giá|ma giam gia|ký quỹ|ky quy|escrow|vận đơn|van don)\\b",
+            FLAGS
     );
 
     private CognitiveIntentRouter() {}

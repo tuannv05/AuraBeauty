@@ -21,7 +21,7 @@ const TIERS = [
     name: 'Thành Viên Chuẩn (Member)',
     minSpend: 0,
     pointRate: '1% (100k = 10 điểm)',
-    perks: ['Tích điểm mọi đơn hàng', 'Voucher chào mừng 30.000đ', 'Tư vấn Dược sĩ AI 24/7'],
+    perks: ['Tích điểm mọi đơn hàng', 'Voucher chào mừng 30.000đ', 'Tư vấn Chuyên gia Da liễu 24/7'],
     color: '#64748b',
     badgeBg: '#f1f5f9'
   },

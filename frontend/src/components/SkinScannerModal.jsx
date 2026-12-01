@@ -378,7 +378,7 @@ export default function SkinScannerModal({
     clearTimers();
     setStep('analyzing');
     setAnalyzingProgress(12);
-    setAnalyzingStatus('Lập bản đồ lưới 478 điểm giải phẫu khuôn mặt...');
+    setAnalyzingStatus('Đang nhận diện các phân vùng trên khuôn mặt...');
 
     timersRef.current.push(
       setTimeout(() => {
@@ -419,7 +419,7 @@ export default function SkinScannerModal({
     }
     onAddToast?.({
       type: 'success',
-      message: `Đã đồng bộ Hồ sơ làn da (${analysisResult?.skinScore}/100 điểm) từ AI Skin Scanner!`
+      message: `Đã lưu Hồ sơ làn da (${analysisResult?.skinScore}/100 điểm) thành công!`
     });
     onClose();
   };
@@ -442,7 +442,7 @@ export default function SkinScannerModal({
     });
     onAddToast?.({
       type: 'success',
-      message: 'Đã thêm trọn bộ 3 sản phẩm theo phác đồ Da liễu AI vào giỏ hàng!'
+      message: 'Đã thêm trọn bộ 3 sản phẩm theo phác đồ gợi ý vào giỏ hàng!'
     });
   };
 
@@ -536,7 +536,7 @@ export default function SkinScannerModal({
                     letterSpacing: '0.02em'
                   }}
                 >
-                  Aura Clinical Skin Scanner
+                  Phân Tích Làn Da Aura
                 </h3>
                 <span
                   style={{
@@ -551,7 +551,7 @@ export default function SkinScannerModal({
                     border: '1px solid rgba(52, 211, 153, 0.35)'
                   }}
                 >
-                  Chẩn Đoán VISIA 5 Chỉ Số
+                  Đánh Giá 5 Chỉ Số Da
                 </span>
               </div>
               <p style={{ fontSize: '11.5px', color: '#94B3A8', margin: '1px 0 0 0' }}>
@@ -756,7 +756,7 @@ export default function SkinScannerModal({
                   }}
                 >
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981' }} />
-                  {isCameraActive ? 'Camera Trực Tiếp HD' : `Đang xem trước: ${previewModel.shortLabel}`}
+                  {isCameraActive ? 'Camera Trực Tiếp' : `Đang xem trước: ${previewModel.shortLabel}`}
                 </div>
               </div>
 
@@ -764,7 +764,7 @@ export default function SkinScannerModal({
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
                 <div>
                   <div style={{ fontSize: '10.5px', fontWeight: 750, color: '#D4AF6A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
-                    Quy trình phân tích quang học
+                    Kiểm tra tình trạng làn da
                   </div>
                   <h4 style={{ fontSize: '18px', fontWeight: 800, color: '#F7FDFB', margin: 0 }}>
                     Chọn Nguồn Ảnh Phân Tích Làn Da
@@ -857,7 +857,7 @@ export default function SkinScannerModal({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ flex: 1, height: '1px', background: 'rgba(52, 211, 153, 0.18)' }} />
                   <span style={{ fontSize: '10.5px', color: '#D4AF6A', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Trải Nghiệm Nhanh Với Mẫu Studio
+                    Trải Nghiệm Nhanh Với Người Mẫu
                   </span>
                   <div style={{ flex: 1, height: '1px', background: 'rgba(52, 211, 153, 0.18)' }} />
                 </div>
@@ -957,7 +957,7 @@ export default function SkinScannerModal({
               </div>
 
               <h4 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '24px', fontWeight: 700, color: '#F7FDFB', margin: '0 0 6px 0' }}>
-                AI Đang Phân Tích Cấu Trúc Biểu Bì
+                Đang Phân Tích Tình Trạng Làn Da
               </h4>
               <p style={{ fontSize: '13px', color: '#6EE7B7', fontWeight: 600, marginBottom: '20px' }}>
                 {analyzingStatus}
@@ -1072,7 +1072,7 @@ export default function SkinScannerModal({
                   }}
                 >
                   <div style={{ fontSize: '11px', fontWeight: 750, color: '#6EE7B7', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '6px', textAlign: 'center' }}>
-                    Biểu Đồ Radar 5 Chỉ Số Biểu Bì
+                    Biểu Đồ 5 Chỉ Số Làn Da
                   </div>
                   <SkinRadarChart metrics={analysisResult.metrics} />
                 </div>

@@ -127,7 +127,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
     setIsSavingSkin(false);
     onAddToast({
       type: 'success',
-      message: 'Hồ sơ da liễu đã được lưu! AI Cố vấn sẽ dùng dữ liệu này để cá nhân hóa phân tích hoạt chất INCI cho bạn.'
+      message: 'Hồ sơ da liễu đã được lưu! Hệ thống sẽ dùng thông tin này để cá nhân hóa gợi ý sản phẩm và hoạt chất phù hợp cho bạn.'
     });
   };
 
@@ -602,7 +602,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                   </h2>
                 </div>
                 <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>
-                  Dữ liệu được lưu trữ để làm nguồn ngữ cảnh (Context) cho Trợ lý AI Advisor tư vấn chuẩn xác và cảnh báo hoạt chất dị ứng khi bạn mua sắm.
+                  Thông tin làn da giúp Aura Beauty Mall gợi ý sản phẩm phù hợp và cảnh báo các thành phần dễ gây kích ứng khi bạn mua sắm.
                 </p>
               </div>
 

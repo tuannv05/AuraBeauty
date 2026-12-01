@@ -9,7 +9,8 @@ import io.vertx.mutiny.sqlclient.Tuple;
 import jakarta.enterprise.context.ApplicationScoped;
 import reactor.core.publisher.Mono;
 
-import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Arrays;
 
 @ApplicationScoped
@@ -28,7 +29,7 @@ public class QuarkusOutboxHelper {
             String json = objectMapper.writeValueAsString(envelope);
             String sql = "INSERT INTO outbox_messages (id, aggregate_type, aggregate_id, event_type, topic, payload, status, created_at) " +
                          "VALUES ($1, $2, $3, $4, $5, $6, 'PENDING', $7)";
-            Tuple tuple = Tuple.wrap(Arrays.asList(envelope.getEventId(), aggregateType, aggregateId, eventType, topic, json, Instant.now()));
+            Tuple tuple = Tuple.wrap(Arrays.asList(envelope.getEventId(), aggregateType, aggregateId, eventType, topic, json, OffsetDateTime.now(ZoneOffset.UTC)));
             return pgPool.preparedQuery(sql)
                     .execute(tuple)
                     .replaceWithVoid()

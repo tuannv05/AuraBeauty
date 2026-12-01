@@ -1,6 +1,7 @@
 package com.cosmetics.gateway;
 
 import com.cosmetics.gateway.filter.JwtValidator;
+import com.cosmetics.gateway.filter.RateLimiter;
 import io.jsonwebtoken.Claims;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.core.Vertx;
@@ -22,10 +23,12 @@ public class GatewayRouter {
     private static final Logger log = LoggerFactory.getLogger(GatewayRouter.class);
 
     private final JwtValidator jwtValidator;
+    private final RateLimiter rateLimiter;
     private HttpClient httpClient;
 
-    public GatewayRouter(JwtValidator jwtValidator) {
+    public GatewayRouter(JwtValidator jwtValidator, RateLimiter rateLimiter) {
         this.jwtValidator = jwtValidator;
+        this.rateLimiter = rateLimiter;
     }
 
     void init(@Observes StartupEvent ev, Router router, Vertx vertx) {
@@ -54,7 +57,23 @@ public class GatewayRouter {
 
         addCorsHeaders(serverReq, serverResp);
 
-        // 2. Correlation ID
+        // 2. Reactive Rate Limiting
+        String forwardedFor = serverReq.getHeader("X-Forwarded-For");
+        String clientIp = (forwardedFor != null && !forwardedFor.isBlank())
+                ? forwardedFor.split(",")[0].trim()
+                : (serverReq.remoteAddress() != null ? serverReq.remoteAddress().host() : "unknown");
+        RateLimiter.RateLimitResult rateLimit = rateLimiter.check(clientIp, path);
+        serverResp.putHeader("X-RateLimit-Limit", String.valueOf(rateLimit.limit()));
+        serverResp.putHeader("X-RateLimit-Remaining", String.valueOf(rateLimit.remaining()));
+        if (!rateLimit.allowed()) {
+            serverResp.setStatusCode(429)
+                    .putHeader("Retry-After", String.valueOf(rateLimit.retryAfterSeconds()))
+                    .putHeader("Content-Type", "application/json")
+                    .end("{\"status\":429,\"error\":\"TOO_MANY_REQUESTS\",\"message\":\"Quá nhiều yêu cầu. Vui lòng thử lại sau.\"}");
+            return;
+        }
+
+        // 2.5 Correlation ID
         String correlationId = serverReq.getHeader("X-Correlation-Id");
         if (correlationId == null || correlationId.isBlank()) {
             correlationId = UUID.randomUUID().toString();
@@ -66,9 +85,13 @@ public class GatewayRouter {
         String email = null;
         String roles = "";
 
-        boolean isPublicPrefix = path.startsWith("/api/auth/") || path.startsWith("/api/advisor/");
+        boolean isPublicPrefix = (path.equals("/api/orders/lookup") && serverReq.method() == HttpMethod.POST)
+                || path.startsWith("/api/auth/")
+                || path.startsWith("/api/advisor/")
+                || path.startsWith("/api/payments/webhook/");
         boolean isPublicGet = serverReq.method() == HttpMethod.GET &&
-                (path.startsWith("/api/products") || path.startsWith("/api/shops") || path.startsWith("/api/advisor"));
+                (path.startsWith("/api/products") || path.startsWith("/api/shops") || path.startsWith("/api/advisor")
+                        || path.startsWith("/api/inventory/availability/"));
 
         String authHeader = serverReq.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
@@ -94,6 +117,22 @@ public class GatewayRouter {
             return;
         }
 
+        // 3.5 RBAC Guard for Admin routes
+        boolean requiresAdmin = path.startsWith("/api/admin/")
+                || path.startsWith("/api/products/admin/")
+                || path.equals("/api/ledger/summary");
+        if (requiresAdmin) {
+            boolean hasAdminRole = java.util.Arrays.stream(roles.split(","))
+                    .map(String::trim)
+                    .anyMatch("ROLE_ADMIN"::equals);
+            if (!hasAdminRole) {
+                serverResp.setStatusCode(403)
+                        .putHeader("Content-Type", "application/json")
+                        .end("{\"status\":403,\"error\":\"FORBIDDEN\",\"message\":\"Admin role required\"}");
+                return;
+            }
+        }
+
         // 4. Resolve Target Port
         int targetPort = resolveTargetPort(path);
         if (targetPort <= 0) {
@@ -111,10 +150,15 @@ public class GatewayRouter {
 
         httpClient.request(serverReq.method(), targetPort, "localhost", serverReq.uri())
                 .onSuccess(clientReq -> {
-                    // Copy request headers
+                    // Copy safe request headers (strip client-spoofed identity headers)
                     for (Map.Entry<String, String> header : serverReq.headers()) {
                         String key = header.getKey();
-                        if (!"host".equalsIgnoreCase(key) && !"content-length".equalsIgnoreCase(key)) {
+                        if (!"host".equalsIgnoreCase(key)
+                                && !"content-length".equalsIgnoreCase(key)
+                                && !"x-user-id".equalsIgnoreCase(key)
+                                && !"x-user-email".equalsIgnoreCase(key)
+                                && !"x-user-roles".equalsIgnoreCase(key)
+                                && !"x-user-role".equalsIgnoreCase(key)) {
                             clientReq.headers().add(key, header.getValue());
                         }
                     }

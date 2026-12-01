@@ -284,7 +284,7 @@ export default function FloatingSideBanners({
                       padding: '1.5px 0'
                     }}
                   >
-                    AR 60 FPS
+                    THỬ MÀU
                   </span>
                 </div>
 
@@ -325,7 +325,7 @@ export default function FloatingSideBanners({
                       boxShadow: '0 2px 4px rgba(236,72,153,0.3)'
                     }}
                   >
-                    <Sparkles size={8} /> Thử Son AR
+                    <Sparkles size={8} /> Thử Màu Son
                   </button>
                 </div>
               </div>
@@ -1382,7 +1382,7 @@ export default function FloatingSideBanners({
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', lineHeight: 1.25 }}>
-                    AI Soi Da Liễu
+                    Soi Da Chuyên Sâu
                   </div>
                   <div style={{ fontSize: '9px', color: '#64748b', marginTop: '1px' }}>
                     Phân tích 5 chỉ số biểu bì

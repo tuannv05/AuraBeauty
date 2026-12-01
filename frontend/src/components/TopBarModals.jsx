@@ -236,9 +236,9 @@ export function TopBarModals({
                 </div>
 
                 <div style={{ border: '1px solid #fbcfe8', background: '#fdf2f8', borderRadius: '14px', padding: '18px', textAlign: 'center' }}>
-                  <span style={{ fontSize: '12px', color: '#be185d', fontWeight: 600 }}>Trợ Lý Da Liễu AI Advisor:</span>
+                  <span style={{ fontSize: '12px', color: '#be185d', fontWeight: 600 }}>Chuyên Gia Da Liễu Aura:</span>
                   <div style={{ fontSize: '18px', fontWeight: 800, color: '#be185d', margin: '6px 0' }}>Tư Vấn Hoạt Chất & Routine</div>
-                  <span style={{ fontSize: '11px', color: '#475569' }}>Trả lời phân tích thành phần INCI sau 1 giây</span>
+                  <span style={{ fontSize: '11px', color: '#475569' }}>Giải đáp thành phần INCI & chăm sóc da tức thì</span>
                   <div style={{ marginTop: '12px' }}>
                     <button
                       onClick={() => {
@@ -248,7 +248,7 @@ export function TopBarModals({
                       className="btn-pill-primary"
                       style={{ fontSize: '12px', padding: '6px 16px', background: '#ec4899', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                     >
-                      <Sparkles size={14} /> Mở Chat Cố Vấn AI
+                      <Sparkles size={14} /> Mở Chat Chuyên Gia
                     </button>
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export function TopBarModals({
               </div>
 
               <p style={{ fontSize: '13px', color: '#475569', marginBottom: '16px' }}>
-                Khách hàng có thể đến trực tiếp các Showroom để soi da công nghệ cao 3D miễn phí, trải nghiệm Virtual Try-On trên màn hình tương tác và mua hàng chính hãng.
+                Khách hàng có thể đến trực tiếp các Showroom để soi da chuyên sâu miễn phí, trải nghiệm thử màu trực tiếp tại quầy và mua hàng chính hãng.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '340px', overflowY: 'auto', paddingRight: '4px', marginBottom: '20px' }}>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import {
   ShieldCheck, Check, ArrowRight, ArrowLeft, Truck, CreditCard,
   QrCode, Wallet, CheckCircle2, AlertCircle, Phone, Lock, Building,
@@ -19,12 +19,12 @@ export default function CheckoutView({
 
   // Step 1 Form States
   const [fullName, setFullName] = useState(user?.name || '');
-  const [phone, setPhone] = useState(user?.phone || '0901234567');
-  const [email, setEmail] = useState(user?.email || 'buyer@cosmetics.com');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [province, setProvince] = useState('TP. Hồ Chí Minh');
   const [district, setDistrict] = useState('Quận 1');
   const [ward, setWard] = useState('Phường Bến Nghé');
-  const [streetAddress, setStreetAddress] = useState('123 Đường Nguyễn Huệ');
+  const [streetAddress, setStreetAddress] = useState('');
   const [addressType, setAddressType] = useState('HOME'); // 'HOME' | 'OFFICE'
   const [formErrors, setFormErrors] = useState({});
 
@@ -37,7 +37,6 @@ export default function CheckoutView({
   // Step 2 Shipping & Payment States
   const [shippingMethod, setShippingMethod] = useState('STANDARD'); // 'STANDARD' | 'EXPRESS' | 'NOW2H'
   const [paymentMethod, setPaymentMethod] = useState('MOMO'); // 'COD' | 'QR' | 'WALLET' | 'CARD'
-  const [useLoyaltyPoints, setUseLoyaltyPoints] = useState(false);
 
   // Haute Concierge Gifting Suite State
   const [isGiftWrap, setIsGiftWrap] = useState(false);
@@ -47,6 +46,7 @@ export default function CheckoutView({
   // Step 3 Confirmation State
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitLock = useRef(false);
 
   const items = checkoutData?.selectedItems || [];
 
@@ -68,8 +68,7 @@ export default function CheckoutView({
   if (shippingMethod === 'EXPRESS') shippingCost += 15000;
   if (shippingMethod === 'NOW2H') shippingCost += 35000;
 
-  const pointsDiscount = useLoyaltyPoints ? 50000 : 0;
-  const finalTotal = Math.max(0, subtotal - voucherDiscount - pointsDiscount + shippingCost);
+  const finalTotal = Math.max(0, subtotal - voucherDiscount + shippingCost);
 
   // Step 1 Validation
   const validateStep1 = () => {
@@ -130,34 +129,48 @@ export default function CheckoutView({
   };
 
   const handlePlaceOrderFinal = async () => {
+    if (submitLock.current) return;
     if (!agreedTerms) {
       onAddToast({ type: 'warning', message: 'Bạn cần đồng ý với Điều khoản và Chính sách đổi trả để tiếp tục.' });
       return;
     }
 
+    submitLock.current = true;
     setIsSubmitting(true);
-    const fullAddress = `${streetAddress}, ${ward}, ${district}, ${province}`;
-    const res = await placeOrder(
-      { ...user, name: fullName, phone: phone, email: email },
-      items,
-      fullAddress,
-      paymentMethod,
-      checkoutData?.orderNotes || ''
-    );
+    try {
+      const fullAddress = `${streetAddress}, ${ward}, ${district}, ${province}`;
+      const res = await placeOrder(
+          { ...user, name: fullName, phone: phone, email: email },
+          items,
+          fullAddress,
+          paymentMethod,
+          checkoutData?.orderNotes || '',
+          { voucherCode: checkoutData?.appliedVoucher?.code, shippingMethod, expectedTotal: finalTotal, fromCart: checkoutData?.fromCart }
+      );
 
-    setIsSubmitting(false);
-    if (res && res.data) {
-      onOrderSuccess({
-        ...res.data,
-        shippingMethod,
-        paymentMethod,
-        finalTotal,
-        subtotal,
-        shippingCost,
-        voucherDiscount,
-        pointsDiscount,
-        items
+      if (res && res.data) {
+        onOrderSuccess({
+          ...res.data,
+          shippingMethod,
+          paymentMethod,
+          finalTotal: res.data.totalAmount,
+          subtotal,
+          shippingCost: res.data.shippingFee,
+          voucherDiscount: res.data.discountAmount,
+          items
+        });
+      }
+    } catch (err) {
+      onAddToast?.({
+        type: 'error',
+        message:
+          err?.name === 'TimeoutError' || err?.name === 'AbortError'
+            ? 'Chưa nhận được xác nhận từ hệ thống. Hãy thử lại để kiểm tra cùng yêu cầu đặt hàng.'
+            : err?.message || 'Không thể tạo đơn hàng lúc này. Vui lòng thử lại.'
       });
+    } finally {
+      submitLock.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -176,7 +189,7 @@ export default function CheckoutView({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '13px' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#047857', fontWeight: 600 }}>
-              <Lock size={15} style={{ color: '#C5A059' }} /> 100% Sổ Cái Kép & Bảo Mật SSL 256-Bit
+              <Lock size={15} style={{ color: '#C5A059' }} /> Thanh Toán An Toàn &amp; Bảo Mật 100%
             </span>
             <span style={{ color: 'var(--text-muted)' }}>Concierge: <strong style={{ color: '#121212' }}>1900 6868</strong></span>
           </div>
@@ -437,8 +450,8 @@ export default function CheckoutView({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px' }}>
                   {[
                     { id: 'STANDARD', title: 'Giao Tiêu Chuẩn (2–3 ngày)', price: subtotal >= 299000 ? 'Miễn phí' : '30.000 đ', desc: 'Đơn vị vận chuyển GHTK / Viettel Post' },
-                    { id: 'EXPRESS', title: 'Giao Hàng Nhanh (1–2 ngày)', price: '45.000 đ', desc: 'Ưu tiên đóng gói và điều phối trong ngày' },
-                    { id: 'NOW2H', title: 'Giao Hỏa Tốc 2 Giờ', price: '65.000 đ', desc: 'Áp dụng cho đơn hàng nội thành TP. HCM & Hà Nội' }
+                    { id: 'EXPRESS', title: 'Giao Hàng Nhanh (1–2 ngày)', price: subtotal >= 299000 ? '15.000 đ' : '45.000 đ', desc: 'Ưu tiên đóng gói và điều phối trong ngày' },
+                    { id: 'NOW2H', title: 'Giao Hỏa Tốc 2 Giờ', price: subtotal >= 299000 ? '35.000 đ' : '65.000 đ', desc: 'Áp dụng cho đơn hàng nội thành TP. HCM & Hà Nội' }
                   ].map((s) => (
                     <div
                       key={s.id}
@@ -479,12 +492,11 @@ export default function CheckoutView({
                 <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '14px', letterSpacing: '-0.01em' }}>3. Phương Thức Thanh Toán</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
                   {[
-                    { id: 'MOMO', title: 'Ví Điện Tử MoMo (Ký Quỹ Đơn Hàng Shop Escrow)', desc: 'Tạo mã QR MoMo chuyển tiền vào tài khoản ký quỹ sàn/shop, giữ đơn và giữ kho trong 15 phút', icon: '💖', badge: 'Phổ biến nhất' },
+                    { id: 'MOMO', title: 'Ví Điện Tử MoMo (Thanh Toán An Toàn)', desc: 'Quét mã QR MoMo thanh toán an toàn được Sàn bảo vệ, giữ đơn hàng trong 15 phút', icon: '💖', badge: 'Phổ biến nhất' },
                     { id: 'QR', title: 'Chuyển Khoản Ngân Hàng Tự Động (VietQR 24/7)', desc: 'Tạo mã VietQR có sẵn số tiền & nội dung ký quỹ, hệ thống duyệt tự động sau 30 giây', icon: '📱', badge: 'Khuyên dùng' },
                     { id: 'COD', title: 'Thanh toán khi nhận hàng (COD)', desc: 'Kiểm tra hàng trước khi thanh toán tiền mặt cho bưu tá', icon: '💵', badge: 'Tiện lợi' },
                     { id: 'WALLET', title: 'Ví điện tử MoMo / ZaloPay / VNPay', desc: 'Thanh toán tức thời qua ứng dụng ví điện tử liên kết', icon: '👛' },
-                    { id: 'CARD', title: 'Thẻ quốc tế Visa / MasterCard / JCB', desc: 'Cổng thanh toán bảo mật chuẩn PCI-DSS quốc tế', icon: '💳' },
-                    { id: 'BNPL', title: 'Mua Trước Trả Sau 0% Lãi Suất (Fundiin / Kredivo / Home PayLater)', desc: 'Chia nhỏ đơn hàng thành 3 kỳ thanh toán nhẹ nhàng, không phụ phí ẩn', icon: '⚡', badge: '0% Lãi suất' }
+                    { id: 'CARD', title: 'Thẻ quốc tế Visa / MasterCard / JCB', desc: 'Thanh toán trực tuyến', icon: '💳' }
                   ].map((p) => (
                     <div
                       key={p.id}
@@ -535,8 +547,8 @@ export default function CheckoutView({
                                 fontWeight: 700,
                                 padding: '2px 6px',
                                 borderRadius: '4px',
-                                background: p.id === 'BNPL' ? '#fef3c7' : '#ecfdf5',
-                                color: p.id === 'BNPL' ? '#92400e' : '#047857',
+                                background: '#ecfdf5',
+                                color: '#047857',
                                 whiteSpace: 'nowrap'
                               }}>
                                 {p.badge}
@@ -547,43 +559,8 @@ export default function CheckoutView({
                         </div>
                       </div>
 
-                      {/* Installment breakdown if BNPL selected */}
-                      {p.id === 'BNPL' && paymentMethod === 'BNPL' && (
-                        <div style={{ marginTop: '4px', padding: '10px 12px', background: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                          <div style={{ fontSize: '11px', fontWeight: 800, color: '#166534', marginBottom: '6px' }}>
-                            LỊCH THANH TOÁN DỰ KIẾN (3 KỲ - 0% LÃI SUẤT):
-                          </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', textAlign: 'center' }}>
-                            <div style={{ padding: '6px 4px', background: '#ffffff', borderRadius: '6px', border: '1px solid #dcfce7' }}>
-                              <div style={{ fontSize: '10px', color: '#64748b' }}>Kỳ 1: Hôm nay</div>
-                              <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#15803d' }}>{Math.round(finalTotal / 3).toLocaleString('vi-VN')} ₫</div>
-                            </div>
-                            <div style={{ padding: '6px 4px', background: '#ffffff', borderRadius: '6px', border: '1px solid #dcfce7' }}>
-                              <div style={{ fontSize: '10px', color: '#64748b' }}>Kỳ 2: Sau 30 ngày</div>
-                              <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#15803d' }}>{Math.round(finalTotal / 3).toLocaleString('vi-VN')} ₫</div>
-                            </div>
-                            <div style={{ padding: '6px 4px', background: '#ffffff', borderRadius: '6px', border: '1px solid #dcfce7' }}>
-                              <div style={{ fontSize: '10px', color: '#64748b' }}>Kỳ 3: Sau 60 ngày</div>
-                              <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#15803d' }}>{Math.round(finalTotal / 3).toLocaleString('vi-VN')} ₫</div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
                     </div>
                   ))}
-                </div>
-
-                {/* Loyalty points discount option */}
-                <div style={{ padding: '16px', background: 'var(--canvas-soft)', borderRadius: 'var(--radius-sm)', marginBottom: '28px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={useLoyaltyPoints}
-                      onChange={(e) => setUseLoyaltyPoints(e.target.checked)}
-                      style={{ width: '16px', height: '16px' }}
-                    />
-                    Dùng 500 điểm thành viên (Giảm ngay 50.000đ)
-                  </label>
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -695,7 +672,7 @@ export default function CheckoutView({
                     className="btn-pill-primary"
                     style={{ padding: '14px 36px', fontSize: '15px' }}
                   >
-                    {isSubmitting ? 'Đang tạo đơn hàng...' : `Đặt Hàng Ngay (${finalTotal.toLocaleString('vi-VN')} đ)`}
+                    {isSubmitting ? <><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="38 19"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur=".8s" repeatCount="indefinite" /></circle></svg> Đang tạo đơn hàng…</> : `Đặt Hàng Ngay (${finalTotal.toLocaleString('vi-VN')} đ)`}
                   </button>
                 </div>
               </div>
@@ -764,12 +741,6 @@ export default function CheckoutView({
                     <span>-{voucherDiscount.toLocaleString('vi-VN')} đ</span>
                   </div>
                 )}
-                {pointsDiscount > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#10b981' }}>
-                    <span>Điểm thưởng:</span>
-                    <span>-{pointsDiscount.toLocaleString('vi-VN')} đ</span>
-                  </div>
-                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Phí vận chuyển:</span>
                   <span>{shippingCost === 0 ? 'Miễn phí' : `${shippingCost.toLocaleString('vi-VN')} đ`}</span>
@@ -789,14 +760,14 @@ export default function CheckoutView({
               <div style={{ marginTop: '16px', padding: '14px', background: '#FAF9F6', borderRadius: '12px', border: '1px solid rgba(197, 160, 89, 0.3)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 750, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#121212', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <ShieldCheck size={14} style={{ color: '#C5A059' }} /> Sổ Cái Kép Double-Entry
+                    <ShieldCheck size={14} style={{ color: '#C5A059' }} /> Bảo Chứng Thanh Toán Minh Bạch
                   </span>
                   <span style={{ fontSize: '10px', color: '#047857', fontWeight: 700, background: '#ecfdf5', padding: '2px 6px', borderRadius: '4px' }}>
-                    Debit = Credit
+                    An Toàn 100%
                   </span>
                 </div>
                 <p style={{ fontSize: '11px', color: '#66615B', margin: '0 0 8px 0', lineHeight: 1.4 }}>
-                  Khoản tiền được phân bổ tự động & minh bạch bảo chứng theo kiến trúc kế toán kép:
+                  Khoản thanh toán được bảo vệ minh bạch cho đến khi bạn nhận hàng hài lòng:
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11.5px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: '#121212' }}>
@@ -837,16 +808,16 @@ export default function CheckoutView({
               Quy Trình Tách Đơn & Giao Nhận Chuẩn Hóa
             </span>
             <span style={{ fontSize: '11.5px', color: '#047857', fontWeight: 700, background: '#ECFDF5', padding: '2px 8px', borderRadius: '6px' }}>
-              ✓ Quản lý lô hạn FEFO tự động
+              ✓ Cam kết lô sản xuất mới nhất
             </span>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { step: '01', title: 'Đã xác nhận', desc: 'Hệ thống tự động duyệt đơn & phân tách kiện', active: true },
-              { step: '02', title: 'Xuất kho FEFO', desc: 'Quét mã vạch lô hạn dùng xa nhất', active: true },
+              { step: '02', title: 'Kiểm định & Xuất kho', desc: 'Kiểm tra tem chính hãng và hạn sử dụng mới nhất', active: true },
               { step: '03', title: 'Đang giao 2H', desc: 'Bưu tá Concierge giao hỏa tốc đến tận tay', active: false },
-              { step: '04', title: 'Hoàn tất', desc: 'Nghiệm thu hàng & giải ngân ký quỹ Escrow', active: false }
+              { step: '04', title: 'Hoàn tất', desc: 'Nhận hàng hài lòng & hoàn tất đơn hàng', active: false }
             ].map((st, idx) => (
               <div
                 key={idx}

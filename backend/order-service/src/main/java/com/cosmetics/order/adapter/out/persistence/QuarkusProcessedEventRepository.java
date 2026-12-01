@@ -32,4 +32,12 @@ public class QuarkusProcessedEventRepository {
                 .map(rows -> event)
                 .convert().with(UniReactorConverters.toMono());
     }
+
+    public Mono<Integer> deleteOlderThanDays(int days) {
+        String sql = "DELETE FROM processed_events WHERE processed_at < CURRENT_TIMESTAMP - ($1 * INTERVAL '1 day')";
+        return pgPool.preparedQuery(sql)
+                .execute(Tuple.of(days))
+                .map(rows -> rows.rowCount())
+                .convert().with(UniReactorConverters.toMono());
+    }
 }

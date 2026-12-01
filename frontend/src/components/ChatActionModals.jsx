@@ -152,8 +152,8 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
   const [code, setCode] = useState(orderCode);
   const [description, setDescription] = useState(
     prefillReason === 'ALLERGY'
-      ? 'Tôi gặp phản ứng châm chích và đỏ rát sau khi dùng sản phẩm. Tôi yêu cầu hoàn tiền 100% qua Escrow theo chính sách đổi trả 7 ngày.'
-      : 'Sản phẩm có vấn đề chất lượng / giao nhận. Đề nghị giải quyết bồi hoàn qua Escrow.'
+      ? 'Tôi gặp phản ứng châm chích và đỏ rát sau khi dùng sản phẩm. Tôi yêu cầu hoàn tiền 100% theo chính sách đổi trả 7 ngày.'
+      : 'Sản phẩm có vấn đề chất lượng / giao nhận. Đề nghị giải quyết bồi hoàn 100%.'
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -169,7 +169,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
       if (onAddToast) {
         onAddToast({
           type: 'success',
-          message: 'Yêu cầu hoàn tiền đã được gửi tới Quản Trị Viên Sàn. Escrow 100% sẽ đối soát trong 24 giờ!'
+          message: 'Yêu cầu hoàn tiền đã được gửi tới Bộ Phận CSKH. Chúng tôi sẽ đối soát và xử lý trong 24 giờ!'
         });
       }
     }, 700);
@@ -223,7 +223,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
             </div>
             <div>
               <h3 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: '#0f172a' }}>
-                Yêu Cầu Hoàn Tiền Ký Quỹ Escrow
+                Yêu Cầu Hoàn Tiền Bảo Vệ Người Mua
               </h3>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                 <span style={{ fontSize: '11px', background: '#ecfdf5', color: '#059669', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>
@@ -262,7 +262,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
               Đã Gửi Hồ Sơ Hoàn Tiền Thành Công!
             </h4>
             <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.5, marginBottom: '20px' }}>
-              Khoản tiền của đơn <strong>{code}</strong> đã được khóa tại tài khoản <strong>Escrow Holding</strong>.
+              Khoản tiền của đơn <strong>{code}</strong> đã được giữ tại tài khoản <strong>Bảo Vệ Người Mua của Sàn</strong>.
               Đội ngũ Trọng Tài Sàn Aura Mall sẽ đối soát và giải ngân hoàn 100% về ví của bạn trong vòng 24 giờ.
             </p>
             <button
@@ -295,7 +295,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
                 lineHeight: 1.5
               }}
             >
-              <strong>Cơ chế Sổ cái kép Escrow 10%/90%</strong>: Tiền mua hàng được giữ an toàn tại tài khoản trung gian của Sàn. Người bán không thể rút tiền cho đến khi khiếu nại được giải quyết thỏa đáng.
+              <strong>Chính sách Bảo vệ Người Mua 100%</strong>: Tiền mua hàng được giữ an toàn tại tài khoản trung gian của Sàn. Người bán không thể rút tiền cho đến khi khiếu nại được giải quyết thỏa đáng.
             </div>
 
             {/* Order Code */}
@@ -430,7 +430,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
                 {isSubmitting ? (
                   <>
                     <RefreshCw size={14} className="animate-spin" />
-                    Đang Gửi Hồ Sơ Escrow...
+                    Đang Gửi Yêu Cầu Hoàn Tiền...
                   </>
                 ) : (
                   <>Gửi Yêu Cầu Hoàn Tiền 100%</>
@@ -864,7 +864,7 @@ export function OrderTrackingModal({ isOpen, onClose, onNavigateFullTracking, or
           {/* Step 4 */}
           <div style={{ position: 'relative' }}>
             <div style={{ position: 'absolute', left: '-24px', top: '2px', width: '16px', height: '16px', borderRadius: '50%', background: '#94a3b8', border: '3px solid #ffffff' }} />
-            <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748b' }}>Đặt Hàng Thành Công & Ký Quỹ Escrow</div>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748b' }}>Đặt Hàng Thành Công &amp; Bảo Vệ Thanh Toán</div>
             <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>08:30 - Hôm nay</div>
           </div>
         </div>

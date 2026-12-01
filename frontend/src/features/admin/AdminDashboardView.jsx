@@ -359,7 +359,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
             Hệ Thống Vận Hành Hoàn Hảo — Không Có Tác Vụ Tồn Đọng
           </h3>
           <p style={{ fontSize: '13.5px', color: '#64748B', maxWidth: '520px', lineHeight: 1.6, margin: 0 }}>
-            Tất cả các đơn hàng, khiếu nại tranh chấp, hồ sơ thẩm định Mall và hoạt chất độc hại INCI đã được xử lý triệt để. Số dư tài chính Escrow đang được khóa an toàn.
+            Tất cả các đơn hàng, khiếu nại tranh chấp, hồ sơ thẩm định Mall và hoạt chất độc hại INCI đã được xử lý triệt để. Số dư tài chính tạm giữ đang được bảo vệ an toàn.
           </p>
           <button
             onClick={() => setSimulatedState('data')}
@@ -449,7 +449,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
             Không Thể Đồng Bộ Dữ Liệu Bàn Chỉ Huy Sàn
           </h3>
           <p style={{ fontSize: '13.5px', color: '#B91C1C', maxWidth: '520px', lineHeight: 1.6, margin: 0 }}>
-            Dịch vụ thống kê thời gian thực phản hồi chậm hoặc tạm gián đoạn. Bất biến Sổ cái kép và tài khoản Escrow vẫn được bảo vệ nguyên tử trên hệ thống lõi.
+            Dịch vụ thống kê thời gian thực phản hồi chậm hoặc tạm gián đoạn. Dữ liệu kế toán và số dư bảo vệ người mua vẫn được giữ an toàn tuyệt đối.
           </p>
           <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
             <button
@@ -627,7 +627,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
               {kpis.platformRevenue.formatted}
             </div>
             <div style={{ fontSize: '11px', color: '#94A3B8', marginTop: '6px' }}>
-              Đã ghi nhận vào Sổ cái kép ({kpis.platformRevenue.delta})
+              Đã ghi nhận đối soát minh bạch ({kpis.platformRevenue.delta})
             </div>
           </div>
 
@@ -654,7 +654,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
               <div style={{ width: '90%', background: '#E56B85' }} title="90% Công nợ Shop" />
             </div>
             <div style={{ fontSize: '11px', color: '#64748B' }}>
-              Ký quỹ Escrow: <strong style={{ color: '#1C1815' }}>{kpis.commissionRatio.escrowFormatted}</strong>
+              Quỹ tạm giữ thanh toán: <strong style={{ color: '#1C1815' }}>{kpis.commissionRatio.escrowFormatted}</strong>
             </div>
           </div>
 
@@ -837,7 +837,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
                   Xu Hướng GMV & Doanh Thu Sàn (10% Phí Cố Định)
                 </h3>
                 <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
-                  Phân tầng dòng tiền theo thời gian thực — Hạch toán tự động qua Double-Entry Ledger
+                  Phân tầng dòng tiền theo thời gian thực — Hạch toán tự động 10% sàn / 90% gian hàng
                 </p>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '11.5px', fontWeight: 700 }}>
@@ -1211,7 +1211,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
                   </span>
                 </div>
                 <p style={{ fontSize: '11.5px', color: '#7F1D1D', margin: '6px 0 0 0', lineHeight: 1.5 }}>
-                  Khiếu nại đổi trả / hàng giả giữa Buyer & Seller cần phán quyết hoàn tiền Escrow.
+                  Khiếu nại đổi trả / hàng giả giữa Khách mua &amp; Gian hàng cần phán quyết hoàn tiền.
                 </p>
               </div>
               <button
@@ -1257,7 +1257,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
                   </span>
                 </div>
                 <p style={{ fontSize: '11.5px', color: '#14532D', margin: '6px 0 0 0', lineHeight: 1.5 }}>
-                  Đối soát Sổ cái kép và giải ngân 90% doanh thu tích lũy về tài khoản ngân hàng Shop.
+                  Đối soát doanh thu và giải ngân 90% về tài khoản ngân hàng của Gian hàng.
                 </p>
               </div>
               <button
@@ -1396,10 +1396,10 @@ export default function AdminDashboardView({ onNavigateTab }) {
             <div>
               <h3 style={{ fontSize: '14.5px', fontWeight: 800, color: '#1C1815', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Server size={16} style={{ color: '#10B981' }} />
-                Giám Sát APM Cụm 7 Microservices Mutiny Reactive
+                Trạng Thái Hoạt Động Các Phân Hệ Sàn
               </h3>
               <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
-                Hạ tầng kiến trúc Hexagonal Quarkus 3.15 — 100% Non-blocking Vert.x EventLoop
+                Theo dõi thời gian thực các dịch vụ lõi phục vụ khách hàng và gian hàng
               </p>
             </div>
             <span style={{ fontSize: '11.5px', background: '#ECFDF5', color: '#059669', padding: '3px 10px', borderRadius: '9999px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '5px' }}>

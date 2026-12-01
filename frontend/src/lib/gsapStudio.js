@@ -70,15 +70,21 @@ export function animateSplitHeadline(target, options = {}) {
   } = options;
 
   const split = SplitText.create(target, { type, mask: 'lines' });
-  const tween = gsap.from(split.words || split.lines, {
-    y,
-    opacity: 0,
-    duration,
-    stagger,
-    delay,
-    ease: 'power3.out',
-    ...(scrollTrigger ? { scrollTrigger } : {})
-  });
+  const targets = split.words || split.lines;
+  const tween = gsap.fromTo(
+    targets,
+    { y, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration,
+      stagger,
+      delay,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      ...(scrollTrigger ? { scrollTrigger } : {})
+    }
+  );
 
   return { split, tween, revert: () => { tween.kill(); split.revert(); } };
 }

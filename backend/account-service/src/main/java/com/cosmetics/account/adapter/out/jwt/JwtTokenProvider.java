@@ -41,6 +41,7 @@ public class JwtTokenProvider {
         Date expiry = new Date(now.getTime() + refreshTokenValidityMs);
 
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .subject(userId.toString())
                 .claim("type", "REFRESH")
                 .issuedAt(now)

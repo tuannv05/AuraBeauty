@@ -24,13 +24,16 @@ public class OutboxRelayService {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelayService.class);
 
     private final QuarkusOutboxRepository outboxRepository;
+    private final com.cosmetics.payment.adapter.out.persistence.QuarkusProcessedEventRepository processedEventRepository;
     private final KafkaSender<String, String> sender;
 
     public OutboxRelayService(
             QuarkusOutboxRepository outboxRepository,
+            com.cosmetics.payment.adapter.out.persistence.QuarkusProcessedEventRepository processedEventRepository,
             @ConfigProperty(name = "kafka.bootstrap.servers", defaultValue = "localhost:9092") String bootstrapServers
     ) {
         this.outboxRepository = outboxRepository;
+        this.processedEventRepository = processedEventRepository;
 
         Map<String, Object> props = new HashMap<>();
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
@@ -61,5 +64,15 @@ public class OutboxRelayService {
                             });
                 })
                 .subscribe();
+    }
+
+    @Scheduled(every = "12h")
+    public void cleanupOldOutboxAndProcessedEvents() {
+        outboxRepository.deleteSentOlderThanDays(30)
+                .zipWith(processedEventRepository.deleteOlderThanDays(30))
+                .subscribe(
+                        tuple -> log.info("Payment Outbox cleanup (30d): deleted {} outbox, {} processed_events", tuple.getT1(), tuple.getT2()),
+                        err -> log.warn("Payment Outbox cleanup failed: {}", err.getMessage())
+                );
     }
 }

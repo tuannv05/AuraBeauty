@@ -148,7 +148,7 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
               Trang Trí Gian Hàng Trực Quan
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Thiết kế giao diện storefront: Đổi Banner sự kiện, bố cục kệ sản phẩm nổi bật &amp; góc thử màu AR.
+              Thiết kế giao diện storefront: Đổi Banner sự kiện, bố cục kệ sản phẩm nổi bật &amp; góc thử màu.
             </p>
           </div>
           <button
@@ -163,7 +163,7 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
           <Palette className="mx-auto text-pink-600" size={32} />
           <h4 className="font-bold text-slate-800 text-sm">Trình Kéo Thả Kệ Hàng (Storefront Visual Builder)</h4>
           <p className="max-w-md mx-auto">
-            Hỗ trợ 3 mẫu layout chuẩn Aura Mall: Layout Banner Carousel, Kệ Sản Phẩm Bán Chạy &amp; Widget Gương Thử Son 3D.
+            Hỗ trợ 3 mẫu layout chuẩn Aura Mall: Layout Banner Carousel, Kệ Sản Phẩm Bán Chạy &amp; Góc Thử Son Trực Tuyến.
           </p>
         </div>
       </div>
@@ -194,7 +194,7 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
                 <Moon size={16} /> Chế Độ Tạm Nghỉ (Vacation Mode)
               </strong>
               <p className="text-amber-800 max-w-lg">
-                Khi bật chế độ này, toàn bộ sản phẩm của Shop sẽ bị vô hiệu hóa nút "Mua Ngay" và "Thêm Vào Giỏ" trên Buyer Zone. Khách vẫn có thể xem thông tin và thử son AR.
+                Khi bật chế độ này, toàn bộ sản phẩm của Shop sẽ bị vô hiệu hóa nút "Mua Ngay" và "Thêm Vào Giỏ" trên trang mua sắm. Khách vẫn có thể xem thông tin và thử màu son.
               </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
@@ -211,8 +211,8 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
           <div className="space-y-3">
             <h4 className="font-bold text-slate-900 text-sm">Cài Đặt Thông Báo &amp; Đơn Hàng</h4>
             {[
-              { title: 'Nhận thông báo khi có đơn hàng mới (SSE / Webhook)', desc: 'Gửi chuông thông báo âm thanh và pop-up tức thì khi khách đặt hàng.', checked: true },
-              { title: 'Cảnh báo khi tồn kho CAS chạm ngưỡng an toàn (< 10 sản phẩm)', desc: 'Hạn chế tình trạng đứt hàng các sản phẩm bán chạy.', checked: true },
+              { title: 'Nhận thông báo khi có đơn hàng mới tức thì', desc: 'Gửi chuông thông báo âm thanh và pop-up tức thì khi khách đặt hàng.', checked: true },
+              { title: 'Cảnh báo khi tồn kho chạm ngưỡng an toàn (< 10 sản phẩm)', desc: 'Hạn chế tình trạng đứt hàng các sản phẩm bán chạy.', checked: true },
               { title: 'Tự động phản hồi tin nhắn khách hàng (Auto-reply CSKH)', desc: 'Duy trì tỷ lệ phản hồi 98% chuẩn Aura Official Mall.', checked: true }
             ].map((s, idx) => (
               <div key={idx} className="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
@@ -299,7 +299,7 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
 
       <div className="space-y-3 text-xs">
         {[
-          { title: 'Tích Hợp Gương Thử Son AR 60 FPS Cho Ít Nhất 3 Sản Phẩm', progress: '3 / 3 (Đã đạt 100%)', reward: 'Tặng 500K Tín Dụng Ads', done: true },
+          { title: 'Tích Hợp Gương Thử Màu Son Cho Ít Nhất 3 Sản Phẩm', progress: '3 / 3 (Đã đạt 100%)', reward: 'Tặng 500K Tín Dụng Ads', done: true },
           { title: 'Duy Trì Tỷ Lệ Giao Hàng Đúng Hạn Trên 99%', progress: '99.8% (Đạt)', reward: 'Huy Hiệu Shop Yêu Thích', done: true },
           { title: 'Đạt Doanh Thu 100 Triệu Trong Tháng 11', progress: '142.6M / 100M (Vượt mốc)', reward: 'Ưu tiên hiển thị Top 1 Danh mục', done: true }
         ].map((m, idx) => (

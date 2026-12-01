@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const { MongoClient } = require('mongodb');
 const { Client: PgClient } = require('pg');
 const { INCI_DICTIONARY } = require('./inciAndSafetyAnalyzer');
+const { insertPublishedStock } = require('../../../infra/scripts/published-stock.cjs');
 
 const OUTPUT_DIR = path.join(__dirname, '..', 'output');
 const CATALOG_RESOURCES_DIR = path.join(__dirname, '../../../services/catalog-service/src/main/resources');
@@ -74,6 +75,7 @@ async function syncAllDatabases() {
 
   // 1. SYNC TO MONGODB (catalog_db)
   console.log(`\n🍃 Connecting to MongoDB at ${MONGO_URI}/${MONGO_DB}...`);
+  let catalogSynced = false;
   try {
     const mongoClient = new MongoClient(MONGO_URI);
     await mongoClient.connect();
@@ -87,6 +89,7 @@ async function syncAllDatabases() {
       const doc = { ...p, _id: p.id, status: 'PUBLISHED' };
       await productsColl.replaceOne({ _id: p.id }, doc, { upsert: true });
     }
+    catalogSynced = true;
     console.log(`   ✓ Successfully synced ${products.length} products to MongoDB 'products'!`);
 
     console.log("   - Upserting INCI dictionary collection...");
@@ -108,23 +111,14 @@ async function syncAllDatabases() {
   // 2. SYNC TO POSTGRESQL (inventory_db)
   console.log(`\n🐘 Connecting to PostgreSQL inventory_db...`);
   try {
+    if (!catalogSynced) throw new Error('Catalog sync did not complete; stock was not imported.');
     const invPg = new PgClient({ ...PG_CONFIG, database: 'inventory_db' });
     await invPg.connect();
-
-    let stockItemCount = 0;
-    for (const p of products) {
-      for (const v of (p.variants || [])) {
-        await invPg.query(`
-          INSERT INTO stock_items (sku_code, product_id, shop_id, on_hand, reserved)
-          VALUES ($1, $2, $3, $4, $5)
-          ON CONFLICT (sku_code) DO UPDATE
-          SET on_hand = EXCLUDED.on_hand, reserved = EXCLUDED.reserved;
-        `, [v.skuCode, p.id, p.shopId, 120, 0]);
-        stockItemCount++;
-      }
+    try {
+      await insertPublishedStock(invPg, products);
+    } finally {
+      await invPg.end();
     }
-    console.log(`   ✓ Successfully upserted ${stockItemCount} stock item records into inventory_db (on_hand=120, reserved=0)!`);
-    await invPg.end();
   } catch (err) {
     console.error(`⚠️ PostgreSQL inventory_db sync failed: ${err.message}`);
   }

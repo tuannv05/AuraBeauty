@@ -1,6 +1,15 @@
 package com.cosmetics.catalog.adapter.out.persistence;
 
+import com.cosmetics.common.web.BusinessException;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.FindOneAndUpdateOptions;
+import com.mongodb.client.model.ReturnDocument;
+import com.mongodb.client.model.Updates;
+import io.quarkus.mongodb.FindOptions;
 import io.quarkus.mongodb.panache.reactive.ReactivePanacheMongoRepositoryBase;
+import org.bson.BsonBinary;
+import org.bson.UuidRepresentation;
+import org.bson.conversions.Bson;
 import io.smallrye.mutiny.converters.multi.MultiReactorConverters;
 import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -8,6 +17,8 @@ import jakarta.inject.Inject;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @ApplicationScoped
@@ -30,7 +41,10 @@ public class ProductRepository {
     }
 
     public Flux<ProductDocument> findByShopId(UUID shopId) {
-        return panacheRepo.find("shopId", shopId).stream()
+        var ids = List.of(shopId.toString(),
+                new BsonBinary(shopId, UuidRepresentation.STANDARD),
+                new BsonBinary(shopId, UuidRepresentation.JAVA_LEGACY));
+        return panacheRepo.mongoCollection().find(Filters.in("shopId", ids))
                 .convert().with(MultiReactorConverters.toFlux());
     }
 
@@ -46,9 +60,15 @@ public class ProductRepository {
     }
 
     public Mono<ProductDocument> findByVariantSkuCode(String skuCode) {
-        String query = "{ 'variants.skuCode': ?1 }";
-        return panacheRepo.find(query, skuCode).firstResult()
-                .convert().with(UniReactorConverters.toMono());
+        var query = Filters.and(Filters.eq("status", "PUBLISHED"),
+                Filters.or(Filters.eq("variants.skuCode", skuCode),
+                        Filters.eq("variants.sku", skuCode)));
+        return panacheRepo.mongoCollection().find(query, new FindOptions().limit(2)).collect().asList().convert().with(UniReactorConverters.toMono())
+                .flatMap(matches -> {
+                    if (matches.size() > 1) return Mono.error(new BusinessException(409,
+                            "SKU_AMBIGUOUS", "SKU đang trùng giữa nhiều sản phẩm"));
+                    return Mono.justOrEmpty(matches.stream().findFirst());
+                });
     }
 
     public Flux<ProductDocument> searchPublished(String query) {
@@ -66,6 +86,36 @@ public class ProductRepository {
            "] }";
         return panacheRepo.find(mongoQuery, query).stream()
                 .convert().with(MultiReactorConverters.toFlux());
+    }
+
+    public Mono<ProductDocument> insertDraft(ProductDocument doc) {
+        return panacheRepo.persist(doc).convert().with(UniReactorConverters.toMono())
+                .onErrorResume(com.mongodb.MongoWriteException.class, e -> {
+                    if (e.getError().getCode() == 11000) return findById(doc.getId());
+                    return Mono.error(e);
+                });
+    }
+
+    public Mono<ProductDocument> transition(String id, String expected, String next, String reason) {
+        var updates = new ArrayList<Bson>();
+        updates.add(Updates.set("status", next));
+        updates.add(Updates.currentDate("updatedAt"));
+        if (reason != null) updates.add(Updates.set("rejectionReason", reason));
+        if ("PUBLISHED".equals(next)) updates.add(Updates.set("publicationPending", true));
+        var filter = Filters.and(Filters.eq("_id", id),
+                Filters.eq("status", expected));
+        var options = new FindOneAndUpdateOptions().returnDocument(ReturnDocument.AFTER);
+        return panacheRepo.mongoCollection().findOneAndUpdate(filter, Updates.combine(updates), options)
+                .convert().with(UniReactorConverters.toMono());
+    }
+
+    public Flux<ProductDocument> pendingPublications() {
+        return panacheRepo.find("publicationPending", true).page(0, 50).stream().convert().with(MultiReactorConverters.toFlux());
+    }
+
+    public Mono<Void> publicationSent(String id) {
+        return panacheRepo.mongoCollection().updateOne(Filters.eq("_id", id),
+                Updates.unset("publicationPending")).convert().with(UniReactorConverters.toMono()).then();
     }
 
     public Mono<ProductDocument> save(ProductDocument doc) {

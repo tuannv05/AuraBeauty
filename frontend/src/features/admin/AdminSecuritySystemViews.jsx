@@ -58,8 +58,8 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
       if (onAddToast) {
         onAddToast({
           type: 'info',
-          title: 'Đã kiểm tra kết nối 7 Microservices',
-          message: 'Tất cả các dịch vụ Quarkus Mutiny và Vert.x phản hồi với độ trễ < 50ms.'
+          title: 'Đã kiểm tra kết nối các phân hệ vận hành',
+          message: 'Tất cả các phân hệ đều phản hồi ổn định với độ trễ < 50ms.'
         });
       }
     }, 400);
@@ -127,7 +127,7 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
               }}
             >
               <Network size={15} />
-              <span>Đồ Thị Liên Kết Graphify Explorer</span>
+              <span>Mạng Lưới Liên Kết Giao Dịch</span>
             </button>
 
             <button
@@ -147,7 +147,7 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
               }}
             >
               <Server size={15} />
-              <span>Giám Sát APM 7 Microservices</span>
+              <span>Trạng Thái Các Phân Hệ</span>
             </button>
           </div>
 
@@ -179,7 +179,7 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
                   Cảnh Báo Gian Lận & Tấn Công Sybil Attack Thời Gian Thực
                 </h3>
                 <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
-                  Thuật toán phát hiện bất thường: Gom voucher, tạo tài khoản ảo, gian lận đánh giá
+                  Hệ thống phát hiện bất thường: Gom voucher, tạo tài khoản ảo, gian lận đánh giá
                 </p>
               </div>
             </div>
@@ -262,7 +262,7 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
             <div style={{ marginBottom: '16px' }}>
               <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1C1815', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Network size={16} style={{ color: '#8B5CF6' }} />
-                Đồ Thị Tri Thức Sàn Mỹ Phẩm (Aura Graphify Knowledge Graph)
+                Sơ Đồ Liên Kết Dữ Liệu Sàn Mỹ Phẩm
               </h3>
               <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
                 Khám phá mối quan hệ liên kết giữa Người dùng, Gian hàng, Vận đơn, Thành phần INCI và Lịch sử giao dịch
@@ -291,10 +291,10 @@ export function AdminSecuritySystemViews({ subTab = 'antifraud', onAddToast }) {
               <div>
                 <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1C1815', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Server size={16} style={{ color: '#10B981' }} />
-                  Bảng Điều Khiển APM 7 Microservices Mutiny Reactive
+                  Bảng Điều Khiển Trạng Thái Hệ Thống
                 </h3>
                 <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
-                  Kiểm tra trạng thái uptime, dung lượng RAM và thông lượng xử lý non-blocking Vert.x
+                  Kiểm tra trạng thái hoạt động, thời gian phản hồi và độ ổn định toàn sàn
                 </p>
               </div>
 

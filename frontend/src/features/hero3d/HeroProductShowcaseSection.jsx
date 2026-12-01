@@ -1,6 +1,24 @@
 // frontend/src/features/hero3d/HeroProductShowcaseSection.jsx
 import React, { useState, useRef } from 'react';
-import { ShoppingBag, Eye, Camera, Check, ShieldCheck, Truck, RefreshCw, Star, Flame, Focus } from 'lucide-react';
+import {
+  ShoppingBag,
+  Eye,
+  Camera,
+  Check,
+  ShieldCheck,
+  Truck,
+  RefreshCw,
+  Star,
+  Flame,
+  Focus,
+  Sun,
+  Image as ImageIcon,
+  Box,
+  Film,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw
+} from 'lucide-react';
 import HeroLipstick3DViewer from './HeroLipstick3DViewer';
 import { BorderBeam } from '../../components/ui/border-beam';
 import { gsap, useGSAP, ScrollTrigger, SplitText, prefersReducedMotion } from '../../lib/gsapStudio';
@@ -62,6 +80,12 @@ const CAMERA_VIEWS = [
   { id: 'collar', label: 'Đai Vàng Khắc' }
 ];
 
+const LIGHTING_PRESETS = [
+  { id: 'studio', label: 'Paris' },
+  { id: 'golden', label: 'Hoàng Hôn' },
+  { id: 'obsidian', label: 'Gala' }
+];
+
 export default function HeroProductShowcaseSection({
   onAddToCart,
   onOpenTryOn,
@@ -71,51 +95,69 @@ export default function HeroProductShowcaseSection({
   const [finishType, setFinishType] = useState('satin');
   const [isCapOpen, setIsCapOpen] = useState(true);
   const [cameraPreset, setCameraPreset] = useState('hero');
+  const [lightingPreset, setLightingPreset] = useState('studio');
+  const [twistLevel, setTwistLevel] = useState(1);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [viewMode, setViewMode] = useState('3d'); // '3d' | 'studio'
+  const [studioShot, setStudioShot] = useState('full'); // 'full' | 'macro'
+  const [modelSource, setModelSource] = useState('pbr');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
 
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const scrollProgressRef = useRef(0);
 
-  // GSAP ScrollTrigger + SplitText Choreography synced with Lenis & Three.js
+  // Safe IntersectionObserver + GSAP Reveal (never stuck at opacity: 0)
   useGSAP(() => {
-    if (prefersReducedMotion()) return;
+    const root = sectionRef.current;
+    if (!root || prefersReducedMotion()) return;
 
-    // 1. SplitText editorial headline reveal
     let split = null;
-    if (headingRef.current) {
-      split = SplitText.create(headingRef.current, { type: 'words', mask: 'lines' });
-      gsap.from(split.words, {
-        y: 34,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.045,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 82%',
-          once: true
+    let hasRevealed = false;
+    const staggerNodes = root.querySelectorAll('.hero3d-stagger');
+
+    const triggerReveal = () => {
+      if (hasRevealed) return;
+      hasRevealed = true;
+      if (headingRef.current) {
+        try {
+          split = SplitText.create(headingRef.current, { type: 'words', mask: 'lines' });
+          gsap.fromTo(
+            split.words,
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75, stagger: 0.04, ease: 'power3.out', clearProps: 'transform,opacity' }
+          );
+        } catch {
+          gsap.set(headingRef.current, { opacity: 1, y: 0 });
         }
-      });
+      }
+      if (staggerNodes.length > 0) {
+        gsap.fromTo(
+          staggerNodes,
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.035, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    };
+
+    let io = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            triggerReveal();
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(root);
+    } else {
+      triggerReveal();
     }
 
-    // 2. Staggered reveal for right-column editorial cards & swatches
-    gsap.from('.hero3d-stagger', {
-      y: 26,
-      opacity: 0,
-      duration: 0.72,
-      stagger: 0.08,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 76%',
-        once: true
-      }
-    });
-
-    // 3. Scroll-driven Three.js turntable scrub + subtle ambient aura parallax
     ScrollTrigger.create({
-      trigger: sectionRef.current,
+      trigger: root,
       start: 'top bottom',
       end: 'bottom top',
       scrub: 1.1,
@@ -128,7 +170,7 @@ export default function HeroProductShowcaseSection({
       y: -48,
       ease: 'none',
       scrollTrigger: {
-        trigger: sectionRef.current,
+        trigger: root,
         start: 'top bottom',
         end: 'bottom top',
         scrub: 1.2
@@ -136,6 +178,7 @@ export default function HeroProductShowcaseSection({
     });
 
     return () => {
+      io?.disconnect();
       split?.revert();
     };
   }, { scope: sectionRef });
@@ -149,7 +192,7 @@ export default function HeroProductShowcaseSection({
       brand: 'YSL BEAUTÉ',
       price: 950000,
       originalPrice: 1150000,
-      image: '/products/PROD-019-main.jpg',
+      image: '/products/ysl-rouge-pur-couture-studio.jpg',
       category: 'Trang Điểm',
       selectedVariant: {
         shade: selectedShade.code,
@@ -166,7 +209,7 @@ export default function HeroProductShowcaseSection({
         message: `Đã thêm ${productPayload.name} vào giỏ hàng thành công!`
       });
       setIsAddingToCart(false);
-    }, 380);
+    }, 360);
   };
 
   const handleOpenAR = () => {
@@ -184,10 +227,16 @@ export default function HeroProductShowcaseSection({
     } else {
       onAddToast?.({
         type: 'info',
-        message: `Đang mở buồng soi gương AR thử màu son ${selectedShade.code}...`
+        message: `Đang mở gương thử màu son ${selectedShade.code}...`
       });
     }
   };
+
+  const handleReplayIntro = () => {
+    window.dispatchEvent(new CustomEvent('aura:replay-intro'));
+  };
+
+  const isDarkStage = viewMode === '3d' && lightingPreset !== 'studio';
 
   return (
     <section
@@ -195,109 +244,250 @@ export default function HeroProductShowcaseSection({
       id="aura-hero-3d-showcase"
       className="relative my-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto select-none rounded-3xl shadow-maison-soft border border-[#C5A059]/30 overflow-hidden bg-[#FAF9F6] text-[#121212]"
     >
-      {/* Background Glow Atmospheric Aura (Scroll-Parallaxed by GSAP) */}
       <div className="hero3d-aura-orb absolute -top-12 -left-12 w-96 h-96 bg-[#C5A059]/14 rounded-full blur-3xl pointer-events-none" />
       <div className="hero3d-aura-orb absolute -bottom-12 -right-12 w-96 h-96 bg-[#D98880]/14 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Section */}
-      <div className="pt-10 pb-4 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121212] text-[#E8CFA0] text-[10.5px] font-bold uppercase tracking-[0.16em] mb-3">
-          <span>Atelier 3D Interactive • GSAP × WebGL</span>
+      <div className="pt-9 pb-4 text-center relative z-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121212] text-[#E8CFA0] text-[10.5px] font-bold uppercase tracking-[0.16em] mb-3">
+          <span>Tuyển Tập Độc Quyền • YSL Beauté</span>
         </div>
         <h2
           ref={headingRef}
           className="text-2xl sm:text-3xl lg:text-4xl font-serif-luxury font-bold text-[#121212] tracking-tight"
         >
-          Kiệt Tác Son Thỏi Mạ Vàng Hoàng Gia
+          Kiệt Tác Son Thỏi Vuông Mạ Vàng 18K
         </h2>
         <p className="hero3d-stagger text-sm text-[#66615B] mt-2 max-w-2xl mx-auto font-sans-luxury">
-          Cuộn trang hoặc kéo xoay 360° trực tiếp trên mô hình 3D thời gian thực, chuyển góc máy cận cảnh và đổi chất son tức thì.
+          Chiêm ngưỡng trọn vẹn thiết kế thân vuông vát cạnh mạ vàng 18K, chất sáp mịn lì và đối chiếu trực tiếp với ảnh chụp cận cảnh.
         </p>
       </div>
 
-      {/* Main Grid: Left 3D Stage | Right Editorial Customizer */}
+      {/* Main Grid: Left 3D / HD Photo Stage | Right Editorial Customizer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-4 sm:p-6 lg:p-8">
-        {/* CỘT TRÁI: BUỒNG TRÌNH CHIẾU 3D THREE.JS + GSAP CAMERA DOLLY */}
-        <div className="lg:col-span-7 relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-white via-[#FDFBF7] to-[#F5EFE6] border border-[#C5A059]/25 p-2 sm:p-4 min-h-[470px] lg:min-h-[530px] shadow-sm overflow-hidden group">
-          <BorderBeam size={260} duration={8} colorFrom="#C5A059" colorTo="#E8D5C4" borderWidth={1.5} />
+        {/* CỘT TRÁI: BUỒNG TRÌNH CHIẾU 3D STUDIO PBR HOẶC ẢNH STUDIO HD */}
+        <div
+          className={`lg:col-span-7 relative flex flex-col items-center justify-center rounded-2xl border p-2 sm:p-4 min-h-[480px] lg:min-h-[540px] shadow-sm overflow-hidden transition-colors duration-500 ${
+            isDarkStage
+              ? 'bg-[#0D0B0C] border-[#C5A059]/45'
+              : 'bg-[#F4EFE6] border-[#C5A059]/25'
+          }`}
+        >
+          <BorderBeam size={280} duration={8} colorFrom="#C5A059" colorTo="#E8D5C4" borderWidth={1.5} />
 
-          {/* Dynamic Shade Ambient Halo */}
-          <div
-            className="absolute inset-0 pointer-events-none transition-colors duration-700"
-            style={{
-              background: `radial-gradient(circle at 50% 48%, ${selectedShade.hex}22 0%, rgba(250, 249, 246, 0) 68%)`
-            }}
-          />
+          {/* Top Bar: View Mode Toggle (3D 360° <-> Studio HD Photo) & Shade Pill */}
+          <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/95 border border-black/[0.08] shadow-sm backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => setViewMode('3d')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                  viewMode === '3d'
+                    ? 'bg-[#121212] text-[#F5E1B9] shadow-sm'
+                    : 'text-[#262626] hover:text-[#121212]'
+                }`}
+              >
+                <Box size={12} />
+                <span>Xoay 360°</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('studio')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                  viewMode === 'studio'
+                    ? 'bg-[#121212] text-[#F5E1B9] shadow-sm'
+                    : 'text-[#262626] hover:text-[#121212]'
+                }`}
+              >
+                <ImageIcon size={12} />
+                <span>Ảnh Cận Cảnh</span>
+              </button>
+            </div>
 
-          {/* Top Left Floating Shade Status */}
-          <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 border border-black/[0.08] text-xs font-semibold text-[#121212] shadow-sm backdrop-blur-md">
-              <span className="w-2.5 h-2.5 rounded-full shadow-inner" style={{ backgroundColor: selectedShade.hex }} />
-              <span>{selectedShade.code} • {selectedShade.name}</span>
-            </span>
-          </div>
+            {viewMode === '3d' ? (
+              <div className="flex items-center gap-1.5">
+                {/* Lighting Preset Selector */}
+                <div className="hidden sm:inline-flex items-center gap-0.5 p-1 rounded-full bg-white/95 border border-black/[0.08] shadow-sm backdrop-blur-md">
+                  <Sun size={12} className="text-[#C5A059] ml-2 mr-0.5" />
+                  {LIGHTING_PRESETS.map((lt) => (
+                    <button
+                      key={lt.id}
+                      type="button"
+                      onClick={() => setLightingPreset(lt.id)}
+                      className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold transition-all ${
+                        lightingPreset === lt.id
+                          ? 'bg-[#121212] text-[#F5E1B9]'
+                          : 'text-[#66615B] hover:text-[#121212]'
+                      }`}
+                    >
+                      {lt.label}
+                    </button>
+                  ))}
+                </div>
 
-          {/* Top Right Unboxing Cap Toggle */}
-          <div className="absolute top-4 right-4 z-20">
-            <button
-              type="button"
-              onClick={() => setIsCapOpen(!isCapOpen)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/92 hover:bg-white border border-[#C5A059]/45 text-[#121212] text-xs font-semibold transition-all shadow-sm backdrop-blur-md hover:border-[#C5A059] hover:scale-105 active:scale-95"
-              title="Nhấn để mở hoặc đậy nắp son 3D bằng GSAP"
-            >
-              <Eye size={13} className="text-[#C5A059]" />
-              <span>{isCapOpen ? 'Đậy Nắp Son' : 'Mở Nắp Son 3D'}</span>
-            </button>
-          </div>
-
-          {/* Three.js + GSAP Interactive Canvas Viewer */}
-          <div className="w-full h-[430px] sm:h-[470px] lg:h-[500px]">
-            <HeroLipstick3DViewer
-              activeColorHex={selectedShade.hex}
-              isCapOpen={isCapOpen}
-              finishType={finishType}
-              cameraPreset={cameraPreset}
-              scrollProgressRef={scrollProgressRef}
-              className="w-full h-full"
-            />
-          </div>
-
-          {/* Bottom Center Cinema Camera Angle Switcher (GSAP Dolly) */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 hidden sm:flex items-center gap-1 p-1 rounded-full bg-white/92 border border-[#C5A059]/30 backdrop-blur-md shadow-md">
-            <Focus size={13} className="text-[#C5A059] ml-2 mr-0.5" />
-            {CAMERA_VIEWS.map((view) => {
-              const active = cameraPreset === view.id;
-              return (
+                {/* Unboxing Cap Toggle */}
                 <button
-                  key={view.id}
                   type="button"
-                  onClick={() => {
-                    setCameraPreset(view.id);
-                    if (view.id === 'bullet' && !isCapOpen) setIsCapOpen(true);
-                  }}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
-                    active
+                  onClick={() => setIsCapOpen(!isCapOpen)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white border border-[#C5A059]/45 text-[#121212] text-xs font-semibold transition-all shadow-sm backdrop-blur-md hover:border-[#C5A059] hover:scale-105 active:scale-95"
+                >
+                  <Eye size={13} className="text-[#C5A059]" />
+                  <span>{isCapOpen ? 'Đậy Nắp Son' : 'Mở Nắp Son'}</span>
+                </button>
+              </div>
+            ) : (
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-black/[0.08] text-xs font-semibold text-[#121212] shadow-sm backdrop-blur-md">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: selectedShade.hex }} />
+                <span>{selectedShade.code} • {selectedShade.name}</span>
+              </span>
+            )}
+          </div>
+
+          {/* Stage Content */}
+          {viewMode === '3d' ? (
+            <div className="w-full h-[450px] sm:h-[490px] lg:h-[520px]">
+              <HeroLipstick3DViewer
+                activeColorHex={selectedShade.hex}
+                isCapOpen={isCapOpen}
+                finishType={finishType}
+                cameraPreset={cameraPreset}
+                lightingPreset={lightingPreset}
+                twistLevel={twistLevel}
+                zoomLevel={zoomLevel}
+                scrollProgressRef={scrollProgressRef}
+                onModelSourceChange={setModelSource}
+                className="w-full h-full"
+              />
+            </div>
+          ) : (
+            <div className="w-full h-[450px] sm:h-[490px] lg:h-[520px] flex flex-col items-center justify-center p-6 pt-14 pb-16 relative">
+              <div className="relative w-full h-full flex items-center justify-center rounded-xl overflow-hidden bg-[#161312]/5">
+                <img
+                  src={
+                    studioShot === 'macro'
+                      ? '/products/ysl-rouge-pur-couture-macro.jpg'
+                      : '/products/ysl-rouge-pur-couture-studio.jpg'
+                  }
+                  alt={
+                    studioShot === 'macro'
+                      ? 'Ảnh Cận Chất Son YSL Rouge Pur Couture'
+                      : 'Ảnh Toàn Cảnh Son Thỏi YSL Rouge Pur Couture 18K'
+                  }
+                  className="max-h-full max-w-full object-contain rounded-xl shadow-lg transition-transform duration-700 hover:scale-105"
+                />
+                {/* Subtle shade swatch tag */}
+                <div className="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-[#121212]/80 text-white text-[11px] backdrop-blur-md border border-[#C5A059]/35">
+                  Bộ Sưu Tập YSL • Thân Vuông Vàng 18K
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Bottom Controls */}
+          {viewMode === '3d' ? (
+            <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex flex-wrap md:flex-nowrap items-center justify-between gap-1.5">
+              {/* Tactile Hand-Inspection Controls: Twist-Up Bullet + Zoom */}
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-black/[0.08] text-[10.5px] font-semibold text-[#121212] backdrop-blur-md shadow-sm shrink-0">
+                <label className="inline-flex items-center gap-1.5 cursor-pointer" title="Vặn thỏi son lên / xuống như cầm tay thật">
+                  <span className="text-[#66615B] whitespace-nowrap">Vặn son</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={Math.round(twistLevel * 100)}
+                    onChange={(e) => {
+                      const val = Number(e.target.value) / 100;
+                      setTwistLevel(val);
+                      if (val > 0.05 && !isCapOpen) setIsCapOpen(true);
+                    }}
+                    className="w-11 sm:w-12 accent-[#C5A059] cursor-pointer h-1"
+                  />
+                </label>
+                <span className="w-[1px] h-3.5 bg-black/10" aria-hidden="true" />
+                <div className="inline-flex items-center gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.max(0.75, +(z - 0.15).toFixed(2)))}
+                    className="p-1 rounded-full hover:bg-black/5 text-[#57524C] hover:text-[#121212]"
+                    title="Thu nhỏ"
+                  >
+                    <ZoomOut size={12} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.min(1.55, +(z + 0.15).toFixed(2)))}
+                    className="p-1 rounded-full hover:bg-black/5 text-[#57524C] hover:text-[#121212]"
+                    title="Phóng to soi vân sáp"
+                  >
+                    <ZoomIn size={12} />
+                  </button>
+                  {zoomLevel !== 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setZoomLevel(1)}
+                      className="p-1 rounded-full hover:bg-black/5 text-[#C5A059]"
+                      title="Đặt lại thu phóng"
+                    >
+                      <RotateCcw size={11} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-0.5 p-1 rounded-full bg-white/95 border border-[#C5A059]/30 backdrop-blur-md shadow-md shrink-0">
+                <Focus size={12} className="text-[#C5A059] ml-1.5 mr-0.5 hidden sm:inline" />
+                {CAMERA_VIEWS.map((view) => {
+                  const active = cameraPreset === view.id;
+                  return (
+                    <button
+                      key={view.id}
+                      type="button"
+                      onClick={() => {
+                        setCameraPreset(view.id);
+                        if (view.id === 'bullet' && !isCapOpen) setIsCapOpen(true);
+                      }}
+                      className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold whitespace-nowrap transition-all ${
+                        active
+                          ? 'bg-[#121212] text-[#F5E1B9] shadow-sm'
+                          : 'text-[#66615B] hover:text-[#121212]'
+                      }`}
+                    >
+                      {view.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleOpenAR}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#121212] hover:bg-[#262626] text-white text-[11px] font-medium whitespace-nowrap transition-all shadow-md hover:scale-105 active:scale-95 shrink-0"
+              >
+                <Camera size={12} className="text-[#C5A059]" />
+                <span>Thử Màu Son</span>
+              </button>
+            </div>
+          ) : (
+            <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 p-1 rounded-full bg-white/95 border border-[#C5A059]/30 backdrop-blur-md shadow-md">
+              {[
+                { id: 'full', label: 'Toàn Cảnh Vỏ Vuông 18K' },
+                { id: 'macro', label: 'Cận Chất Sáp Son' }
+              ].map((shot) => (
+                <button
+                  key={shot.id}
+                  type="button"
+                  onClick={() => setStudioShot(shot.id)}
+                  className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                    studioShot === shot.id
                       ? 'bg-[#121212] text-[#F5E1B9] shadow-sm'
                       : 'text-[#66615B] hover:text-[#121212]'
                   }`}
                 >
-                  {view.label}
+                  {shot.label}
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Bottom Right AR Try-On Trigger */}
-          <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleOpenAR}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#121212] hover:bg-[#262626] text-white text-xs font-medium transition-all shadow-md hover:scale-105 active:scale-95"
-            >
-              <Camera size={13} className="text-[#C5A059]" />
-              <span>Thử Son AR</span>
-            </button>
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* CỘT PHẢI: BẢNG CHỌN SHADE & ĐẶT HÀNG EDITORIAL */}
@@ -306,17 +496,28 @@ export default function HeroProductShowcaseSection({
             <span className="text-xs font-bold tracking-widest uppercase text-[#C5A059]">
               YSL BEAUTÉ PARIS × AURA MALL
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-[#66615B] font-semibold bg-white/80 px-2 py-0.5 rounded border border-black/[0.06]">
-              <Star size={12} className="fill-[#C5A059] text-[#C5A059]" />
-              <span>4.98 (1.4k đánh giá)</span>
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleReplayIntro}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#66615B] hover:text-[#121212] bg-white/90 px-2.5 py-0.5 rounded border border-black/[0.08] transition-colors"
+                title="Phát lại màn mở đầu thương hiệu"
+              >
+                <Film size={11} className="text-[#C5A059]" />
+                <span>Xem Lại Mở Màn</span>
+              </button>
+              <span className="inline-flex items-center gap-1 text-xs text-[#66615B] font-semibold bg-white/80 px-2 py-0.5 rounded border border-black/[0.06]">
+                <Star size={12} className="fill-[#C5A059] text-[#C5A059]" />
+                <span>4.98 (1.4k)</span>
+              </span>
+            </div>
           </div>
 
           <h3 className="hero3d-stagger text-xl sm:text-2xl font-serif-luxury font-bold text-[#121212] leading-snug tracking-tight">
             Son Thỏi YSL Rouge Pur Couture Gold Jewel Edition
           </h3>
           <p className="hero3d-stagger text-xs text-[#66615B] mt-1.5 leading-relaxed font-sans-luxury">
-            Thiết kế thân vỏ mạ vàng trứ danh phối khuyên đai khắc hoa văn tinh xảo. Lõi son vát cạnh giọt nước sắc nét bền màu 16 giờ với dưỡng chất ceramide bảo vệ môi.
+            Thân vuông vát cạnh mạ vàng 18K phối đai đen khắc nổi họa tiết trứ danh. Đầu son vát giọt nước chuẩn xác với dưỡng chất ceramide khóa ẩm 16 giờ.
           </p>
 
           <div className="hero3d-stagger flex items-baseline gap-3 my-3.5 p-3.5 rounded-xl bg-white border border-black/[0.06] shadow-sm">
@@ -422,7 +623,7 @@ export default function HeroProductShowcaseSection({
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white hover:bg-[#FAF5EB] border border-[#C5A059] text-[#121212] font-medium text-sm shadow-sm transition-all"
             >
               <Camera size={16} className="text-[#C5A059]" />
-              <span>Thử Son AR 3D</span>
+              <span>Thử Màu Trực Tiếp</span>
             </button>
           </div>
 

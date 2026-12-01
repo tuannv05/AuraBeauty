@@ -21,8 +21,12 @@ public class CartItemRepository {
     }
 
     public Flux<CartItemEntity> findByBuyerId(UUID buyerId) {
+        return findByBuyerId(pgPool, buyerId, false);
+    }
+
+    public Flux<CartItemEntity> findByBuyerId(io.vertx.mutiny.sqlclient.SqlClient client, UUID buyerId, boolean lockRows) {
         String sql = "SELECT id, buyer_id, shop_id, sku_code, product_name, shop_name, quantity, unit_price FROM cart_items WHERE buyer_id = $1";
-        return pgPool.preparedQuery(sql)
+        return client.preparedQuery(lockRows ? sql + " FOR UPDATE" : sql)
                 .execute(Tuple.of(buyerId))
                 .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
                 .map(this::toEntity)

@@ -69,6 +69,58 @@ public class VectorStoreRepository {
                 .convert().with(MultiReactorConverters.toFlux());
     }
 
+    public Flux<KnowledgeChunk> findTopKLexical(String query, int topK) {
+        if (query == null || query.isBlank()) {
+            return Flux.empty();
+        }
+        String cleaned = query.trim().replaceAll("[^\\p{L}\\p{N}\\s]", " ").replaceAll("\\s+", " ").trim();
+        if (cleaned.length() < 2) {
+            return Flux.empty();
+        }
+        String[] parts = cleaned.split("\\s+");
+        String primaryKeyword = "";
+        for (String p : parts) {
+            if (p.length() >= 3 && p.length() > primaryKeyword.length()) {
+                primaryKeyword = p.toLowerCase(java.util.Locale.ROOT);
+            }
+        }
+        if (primaryKeyword.isEmpty()) {
+            primaryKeyword = parts[0].toLowerCase(java.util.Locale.ROOT);
+        }
+        String likePattern = "%" + primaryKeyword + "%";
+        String sql = """
+            SELECT id, product_id, shop_id, title, content, metadata,
+                   (ts_rank_cd(to_tsvector('simple', title || ' ' || content), plainto_tsquery('simple', $1))
+                    + CASE WHEN LOWER(title || ' ' || content) LIKE $2 THEN 0.5 ELSE 0.0 END) AS similarity
+            FROM knowledge_chunks
+            WHERE to_tsvector('simple', title || ' ' || content) @@ plainto_tsquery('simple', $1)
+               OR LOWER(title || ' ' || content) LIKE $2
+            ORDER BY similarity DESC
+            LIMIT $3
+        """;
+        return pgPool.preparedQuery(sql)
+                .execute(Tuple.of(cleaned, likePattern, topK))
+                .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(this::toChunk)
+                .convert().with(MultiReactorConverters.toFlux());
+    }
+
+    public Flux<KnowledgeChunk> findByProductIds(java.util.List<String> productIds) {
+        if (productIds == null || productIds.isEmpty()) {
+            return Flux.empty();
+        }
+        String sql = """
+            SELECT id, product_id, shop_id, title, content, metadata, 1.0 AS similarity
+            FROM knowledge_chunks
+            WHERE product_id = ANY($1)
+        """;
+        return pgPool.preparedQuery(sql)
+                .execute(Tuple.of(productIds.toArray(new String[0])))
+                .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(this::toChunk)
+                .convert().with(MultiReactorConverters.toFlux());
+    }
+
     public Mono<Void> deleteByProductId(String productId) {
         String sql = "DELETE FROM knowledge_chunks WHERE product_id = $1";
         return pgPool.preparedQuery(sql)

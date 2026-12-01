@@ -6,7 +6,6 @@ import com.cosmetics.common.events.payloads.OrderPlacedPayload;
 import com.cosmetics.common.events.payloads.PaymentFailedPayload;
 import com.cosmetics.common.events.payloads.ProductPublishedPayload;
 import com.cosmetics.common.events.payloads.ReleaseStockPayload;
-import com.cosmetics.inventory.adapter.out.persistence.StockItemEntity;
 import com.cosmetics.inventory.adapter.out.persistence.StockItemRepository;
 import com.cosmetics.inventory.application.InventoryService;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -19,7 +18,6 @@ import org.apache.kafka.common.serialization.StringDeserializer;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.kafka.receiver.KafkaReceiver;
 import reactor.kafka.receiver.ReceiverOptions;
@@ -107,17 +105,11 @@ public class InventoryKafkaConsumer {
                                 new TypeReference<EventEnvelope<ProductPublishedPayload>>() {}
                         );
                         ProductPublishedPayload p = envelope.getPayload();
-                        if (p.getVariants() != null) {
-                            return Flux.fromIterable(p.getVariants())
-                                    .flatMap(v -> stockItemRepository.save(new StockItemEntity(
-                                            v.getSkuCode(),
-                                            p.getProductId(),
-                                            p.getShopId(),
-                                            100,
-                                            0
-                                    )))
-                                    .then();
+                        if (p == null || p.getVariants() == null) {
+                            return Mono.error(new IllegalArgumentException("ProductPublished has no variants"));
                         }
+                        return stockItemRepository.registerPublishedSkus(p.getProductId(), p.getShopId(),
+                                p.getVariants().stream().map(ProductPublishedPayload.VariantDto::getSkuCode).toList());
                     }
                     return Mono.empty();
                 })

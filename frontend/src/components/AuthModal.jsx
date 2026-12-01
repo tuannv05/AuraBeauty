@@ -535,7 +535,7 @@ export default function AuthModal({
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>🛍️ Khách Mua: <strong style={{ color: '#1d4ed8' }}>buyer@cosmetics.com</strong></span>
-                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Mua sắm, AI, AR)</span>
+                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Mua sắm &amp; Tư vấn)</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>🏪 Chủ Shop: <strong style={{ color: '#be185d' }}>seller@cosmetics.com</strong></span>

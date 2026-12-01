@@ -32,17 +32,23 @@ public class PaymentService {
     private final LedgerEntryRepository ledgerEntryRepository;
     private final QuarkusProcessedEventRepository processedEventRepository;
     private final QuarkusOutboxHelper outboxHelper;
+    private final String webhookSecret;
 
     public PaymentService(
             PaymentRepository paymentRepository,
             LedgerEntryRepository ledgerEntryRepository,
             QuarkusProcessedEventRepository processedEventRepository,
-            QuarkusOutboxHelper outboxHelper
+            QuarkusOutboxHelper outboxHelper,
+            @org.eclipse.microprofile.config.inject.ConfigProperty(
+                    name = "payment.webhook.secret",
+                    defaultValue = "aura-sandbox-hmac-secret-2026"
+            ) String webhookSecret
     ) {
         this.paymentRepository = paymentRepository;
         this.ledgerEntryRepository = ledgerEntryRepository;
         this.processedEventRepository = processedEventRepository;
         this.outboxHelper = outboxHelper;
+        this.webhookSecret = webhookSecret;
     }
 
     public Mono<PaymentEntity> getPaymentByOrderId(UUID orderId) {
@@ -184,43 +190,136 @@ public class PaymentService {
         ));
     }
 
+    public Map<String, Object> signSandboxWebhook(Map<String, Object> payload) {
+        Map<String, Object> safePayload = payload != null ? payload : Map.of();
+        String gateway = safePayload.get("gateway") != null ? String.valueOf(safePayload.get("gateway")) : "MOMO";
+        String orderIdStr = safePayload.get("orderId") != null ? String.valueOf(safePayload.get("orderId")) : null;
+        if (orderIdStr == null || orderIdStr.isBlank()) {
+            throw new BusinessException(400, "MISSING_ORDER_ID", "orderId is required");
+        }
+        UUID orderId = parseOrderUuid(orderIdStr);
+        java.math.BigDecimal amount = java.math.BigDecimal.ZERO;
+        if (safePayload.get("amount") != null) {
+            try {
+                amount = new java.math.BigDecimal(String.valueOf(safePayload.get("amount")).trim());
+            } catch (NumberFormatException e) {
+                throw new BusinessException(400, "INVALID_AMOUNT", "amount must be numeric");
+            }
+        }
+        String status = safePayload.get("status") != null ? String.valueOf(safePayload.get("status")) : "SUCCESS";
+        return signSandboxWebhook(gateway, orderId, amount, status);
+    }
+
+    public Map<String, Object> signSandboxWebhook(
+            String gateway,
+            UUID orderId,
+            java.math.BigDecimal amount,
+            String status
+    ) {
+        String gw = gateway != null && !gateway.isBlank() ? gateway.trim().toUpperCase() : "MOMO";
+        java.math.BigDecimal amt = amount != null ? amount : java.math.BigDecimal.ZERO;
+        String st = status != null && !status.isBlank() ? status.trim().toUpperCase() : "SUCCESS";
+        String canonical = com.cosmetics.payment.domain.WebhookSignatureVerifier.buildCanonicalPayload(gw, orderId, amt, st);
+        String signature = com.cosmetics.payment.domain.WebhookSignatureVerifier.computeSignature(webhookSecret, gw, orderId, amt, st);
+        return Map.of(
+                "gateway", gw,
+                "orderId", orderId.toString(),
+                "amount", amt,
+                "status", st,
+                "canonicalPayload", canonical,
+                "signature", signature
+        );
+    }
+
     @Transactional
-    public Mono<Map<String, Object>> processWebhook(String gateway, Map<String, Object> payload) {
+    public Mono<Map<String, Object>> processWebhook(
+            String gateway,
+            Map<String, Object> payload,
+            String signature,
+            String webhookEventId
+    ) {
         if (payload == null) payload = Map.of();
+        String gw = gateway != null && !gateway.isBlank() ? gateway.trim().toUpperCase() : "MOMO";
         String orderIdStr = payload.get("orderId") != null ? String.valueOf(payload.get("orderId")) : null;
         if (orderIdStr == null && payload.get("extraData") != null) {
             orderIdStr = String.valueOf(payload.get("extraData"));
         }
-        if (orderIdStr == null) {
+        if (orderIdStr == null || orderIdStr.isBlank()) {
             return Mono.error(new BusinessException(400, "MISSING_ORDER_ID", "orderId is required in webhook payload"));
         }
 
-        UUID orderId;
-        try {
-            orderId = UUID.fromString(orderIdStr.replace("AURA-", "").replace("AURA ", "").trim());
-        } catch (IllegalArgumentException e) {
-            orderId = UUID.nameUUIDFromBytes(orderIdStr.getBytes());
-        }
+        UUID orderId = parseOrderUuid(orderIdStr);
 
         boolean isSuccess = true;
+        String canonicalStatus = "SUCCESS";
         if (payload.get("resultCode") != null) {
             isSuccess = "0".equals(String.valueOf(payload.get("resultCode")));
+            canonicalStatus = isSuccess ? "SUCCESS" : "FAILED";
         } else if (payload.get("status") != null) {
-            String status = String.valueOf(payload.get("status")).toUpperCase();
-            isSuccess = "SUCCESS".equals(status) || "PAID".equals(status) || "COMPLETED".equals(status);
+            canonicalStatus = String.valueOf(payload.get("status")).trim().toUpperCase();
+            isSuccess = "SUCCESS".equals(canonicalStatus) || "PAID".equals(canonicalStatus) || "COMPLETED".equals(canonicalStatus);
+        }
+
+        java.math.BigDecimal amount = java.math.BigDecimal.ZERO;
+        if (payload.get("amount") != null) {
+            try {
+                amount = new java.math.BigDecimal(String.valueOf(payload.get("amount")).trim());
+            } catch (NumberFormatException e) {
+                return Mono.error(new BusinessException(400, "INVALID_AMOUNT", "amount must be numeric"));
+            }
+        }
+
+        if (!com.cosmetics.payment.domain.WebhookSignatureVerifier.verify(
+                webhookSecret, gw, orderId, amount, canonicalStatus, signature
+        )) {
+            return Mono.error(new BusinessException(401, "INVALID_WEBHOOK_SIGNATURE", "Invalid or missing X-Aura-Signature"));
+        }
+
+        String rawEventKey = (webhookEventId != null && !webhookEventId.isBlank())
+                ? webhookEventId.trim()
+                : (gw + "|" + orderId + "|" + canonicalStatus + "|" + amount.stripTrailingZeros().toPlainString());
+        UUID eventUuid;
+        try {
+            eventUuid = UUID.fromString(rawEventKey);
+        } catch (IllegalArgumentException e) {
+            eventUuid = UUID.nameUUIDFromBytes(rawEventKey.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         }
 
         final UUID targetOrderId = orderId;
+        final UUID targetEventUuid = eventUuid;
         final boolean finalSuccess = isSuccess;
-        return mockPay(targetOrderId, finalSuccess)
-                .map(payment -> Map.of(
-                        "gateway", gateway != null ? gateway.toUpperCase() : "MOMO",
-                        "orderId", targetOrderId.toString(),
-                        "paymentId", payment.getId().toString(),
-                        "status", finalSuccess ? "SUCCESS" : "FAILED",
-                        "amount", payment.getAmount(),
-                        "message", finalSuccess ? "Payment confirmed via webhook" : "Payment failed via webhook"
-                ));
+        return processedEventRepository.existsById(targetEventUuid)
+                .flatMap(alreadyProcessed -> {
+                    if (Boolean.TRUE.equals(alreadyProcessed)) {
+                        return Mono.just(Map.<String, Object>of(
+                                "gateway", gw,
+                                "orderId", targetOrderId.toString(),
+                                "eventId", targetEventUuid.toString(),
+                                "status", "DUPLICATE_IGNORED",
+                                "message", "Webhook event already processed"
+                        ));
+                    }
+                    return mockPay(targetOrderId, finalSuccess)
+                            .flatMap(payment -> processedEventRepository.save(new ProcessedEvent(targetEventUuid, "PaymentWebhook"))
+                                    .thenReturn(Map.<String, Object>of(
+                                            "gateway", gw,
+                                            "orderId", targetOrderId.toString(),
+                                            "eventId", targetEventUuid.toString(),
+                                            "paymentId", payment.getId().toString(),
+                                            "status", finalSuccess ? "SUCCESS" : "FAILED",
+                                            "amount", payment.getAmount(),
+                                            "message", finalSuccess ? "Payment confirmed via webhook" : "Payment failed via webhook"
+                                    )));
+                });
+    }
+
+    public UUID parseOrderUuid(String orderIdStr) {
+        String normalized = orderIdStr.replace("AURA-", "").replace("AURA ", "").trim();
+        try {
+            return UUID.fromString(normalized);
+        } catch (IllegalArgumentException e) {
+            return UUID.nameUUIDFromBytes(orderIdStr.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
     }
 
     public Mono<Map<String, Object>> generateEscrowQr(UUID orderId, String gateway, BigDecimal amount) {

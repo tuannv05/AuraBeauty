@@ -68,7 +68,7 @@ export default function SkinTypePopup({ onSelectSkinType }) {
       <div
         className="modal-dialog"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '580px', width: '92%', padding: '28px', textAlign: 'center' }}
+        style={{ maxWidth: '580px', width: '92%', maxHeight: '88vh', overflowY: 'auto', padding: '24px', textAlign: 'center' }}
       >
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <button onClick={handleDismiss} style={{ color: 'var(--text-muted)', padding: '4px' }}>

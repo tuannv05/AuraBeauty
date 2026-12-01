@@ -22,8 +22,11 @@ import {
   PresentationStage
 } from './ui';
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
+import { getEnrichedCatalog } from '../lib/submenuCatalogMapper';
 import AuraSignatureShowcase from './AuraSignatureShowcase';
 import ErrorBoundary from './ErrorBoundary';
+
+const HeroProductShowcaseSection = React.lazy(() => import('../features/hero3d/HeroProductShowcaseSection'));
 
 const HERO_SLIDES = [
   {
@@ -66,7 +69,7 @@ const HERO_SLIDES = [
     brand: 'YSL Beaute',
     title: 'YSL The Slim — Đẳng Cấp Thỏi Vàng Couture',
     subtitle: 'Đầu son vuông vắn đột phá giúp viền môi sắc nét, chất son matte mịn như nhung bám màu lâu trôi suốt 16H với độ che phủ đỉnh cao.',
-    ctaText: 'Thử màu son AR 60 FPS',
+    ctaText: 'Thử màu son trực tiếp',
     action: 'tryOn',
     category: 'Son thỏi lì',
     price: 980000,
@@ -99,7 +102,7 @@ const HERO_SLIDES = [
 const HERO_EDITORIAL_SLIDES = [
   {
     id: 'slide-ysl-libre',
-    productId: 'niche-frag-001',
+    productId: 'PROD-PERFUME-WOMEN-YSL-LIBRE-50ML',
     brand: 'Yves Saint Laurent',
     title: 'NƯỚC HOA YSL LIBRE',
     subtitle: 'Eau De Parfum',
@@ -112,7 +115,7 @@ const HERO_EDITORIAL_SLIDES = [
   },
   {
     id: 'slide-dior-jadore',
-    productId: 'niche-frag-002',
+    productId: 'PROD-PERFUME-WOMEN-DIOR-JADORE-50ML',
     brand: 'Dior Beauté Paris',
     title: "NƯỚC HOA DIOR J'ADORE",
     subtitle: 'Eau De Parfum Infinissime',
@@ -144,7 +147,7 @@ const HERO_EDITORIAL_SLIDES = [
     subtitle: '01 Ruby & FigFig Glowing Finish',
     price: '199.000 đ',
     rating: '4.9 ★',
-    badge: 'THỬ AR 60FPS',
+    badge: 'THỬ MÀU NGAY',
     image: '/products/PROD-CRW-002-main.jpg',
     bgCream: 'linear-gradient(135deg, #F5ECEB 0%, #FCE8EC 100%)',
     hasAr: true
@@ -364,8 +367,12 @@ export default function HomeView({
                   <div className="flex items-center gap-3 flex-wrap">
                     <button
                       onClick={() => {
-                        const targetId = HERO_EDITORIAL_SLIDES[heroSlideIndex].productId;
-                        const prod = MOCK_PRODUCTS.find((p) => p.id === targetId || p.name?.includes(HERO_EDITORIAL_SLIDES[heroSlideIndex].brand)) || MOCK_PRODUCTS[0];
+                        const slide = HERO_EDITORIAL_SLIDES[heroSlideIndex];
+                        const catalog = getEnrichedCatalog(MOCK_PRODUCTS);
+                        const prod =
+                          catalog.find((p) => p.id === slide.productId) ||
+                          catalog.find((p) => p.name?.toLowerCase().includes(slide.brand?.toLowerCase() || '')) ||
+                          MOCK_PRODUCTS[0];
                         if (onSelectProduct) onSelectProduct(prod);
                       }}
                       style={{
@@ -388,8 +395,12 @@ export default function HomeView({
 
                     <button
                       onClick={() => {
-                        const targetId = HERO_EDITORIAL_SLIDES[heroSlideIndex].productId;
-                        const prod = MOCK_PRODUCTS.find((p) => p.id === targetId) || MOCK_PRODUCTS[0];
+                        const slide = HERO_EDITORIAL_SLIDES[heroSlideIndex];
+                        const catalog = getEnrichedCatalog(MOCK_PRODUCTS);
+                        const prod =
+                          catalog.find((p) => p.id === slide.productId) ||
+                          catalog.find((p) => p.name?.toLowerCase().includes(slide.brand?.toLowerCase() || '')) ||
+                          MOCK_PRODUCTS[0];
                         if (onOpenTryOn) onOpenTryOn(prod);
                       }}
                       style={{
@@ -410,8 +421,22 @@ export default function HomeView({
                       className="hover:scale-105 hover:bg-[#d45873] shadow-md"
                     >
                       <Sparkles size={14} />
-                      <span>THỬ MÀU AR ONLINE</span>
+                      <span>THỬ MÀU TRỰC TIẾP</span>
                     </button>
+                  </div>
+
+                  {/* Mobile Product Visual (non-overlapping below CTA on < 640px) */}
+                  <div className="flex sm:hidden justify-center mt-5 pointer-events-none">
+                    <img
+                      src={HERO_EDITORIAL_SLIDES[heroSlideIndex].image}
+                      alt={HERO_EDITORIAL_SLIDES[heroSlideIndex].title}
+                      style={{
+                        height: '200px',
+                        maxWidth: '85%',
+                        objectFit: 'contain',
+                        filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.16))'
+                      }}
+                    />
                   </div>
                 </div>
 
@@ -423,12 +448,9 @@ export default function HomeView({
                     top: '-30px',
                     bottom: '-30px',
                     width: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'flex-end',
                     pointerEvents: 'none'
                   }}
-                  className="hidden sm:flex"
+                  className="hidden sm:flex items-center justify-end"
                 >
                   <img
                     src={HERO_EDITORIAL_SLIDES[heroSlideIndex].image}
@@ -646,11 +668,11 @@ export default function HomeView({
                       cursor: 'pointer',
                       border: i === 0 ? '2px solid #141416' : '1px solid rgba(0,0,0,0.1)'
                     }}
-                    title="Bấm để thử màu trên Gương AR"
+                    title="Bấm để thử màu son trực tiếp"
                   />
                 ))}
                 <span style={{ fontSize: '11px', color: '#64748B', marginLeft: 'auto' }}>
-                  + Thử AR ngay
+                  + Thử màu ngay
                 </span>
               </div>
             </div>
@@ -689,7 +711,7 @@ export default function HomeView({
             >
               <img
                 src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&auto=format&fit=crop&q=80"
-                alt="AI Skin Scan"
+                alt="Phân Tích Làn Da"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <div
@@ -712,15 +734,15 @@ export default function HomeView({
                   fontWeight: 700
                 }}
               >
-                Scan AI
+                Soi Da
               </span>
             </div>
 
             {/* Diagnostic Bars */}
             <div style={{ flex: 1 }}>
               <div className="flex items-center justify-between mb-2">
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>AI SKIN SCANNER</span>
-                <span style={{ fontSize: '11px', color: '#64748B' }}>Chẩn Đoán Da AI</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>PHÂN TÍCH LÀN DA</span>
+                <span style={{ fontSize: '11px', color: '#64748B' }}>Chuẩn Da Liễu</span>
               </div>
 
               {/* Bar 1: Chỉ số bã nhờn */}
@@ -784,7 +806,7 @@ export default function HomeView({
             >
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80"
-                alt="AR Virtual Try-On"
+                alt="Gương Thử Màu Trực Tuyến"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <span
@@ -810,7 +832,7 @@ export default function HomeView({
 
             <div style={{ flex: 1 }}>
               <div className="flex items-center justify-between mb-2">
-                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>GƯƠNG THỬ MÀU AR 3D</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815', textTransform: 'uppercase' }}>GƯƠNG THỬ MÀU TRỰC TUYẾN</span>
                 <span style={{ fontSize: '11px', color: '#E56B85', fontWeight: 700 }}>Bấm để mở</span>
               </div>
 
@@ -906,13 +928,31 @@ export default function HomeView({
       </section>
       </PresentationStage>
 
+      {/* Lazy-loaded 3D PBR Lipstick Procedural Showcase */}
+      <ErrorBoundary>
+        <React.Suspense
+          fallback={
+            <div
+              className="aura-shimmer-skeleton rounded-[28px] mb-12"
+              style={{ minHeight: '500px', background: '#FAF8F5', border: '1px solid rgba(197, 160, 89, 0.22)' }}
+            />
+          }
+        >
+          <HeroProductShowcaseSection
+            onAddToCart={onAddToCart}
+            onOpenTryOn={onOpenTryOn}
+            onAddToast={onAddToast}
+          />
+        </React.Suspense>
+      </ErrorBoundary>
+
       <PresentationStage
         id="act-02"
         actNumber="02"
         totalActs="05"
-        actTag="BEAUTY-TECH INNOVATION CAPSULE"
-        actTitle="Hệ Sinh Thái Beauty-Tech Đột Phá Chuẩn Quốc Tế"
-        actSubtitle="Trải nghiệm thử son AR Thực tế ảo, AI Skin Scanner & Phác đồ Routine 28 ngày da liễu"
+        actTag="TRẢI NGHIỆM ĐỘC QUYỀN TẠI AURA"
+        actTitle="Đặc Quyền Trải Nghiệm Làm Đẹp Tại Aura"
+        actSubtitle="Thử sắc son trực tiếp, phân tích làn da chuyên sâu & gợi ý chu trình dưỡng da 28 ngày"
         theme="light"
         bgImage="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&auto=format&fit=crop&q=85"
         bgFallback="/products/PROD-CRW-102-main.jpg"
@@ -926,10 +966,10 @@ export default function HomeView({
         <BentoGrid className="auto-rows-[19rem]">
           {/* Card 1 (Col Span 2): AR Virtual Try-On Couture Studio */}
           <BentoCard
-            name="Buồng Thử Son, Má Hồng & Phấn Mắt AR 3D"
-            description="Thử 22 tông son, phấn má, phấn mắt & cushion chuẩn sắc độ với 4 layout trang điểm gợi ý và 3 ánh sáng studio."
-            cta="Mở gương thử màu AR 3D"
-            badge="✨ Couture AR 478 Mesh"
+            name="Gương Thử Son, Má Hồng & Phấn Mắt"
+            description="Thử 22 tông son, phấn má, phấn mắt & cushion chuẩn sắc độ với 4 phong cách trang điểm gợi ý và 3 chế độ ánh sáng."
+            cta="Mở gương thử màu"
+            badge="✨ Thử Màu Trực Tuyến"
             badgeClassName="bg-amber-200/15 text-amber-100 border-amber-300/40 font-bold"
             iconClassName="bg-gradient-to-br from-rose-600 via-rose-700 to-amber-600 text-white shadow-lg shadow-rose-900/50 border border-amber-200/35"
             titleClassName="text-white group-hover:text-amber-100"
@@ -942,7 +982,7 @@ export default function HomeView({
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <img
                   src="/models/model1_warm.jpg"
-                  alt="Aura AR Studio Preview"
+                  alt="Gương Thử Màu Aura"
                   className="absolute right-0 top-0 h-full w-[54%] object-cover object-top opacity-75 transition-transform duration-700 group-hover:scale-105"
                   style={{ maskImage: 'linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%)', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0) 100%)' }}
                 />
@@ -960,10 +1000,10 @@ export default function HomeView({
 
           {/* Card 2 (Col Span 1): AI Clinical Skin Scanner */}
           <BentoCard
-            name="AI Face Skin Scanner"
-            description="Chẩn đoán 5 chỉ số biểu bì chuẩn VISIA, biểu đồ radar, tuổi da sinh học & phác đồ hoạt chất INCI."
+            name="Phân Tích Da Chuyên Sâu"
+            description="Đánh giá 5 chỉ số làn da chuyên sâu, tuổi da sinh học & gợi ý hoạt chất chăm sóc phù hợp."
             cta="Quét & chẩn đoán da"
-            badge="🔬 VISIA AI Vision"
+            badge="🔬 Chuẩn Da Liễu"
             badgeClassName="bg-emerald-400/15 text-emerald-100 border-emerald-300/40 font-bold"
             iconClassName="bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-900/50 border border-emerald-200/35"
             titleClassName="text-white group-hover:text-emerald-200"
@@ -976,14 +1016,14 @@ export default function HomeView({
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <img
                   src="/models/model2_fair.jpg"
-                  alt="Aura AI Skin Scanner"
+                  alt="Phân Tích Làn Da Aura"
                   className="absolute right-0 top-0 h-full w-[65%] object-cover object-top opacity-45 transition-transform duration-700 group-hover:scale-105"
                   style={{ maskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0) 100%)', WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0) 100%)' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05110e] via-[#061713]/75 to-transparent" />
                 <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-400/35 px-2.5 py-1">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] font-extrabold text-emerald-200 tracking-wide">5-AXIS RADAR</span>
+                  <span className="text-[10px] font-extrabold text-emerald-200 tracking-wide">5 CHỈ SỐ DA</span>
                 </div>
               </div>
             }
@@ -1408,7 +1448,7 @@ export default function HomeView({
                           boxShadow: '0 2px 8px rgba(225,29,72,0.35)'
                         }}
                       >
-                        ✨ Thử Màu AR
+                        ✨ Thử Màu
                       </button>
                     )}
                   </div>
@@ -1615,7 +1655,7 @@ export default function HomeView({
             Tìm Routine Hợp Với Làn Da Của Bạn Trong 1 Phút
           </h3>
           <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.85)', lineHeight: 1.5, marginBottom: '20px' }}>
-            Làm bài trắc nghiệm nhanh 4 câu hỏi để AI phân tích tình trạng da, lọc bỏ các hoạt chất dễ gây kích ứng và đề xuất chu trình dưỡng da tối ưu nhất.
+            Làm bài trắc nghiệm nhanh 4 câu hỏi để phân tích tình trạng da, lọc bỏ các hoạt chất dễ gây kích ứng và đề xuất chu trình dưỡng da tối ưu nhất.
           </p>
           <button
             onClick={onOpenQuiz}

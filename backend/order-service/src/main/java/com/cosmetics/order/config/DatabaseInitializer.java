@@ -28,6 +28,13 @@ public class DatabaseInitializer {
             );
 
             ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method VARCHAR(50) DEFAULT 'COD';
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS idempotency_key VARCHAR(128);
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS checkout_hash VARCHAR(64);
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_method VARCHAR(20);
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_fee NUMERIC(15, 2) NOT NULL DEFAULT 0;
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS voucher_code VARCHAR(50);
+            ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount_amount NUMERIC(15, 2) DEFAULT 0;
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_idempotency_key ON orders(idempotency_key) WHERE idempotency_key IS NOT NULL;
 
             CREATE TABLE IF NOT EXISTS sub_orders (
                 id UUID PRIMARY KEY,

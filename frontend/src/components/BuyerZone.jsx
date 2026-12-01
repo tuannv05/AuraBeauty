@@ -368,10 +368,10 @@ export default function BuyerZone({
               if (openModal) {
                 openModal('auth', {
                   pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: p } },
-                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Gương Thử Màu Son trực tuyến.'
                 });
               }
-              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm thử màu son.' });
               return;
             }
             if (openModal) openModal('try-on', { product: p });
@@ -392,8 +392,8 @@ export default function BuyerZone({
           skinType={skinProfile?.skinType || 'COMBINATION'}
           onOpenSkinScanner={() => {
             if (!user) {
-              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để sử dụng Máy Quét Da AI Face Scanner chuẩn y khoa.' });
-              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để sử dụng Máy Quét Da AI.' });
+              if (openModal) openModal('auth', { contextMessage: 'Vui lòng đăng nhập để sử dụng tính năng Phân Tích Da chuyên sâu.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để phân tích làn da.' });
               return;
             }
             if (openModal) openModal('skin-scanner');
@@ -433,10 +433,10 @@ export default function BuyerZone({
               if (openModal) {
                 openModal('auth', {
                   pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: p } },
-                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Gương Thử Màu Son trực tuyến.'
                 });
               }
-              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm thử màu son.' });
               return;
             }
             if (openModal) openModal('try-on', { product: p });
@@ -485,6 +485,9 @@ export default function BuyerZone({
       )}
 
       {/* VIEW: PRODUCT DETAIL */}
+      {activeView === 'product-detail' && !selectedProduct && (
+        <div className="container"><p>Chưa tải được thông tin sản phẩm.</p><button onClick={() => window.location.reload()}>Thử lại</button></div>
+      )}
       {activeView === 'product-detail' && selectedProduct && (
         <ProductDetailView
           product={selectedProduct}
@@ -498,10 +501,10 @@ export default function BuyerZone({
               if (openModal) {
                 openModal('auth', {
                   pendingIntent: { type: 'openModal', modalName: 'try-on', meta: { product: selectedProduct } },
-                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.'
+                  contextMessage: 'Vui lòng đăng nhập để trải nghiệm Gương Thử Màu Son trực tuyến.'
                 });
               }
-              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm thử màu son.' });
               return;
             }
             if (openModal) openModal('try-on', { product: selectedProduct });
@@ -542,7 +545,7 @@ export default function BuyerZone({
           cart={cart}
           setCart={setCart}
           onProceedCheckout={(data) => {
-            setCheckoutData(data);
+            setCheckoutData({ ...data, fromCart: true });
             if (navigateTo) navigateTo({ view: 'checkout' });
             else {
               if (navigateTo) {
@@ -587,7 +590,12 @@ export default function BuyerZone({
           user={user}
           onOrderSuccess={(order) => {
             setCreatedOrder(order);
-            setCart([]); // Clear cart
+            if (checkoutData?.fromCart) {
+              const purchased = new Map(order.items.map(item => [item.variantSku || item.skuCode, item.quantity]));
+              setCart(prev => prev.map(item => ({
+                ...item, quantity: item.quantity - (purchased.get(item.variantSku || item.skuCode) || 0)
+              })).filter(item => item.quantity > 0));
+            }
             if (navigateTo) navigateTo({ view: 'order-result' });
             else {
               setActiveView('order-result');
@@ -608,6 +616,7 @@ export default function BuyerZone({
       {/* VIEW: ORDER RESULT */}
       {activeView === 'order-result' && (
         <OrderResultView
+          user={user}
           orderData={createdOrder}
           onNavigateTracking={(orderId, phone) => {
             setTrackingLookupTarget({ orderId, phone });
@@ -639,6 +648,7 @@ export default function BuyerZone({
       {/* VIEW: ORDER TRACKING */}
       {activeView === 'order-tracking' && (
         <OrderTrackingView
+          user={user}
           initialOrderId={trackingLookupTarget.orderId}
           initialPhone={trackingLookupTarget.phone}
           onOpenSupportChat={() => {}}

@@ -56,6 +56,26 @@ public class ShopController {
         throw new BusinessException(403, "FORBIDDEN", "Admin privileges required");
     }
 
+    @GET
+    @Path("/shops/access")
+    public Uni<Response> catalogAccess(@HeaderParam("Authorization") String auth, @QueryParam("role") String role,
+            @QueryParam("shopId") UUID shopId) {
+        if (auth == null || !auth.startsWith("Bearer ") || !tokenProvider.validateToken(auth.substring(7)))
+            throw new BusinessException(401, "AUTH_REQUIRED", "Vui lòng đăng nhập lại");
+        var claims = tokenProvider.getClaims(auth.substring(7));
+        if (!"ACCESS".equals(claims.get("type"))) throw new BusinessException(401, "AUTH_REQUIRED", "Yêu cầu access token");
+        if (!("ROLE_SELLER".equals(role) || "ROLE_ADMIN".equals(role))
+                || !(claims.get("roles") instanceof List<?> roles) || !roles.contains(role))
+            throw new BusinessException(403, "FORBIDDEN", "Tài khoản chưa có quyền thực hiện thao tác");
+        if ("ROLE_ADMIN".equals(role)) return Uni.createFrom().item(Response.noContent().build());
+        if (shopId == null) throw new BusinessException(400, "SHOP_REQUIRED", "Vui lòng chọn gian hàng");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), shopService.getShopById(shopId)).map(shop -> {
+            if (!shop.getOwnerId().toString().equals(claims.getSubject()) || !"APPROVED".equals(shop.getStatus()))
+                throw new BusinessException(403, "FORBIDDEN", "Gian hàng chưa duyệt hoặc thuộc tài khoản khác");
+            return Response.noContent().build();
+        });
+    }
+
     @POST
     @Path("/shops/register")
     public Uni<Response> registerShop(

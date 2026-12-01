@@ -1,109 +1,29 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Package, Plus, Sparkles, ShieldCheck, AlertTriangle, CheckCircle2,
-  XCircle, Sliders, Palette, Calendar, Layers, Eye, RefreshCw, Upload,
-  Search, Filter, ExternalLink, ArrowRight, ShieldAlert, Check
-} from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Package, Loader2, Plus, Sparkles, ShieldCheck, Search } from 'lucide-react';
 import { SellerProductSynergyGraph } from '../graphify';
-import { crossZoneSync } from '../../lib/crossZoneSync';
-import { SpringButton, NumberTicker, AnimatedBadge } from '../../components/ui';
+import { managementRequest, useManagementQuery } from '../catalog/managementApi';
+import { SellerStockEditor } from './SellerStockEditor';
 
-export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast, onNavigateSubTab }) {
-  const [filterCategory, setFilterCategory] = useState('ALL');
-  const [filterStatus, setFilterStatus] = useState('ALL'); // 'ALL' | 'PUBLISHED' | 'PENDING_APPROVAL' | 'OUT_OF_STOCK'
+export function ProductManagementViews({ subTab = 'all', user, currentShop, onAddToast, onNavigateSubTab }) {
+  const [filterStatus, setFilterStatus] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Sample Product List for Shop
-  const [products, setProducts] = useState([
-    {
-      id: 'prod-001',
-      name: 'Innisfree Green Tea Seed Hyaluronic Serum',
-      brand: 'Innisfree',
-      category: 'Serum',
-      categoryPath: 'SKINCARE TONER HYDRATING_TONER',
-      status: 'PUBLISHED',
-      registrationNumber: '19820/24/CBMP-QLD',
-      inciSummary: 'Camellia Sinensis Leaf Extract, Sodium Hyaluronate, Panthenol, Niacinamide',
-      image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80',
-      casStock: 165,
-      reservedStock: 12,
-      batches: [
-        { batchNo: 'LOT-202410-01', mfg: '15/10/2024', exp: '15/10/2027', stock: 120, status: 'GOOD' },
-        { batchNo: 'LOT-202404-03', mfg: '10/04/2024', exp: '10/04/2027', stock: 45, status: 'GOOD' }
-      ],
-      priceRange: '350.000₫ - 620.000₫',
-      vtoSupported: false
-    },
-    {
-      id: 'prod-002',
-      name: 'Innisfree Cherry Blossom Glow Jelly Cream',
-      brand: 'Innisfree',
-      category: 'Kem dưỡng ẩm',
-      categoryPath: 'SKINCARE MOISTURIZER REPAIR_CREAM',
-      status: 'PUBLISHED',
-      registrationNumber: '19821/24/CBMP-QLD',
-      inciSummary: 'Prunus Yedoensis Leaf Extract, Betaine, Niacinamide, Glycerin',
-      image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=80',
-      casStock: 8,
-      reservedStock: 4,
-      batches: [
-        { batchNo: 'LOT-202409-12', mfg: '01/09/2024', exp: '01/09/2027', stock: 8, status: 'LOW_STOCK' }
-      ],
-      priceRange: '480.000₫',
-      vtoSupported: false
-    },
-    {
-      id: 'prod-007',
-      name: 'Son Kem Lì Mịn Môi Innisfree Airy Matte Tint',
-      brand: 'Innisfree',
-      category: 'Son môi',
-      categoryPath: 'MAKEUP LIPSTICK MATTE_LIPSTICK',
-      status: 'PUBLISHED',
-      registrationNumber: '19825/24/CBMP-QLD',
-      inciSummary: 'Dimethicone, Dimethicone Crosspolymer, Polyglyceryl-2 Triisostearate, CI 77491',
-      image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80',
-      casStock: 240,
-      reservedStock: 15,
-      batches: [
-        { batchNo: 'LOT-202410-09', mfg: '20/10/2024', exp: '20/10/2027', stock: 240, status: 'GOOD' }
-      ],
-      priceRange: '290.000₫',
-      vtoSupported: true,
-      vtoCategory: 'LIPSTICK',
-      vtoShadesCount: 4
-    },
-    {
-      id: 'prod-008',
-      name: 'Innisfree Super Volcanic Pore Clay Mask 2X',
-      brand: 'Innisfree',
-      category: 'Mặt nạ',
-      categoryPath: 'SKINCARE MASK CLAY_MASK',
-      status: 'PENDING_APPROVAL',
-      registrationNumber: '19830/24/CBMP-QLD',
-      inciSummary: 'Volcanic Ash, Kaolin, Bentonite, Lactic Acid, Silica',
-      image: 'https://images.unsplash.com/photo-1567928815117-6d634268e0d4?w=400&auto=format&fit=crop&q=80',
-      casStock: 180,
-      reservedStock: 0,
-      batches: [
-        { batchNo: 'LOT-202411-01', mfg: '01/11/2024', exp: '01/11/2027', stock: 180, status: 'GOOD' }
-      ],
-      priceRange: '340.000₫',
-      vtoSupported: false
-    }
-  ]);
+  const list = useManagementQuery(user, subTab === 'all' ? '/products/seller/' + currentShop.id : null);
+  const products = list.data || [];
+  const [stockProduct, setStockProduct] = useState(null);
+  const [actionError, setActionError] = useState('');
+  const [savedDraft, setSavedDraft] = useState(null);
+  const requestKey = useRef(null);
 
   // Add Product Form State
   const [formData, setFormData] = useState({
     name: '',
-    category: 'Skincare',
+    category: 'Serum',
     categoryPath: 'SKINCARE SERUM HYDRATING_SERUM',
     registrationNumber: '',
     inciSummary: '',
     price: '',
-    initialStock: '',
-    batchNo: `LOT-${new Date().getFullYear()}${String(new Date().getMonth() + 1).padStart(2, '0')}-01`,
-    expDate: '2027-12-31',
+    image: '',
     vtoSupported: false,
     vtoCategory: 'LIPSTICK',
     vtoHex: '#D9384E',
@@ -113,49 +33,71 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Handle Submit New Product
-  const handleSubmitNewProduct = (e) => {
+  async function submitDraft(id) {
+    return managementRequest(user, '/products/' + encodeURIComponent(id) + '/submit', {
+      method: 'PUT', headers: { 'X-Shop-Id': currentShop.id }
+    });
+  }
+
+  async function handleSubmitNewProduct(e) {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.registrationNumber.trim()) {
-      onAddToast?.({ type: 'error', message: 'Vui lòng nhập Tên sản phẩm và Số CBMP hợp lệ.' });
-      return;
-    }
+    if (isSubmitting) return;
+    const draftOnly = e.nativeEvent.submitter?.value === 'draft';
     setIsSubmitting(true);
-    setTimeout(() => {
-      const newProd = {
-        id: `prod-${Date.now().toString().slice(-4)}`,
-        name: formData.name,
-        brand: currentShop?.brand || 'Innisfree',
-        category: formData.category,
-        categoryPath: formData.categoryPath,
-        status: 'PENDING_APPROVAL', // Chờ Admin duyệt CBMP
-        registrationNumber: formData.registrationNumber,
-        inciSummary: formData.inciSummary || 'Aqua, Glycerin, Butylene Glycol...',
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&auto=format&fit=crop&q=80',
-        casStock: Number(formData.initialStock) || 100,
-        reservedStock: 0,
-        batches: [
-          { batchNo: formData.batchNo, mfg: '01/11/2024', exp: formData.expDate, stock: Number(formData.initialStock) || 100, status: 'GOOD' }
-        ],
-        priceRange: `${Number(formData.price || 350000).toLocaleString('vi-VN')}₫`,
-        vtoSupported: formData.vtoSupported
-      };
-      setProducts([newProd, ...products]);
-      setIsSubmitting(false);
-      onAddToast?.({
-        type: 'success',
-        message: 'Đã gửi hồ sơ sản phẩm lên Admin Zone để kiểm duyệt Số CBMP & Quét chất cấm INCI!'
-      });
+    setActionError('');
+    try {
+      let draft = savedDraft;
+      if (!draft) {
+        if (!requestKey.current) requestKey.current = crypto.randomUUID();
+        const shade = { shadeName: formData.name.trim(), hexColor: formData.vtoHex, finishType: formData.vtoFinish, opacity: Number(formData.vtoOpacity), bestUndertone: 'ALL' };
+        draft = await managementRequest(user, '/products', {
+          method: 'POST', headers: { 'Idempotency-Key': requestKey.current },
+          body: JSON.stringify({
+            shopId: currentShop.id, name: formData.name.trim(), brand: currentShop.name, category: formData.category,
+            categoryPath: formData.categoryPath.trim().split(/\s+/), registrationNo: formData.registrationNumber.trim(),
+            ingredients: formData.inciSummary.split(',').map(n => n.trim()).filter(Boolean).map(inciName => ({ inciName })),
+            variants: [{ name: formData.vtoSupported ? shade.shadeName : 'Tiêu chuẩn', price: Number(formData.price) }],
+            images: formData.image.trim() ? [formData.image.trim()] : [],
+            vtoConfig: formData.vtoSupported ? { supported: true, category: formData.vtoCategory, shades: [shade] } : null
+          })
+        });
+        setSavedDraft(draft);
+      }
+      if (!draftOnly) await submitDraft(draft.id);
+      onAddToast?.({ type: 'success', message: draftOnly ? 'Đã lưu bản nháp.' : 'Đã gửi sản phẩm lên hàng chờ duyệt.' });
+      requestKey.current = null;
+      setSavedDraft(null);
+      setFormData(prev => ({ ...prev, name: '', registrationNumber: '', inciSummary: '', price: '', image: '' }));
+      list.reload();
       onNavigateSubTab?.('all');
-    }, 600);
-  };
+    } catch (error) {
+      setActionError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function sendExistingDraft(id) {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    setActionError('');
+    try {
+      await submitDraft(id);
+      list.reload();
+      onAddToast?.({ type: 'success', message: 'Đã gửi sản phẩm lên hàng chờ duyệt.' });
+    } catch (error) {
+      setActionError(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   // Filtered Products
   const filteredProducts = products.filter((p) => {
     if (filterStatus !== 'ALL' && p.status !== filterStatus) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      if (!p.name.toLowerCase().includes(q) && !p.registrationNumber.toLowerCase().includes(q)) return false;
+      if (!(p.name || '').toLowerCase().includes(q) && !(p.registrationNo || '').toLowerCase().includes(q)) return false;
     }
     return true;
   });
@@ -171,10 +113,10 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <Package className="text-pink-600" size={24} />
-              Tất Cả Sản Phẩm &amp; Quản Lý Lô Date
+              Sản phẩm của gian hàng
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Quản lý toàn bộ SKU • Tồn kho nguyên tử CAS • Hạn sử dụng lô FEFO • Tích hợp AR Try-On
+              Theo dõi trạng thái kiểm duyệt và nhập tồn cho SKU đã xuất bản.
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -193,7 +135,9 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
             {[
               { id: 'ALL', label: 'Tất cả' },
               { id: 'PUBLISHED', label: 'Đang hoạt động' },
-              { id: 'PENDING_APPROVAL', label: 'Chờ duyệt CBMP' }
+              { id: 'DRAFT', label: 'Bản nháp' },
+              { id: 'SUBMITTED', label: 'Chờ duyệt CBMP' },
+              { id: 'REJECTED', label: 'Đã từ chối' }
             ].map((st) => (
               <button
                 key={st.id}
@@ -221,85 +165,27 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
           </div>
         </div>
 
-        {/* Product Grid / Table */}
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
-                  <th className="p-3.5">Thông tin sản phẩm</th>
-                  <th className="p-3.5 w-36">Giá bán</th>
-                  <th className="p-3.5 w-40">Tồn kho CAS</th>
-                  <th className="p-3.5 w-52">Lô hàng &amp; Hạn dùng FEFO</th>
-                  <th className="p-3.5 w-36">Trạng thái CBMP</th>
-                  <th className="p-3.5 w-28 text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredProducts.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50/80 transition">
-                    <td className="p-3.5">
-                      <div className="flex items-start gap-3">
-                        <img src={p.image} alt={p.name} className="w-12 h-12 object-cover rounded-xl border border-slate-200" />
-                        <div>
-                          <div className="font-bold text-slate-900 line-clamp-1">{p.name}</div>
-                          <div className="text-[11px] text-pink-600 font-semibold mt-0.5">Số CBMP: {p.registrationNumber}</div>
-                          <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                              {p.category}
-                            </span>
-                            {p.vtoSupported && (
-                              <span className="text-[10px] bg-pink-50 text-pink-700 font-bold px-1.5 py-0.5 rounded border border-pink-200 flex items-center gap-1">
-                                <Sparkles size={10} /> Thử son AR 60 FPS
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-3.5">
-                      <strong className="text-slate-900">{p.priceRange}</strong>
-                    </td>
-                    <td className="p-3.5">
-                      <div className="font-bold text-slate-900">{p.casStock} sản phẩm</div>
-                      <div className="text-[10px] text-slate-400">Đang giữ: {p.reservedStock} (CAS reserved)</div>
-                    </td>
-                    <td className="p-3.5">
-                      <div className="space-y-1">
-                        {p.batches.map((b, i) => (
-                          <div key={i} className="text-[11px] flex items-center justify-between bg-slate-50 px-2 py-1 rounded">
-                            <span className="font-mono text-slate-700">{b.batchNo}</span>
-                            <span className="text-slate-500">EXP: {b.exp}</span>
-                            <strong className="text-emerald-700">{b.stock}</strong>
-                          </div>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="p-3.5">
-                      {p.status === 'PUBLISHED' ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-                          <CheckCircle2 size={12} /> Đang hoạt động
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
-                          <ShieldCheck size={12} /> Chờ duyệt CBMP
-                        </span>
-                      )}
-                    </td>
-                    <td className="p-3.5 text-right">
-                      <button
-                        onClick={() => onAddToast?.({ type: 'info', message: `Chỉnh sửa thông tin ${p.name}` })}
-                        className="text-pink-600 hover:text-pink-800 font-bold text-xs"
-                      >
-                        Sửa SKU
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <button type="button" className="btn-pill-soft" onClick={list.reload} disabled={list.loading}>Làm mới danh sách</button>
+        {actionError && <p role="alert">{actionError}</p>}
+        {stockProduct && <SellerStockEditor key={stockProduct.id} user={user} product={stockProduct} onClose={() => setStockProduct(null)} />}
+        {list.loading ? <p role="status">Đang tải sản phẩm…</p> : list.error ? (
+          <p role="alert">{list.error} <button onClick={list.reload}>Thử lại</button></p>
+        ) : filteredProducts.length === 0 ? (
+          <p>Chưa có sản phẩm phù hợp. <button onClick={() => onNavigateSubTab?.('add')}>Thêm sản phẩm</button></p>
+        ) : <div className="overflow-x-auto rounded-lg border bg-white">
+          <table className="w-full text-left text-xs"><thead><tr>
+            <th className="p-3">Sản phẩm</th><th>Giá bán</th><th>Trạng thái</th><th>Thao tác</th>
+          </tr></thead><tbody>
+            {filteredProducts.map(p => <tr key={p.id} className="border-t">
+              <td className="p-3"><strong>{p.name}</strong><div>{p.registrationNo}</div></td>
+              <td>{p.variants?.[0]?.price != null ? Number(p.variants[0].price).toLocaleString('vi-VN') + ' ₫' : '—'}</td>
+              <td>{{ DRAFT: 'Bản nháp', SUBMITTED: 'Chờ duyệt', PUBLISHED: 'Đã xuất bản', REJECTED: 'Đã từ chối' }[p.status] || p.status}
+                {p.rejectionReason && <p>{p.rejectionReason}</p>}</td>
+              <td>{p.status === 'DRAFT' && <button disabled={isSubmitting} onClick={() => sendExistingDraft(p.id)}>{isSubmitting && <Loader2 size={12} className="inline animate-spin" />} Gửi duyệt</button>}
+                {p.status === 'PUBLISHED' && <button onClick={() => setStockProduct(p)}>Nhập tồn kho</button>}</td>
+            </tr>)}
+          </tbody></table>
+        </div>}
       </div>
     );
   }
@@ -317,7 +203,7 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
               Đăng Sản Phẩm Mới Chuẩn Official Mall
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Điền thông tin pháp lý CBMP, danh pháp INCI và thiết lập bộ thử màu thực tế ảo AR 60 FPS.
+              Điền thông tin pháp lý CBMP, danh pháp INCI và thiết lập bảng thử màu trực tuyến.
             </p>
           </div>
           <button
@@ -328,9 +214,9 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
           </button>
         </div>
 
-        <form onSubmit={handleSubmitNewProduct} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <form onSubmit={handleSubmitNewProduct} onChange={() => { requestKey.current = null; }} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Cột 1 & 2: Thông tin cơ bản & Pháp lý */}
-          <div className="lg:col-span-2 space-y-6">
+          <fieldset disabled={isSubmitting || Boolean(savedDraft)} className="lg:col-span-2 space-y-6">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
               <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
                 1. Thông Tin Cơ Bản &amp; Danh Mục Phân Cấp
@@ -380,21 +266,14 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
                   <input
                     type="number"
                     required
-                    placeholder="350000"
+                    min="1" step="1" max="9007199254740991" placeholder="350000"
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                     className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-500"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Số Lượng Nhập Kho Đầu Kỳ</label>
-                  <input
-                    type="number"
-                    placeholder="200"
-                    value={formData.initialStock}
-                    onChange={(e) => setFormData({ ...formData, initialStock: e.target.value })}
-                    className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-500"
-                  />
+                  <p className="text-xs text-slate-600">SKU mới có tồn kho ban đầu bằng 0. Bạn có thể nhập tồn sau khi sản phẩm được duyệt.</p>
                 </div>
               </div>
             </div>
@@ -420,13 +299,8 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
                   <span className="text-[10px] text-slate-400 mt-1 block">Bắt buộc theo Nghị định 93/2016/NĐ-CP</span>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Mã Lô Sản Xuất (Batch No)</label>
-                  <input
-                    type="text"
-                    value={formData.batchNo}
-                    onChange={(e) => setFormData({ ...formData, batchNo: e.target.value })}
-                    className="w-full p-2.5 text-xs rounded-xl border border-slate-300 font-mono"
-                  />
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Ảnh sản phẩm (URL hoặc /products/...)</label>
+                  <input value={formData.image} pattern="(https?://.+|/products/.+)" onChange={e => setFormData({ ...formData, image: e.target.value })} className="w-full p-2.5 text-xs border rounded" />
                 </div>
               </div>
 
@@ -441,20 +315,18 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
                   onChange={(e) => setFormData({ ...formData, inciSummary: e.target.value })}
                   className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pink-500"
                 />
-                <span className="text-[10px] text-emerald-600 mt-1 block font-medium">
-                  ✓ Hệ thống AI sẽ tự động phân tích độ an toàn &amp; mức độ bít tắc lỗ chân lông (Comedogenic Rating).
-                </span>
+                
               </div>
             </div>
-          </div>
+          </fieldset>
 
           {/* Cột 3: Cấu hình AR Virtual Try-On */}
           <div className="space-y-6">
-            <div className="bg-white p-5 rounded-2xl border border-pink-200 shadow-sm space-y-4">
+            <fieldset disabled={isSubmitting || Boolean(savedDraft)} className="bg-white p-5 rounded-2xl border border-pink-200 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-pink-100 pb-2">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                   <Sparkles className="text-pink-600" size={17} />
-                  3. Cấu Hình AR Virtual Try-On
+                  3. Cấu Hình Bảng Thử Màu Trực Tuyến
                 </h3>
                 <input
                   type="checkbox"
@@ -545,17 +417,21 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
                 </div>
               ) : (
                 <div className="p-4 bg-slate-50 rounded-xl text-center text-xs text-slate-400">
-                  Sản phẩm này chưa bật tính năng thử màu thực tế ảo trên camera AR.
+                  Sản phẩm này chưa bật tính năng thử màu trực tuyến.
                 </div>
               )}
-            </div>
+            </fieldset>
 
+            {actionError && <p role="alert">{actionError} {savedDraft && 'Bản nháp đã lưu. Bấm gửi duyệt để thử lại.'}</p>}
+            <button type="submit" value="draft" disabled={isSubmitting} className="btn-pill-soft">
+              {isSubmitting && <Loader2 size={14} className="inline animate-spin" />} Lưu bản nháp
+            </button>
             <button
               type="submit"
               disabled={isSubmitting}
               className="w-full py-3.5 text-xs font-bold text-white bg-pink-600 bg-gradient-to-r from-pink-600 to-rose-600 hover:opacity-95 rounded-2xl shadow-md transition disabled:opacity-50"
             >
-              {isSubmitting ? 'Đang gửi hồ sơ lên Admin...' : '🚀 Hoàn Tất & Gửi Duyệt Sản Phẩm'}
+              {isSubmitting && <Loader2 size={14} className="inline animate-spin" />} {isSubmitting ? 'Đang gửi hồ sơ lên Admin...' : '🚀 Hoàn Tất & Gửi Duyệt Sản Phẩm'}
             </button>
           </div>
         </form>
@@ -584,7 +460,7 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
             { title: 'Ảnh Sản Phẩm 1:1 Đạt Chuẩn', status: '100% Đạt', desc: 'Ảnh nền trắng hoặc editorial cao cấp, độ phân giải tối thiểu 800x800px.' },
             { title: 'Hiệu Lực Giấy Phép CBMP', status: 'Đã Xác Thực', desc: 'Toàn bộ SKU đều có mã CBMP do Cục Quản Lý Dược cấp còn hiệu lực.' },
             { title: 'Đầy Đủ 8 Phân Hệ Facet Search', status: 'Đạt Chuẩn', desc: 'Có đầy đủ loại da phù hợp, texture, dung tích, xuất xứ và chứng chỉ an toàn.' },
-            { title: 'Tỷ Lệ Tồn Kho CAS Khả Dụng', status: '99.4%', desc: 'Hạn chế tối đa tình trạng hủy đơn do hết hàng bất ngờ.' }
+            { title: 'Tỷ Lệ Tồn Kho Khả Dụng', status: '99.4%', desc: 'Hạn chế tối đa tình trạng hủy đơn do hết hàng bất ngờ.' }
           ].map((item, idx) => (
             <div key={idx} className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
               <div className="flex items-center justify-between">
@@ -611,10 +487,10 @@ export function ProductManagementViews({ subTab = 'all', currentShop, onAddToast
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <Sparkles className="text-pink-600" size={24} />
-              Công Cụ Tối Ưu AI &amp; Đồ Thị Hiệp Đồng Graphify
+              Công Cụ Gợi Ý Combo &amp; Tối Ưu Hoạt Chất
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Kết nối ai-advisor-service (8086) &amp; Graphify Engine: Tự động phân tích hoạt chất bổ trợ để tạo combo Mua Kèm Deal Sốc.
+              Tự động phân tích hoạt chất bổ trợ để tạo combo Mua Kèm Deal Sốc tăng giá trị đơn hàng.
             </p>
           </div>
         </div>

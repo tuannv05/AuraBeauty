@@ -52,6 +52,10 @@ public class SubOrderRepository {
     }
 
     public Mono<SubOrderEntity> save(SubOrderEntity s) {
+        return save(pgPool, s);
+    }
+
+    public Mono<SubOrderEntity> save(io.vertx.mutiny.sqlclient.SqlClient client, SubOrderEntity s) {
         if (s.getId() == null) {
             s.setId(UUID.randomUUID());
         }
@@ -68,7 +72,7 @@ public class SubOrderRepository {
         OffsetDateTime created = s.getCreatedAt() != null ? s.getCreatedAt().atOffset(ZoneOffset.UTC) : OffsetDateTime.now(ZoneOffset.UTC);
         OffsetDateTime updated = s.getUpdatedAt() != null ? s.getUpdatedAt().atOffset(ZoneOffset.UTC) : OffsetDateTime.now(ZoneOffset.UTC);
 
-        return pgPool.preparedQuery(sql)
+        return client.preparedQuery(sql)
                 .execute(Tuple.wrap(Arrays.asList(
                         s.getId(),
                         s.getOrderId(),

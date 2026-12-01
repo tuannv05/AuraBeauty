@@ -140,8 +140,8 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
     {
       id: 'TXN-LEDGER-901',
       timestamp: '2026-11-22 14:30:15',
-      debitAccount: 'Tài khoản Ký quỹ Escrow (Buyer Funds)',
-      creditAccount: 'Tài khoản Doanh thu Sàn (10% Fee)',
+      debitAccount: 'Quỹ Tạm Giữ Thanh Toán (Khách Mua)',
+      creditAccount: 'Tài khoản Doanh thu Sàn (10% Phí)',
       amount: 420000,
       description: 'Trích 10% phí hoa hồng sàn cho đơn hàng ORD-7789',
       status: 'POSTED - BALANCED'
@@ -149,7 +149,7 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
     {
       id: 'TXN-LEDGER-902',
       timestamp: '2026-11-22 14:30:15',
-      debitAccount: 'Tài khoản Ký quỹ Escrow (Buyer Funds)',
+      debitAccount: 'Quỹ Tạm Giữ Thanh Toán (Khách Mua)',
       creditAccount: 'Tài khoản Công nợ Shop (Innisfree 90%)',
       amount: 3780000,
       description: 'Ghi có 90% doanh thu hoàn tất đơn ORD-7789 vào ví Shop',
@@ -236,7 +236,7 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
               }}
             >
               <DollarSign size={15} />
-              <span>Tài Chính, Sổ Cái Kép & Giải Ngân</span>
+              <span>Tài Chính, Đối Soát &amp; Giải Ngân</span>
               {finance?.pendingWithdrawRequests?.length > 0 && (
                 <span style={{ fontSize: '11px', background: '#D97706', color: '#fff', padding: '1px 6px', borderRadius: '9999px', fontWeight: 800 }}>
                   {finance.pendingWithdrawRequests.length} lệnh rút
@@ -247,7 +247,7 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '11.5px', background: '#ECFDF5', color: '#047857', padding: '4px 10px', borderRadius: '9999px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <ShieldCheck size={13} /> SỔ CÁI KÉP: DEBIT = CREDIT
+              <ShieldCheck size={13} /> ĐỐI SOÁT CÂN BẰNG 100%
             </span>
           </div>
         </div>
@@ -417,7 +417,7 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
                   border: '1px solid #F6D8DF'
                 }}
               >
-                <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748B' }}>TÀI KHOẢN KÝ QUỸ ESCROW</div>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748B' }}>QUỸ TẠM GIỮ THANH TOÁN</div>
                 <div style={{ fontSize: '22px', fontWeight: 850, color: '#1C1815', margin: '6px 0 2px' }}>
                   {formatCurrency(finance.escrowHolding)}
                 </div>
@@ -536,7 +536,7 @@ export function AdminSellerLedgerViews({ subTab = 'merchants', onAddToast }) {
                 <div>
                   <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1C1815', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <FileText size={16} style={{ color: '#E56B85' }} />
-                    Sổ Cái Kép Bất Biến (Double-Entry Ledger Audit Trail)
+                    Nhật Ký Đối Soát Tài Chính Minh Bạch
                   </h3>
                   <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
                     Quy tắc kế toán: Tổng Nợ (Debit) = Tổng Có (Credit) tuyệt đối — Chỉ ghi thêm (Append-only)

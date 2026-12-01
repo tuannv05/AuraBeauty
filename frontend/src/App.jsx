@@ -5,15 +5,16 @@ import { Toaster, toast as sonnerToast } from 'sonner';
 import { ShieldAlert, Store, ArrowLeft } from 'lucide-react';
 import Navbar from './components/Navbar';
 import BuyerZone from './components/BuyerZone';
-import SellerZone from './components/SellerZone';
-import AdminZone from './components/AdminZone';
 import MiniCartDrawer from './components/MiniCartDrawer';
 import Footer from './components/Footer';
 import ToastContainer from './components/ToastContainer';
 import AuthModal from './components/AuthModal';
-import AccountProfileView from './components/AccountProfileView';
 import SupportChat from './components/SupportChat';
 import ErrorBoundary from './components/ErrorBoundary';
+
+const SellerZone = React.lazy(() => import('./components/SellerZone'));
+const AdminZone = React.lazy(() => import('./components/AdminZone'));
+const AccountProfileView = React.lazy(() => import('./components/AccountProfileView'));
 import { TopBarModals } from './components/TopBarModals';
 import { USER_ROLES, MOCK_PRODUCTS } from './api';
 import { triggerFlyToCart } from './lib/motionTokens';
@@ -26,7 +27,7 @@ export default function App() {
   // Luxury Editorial Intro state: CHỈ xuất hiện đúng 1 lần duy nhất khi vừa mới vào web
   const [showIntro, setShowIntro] = useState(() => {
     try {
-      return !sessionStorage.getItem('aura_cinema_intro_v10');
+      return !sessionStorage.getItem('aura_cinema_intro_v15');
     } catch (e) {
       return false;
     }
@@ -49,6 +50,12 @@ export default function App() {
     } catch (e) {}
     return null; // Chưa đăng nhập -> null
   });
+
+  useEffect(() => {
+    const handleReplay = () => setShowIntro(true);
+    window.addEventListener('aura:replay-intro', handleReplay);
+    return () => window.removeEventListener('aura:replay-intro', handleReplay);
+  }, []);
 
   // Role được suy ra 100% từ quyền của tài khoản đăng nhập
   const activeRole = currentUser?.role || 'BUYER';
@@ -278,7 +285,7 @@ export default function App() {
         } else if (intent.type === 'openModal' && intent.modalName) {
           openModal(intent.modalName, intent.meta);
         } else if (intent.type === 'openAiChat') {
-          const chatBtn = document.querySelector('[aria-label="Mở Trợ Lý AI"]');
+          const chatBtn = document.querySelector('[aria-label="Mở Chuyên Gia Tư Vấn"]');
           if (chatBtn) chatBtn.click();
         } else if (intent.type === 'navigate' && intent.view) {
           navigateTo({ view: intent.view });
@@ -335,7 +342,7 @@ export default function App() {
         onComplete={() => {
           setShowIntro(false);
           try {
-            sessionStorage.setItem('aura_cinema_intro_v10', 'true');
+            sessionStorage.setItem('aura_cinema_intro_v15', 'true');
           } catch (e) {}
         }}
       />
@@ -418,9 +425,9 @@ export default function App() {
           onOpenTryOn={(p) => {
             if (!currentUser) {
               setPendingIntent({ type: 'openModal', modalName: 'try-on', meta: { product: p } });
-              setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.');
+              setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Gương Thử Màu Son trực tuyến.');
               openModal('auth');
-              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm Thử Son AR 60 FPS.' });
+              addToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm thử màu son.' });
               return;
             }
             openModal('try-on', { product: p });
@@ -480,25 +487,31 @@ export default function App() {
           >
         {activeView === 'profile' ? (
           <div style={{ marginTop: '20px' }}>
-            <AccountProfileView
-              user={currentUser}
-              onUpdateUser={(updated) => {
-                setCurrentUser(updated);
-                localStorage.setItem('aura_current_user', JSON.stringify(updated));
-              }}
-              onAddToast={addToast}
-              onNavigateHome={() => navigateTo({ view: 'home' })}
-              onLogout={handleLogout}
-            />
+            <React.Suspense fallback={<div className="aura-shimmer-skeleton rounded-3xl h-96 w-full my-6" />}>
+              <AccountProfileView
+                user={currentUser}
+                onUpdateUser={(updated) => {
+                  setCurrentUser(updated);
+                  localStorage.setItem('aura_current_user', JSON.stringify(updated));
+                }}
+                onAddToast={addToast}
+                onNavigateHome={() => navigateTo({ view: 'home' })}
+                onLogout={handleLogout}
+              />
+            </React.Suspense>
           </div>
                 ) : activeView === 'admin' ? (
           currentUser?.role === 'ADMIN' ? (
             <div style={{ marginTop: '24px' }}>
-              <AdminZone
-                activeTab={adminTab}
-                onTabChange={(tab) => navigateTo({ view: 'admin', adminTab: tab })}
-                onNavigateHome={() => navigateTo({ view: 'home' })}
-              />
+              <React.Suspense fallback={<div className="aura-shimmer-skeleton rounded-3xl h-96 w-full my-6" />}>
+                <AdminZone
+                  user={currentUser}
+                  onAddToast={addToast}
+                  activeTab={adminTab}
+                  onTabChange={(tab) => navigateTo({ view: 'admin', adminTab: tab })}
+                  onNavigateHome={() => navigateTo({ view: 'home' })}
+                />
+              </React.Suspense>
             </div>
           ) : (
             <div style={{ padding: '60px 16px', maxWidth: '580px', margin: '40px auto', textAlign: 'center' }}>
@@ -526,13 +539,15 @@ export default function App() {
         ) : activeView === 'seller' ? (
           currentUser?.role === 'SELLER' ? (
             <div style={{ marginTop: '24px' }}>
-              <SellerZone
-                user={currentUser}
-                activeTab={sellerTab}
-                onTabChange={(tab) => navigateTo({ view: 'seller', sellerTab: tab })}
-                onNavigateHome={() => navigateTo({ view: 'home' })}
-                onAddToast={addToast}
-              />
+              <React.Suspense fallback={<div className="aura-shimmer-skeleton rounded-3xl h-96 w-full my-6" />}>
+                <SellerZone
+                  user={currentUser}
+                  activeTab={sellerTab}
+                  onTabChange={(tab) => navigateTo({ view: 'seller', sellerTab: tab })}
+                  onNavigateHome={() => navigateTo({ view: 'home' })}
+                  onAddToast={addToast}
+                />
+              </React.Suspense>
             </div>
           ) : (
             <div style={{ padding: '60px 16px', maxWidth: '580px', margin: '40px auto', textAlign: 'center' }}>
@@ -678,12 +693,12 @@ export default function App() {
         onOpenAiChat={() => {
           if (!currentUser) {
             setPendingIntent({ type: 'openAiChat' });
-            setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện và chẩn đoán da cùng Trợ Lý AI.');
+            setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện và tư vấn cùng Chuyên Gia Da Liễu.');
             openModal('auth');
-            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để sử dụng Trợ Lý AI Da Liễu.' });
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để trò chuyện cùng Chuyên Gia Da Liễu.' });
             return;
           }
-          const chatBtn = document.querySelector('[aria-label="Mở Trợ Lý AI"]');
+          const chatBtn = document.querySelector('[aria-label="Mở Chuyên Gia Tư Vấn"]');
           if (chatBtn) chatBtn.click();
         }}
       />
@@ -735,15 +750,15 @@ export default function App() {
           }
         }}
         onOpenAuthModal={() => {
-          setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện cùng Dược Sĩ Da Liễu AI.');
+          setAuthContextMessage('Vui lòng đăng nhập tài khoản Aura để trò chuyện cùng Chuyên Gia Da Liễu.');
           openModal('auth');
         }}
         onOpenTryOn={(product) => {
           if (!currentUser) {
             setPendingIntent({ type: 'openModal', modalName: 'try-on', meta: { product } });
-            setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Buồng Thử Son 3D & AR Virtual Try-On 60 FPS.');
+            setAuthContextMessage('Vui lòng đăng nhập để trải nghiệm Gương Thử Màu Son trực tuyến.');
             openModal('auth');
-            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để thử son AR 60 FPS.' });
+            addToast({ type: 'warning', message: 'Vui lòng đăng nhập để thử màu son trực tuyến.' });
             return;
           }
           openModal('try-on', { product });

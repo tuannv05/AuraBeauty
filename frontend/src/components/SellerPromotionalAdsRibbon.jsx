@@ -70,7 +70,7 @@ const PROMOTIONAL_DEALS = [
     badgeText: 'Tài Trợ • 3CE Korea',
     badgeType: 'sponsored',
     title: 'Phấn Má Hồng 3CE Mood Recipe Face Blush — Peach Splash Trendy',
-    highlight: 'Ưu Đãi Tuần Lễ Vàng • Thử Màu AR 3D Trực Tiếp',
+    highlight: 'Ưu Đãi Tuần Lễ Vàng • Thử Màu Son Trực Tiếp',
     price: 285000,
     originalPrice: 380000,
     discountPercent: 25,
@@ -327,7 +327,7 @@ export default function SellerPromotionalAdsRibbon({
               }}
             >
               <Camera size={13} />
-              <span>Thử màu AR</span>
+              <span>Thử màu</span>
             </button>
           )}
 

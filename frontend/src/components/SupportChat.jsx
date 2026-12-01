@@ -376,7 +376,7 @@ export default function SupportChat({
     id: 'msg-welcome',
     sender: 'ai',
     time: 'Vừa xong',
-    text: `✨ **Xin chào ${user?.name ? user.name : 'bạn'}!** Tôi là **Dược Sĩ Da Liễu AI & Chuyên Viên CSKH của Aura Beauty Mall**.
+    text: `✨ **Xin chào ${user?.name ? user.name : 'bạn'}!** Tôi là **Chuyên Gia Da Liễu & CSKH của Aura Beauty Mall**.
 
 Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y khoa:
 • **Bắt bệnh & xây dựng Routine**: Chẩn đoán theo loại da và thành phần INCI an toàn.
@@ -393,8 +393,20 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
+    const checkCartOrCheckout = () => {
+      const qs = typeof window !== 'undefined' ? window.location.search : '';
+      if (qs.includes('view=cart') || qs.includes('view=checkout')) {
+        setShowPreview(false);
+      }
+    };
+    checkCartOrCheckout();
+    window.addEventListener('popstate', checkCartOrCheckout);
+    return () => window.removeEventListener('popstate', checkCartOrCheckout);
+  }, []);
+
+  useEffect(() => {
     if (showPreview) {
-      const timer = setTimeout(() => setShowPreview(false), 9000);
+      const timer = setTimeout(() => setShowPreview(false), 5000);
       return () => clearTimeout(timer);
     }
   }, [showPreview]);
@@ -409,7 +421,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
       if (onAddToast) {
         onAddToast({
           type: 'warning',
-          message: 'Vui lòng đăng nhập tài khoản Aura để trò chuyện và chẩn đoán da cùng Dược Sĩ Da Liễu AI.'
+          message: 'Vui lòng đăng nhập tài khoản Aura để trò chuyện và tư vấn cùng Chuyên Gia Da Liễu.'
         });
       }
       return;
@@ -474,7 +486,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
           if (onAddToast) {
             onAddToast({
               type: 'info',
-              message: `Đang khởi động camera AR Thử màu son 60 FPS cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
+              message: `Đang mở gương thử màu son cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
             });
           }
         }
@@ -609,6 +621,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
       {/* Floating Chat Trigger Button */}
       {!hideFloatingTrigger && !isOpen && (
         <div
+          className="aura-support-chat-fab"
           style={{
             position: 'fixed',
             bottom: '24px',
@@ -623,11 +636,12 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
           {/* Message Preview Toast */}
           {showPreview && !isOpen && (
             <div
+              className="aura-support-chat-preview"
               onClick={handleOpenChat}
               style={{
                 background: '#0f172a',
                 color: '#ffffff',
-                padding: '11px 16px',
+                padding: '11px 32px 11px 16px',
                 borderRadius: '16px',
                 fontSize: '13px',
                 boxShadow: '0 12px 28px -5px rgba(0, 0, 0, 0.35)',
@@ -636,19 +650,52 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
+                position: 'relative',
                 border: '1px solid rgba(255,255,255,0.15)',
                 animation: 'scaleUp 200ms ease'
               }}
             >
+              <button
+                type="button"
+                aria-label="Đóng gợi ý tư vấn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowPreview(false);
+                }}
+                style={{
+                  position: 'absolute',
+                  top: '6px',
+                  right: '8px',
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#94a3b8',
+                  cursor: 'pointer',
+                  padding: '2px',
+                  lineHeight: 1
+                }}
+              >
+                <X size={13} />
+              </button>
               <div style={{ background: '#ec4899', padding: '6px', borderRadius: '50%', flexShrink: 0, display: 'flex' }}>
                 <Sparkles size={14} style={{ color: '#ffffff' }} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '12px', color: '#f472b6' }}>Dược Sĩ AI Đang Trực Tuyến</div>
+                <div style={{ fontWeight: 700, fontSize: '12px', color: '#f472b6' }}>Chuyên Gia Đang Trực Tuyến</div>
                 <div style={{ fontSize: '12px', color: '#cbd5e1' }}>Cần tư vấn routine chuẩn y khoa hay tra cứu đơn không bạn?</div>
               </div>
             </div>
           )}
+          <style>{`
+            @media (max-width: 768px) {
+              .aura-support-chat-fab {
+                bottom: 76px !important;
+                right: 14px !important;
+              }
+              .aura-support-chat-preview {
+                display: none !important;
+              }
+            }
+          `}</style>
 
           <button
             onClick={handleOpenChat}
@@ -667,7 +714,8 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               border: 'none',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease'
             }}
-            title="Tư vấn Dược Sĩ AI & CSKH Aura Beauty Mall"
+            aria-label="Mở Chuyên Gia Tư Vấn"
+            title="Tư vấn Chuyên Gia Da Liễu & CSKH Aura Beauty Mall"
             onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.08)')}
             onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
           >
@@ -761,11 +809,11 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               </div>
               <div>
                 <h4 style={{ fontSize: '15px', fontWeight: 750, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  Dược Sĩ AI Aura Beauty Mall
+                  Chuyên Gia Da Liễu Aura
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
                 </h4>
                 <p style={{ fontSize: '11px', color: '#94a3b8', margin: '2px 0 0 0' }}>
-                  RAG Da Liễu Y Khoa & CSKH Toàn Sàn 24/7
+                  Tư Vấn Da Liễu & CSKH Toàn Sàn 24/7
                 </p>
               </div>
             </div>
@@ -1007,7 +1055,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                                 }}
                               >
                                 <RefreshCw size={13} className="animate-spin" />
-                                <span>Dược Sĩ AI đang tư vấn thích ứng (Adaptive Cognitive RAG)...</span>
+                                <span>Chuyên gia đang tổng hợp gợi ý phù hợp cho bạn...</span>
                               </div>
                               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                                 {(modeInfo?.blueprint?.thinkingSteps || ['Nhận diện ý định hội thoại...', 'Tra cứu đồ thị tri thức INCI...', 'Kiểm định an toàn da liễu...']).map((step, sIdx) => (
@@ -1034,7 +1082,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                           {formatMessageContent(cleanedText, isAi) || (isStreaming ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', padding: '6px 0' }}>
                               <RefreshCw size={14} className="animate-spin" />
-                              <span>Dược sĩ AI đang phân tích dữ liệu y khoa & tìm kiếm giải pháp...</span>
+                              <span>Chuyên gia đang phân tích và tìm giải pháp phù hợp...</span>
                             </div>
                           ) : null)}
 
@@ -1104,7 +1152,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 750, color: '#0f172a' }}>
                                   <Network size={14} style={{ color: '#ec4899' }} />
-                                  <span>Đồ Thị Tri Thức Hoạt Chất (Graphify INCI Engine)</span>
+                                  <span>Phân Tích Tương Tác Hoạt Chất INCI</span>
                                 </div>
                                 <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#10b981', background: '#ecfdf5', padding: '2px 6px', borderRadius: '8px', border: '1px solid #a7f3d0' }}>
                                   Đã kiểm định an toàn

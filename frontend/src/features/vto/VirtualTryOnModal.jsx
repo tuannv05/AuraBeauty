@@ -638,7 +638,7 @@ export default function VirtualTryOnModal({
     itemsToAdd.forEach(item => onAddToCart(item));
     onAddToast?.({
       type: 'success',
-      message: `Đã thêm trọn bộ ${itemsToAdd.length} món trang điểm AR vào giỏ hàng!`
+      message: `Đã thêm trọn bộ ${itemsToAdd.length} món trang điểm vào giỏ hàng!`
     });
   };
 
@@ -805,7 +805,7 @@ export default function VirtualTryOnModal({
                     letterSpacing: '0.02em'
                   }}
                 >
-                  Aura Beauty Atelier — AR 3D
+                  Gương Thử Màu Aura Beauty
                 </h2>
                 <span
                   style={{
@@ -820,7 +820,7 @@ export default function VirtualTryOnModal({
                     border: '1px solid rgba(212, 175, 106, 0.35)'
                   }}
                 >
-                  478 Mesh PBR
+                  Thử Màu Trực Tuyến
                 </span>
               </div>
               <p style={{ fontSize: '11.5px', color: '#B4A599', margin: '1px 0 0 0' }}>
@@ -930,7 +930,7 @@ export default function VirtualTryOnModal({
                   color: mode === 'camera' ? '#FFFDF9' : '#B4A599'
                 }}
               >
-                <Camera size={13} /> Webcam
+                <Camera size={13} /> Camera
               </button>
             </div>
 
@@ -982,7 +982,7 @@ export default function VirtualTryOnModal({
             <button
               type="button"
               onClick={() => { stopCamera(); onClose(); }}
-              aria-label="Đóng buồng thử son AR"
+              aria-label="Đóng gương thử màu"
               title="Đóng (ESC)"
               style={{
                 width: '34px',
@@ -1225,7 +1225,7 @@ export default function VirtualTryOnModal({
                       pointerEvents: 'none'
                     }}
                   >
-                    Đã trang điểm AR
+                    Sau trang điểm
                   </div>
                   <div
                     style={{
@@ -1748,7 +1748,7 @@ export default function VirtualTryOnModal({
                   }}
                 >
                   <Bot size={15} />
-                  <span>Hỏi Chuyên Gia AI: Màu này có hợp {UNDERTONE_VI[detectedSkin.undertone] || detectedSkin.undertone}?</span>
+                  <span>Hỏi Chuyên Gia: Màu này có hợp {UNDERTONE_VI[detectedSkin.undertone] || detectedSkin.undertone}?</span>
                 </button>
               )}
             </div>
@@ -1825,7 +1825,7 @@ export default function VirtualTryOnModal({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Bot size={18} style={{ color: '#D4AF6A' }} />
-                  <div style={{ fontSize: '12.5px', fontWeight: 750 }}>Chuyên Gia Phối Màu & Da Liễu AI</div>
+                  <div style={{ fontSize: '12.5px', fontWeight: 750 }}>Chuyên Gia Phối Màu & Da Liễu</div>
                 </div>
                 <button
                   type="button"
@@ -1856,7 +1856,7 @@ export default function VirtualTryOnModal({
                 {isAiStreaming && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#E8CFA0', fontSize: '11.5px', fontStyle: 'italic' }}>
                     <Sparkle size={12} />
-                    <span>AI đang phản hồi trực tiếp...</span>
+                    <span>Chuyên gia đang phản hồi...</span>
                   </div>
                 )}
               </div>
@@ -1873,7 +1873,7 @@ export default function VirtualTryOnModal({
                   justifyContent: 'space-between'
                 }}
               >
-                <span>Aura AI Beauty Advisor</span>
+                <span>Chuyên Gia Tư Vấn Aura</span>
                 <button
                   type="button"
                   onClick={handleAskAiAdvisor}

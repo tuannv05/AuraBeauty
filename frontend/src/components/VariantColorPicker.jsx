@@ -182,7 +182,7 @@ export default function VariantColorPicker({
               className="sm:hidden"
             >
               <Sparkles size={11} style={{ color: '#C5A059' }} />
-              <span>AR</span>
+              <span>Thử</span>
             </button>
           )}
         </div>
@@ -396,10 +396,10 @@ export default function VariantColorPicker({
                 boxShadow: '0 2px 6px rgba(197, 160, 89, 0.12)',
                 transition: 'all 150ms ease'
               }}
-              title="Thử trực tiếp màu này trên gương AR MediaPipe 3D"
+              title="Thử trực tiếp màu này trên gương"
             >
               <Sparkles size={14} style={{ color: '#C5A059' }} />
-              <span>Thử Màu AR 3D</span>
+              <span>Thử Màu Trực Tiếp</span>
             </button>
           )}
         </div>

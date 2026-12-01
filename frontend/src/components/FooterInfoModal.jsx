@@ -17,12 +17,12 @@ export function FooterInfoModal({
   const ARTICLES = {
     'gioi-thieu': {
       title: 'Giới Thiệu Về Aura Beauty Mall',
-      subtitle: 'Sàn Thương Mại Điện Tử Mỹ Phẩm Đa Người Bán & AI Da Liễu Hàng Đầu',
+      subtitle: 'Sàn Thương Mại Điện Tử Mỹ Phẩm Chính Hãng Hàng Đầu',
       icon: Award,
       content: (
         <div>
           <p style={{ lineHeight: 1.7, color: '#334155', marginBottom: '14px' }}>
-            <strong>Aura Beauty Mall (WebBanMP)</strong> là nền tảng thương mại điện tử chuyên biệt về mỹ phẩm và chăm sóc sắc đẹp chính hãng, tiên phong tại Việt Nam ứng dụng trí tuệ nhân tạo (AI RAG) và thực tế ảo AR trong tư vấn da liễu.
+            <strong>Aura Beauty Mall</strong> là điểm đến mua sắm chuyên biệt về mỹ phẩm và chăm sóc sắc đẹp chính hãng, tiên phong mang đến trải nghiệm thử màu trực tuyến và tư vấn da liễu chuyên sâu tại Việt Nam.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', margin: '16px 0' }}>
             <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
@@ -31,7 +31,7 @@ export function FooterInfoModal({
             </div>
             <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
               <strong style={{ color: '#0ea5e9', display: 'block', marginBottom: '4px' }}>💎 Tầm Nhìn</strong>
-              <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0 }}>Trở thành hệ sinh thái Beauty-Tech toàn diện nhất Đông Nam Á với hơn 500+ thương hiệu cao cấp.</p>
+              <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0 }}>Trở thành điểm đến làm đẹp đẳng cấp nhất Đông Nam Á với hơn 500+ thương hiệu cao cấp.</p>
             </div>
           </div>
           <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.6 }}>
@@ -53,7 +53,7 @@ export function FooterInfoModal({
           <ul style={{ paddingLeft: '20px', lineHeight: 1.7, color: '#475569', fontSize: '13px', marginBottom: '16px' }}>
             <li><strong>Giấy Công Bố Mỹ Phẩm (CBMP):</strong> 100% sản phẩm bày bán phải có số tiếp nhận Phiếu công bố sản phẩm mỹ phẩm do Cục Quản lý Dược hoặc Sở Y Tế cấp còn hiệu lực.</li>
             <li><strong>Nhãn phụ tiếng Việt:</strong> Bắt buộc có thông tin đơn vị nhập khẩu, thành phần công thức chuẩn quốc tế INCI, số lô sản xuất, hạn sử dụng rõ ràng.</li>
-            <li><strong>Chặn hoàn toàn chất cấm:</strong> Hệ thống AI INCI Scanner tự động rà soát và chặn đứng các sản phẩm chứa Corticoid, Thủy ngân, Hydroquinone vượt ngưỡng.</li>
+            <li><strong>Chặn hoàn toàn chất cấm:</strong> Hệ thống kiểm duyệt tự động rà soát và chặn đứng các sản phẩm chứa Corticoid, Thủy ngân, Hydroquinone vượt ngưỡng.</li>
           </ul>
         </div>
       )
@@ -78,7 +78,7 @@ export function FooterInfoModal({
     },
     'tuyen-dung': {
       title: 'Tuyển Dụng & Gia Nhập Đội Ngũ Aura Beauty',
-      subtitle: 'Xây Dựng Tương Lai Của Ngành Beauty-Tech Tại Việt Nam',
+      subtitle: 'Xây Dựng Tương Lai Của Ngành Làm Đẹp Tại Việt Nam',
       icon: Briefcase,
       content: (
         <div>
@@ -87,7 +87,7 @@ export function FooterInfoModal({
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
             {[
-              { pos: 'Senior AI Engineer (Computer Vision & VTO)', dept: 'Khối Công Nghệ', loc: 'TP.HCM / Remote' },
+              { pos: 'Senior Computer Vision & Virtual Try-On Engineer', dept: 'Khối Công Nghệ', loc: 'TP.HCM / Remote' },
               { pos: 'Chuyên Viên Thẩm Định Bảng Thành Phần INCI', dept: 'Khối Y Khoa & Dược Phẩm', loc: 'TP.HCM' },
               { pos: 'Key Account Manager (Thương Hiệu Mall)', dept: 'Khối Kinh Doanh Sàn', loc: 'Hà Nội / TP.HCM' }
             ].map((j, idx) => (
@@ -106,22 +106,22 @@ export function FooterInfoModal({
     },
     'huong-dan-mua-hang': {
       title: 'Hướng Dẫn Mua Hàng & Chọn Shade Màu Son / Phấn',
-      subtitle: 'Quy Trình Mua Sắm Chuẩn Khoa Học & Trải Nghiệm Thử Màu AR',
+      subtitle: 'Quy Trình Mua Sắm Chuẩn Khoa Học & Trải Nghiệm Thử Màu Trực Tuyến',
       icon: BookOpen,
       content: (
         <div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px', color: '#475569', lineHeight: 1.6 }}>
             <div style={{ background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <strong style={{ color: '#0f172a' }}>Bước 1: Tìm kiếm & Lọc theo Da Liễu</strong>
-              <p style={{ margin: '4px 0 0 0' }}>Sử dụng bộ lọc 8 phân hệ Facet Search (Loại da Oily/Dry, Vấn đề mụn/thâm, Hoạt chất INCI) để chọn sản phẩm chuẩn cho làn da của bạn.</p>
+              <strong style={{ color: '#0f172a' }}>Bước 1: Tìm kiếm & Lọc theo Nhu Cầu Da</strong>
+              <p style={{ margin: '4px 0 0 0' }}>Sử dụng bộ lọc chi tiết (Loại da dầu/khô, Vấn đề mụn/thâm, Hoạt chất INCI) để chọn sản phẩm chuẩn cho làn da của bạn.</p>
             </div>
             <div style={{ background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <strong style={{ color: '#0f172a' }}>Bước 2: Bấm "Thử Màu AR (VTO)" để chọn đúng Shade</strong>
-              <p style={{ margin: '4px 0 0 0' }}>Bật camera trên điện thoại hoặc máy tính để son hoặc phấn nền hiển thị chân thực 1:1 trên khuôn mặt bạn trước khi quyết định đặt hàng.</p>
+              <strong style={{ color: '#0f172a' }}>Bước 2: Bấm "Thử Màu" để chọn đúng Shade</strong>
+              <p style={{ margin: '4px 0 0 0' }}>Bật camera trên điện thoại hoặc máy tính để ướm thử sắc son hoặc phấn nền trực tiếp trên khuôn mặt trước khi đặt hàng.</p>
             </div>
             <div style={{ background: '#f8fafc', padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <strong style={{ color: '#0f172a' }}>Bước 3: Thanh Toán An Toàn Qua Ký Quỹ Escrow</strong>
-              <p style={{ margin: '4px 0 0 0' }}>Chọn thanh toán COD hoặc trực tuyến qua VietQR/Visa/MoMo. Tiền của bạn được giữ an toàn trên tài khoản Escrow cho tới khi bạn nhận và kiểm tra hàng hài lòng.</p>
+              <strong style={{ color: '#0f172a' }}>Bước 3: Thanh Toán An Toàn Được Bảo Vệ</strong>
+              <p style={{ margin: '4px 0 0 0' }}>Chọn thanh toán COD hoặc trực tuyến qua VietQR/Visa/MoMo. Tiền của bạn được bảo vệ an toàn bởi Aura Mall cho tới khi bạn nhận và kiểm tra hàng hài lòng.</p>
             </div>
           </div>
         </div>
@@ -173,10 +173,10 @@ export function FooterInfoModal({
       content: (
         <div>
           <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.6, marginBottom: '14px' }}>
-            Aura Beauty Mall cam kết bảo mật tuyệt đối dữ liệu sinh trắc học khuôn mặt từ tính năng Virtual Try-On và hồ sơ tình trạng da liễu của người dùng:
+            Aura Beauty Mall cam kết bảo mật tuyệt đối dữ liệu hình ảnh khuôn mặt khi dùng tính năng Thử Màu Trực Tuyến và hồ sơ tình trạng da liễu của người dùng:
           </p>
           <ul style={{ paddingLeft: '20px', lineHeight: 1.7, color: '#475569', fontSize: '13px' }}>
-            <li><strong>Dữ liệu khuôn mặt AR:</strong> Thuật toán MediaPipe xử lý 468 điểm mốc hoàn toàn trực tiếp trên trình duyệt (Client-side), không truyền video hay hình ảnh khuôn mặt về máy chủ.</li>
+            <li><strong>Dữ liệu hình ảnh khi thử màu:</strong> Hình ảnh được xử lý tức thì ngay trên thiết bị của bạn, tuyệt đối không lưu trữ hay truyền video, hình ảnh khuôn mặt về máy chủ.</li>
             <li><strong>Mã hóa chuẩn PCI-DSS:</strong> Thông tin thanh toán và thẻ ngân hàng được mã hóa tokenization 256-bit, không lưu trữ mã CVV/CVC.</li>
             <li><strong>Quyền kiểm soát của người dùng:</strong> Bạn có toàn quyền xem, xuất hoặc yêu cầu xóa vĩnh viễn hồ sơ da liễu trong mục Cài Đặt Tài Khoản.</li>
           </ul>
@@ -194,8 +194,8 @@ export function FooterInfoModal({
           </p>
           <ul style={{ paddingLeft: '20px', lineHeight: 1.7, color: '#475569', fontSize: '13px', marginBottom: '18px' }}>
             <li>Cấp huy hiệu <strong>OFFICIAL MALL</strong> chính thức bảo chứng uy tín.</li>
-            <li>Hỗ trợ tích hợp công nghệ thử màu ảo AR cho toàn bộ bảng màu son và phấn của hãng.</li>
-            <li>Định tuyến thông minh kho bãi Smart Routing và đối soát dòng tiền tự động qua Sổ cái kép.</li>
+            <li>Hỗ trợ tích hợp tính năng thử màu trực tuyến cho toàn bộ bảng màu son và phấn của hãng.</li>
+            <li>Điều phối kho bãi thông minh và đối soát dòng tiền tự động minh bạch.</li>
           </ul>
           <div style={{ display: 'flex', gap: '10px' }}>
             <SpringButton
@@ -218,7 +218,7 @@ export function FooterInfoModal({
       content: (
         <div>
           <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.6, marginBottom: '14px' }}>
-            Sàn áp dụng cơ chế phân chia doanh thu cố định và minh bạch qua hệ thống Sổ Cái Kép Kế Toán (Double-Entry Ledger):
+            Sàn áp dụng cơ chế phân chia doanh thu cố định và minh bạch theo chuẩn kế toán tự động:
           </p>
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', marginBottom: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '13px' }}>
@@ -246,35 +246,23 @@ export function FooterInfoModal({
             Các hướng dẫn quan trọng giúp Seller đạt doanh số cao và giữ vững điểm đánh giá Shop 4.9★:
           </p>
           <ol style={{ paddingLeft: '20px', lineHeight: 1.7, color: '#475569', fontSize: '13px' }}>
-            <li><strong>Minh bạch số lô và HSD:</strong> Luôn cập nhật đúng số lô (Lot No) và hạn sử dụng (EXP) theo chuẩn FEFO. Tuyệt đối không gửi hàng cận date dưới 6 tháng cho khách trừ khi có ghi chú xả kho.</li>
+            <li><strong>Minh bạch số lô và HSD:</strong> Luôn cập nhật đúng số lô (Lot No) và hạn sử dụng (EXP) mới nhất. Tuyệt đối không gửi hàng cận date dưới 6 tháng cho khách trừ khi có ghi chú xả kho.</li>
             <li><strong>Chụp ảnh rõ ràng tem phụ:</strong> Hình ảnh sản phẩm phải có tối thiểu 1 ảnh chụp rõ nhãn phụ tiếng Việt và số tiếp nhận CBMP.</li>
-            <li><strong>Tư vấn chuẩn da liễu:</strong> Sử dụng công cụ AI INCI Assistant để giải thích đúng nồng độ hoạt chất (ví dụ: Salicylic Acid 2% dành cho da dầu mụn).</li>
+            <li><strong>Tư vấn chuẩn da liễu:</strong> Sử dụng bảng phân tích thành phần INCI để giải thích đúng nồng độ hoạt chất (ví dụ: Salicylic Acid 2% dành cho da dầu mụn).</li>
           </ol>
         </div>
       )
     },
     'api-kho-van': {
-      title: 'Hệ Thống API Kết Nối Kho Vận (OpenAPI Mẫu)',
-      subtitle: 'Tích Hợp Tự Động Với ERP, POS KiotViet, Sapo, Haravan, WMS',
+      title: 'Giải Pháp Kết Nối Kho Vận Đối Tác',
+      subtitle: 'Đồng Bộ Tồn Kho & Đơn Hàng Cho Thương Hiệu Và Nhà Bán Hàng',
       icon: Code2,
       content: (
         <div>
           <p style={{ fontSize: '13px', color: '#334155', lineHeight: 1.6, marginBottom: '12px' }}>
-            Aura Beauty Mall cung cấp chuẩn kết nối RESTful API & Webhook thời gian thực cho các đối tác quản lý kho vận:
+            Aura Beauty Mall hỗ trợ đồng bộ tồn kho và đơn hàng tự động cho các đối tác quản lý kho vận lớn, đảm bảo cập nhật số lượng và trạng thái giao nhận tức thì.
           </p>
-          <div style={{ background: '#0f172a', color: '#38bdf8', borderRadius: '10px', padding: '14px', fontFamily: 'monospace', fontSize: '11.5px', overflowX: 'auto', marginBottom: '14px' }}>
-            <span style={{ color: '#94a3b8' }}>// OpenAPI 3.0 Webhook Order Created Spec</span><br />
-            POST /api/v1/webhooks/orders.split<br />
-            Headers: Authorization: Bearer &#123;SELLER_API_KEY&#125;<br />
-            &#123;<br />
-            &nbsp;&nbsp;"event": "SUB_ORDER_ASSIGNED",<br />
-            &nbsp;&nbsp;"subOrderId": "SUB-8821",<br />
-            &nbsp;&nbsp;"shopId": "shop-001",<br />
-            &nbsp;&nbsp;"warehouseRouting": "WH_SOUTH_HCM",<br />
-            &nbsp;&nbsp;"items": [&#123; "sku": "INNI-GT-80ML", "qty": 1 &#125;]<br />
-            &#125;
-          </div>
-          <p style={{ fontSize: '12.5px', color: '#64748b' }}>Tài liệu Swagger UI tích hợp sẵn tại cổng lập trình viên: <code>https://developer.aurabeauty.vn/docs</code></p>
+          <p style={{ fontSize: '12.5px', color: '#64748b' }}>Liên hệ đội ngũ đối tác kỹ thuật qua email: <code>partner@aurabeauty.vn</code> để được cấp tài liệu tích hợp chi tiết.</p>
         </div>
       )
     },
@@ -301,7 +289,7 @@ export function FooterInfoModal({
     },
     'pci-dss': {
       title: 'Chứng Chỉ Bảo Mật Thanh Toán PCI-DSS Level 1',
-      subtitle: 'Tiêu Chuẩn Bảo Mật Dữ Liệu Thẻ Quốc Tế & Quỹ Ký Quỹ Escrow',
+      subtitle: 'Tiêu Chuẩn Bảo Mật Dữ Liệu Thẻ Quốc Tế & Bảo Vệ Người Mua',
       icon: ShieldCheck,
       content: (
         <div>
@@ -325,7 +313,7 @@ export function FooterInfoModal({
             { q: 'Làm sao để biết mỹ phẩm tôi mua là 100% chính hãng?', a: 'Tất cả sản phẩm đều có số tiếp nhận CBMP của Bộ Y Tế in trên nhãn phụ và tem vỡ chống giả có thể quét mã QR xác thực.' },
             { q: 'Nếu da tôi bị kích ứng sau khi dùng thì xử lý thế nào?', a: 'Ngừng sử dụng ngay và liên hệ hotline 1900 6868 hoặc mục Khiếu nại để được Bác sĩ tư vấn làm dịu và hoàn tiền 100% trong 7 ngày.' },
             { q: 'Thời gian giao hàng là bao lâu?', a: 'Giao hỏa tốc 2 giờ tại nội thành Hà Nội & TP.HCM. Các tỉnh thành khác giao từ 1 - 3 ngày làm việc.' },
-            { q: 'Tính năng Thử Màu AR có tính phí không?', a: 'Tính năng Thử màu thực tế ảo (Virtual Try-On) và AI Soi da hoàn toàn miễn phí cho tất cả người dùng.' }
+            { q: 'Tính năng Thử Màu Trực Tuyến có tính phí không?', a: 'Tính năng Thử màu son/phấn và Phân tích làn da hoàn toàn miễn phí cho tất cả người dùng.' }
           ].map((item, idx) => (
             <div key={idx} style={{ background: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <strong style={{ fontSize: '13px', color: '#0f172a', display: 'block', marginBottom: '4px' }}>❓ {item.q}</strong>

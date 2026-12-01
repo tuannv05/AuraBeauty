@@ -1,6 +1,7 @@
 package com.cosmetics.account.application;
 
 import com.cosmetics.account.adapter.out.jwt.JwtTokenProvider;
+import com.cosmetics.account.adapter.out.persistence.RefreshTokenRepository;
 import com.cosmetics.account.adapter.out.persistence.ShopEntity;
 import com.cosmetics.account.adapter.out.persistence.ShopRepository;
 import com.cosmetics.account.adapter.out.persistence.UserEntity;
@@ -13,7 +14,12 @@ import jakarta.enterprise.context.ApplicationScoped;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import reactor.core.publisher.Mono;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,17 +27,29 @@ import java.util.UUID;
 public class AuthService {
     private final UserRepository userRepository;
     private final ShopRepository shopRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
 
     public AuthService(UserRepository userRepository,
                        ShopRepository shopRepository,
+                       RefreshTokenRepository refreshTokenRepository,
                        PasswordEncoder passwordEncoder,
                        JwtTokenProvider tokenProvider) {
         this.userRepository = userRepository;
         this.shopRepository = shopRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
         this.passwordEncoder = passwordEncoder;
         this.tokenProvider = tokenProvider;
+    }
+
+    private String hashToken(String raw) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(md.digest(raw.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            return Integer.toHexString(raw.hashCode());
+        }
     }
 
     public Mono<AuthResponse> register(RegisterRequest request) {
@@ -60,6 +78,10 @@ public class AuthService {
                                 List<String> roles = Arrays.stream(rolesStr.split(",")).toList();
                                 String accessToken = tokenProvider.generateAccessToken(savedUser.getId(), savedUser.getEmail(), roles);
                                 String refreshToken = tokenProvider.generateRefreshToken(savedUser.getId());
+                                Instant exp = Instant.now().plus(7, ChronoUnit.DAYS);
+
+                                Mono<Void> persistToken = refreshTokenRepository.saveToken(hashToken(refreshToken), savedUser.getId(), exp);
+                                AuthResponse response = new AuthResponse(savedUser.getId(), savedUser.getEmail(), savedUser.getFullName(), roles, accessToken, refreshToken);
 
                                 if (isSeller) {
                                     String sName = (request.getShopName() != null && !request.getShopName().isBlank())
@@ -74,10 +96,11 @@ public class AuthService {
                                             "DKKD-" + Math.floor(100000 + Math.random() * 900000)
                                     );
                                     return shopRepository.save(shop)
-                                            .thenReturn(new AuthResponse(savedUser.getId(), savedUser.getEmail(), savedUser.getFullName(), roles, accessToken, refreshToken));
+                                            .then(persistToken)
+                                            .thenReturn(response);
                                 }
 
-                                return Mono.just(new AuthResponse(savedUser.getId(), savedUser.getEmail(), savedUser.getFullName(), roles, accessToken, refreshToken));
+                                return persistToken.thenReturn(response);
                             });
                 }));
     }
@@ -94,23 +117,46 @@ public class AuthService {
                             .toList();
                     String accessToken = tokenProvider.generateAccessToken(user.getId(), user.getEmail(), roles);
                     String refreshToken = tokenProvider.generateRefreshToken(user.getId());
-                    return Mono.just(new AuthResponse(user.getId(), user.getEmail(), user.getFullName(), roles, accessToken, refreshToken));
+                    Instant exp = Instant.now().plus(7, ChronoUnit.DAYS);
+                    return refreshTokenRepository.saveToken(hashToken(refreshToken), user.getId(), exp)
+                            .thenReturn(new AuthResponse(user.getId(), user.getEmail(), user.getFullName(), roles, accessToken, refreshToken));
                 });
     }
 
     public Mono<AuthResponse> refreshToken(String refreshToken) {
-        if (!tokenProvider.validateToken(refreshToken)) {
+        if (refreshToken == null || refreshToken.isBlank() || !tokenProvider.validateToken(refreshToken)) {
             return Mono.error(new BusinessException(401, "AUTH_002", "Refresh token không hợp lệ hoặc đã hết hạn"));
         }
         UUID userId = tokenProvider.getUserId(refreshToken);
-        return userRepository.findById(userId)
-                .switchIfEmpty(Mono.error(new BusinessException(401, "AUTH_003", "Người dùng không tồn tại")))
-                .map(user -> {
-                    List<String> roles = Arrays.stream(user.getRoles().split(","))
-                            .map(String::trim)
-                            .toList();
-                    String newAccessToken = tokenProvider.generateAccessToken(user.getId(), user.getEmail(), roles);
-                    return new AuthResponse(user.getId(), user.getEmail(), user.getFullName(), roles, newAccessToken, refreshToken);
+        String oldHash = hashToken(refreshToken);
+
+        return refreshTokenRepository.isActive(oldHash)
+                .flatMap(active -> {
+                    if (!Boolean.TRUE.equals(active)) {
+                        // Reuse or revoked token detected: invalidate all user sessions for security
+                        return refreshTokenRepository.revokeAllForUser(userId)
+                                .then(Mono.error(new BusinessException(401, "AUTH_002", "Refresh token đã bị thu hồi hoặc sử dụng lại")));
+                    }
+                    return refreshTokenRepository.revokeToken(oldHash)
+                            .then(userRepository.findById(userId))
+                            .switchIfEmpty(Mono.error(new BusinessException(401, "AUTH_003", "Người dùng không tồn tại")))
+                            .flatMap(user -> {
+                                List<String> roles = Arrays.stream(user.getRoles().split(","))
+                                        .map(String::trim)
+                                        .toList();
+                                String newAccessToken = tokenProvider.generateAccessToken(user.getId(), user.getEmail(), roles);
+                                String newRefreshToken = tokenProvider.generateRefreshToken(user.getId());
+                                Instant exp = Instant.now().plus(7, ChronoUnit.DAYS);
+                                return refreshTokenRepository.saveToken(hashToken(newRefreshToken), user.getId(), exp)
+                                        .thenReturn(new AuthResponse(user.getId(), user.getEmail(), user.getFullName(), roles, newAccessToken, newRefreshToken));
+                            });
                 });
+    }
+
+    public Mono<Void> logout(String refreshToken) {
+        if (refreshToken == null || refreshToken.isBlank()) {
+            return Mono.empty();
+        }
+        return refreshTokenRepository.revokeToken(hashToken(refreshToken));
     }
 }

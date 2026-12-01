@@ -91,10 +91,10 @@ export default function RoutineSchedulerView({
             margin: '0 0 6px 0'
           }}
         >
-          TRUNG TÂM AI DA LIỄU & CHU TRÌNH 28 NGÀY
+          TƯ VẤN DA LIỄU & CHU TRÌNH 28 NGÀY
         </h1>
         <p style={{ fontSize: '13.5px', color: '#64748B', margin: 0 }}>
-          Trợ lý da liễu AI Dermatology Copilot kết hợp đồ thị tri thức INCI và chu trình dưỡng da cá nhân hóa.
+          Chuyên gia da liễu kết hợp phân tích hoạt chất INCI và chu trình dưỡng da cá nhân hóa.
         </p>
       </div>
 
@@ -121,7 +121,7 @@ export default function RoutineSchedulerView({
             {/* Header with Skin Tone Badge */}
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
               <span style={{ fontSize: '14px', fontWeight: 800, color: '#141416' }}>
-                AI Dermatology Copilot
+                Chuyên Gia Da Liễu Aura
               </span>
               <span
                 style={{

@@ -47,6 +47,29 @@ export default function ProductDetailView({
     }
   );
   const [quantity, setQuantity] = useState(1);
+  const sku = selectedVariant?.skuCode || selectedVariant?.sku;
+  const [inventory, setInventory] = useState(null);
+  const [inventoryAttempt, setInventoryAttempt] = useState(0);
+  const stockCount = inventory?.sku === sku ? inventory?.available ?? 0 : 0;
+  React.useEffect(() => {
+    const controller = new AbortController();
+    setInventory(null);
+    async function loadStock() {
+      try {
+        if (!sku) throw new Error();
+        const res = await fetch('/api/inventory/availability/' + encodeURIComponent(sku) +
+          '?' + new URLSearchParams({ productId: product.id }), { signal: controller.signal });
+        const result = await res.json();
+        if (!res.ok || !Number.isInteger(result.data)) throw new Error();
+        setInventory({ sku, available: result.data });
+        setQuantity(n => Math.max(1, Math.min(n, result.data)));
+      } catch {
+        if (!controller.signal.aborted) setInventory({ sku, error: true });
+      }
+    }
+    loadStock();
+    return () => controller.abort();
+  }, [sku, product.id, inventoryAttempt]);
   const [selectedProvince, setSelectedProvince] = useState('TP. Hồ Chí Minh');
   const [isCopiedLink, setIsCopiedLink] = useState(false);
   const [isTryOnOpen, setIsTryOnOpen] = useState(false);
@@ -80,6 +103,13 @@ export default function ProductDetailView({
   // Tabs State
   const [activeTab, setActiveTab] = useState('description');
   const [isDescExpanded, setIsDescExpanded] = useState(false);
+
+  // FAQ State (Hỏi & Đáp)
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [faqSubmitting, setFaqSubmitting] = useState(false);
+  const [newFaqQuestion, setNewFaqQuestion] = useState('');
+  const [faqError, setFaqError] = useState('');
+  const [customFaqs, setCustomFaqs] = useState([]);
 
   // Popover for INCI Active
   const [activeInciPopover, setActiveInciPopover] = useState(null);
@@ -424,10 +454,6 @@ export default function ProductDetailView({
 
           {/* Quantity Stepper & Stock Status */}
           {(() => {
-            const isProductInStock = product.inStock !== false;
-            const stockCount = (isProductInStock && selectedVariant?.inStock !== false)
-              ? (selectedVariant?.onHand ?? selectedVariant?.stock ?? 120)
-              : 0;
             const isOutOfStock = stockCount <= 0;
 
             return (
@@ -438,7 +464,7 @@ export default function ProductDetailView({
                     <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#121212' }}>
                       Xem Màu Trên 3 Tông Da Thực Tế:
                     </span>
-                    <span style={{ fontSize: '11px', color: '#C5A059', fontWeight: 600 }}>MediaPipe 478 Verified</span>
+                    <span style={{ fontSize: '11px', color: '#C5A059', fontWeight: 600 }}>Chuẩn Sắc Độ Thực</span>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                     {[
@@ -557,7 +583,7 @@ export default function ProductDetailView({
 
                   {/* Stock count label */}
                   <span style={{ fontSize: '12px', color: '#66615B' }}>
-                    {isOutOfStock ? (
+                    {!inventory ? 'Đang kiểm tra kho…' : inventory.error ? <button onClick={() => setInventoryAttempt(n => n + 1)}>Chưa đọc được tồn kho · Thử lại</button> : isOutOfStock ? (
                       <span style={{ color: '#ef4444', fontWeight: 600 }}>Tạm hết hàng</span>
                     ) : (
                       `${stockCount} sản phẩm có sẵn tại kho`
@@ -666,7 +692,7 @@ export default function ProductDetailView({
                         className="hover:scale-[1.02] hover:opacity-95"
                       >
                         <Sparkles size={16} />
-                        <span>THỬ MÀU AR</span>
+                        <span>THỬ MÀU NGAY</span>
                       </button>
                     </>
                   )}
@@ -1076,6 +1102,150 @@ export default function ProductDetailView({
             </div>
           </div>
         )}
+
+        {/* Tab 6: Hỏi & Đáp (FAQ) */}
+        {activeTab === 'faq' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <div>
+              <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>
+                Hỏi & Đáp Về {product.name}
+              </h3>
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                Giải đáp trực tiếp bởi Dược sĩ Da Liễu Aura & Gian hàng chính hãng {product.brand || 'Official Mall'}.
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {[
+                {
+                  q: `Sản phẩm ${product.name} có cam kết chính hãng và số CBMP Bộ Y Tế không?`,
+                  a: `100% sản phẩm tại Aura Beauty Mall đều có tem niêm phong, hóa đơn điện tử và Số công bố mỹ phẩm (CBMP) được kiểm duyệt bởi Bộ Y Tế. Cam kết đền bù 200% nếu phát hiện hàng giả.`
+                },
+                {
+                  q: 'Sản phẩm này có dùng được cho da nhạy cảm hoặc kết hợp với Retinol / BHA không?',
+                  a: 'Công thức đạt chuẩn kiểm nghiệm da liễu. Nếu bạn đang dùng treatment nồng độ cao (Retinol, AHA/BHA), hãy mở Chuyên gia tư vấn da liễu ở góc màn hình hoặc mục Bảng Hoạt Chất INCI để đối chiếu tương tác chéo theo loại da của bạn.'
+                },
+                {
+                  q: 'Hạn sử dụng (Date) khi giao đến tay khách hàng còn bao lâu?',
+                  a: 'Hệ thống kho Aura áp dụng quy trình kiểm soát hạn sử dụng nghiêm ngặt theo từng lô hàng, đảm bảo hạn dùng tối thiểu còn từ 12–24 tháng kể từ ngày giao.'
+                },
+                {
+                  q: 'Chính sách giao hàng nhanh 2H và đổi trả trong 7 ngày áp dụng như thế nào?',
+                  a: 'Đơn từ 299.000đ được Freeship toàn quốc (hỗ trợ giao hỏa tốc 2H tại TP.HCM & Hà Nội). Bạn được đổi trả miễn phí trong 7 ngày nếu sản phẩm nguyên seal hoặc phát sinh kích ứng có xác nhận.'
+                },
+                ...customFaqs
+              ].map((item, idx) => {
+                const isExpanded = openFaqIdx === idx;
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      border: '1px solid var(--hairline)',
+                      borderRadius: 'var(--radius-md)',
+                      background: isExpanded ? 'var(--canvas-soft)' : 'var(--canvas)',
+                      overflow: 'hidden',
+                      transition: 'background 180ms ease'
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIdx(isExpanded ? -1 : idx)}
+                      style={{
+                        width: '100%',
+                        padding: '14px 18px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        textAlign: 'left',
+                        fontSize: '14px',
+                        fontWeight: 650,
+                        color: 'var(--ink)'
+                      }}
+                    >
+                      <span>{item.q}</span>
+                      {isExpanded ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+                    </button>
+                    {isExpanded && (
+                      <div style={{ padding: '0 18px 16px 18px', fontSize: '13.5px', lineHeight: 1.65, color: 'var(--text-secondary)' }}>
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const trimmed = newFaqQuestion.trim();
+                if (trimmed.length < 6) {
+                  setFaqError('Vui lòng nhập câu hỏi tối thiểu 6 ký tự.');
+                  return;
+                }
+                setFaqError('');
+                setFaqSubmitting(true);
+                setTimeout(() => {
+                  setCustomFaqs((prev) => [
+                    ...prev,
+                    {
+                      q: trimmed,
+                      a: `Đã ghi nhận câu hỏi về "${product.name}". Dược sĩ & Gian hàng ${product.brand || 'Official Mall'} sẽ phản hồi chi tiết qua thông báo trong vòng 15 phút.`
+                    }
+                  ]);
+                  setNewFaqQuestion('');
+                  setOpenFaqIdx(4 + customFaqs.length);
+                  setFaqSubmitting(false);
+                  if (onAddToast) {
+                    onAddToast({ type: 'success', message: 'Đã gửi câu hỏi tới Gian hàng & Dược sĩ Aura!' });
+                  }
+                }, 250);
+              }}
+              style={{
+                padding: '18px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--canvas-soft)',
+                border: '1px solid var(--hairline)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px'
+              }}
+            >
+              <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink)' }}>
+                Đặt câu hỏi mới cho Gian hàng / Dược sĩ
+              </label>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={newFaqQuestion}
+                  onChange={(e) => {
+                    setNewFaqQuestion(e.target.value);
+                    if (faqError) setFaqError('');
+                  }}
+                  placeholder="Ví dụ: Da dầu mụn dùng chung với BHA 2% được không?"
+                  style={{
+                    flex: '1 1 240px',
+                    padding: '10px 14px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--hairline-strong)',
+                    background: '#ffffff',
+                    fontSize: '13px'
+                  }}
+                />
+                <button
+                  type="submit"
+                  disabled={faqSubmitting}
+                  className="btn-pill-primary"
+                  style={{ padding: '10px 22px', fontSize: '13px', opacity: faqSubmitting ? 0.7 : 1, whiteSpace: 'nowrap' }}
+                >
+                  {faqSubmitting ? 'Đang gửi...' : 'Gửi câu hỏi'}
+                </button>
+              </div>
+              {faqError && <span style={{ fontSize: '12px', color: '#dc2626', fontWeight: 600 }}>{faqError}</span>}
+            </form>
+          </div>
+        )}
       </div>
 
       {/* Frequently Bought Together Bundle */}
@@ -1153,6 +1323,7 @@ export default function ProductDetailView({
               </p>
             </div>
             <button
+              disabled={stockCount < 1}
               onClick={handleAddBundleToCart}
               className="btn-pill-primary"
               style={{ padding: '12px 28px', fontSize: '14px' }}
@@ -1250,6 +1421,7 @@ export default function ProductDetailView({
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
             <button
               type="button"
+              disabled={stockCount < quantity}
               onClick={() => onAddToCart(product, selectedVariant, quantity)}
               style={{
                 height: '38px',
@@ -1267,6 +1439,7 @@ export default function ProductDetailView({
             </button>
             <button
               type="button"
+              disabled={stockCount < quantity}
               onClick={() => onBuyNow(product, selectedVariant, quantity)}
               style={{
                 height: '38px',

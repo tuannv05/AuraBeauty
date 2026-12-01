@@ -24,6 +24,10 @@ public class QuarkusOutboxHelper {
     }
 
     public <T> Mono<Void> recordEvent(String topic, String aggregateType, String aggregateId, String eventType, T payload) {
+        return recordEvent(pgPool, topic, aggregateType, aggregateId, eventType, payload);
+    }
+
+    public <T> Mono<Void> recordEvent(io.vertx.mutiny.sqlclient.SqlClient client, String topic, String aggregateType, String aggregateId, String eventType, T payload) {
         EventEnvelope<T> envelope = EventEnvelope.of(eventType, aggregateType, aggregateId, payload);
         try {
             String json = objectMapper.writeValueAsString(envelope);
@@ -31,7 +35,7 @@ public class QuarkusOutboxHelper {
                 INSERT INTO outbox_messages (id, aggregate_type, aggregate_id, event_type, topic, payload, status, created_at)
                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
             """;
-            return pgPool.preparedQuery(sql)
+            return client.preparedQuery(sql)
                     .execute(Tuple.wrap(Arrays.asList(
                             envelope.getEventId(),
                             aggregateType,

@@ -37,10 +37,12 @@ public class OrderController {
     @POST
     public Uni<ApiResponse<OrderEntity>> placeOrder(
             OrderService.CheckoutRequest request,
-            @HeaderParam("X-User-Id") String headerUserId
+            @HeaderParam("X-User-Id") String headerUserId,
+            @HeaderParam("Idempotency-Key") String idempotencyKey
     ) {
-        UUID buyerId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.placeOrder(buyerId, request))
+        UUID buyerId = SecurityHeaderUtils.parseUserId(headerUserId);
+        if (buyerId == null) throw new com.cosmetics.common.web.BusinessException(401, "LOGIN_REQUIRED", "Vui lòng đăng nhập để đặt hàng");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.placeOrder(buyerId, request, idempotencyKey))
                 .map(ApiResponse::ok);
     }
 
@@ -56,6 +58,27 @@ public class OrderController {
     public Uni<ApiResponse<List<OrderEntity>>> getMyOrders(@HeaderParam("X-User-Id") String headerUserId) {
         UUID buyerId = resolveUserId(headerUserId);
         return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getMyOrders(buyerId).collectList())
+                .map(ApiResponse::ok);
+    }
+
+    public record TrackingRequest(UUID orderId, String phone) {}
+    public record TrackingSummary(UUID orderId, String status, java.time.Instant createdAt, List<OrderLineEntity> items) {}
+
+    @POST
+    @Path("/lookup")
+    public Uni<ApiResponse<TrackingSummary>> lookup(TrackingRequest request) {
+        if (request == null || request.orderId() == null || request.phone() == null
+                || !request.phone().matches("[+]?[0-9]{8,15}")) {
+            throw new BadRequestException("Vui lòng nhập mã đơn và số điện thoại nhận hàng.");
+        }
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                orderService.getOrderById(request.orderId())
+                        .filter(order -> request.phone().equals(order.getRecipientPhone()))
+                        .switchIfEmpty(reactor.core.publisher.Mono.error(new NotFoundException()))
+                        .flatMap(order -> orderService.getSubOrdersByOrder(order.getId())
+                                .concatMap(part -> orderService.getOrderLines(part.getId()))
+                                .collectList()
+                                .map(lines -> new TrackingSummary(order.getId(), order.getStatus(), order.getCreatedAt(), lines))))
                 .map(ApiResponse::ok);
     }
 

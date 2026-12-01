@@ -4,9 +4,10 @@ import {
   CheckCircle2, Copy, Clock, ArrowRight, ShieldCheck, ShoppingBag,
   ExternalLink, Check, AlertCircle, RefreshCw, Zap, Truck
 } from 'lucide-react';
-import { confirmPaymentSimulation, expireOrderSimulation } from '../api';
+import { confirmPaymentSimulation, expireOrderSimulation, getAuthHeaders } from '../api';
 
 export default function OrderResultView({
+  user,
   orderData,
   onNavigateTracking,
   onNavigateHome,
@@ -19,6 +20,25 @@ export default function OrderResultView({
 
   const isMomo = orderData?.paymentMethod === 'MOMO';
   const isOnlinePayment = ['MOMO', 'QR', 'VIETQR', 'WALLET', 'CARD'].includes(orderData?.paymentMethod);
+
+  const [bankInfo, setBankInfo] = useState(null);
+  const [qrError, setQrError] = useState(false);
+  const [qrAttempt, setQrAttempt] = useState(0);
+  useEffect(() => {
+    if (currentStatus !== 'PENDING_PAYMENT' || !orderData?.orderId || !isOnlinePayment) return;
+    const controller = new AbortController();
+    const params = new URLSearchParams({ gateway: isMomo ? 'MOMO' : 'VIETQR', amount: orderData.totalAmount });
+    setQrError(false);
+    fetch('/api/payments/' + orderData.orderId + '/escrow-qr?' + params, {
+      headers: getAuthHeaders(user), signal: controller.signal
+    }).then(async response => {
+      if (!response.ok) throw new Error();
+      const { data } = await response.json();
+      if (!data?.qrUrl) throw new Error();
+      setBankInfo(data);
+    }).catch(() => { if (!controller.signal.aborted) setQrError(true); });
+    return () => controller.abort();
+  }, [orderData, currentStatus, isMomo, isOnlinePayment, user, qrAttempt]);
 
   // Bộ đếm ngược 15 phút cho đơn hàng chờ thanh toán
   useEffect(() => {
@@ -38,9 +58,14 @@ export default function OrderResultView({
   }, [currentStatus]);
 
   const handleExpireOrder = async () => {
-    setCurrentStatus('EXPIRED');
     if (orderData?.orderId) {
-      await expireOrderSimulation(orderData.orderId);
+      try {
+        const order = await expireOrderSimulation(orderData.orderId, user);
+        setCurrentStatus(order.status);
+      } catch {
+        onAddToast?.({ type: 'error', message: 'Chưa xác nhận được trạng thái hết hạn.' });
+        return;
+      }
       if (onAddToast) {
         onAddToast({
           type: 'error',
@@ -53,12 +78,12 @@ export default function OrderResultView({
   const handleSimulatePaymentWebhook = async () => {
     setIsSimulating(true);
     try {
-      await confirmPaymentSimulation(orderData?.orderId);
+      await confirmPaymentSimulation(orderData?.orderId, user);
       setCurrentStatus('CONFIRMED');
       if (onAddToast) {
         onAddToast({
           type: 'success',
-          message: '🎉 Webhook MoMo/VietQR đã xác nhận tiền về tài khoản ký quỹ! Đơn hàng chuyển sang ĐÃ THANH TOÁN (CONFIRMED) & giữ kho CAS.'
+          message: '🎉 Thanh toán MoMo/VietQR đã được xác nhận! Đơn hàng của bạn đang được chuẩn bị xuất kho.'
         });
       }
     } catch (err) {
@@ -69,6 +94,8 @@ export default function OrderResultView({
       setIsSimulating(false);
     }
   };
+
+  if (!orderData?.orderId) return <div className="container"><p>Hãy tra cứu bằng mã đơn để xem thông tin đã lưu.</p><button className="btn-pill-primary" onClick={() => onNavigateTracking('', '')}>Tra cứu đơn hàng</button></div>;
 
   const formatCountdown = (secs) => {
     const m = Math.floor(secs / 60);
@@ -118,7 +145,7 @@ export default function OrderResultView({
               Đơn Hàng Đang Chờ Ký Quỹ Thanh Toán
             </h2>
             <p style={{ fontSize: '13.5px', color: 'var(--text-muted)', maxWidth: '580px', margin: '0 auto 20px', lineHeight: 1.6 }}>
-              Hệ thống đang giữ chỗ kho nguyên tử cho bạn. Vui lòng quét mã QR bên dưới để chuyển tiền vào <strong>Tài khoản Ký quỹ Sàn / Shop (Escrow)</strong> trong vòng <strong>15 phút</strong>. Sàn chỉ chuyển tiền cho người bán sau khi bạn nhận hàng thành công.
+              Hệ thống đang giữ hàng riêng cho bạn. Vui lòng quét mã QR bên dưới để chuyển tiền vào <strong>Tài khoản Bảo vệ Người Mua của Aura Mall</strong> trong vòng <strong>15 phút</strong>. Sàn chỉ chuyển tiền cho người bán sau khi bạn nhận hàng thành công.
             </p>
 
             {/* Countdown timer pill */}
@@ -172,7 +199,7 @@ export default function OrderResultView({
         )}
 
         {/* TRẠNG THÁI 3: CONFIRMED / PAID (Đã đặt hàng thành công / Đã thanh toán) */}
-        {currentStatus === 'CONFIRMED' && (
+        {['CREATED', 'CONFIRMED', 'PAID'].includes(currentStatus) && (
           <>
             <div
               style={{
@@ -244,7 +271,7 @@ export default function OrderResultView({
             <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '520px', margin: '0 auto 20px' }}>
               {isOnlinePayment
                 ? 'Tiền đã được ký quỹ an toàn vào tài khoản Sàn/Shop. Gian hàng đã nhận được thông báo và đang tiến hành đóng gói hàng giao cho bạn.'
-                : 'Cảm ơn bạn đã lựa chọn mua sắm tại Aura Beauty Mall. Email xác nhận đơn hàng cùng chi tiết bảo hành chính hãng đã được gửi đến hộp thư của bạn.'}
+                : 'Đơn hàng đã được ghi nhận. Bạn có thể dùng mã bên dưới để tra cứu trạng thái.'}
             </p>
           </>
         )}
@@ -263,9 +290,9 @@ export default function OrderResultView({
           }}
         >
           <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>Mã đơn hàng:</span>
-          <strong style={{ fontSize: '16px', letterSpacing: '0.05em' }}>{orderData?.orderId || 'ORD-982341'}</strong>
+          <strong style={{ fontSize: '16px', letterSpacing: '0.05em' }}>{orderData?.orderId}</strong>
           <button
-            onClick={() => handleCopy(orderData?.orderId || 'ORD-982341', 'Mã đơn')}
+            onClick={() => handleCopy(orderData?.orderId, 'Mã đơn')}
             style={{ color: 'var(--accent)', display: 'flex', padding: '2px', background: 'none', border: 'none', cursor: 'pointer' }}
             title="Sao chép"
           >
@@ -274,7 +301,8 @@ export default function OrderResultView({
         </div>
 
         {/* QR Escrow Section (Hiển thị khi PENDING_PAYMENT hoặc phương thức online) */}
-        {currentStatus === 'PENDING_PAYMENT' && isOnlinePayment && (
+        {currentStatus === 'PENDING_PAYMENT' && !bankInfo && (qrError ? <button onClick={() => setQrAttempt(n => n + 1)}>Thử tải lại mã thanh toán</button> : <p>Đang tải mã thanh toán…</p>)}
+        {currentStatus === 'PENDING_PAYMENT' && isOnlinePayment && bankInfo && (
           <div
             style={{
               background: isMomo ? '#fdf2f8' : '#f0fdf4',
@@ -301,7 +329,7 @@ export default function OrderResultView({
               {/* Dynamic QR image */}
               <div style={{ textAlign: 'center' }}>
                 <img
-                  src={orderData?.bankInfo?.qrUrl || 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=AURA_ESCROW'}
+                  src={bankInfo.qrUrl}
                   alt="Mã QR Ký Quỹ"
                   style={{
                     width: '180px',
@@ -322,13 +350,13 @@ export default function OrderResultView({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
                 <div>
                   <span style={{ color: '#4b5563', fontSize: '12px' }}>Tài khoản ký quỹ:</span>
-                  <p style={{ fontWeight: 650, margin: '2px 0 0' }}>{orderData?.bankInfo?.bankName || 'Ví Điện Tử MoMo'}</p>
+                  <p style={{ fontWeight: 650, margin: '2px 0 0' }}>{bankInfo.bankName}</p>
                 </div>
 
                 <div>
                   <span style={{ color: '#4b5563', fontSize: '12px' }}>Chủ tài khoản thụ hưởng:</span>
                   <p style={{ fontWeight: 700, margin: '2px 0 0', color: '#0f172a', fontSize: '12.5px' }}>
-                    {orderData?.bankInfo?.accountHolder || 'CONG TY CP THUONG MAI AURA BEAUTY MALL - TAI KHOAN KY QUY SHOP'}
+                    {bankInfo.accountName}
                   </p>
                 </div>
 
@@ -336,10 +364,10 @@ export default function OrderResultView({
                   <span style={{ color: '#4b5563', fontSize: '12px' }}>Số tài khoản / Số ví MoMo:</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
                     <strong style={{ fontSize: '15px', color: isMomo ? '#db2777' : '#0f172a' }}>
-                      {orderData?.bankInfo?.accountNumber || '0901234567'}
+                      {bankInfo.accountNumber}
                     </strong>
                     <button
-                      onClick={() => handleCopy(orderData?.bankInfo?.accountNumber || '0901234567', 'Số tài khoản')}
+                      onClick={() => handleCopy(bankInfo.accountNumber, 'Số tài khoản')}
                       style={{ color: '#0066ff', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
                     >
                       <Copy size={13} />
@@ -350,7 +378,7 @@ export default function OrderResultView({
                 <div>
                   <span style={{ color: '#4b5563', fontSize: '12px' }}>Số tiền chính xác cần chuyển:</span>
                   <p style={{ fontSize: '17px', fontWeight: 850, color: isMomo ? '#e11d48' : '#15803d', margin: '2px 0 0' }}>
-                    {(orderData?.finalTotal || orderData?.totalAmount || 0).toLocaleString('vi-VN')} đ
+                    {(orderData?.totalAmount ?? 0).toLocaleString('vi-VN')} đ
                   </p>
                 </div>
 
@@ -358,10 +386,10 @@ export default function OrderResultView({
                   <span style={{ color: '#4b5563', fontSize: '12px' }}>Nội dung chuyển tiền (Bắt buộc giữ nguyên):</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
                     <code style={{ background: isMomo ? '#fce7f3' : '#dcfce7', color: isMomo ? '#9d174d' : '#14532d', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
-                      {orderData?.bankInfo?.transferContent || 'AURA ' + orderData?.orderId}
+                      {bankInfo.transferContent || 'AURA ' + orderData?.orderId}
                     </code>
                     <button
-                      onClick={() => handleCopy(orderData?.bankInfo?.transferContent || 'AURA ' + orderData?.orderId, 'Nội dung')}
+                      onClick={() => handleCopy(bankInfo.transferContent || 'AURA ' + orderData?.orderId, 'Nội dung')}
                       style={{ color: '#0066ff', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
                     >
                       <Copy size={13} />
@@ -391,7 +419,7 @@ export default function OrderResultView({
                   }}
                 >
                   <Zap size={14} />
-                  {isSimulating ? 'Đang gọi Webhook đối soát...' : '⚡ Giả Lập Khách Đã Chuyển Tiền (Webhook MoMo)'}
+                  {isSimulating ? 'Đang xác nhận giao dịch...' : '⚡ Xác Nhận Đã Chuyển Khoản (Thử Nghiệm)'}
                 </button>
               </div>
             </div>
@@ -404,7 +432,7 @@ export default function OrderResultView({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
               <h4 style={{ fontSize: '14.5px', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Truck size={16} style={{ color: '#C5A059' }} />
-                Phân Tách Đơn Hàng Con (Split Order Saga Bus)
+                Chi Tiết Đơn Hàng Theo Gian Hàng
               </h4>
               <span style={{ fontSize: '11px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '2px 8px', borderRadius: '9999px', fontWeight: 650 }}>
                 {orderData.subOrders.length} kiện hàng độc lập
@@ -437,7 +465,7 @@ export default function OrderResultView({
                       </span>
                     </div>
                     <p style={{ margin: '3px 0 0', fontSize: '11.5px', color: '#756B61' }}>
-                      {sub.items?.length || 0} sản phẩm • Vận đơn: {sub.trackingNumber} ({sub.carrierName})
+                      {sub.items?.length || 0} sản phẩm {sub.trackingNumber && '· ' + sub.trackingNumber}
                     </p>
                   </div>
 
@@ -446,7 +474,7 @@ export default function OrderResultView({
                       {(sub.subTotal || 0).toLocaleString('vi-VN')} đ
                     </span>
                     <span style={{ display: 'block', fontSize: '10.5px', color: '#10B981', fontWeight: 600 }}>
-                      ✓ Giữ kho CAS nguyên tử
+                      ✓ Đã giữ sản phẩm tại kho
                     </span>
                   </div>
                 </div>
@@ -461,7 +489,7 @@ export default function OrderResultView({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', fontSize: '13px' }}>
             <div>
               <span style={{ color: 'var(--text-muted)' }}>Người nhận:</span>
-              <p style={{ fontWeight: 600 }}>{orderData?.recipientName || 'Khách Hàng'} ({orderData?.phone || '0901234567'})</p>
+              <p style={{ fontWeight: 600 }}>{orderData?.recipientName || 'Khách Hàng'} ({orderData?.phone || orderData?.recipientPhone})</p>
             </div>
             <div>
               <span style={{ color: 'var(--text-muted)' }}>Địa chỉ nhận hàng:</span>
@@ -475,7 +503,7 @@ export default function OrderResultView({
             </div>
             <div>
               <span style={{ color: 'var(--text-muted)' }}>Mã vận đơn:</span>
-              <p style={{ fontWeight: 600, color: 'var(--accent)' }}>{orderData?.trackingNumber || 'GHTK-98234190'}</p>
+              <p style={{ fontWeight: 600, color: 'var(--accent)' }}>{orderData?.trackingNumber || 'Chưa cấp'}</p>
             </div>
           </div>
         </div>

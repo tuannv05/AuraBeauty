@@ -190,7 +190,7 @@ export function FlashSaleView({
                       gap: '4px'
                     }}
                   >
-                    <Sparkles size={12} /> Thử AR
+                    <Sparkles size={12} /> Thử Màu
                   </button>
                 )}
               </div>

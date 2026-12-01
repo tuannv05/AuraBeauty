@@ -14,7 +14,7 @@ import {
 import { crossZoneSync } from '../lib/crossZoneSync';
 import { AuraBrandLogo2D } from './ui';
 
-export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabChange, onAddToast }) {
+export default function AdminZone({ user, onNavigateHome, activeTab: propTab, onTabChange, onAddToast }) {
   const [internalTab, setInternalTab] = useState('overview');
   const activeTab = propTab !== undefined ? propTab : internalTab;
 
@@ -71,13 +71,13 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
   const navigationItems = [
     { id: 'overview', label: '0. Bàn Điều Hành (Overview)', icon: LayoutDashboard },
     { id: 'orders', label: '1. Vận Đơn Toàn Sàn', icon: Package },
-    { id: 'disputes', label: '2. Tòa Trọng Tài Escrow', icon: Scale, badge: badgeCounts.pendingDisputes },
+    { id: 'disputes', label: '2. Xử Lý Tranh Chấp', icon: Scale, badge: badgeCounts.pendingDisputes },
     { id: 'merchants', label: '3. Thẩm Định Mall & CBMP', icon: Store, badge: 1 },
-    { id: 'products', label: '4. Duyệt Chất Cấm INCI', icon: ShieldAlert, badge: 1 },
-    { id: 'finance', label: '5. Tài Chính & Sổ Cái Kép', icon: DollarSign, badge: badgeCounts.pendingPayouts },
-    { id: 'users', label: '6. Phân Quyền RBAC', icon: Users },
+    { id: 'products', label: '4. Kiểm duyệt sản phẩm', icon: ShieldAlert },
+    { id: 'finance', label: '5. Tài Chính & Quyết Toán', icon: DollarSign, badge: badgeCounts.pendingPayouts },
+    { id: 'users', label: '6. Phân Quyền Nhân Sự', icon: Users },
     { id: 'campaigns', label: '7. Chiến Dịch Marketing', icon: Tag },
-    { id: 'security', label: '8. An Ninh & APM Giám Sát', icon: ShieldCheck },
+    { id: 'security', label: '8. An Ninh & Vận Hành', icon: ShieldCheck },
     { id: 'analytics', label: '9. Báo Cáo GMV Chi Tiết', icon: TrendingUp }
   ];
 
@@ -114,7 +114,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
               </span>
             </div>
             <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
-              Trung tâm chỉ huy đa người bán — Chuẩn quốc tế Polaris &amp; Medusa 2.0 — Bảo mật Sổ cái kép
+              Trung tâm điều hành đa người bán — Quản trị đối tác &amp; đối soát tài chính minh bạch
             </p>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ textAlign: 'right', display: 'none', md: { display: 'block' } }}>
             <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#1C1815' }}>Tổng Quản Trị Viên (Admin)</div>
-            <div style={{ fontSize: '11px', color: '#059669', fontWeight: 650 }}>● Hệ thống sẵn sàng (7/7 Microservices UP)</div>
+            <div style={{ fontSize: '11px', color: '#059669', fontWeight: 650 }}>● Hệ thống đang hoạt động ổn định</div>
           </div>
           {onNavigateHome && (
             <button
@@ -243,7 +243,7 @@ export default function AdminZone({ onNavigateHome, activeTab: propTab, onTabCha
 
               {/* TAB 4: PRODUCTS & INCI SAFETY */}
               {activeTab === 'products' && (
-                <AdminCatalogModerationViews subTab="products" onAddToast={onAddToast} />
+                <AdminCatalogModerationViews user={user} subTab="products" onAddToast={onAddToast} />
               )}
 
               {/* TAB 5: FINANCE & DOUBLE-ENTRY LEDGER */}

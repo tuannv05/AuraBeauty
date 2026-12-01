@@ -5,10 +5,10 @@ import {
   ShoppingBag, Eye, Check, ArrowRight, RotateCcw, ShieldCheck, Sparkles, ArrowLeft,
   FlaskConical, Layers
 } from 'lucide-react';
-import { MOCK_PRODUCTS } from '../api';
+import { MOCK_PRODUCTS, fetchProducts } from '../api';
 import { getEnrichedCatalog, getSubmenuMetadata, searchAndFilterProducts } from '../lib/submenuCatalogMapper';
 import { searchCatalogProducts } from '../lib/searchEngine';
-import { AnimatedBadge, ProductImage, LuxuryHeartButton, InciQuickModal } from './ui';
+import { AnimatedBadge, ProductImage, LuxuryHeartButton, InciQuickModal, ErrorRecoveryCard } from './ui';
 import { analyzeProductInci, QUICK_ACTIVE_FILTERS } from '../lib/inciQuickAnalyzer';
 import { isSameBrand } from '../lib/brandUtils';
 
@@ -219,10 +219,59 @@ export default function CatalogView({
   // SEO Banner Expander
   const [isSeoExpanded, setIsSeoExpanded] = useState(false);
 
-  // Unique Brands from Enriched Catalog
+  // Live MongoDB Catalog Sync (with graceful offline fallback)
+  const [liveProducts, setLiveProducts] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState(null);
+  const [catalogSource, setCatalogSource] = useState('fallback');
+  const [catalogRetryTick, setCatalogRetryTick] = useState(0);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    setCatalogLoading(true);
+    setCatalogError(null);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+
+    fetch('/api/products', { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const list = Array.isArray(json?.data) ? json.data : [];
+        if (!cancelled && list.length > 0) {
+          setLiveProducts(list);
+          setCatalogSource('live');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCatalogError('Không thể đồng bộ danh mục trực tiếp từ Catalog Service.');
+          setCatalogSource('fallback');
+        }
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (!cancelled) setCatalogLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [catalogRetryTick]);
+
+  // Unique Brands from Merged Live + Enriched Catalog
   const baseCatalog = useMemo(() => {
-    return getEnrichedCatalog(MOCK_PRODUCTS);
-  }, []);
+    const byId = new Map();
+    MOCK_PRODUCTS.forEach((p) => byId.set(p.id, p));
+    liveProducts.forEach((p) => {
+      const existing = byId.get(p.id) || {};
+      byId.set(p.id, { ...existing, ...p });
+    });
+    return getEnrichedCatalog(Array.from(byId.values()));
+  }, [liveProducts]);
 
   const currentSubmenuMeta = useMemo(() => {
     return getSubmenuMetadata(initialSearch || initialCategory || '');
@@ -383,9 +432,12 @@ export default function CatalogView({
       }
 
       // Quick Active Filter (Chế độ Soi hoạt chất)
-      if (curationMode === 'apothecary' && quickActiveFilter !== 'all') {
+      if (curationMode === 'apothecary') {
         const profile = analyzeProductInci(p);
-        if (!profile.actives.some((a) => a.key === quickActiveFilter)) {
+        if (!profile.hasVerifiedIngredientEvidence) {
+          return false;
+        }
+        if (quickActiveFilter !== 'all' && !profile.actives.some((a) => a.key === quickActiveFilter)) {
           return false;
         }
       }
@@ -511,7 +563,7 @@ export default function CatalogView({
           )}
         </div>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5, maxWidth: '820px' }}>
-          {currentSubmenuMeta?.banner?.desc || 'Tuyển chọn các dòng mỹ phẩm chính hãng có số CBMP hợp chuẩn từ Bộ Y Tế. Hệ thống tích hợp bộ lọc khoa học theo thành phần INCI, nồng độ hoạt chất và độ an toàn cho từng nền da người Việt.'}
+          {currentSubmenuMeta?.banner?.desc || 'Tuyển chọn mỹ phẩm theo thông tin thành phần INCI được hãng công bố. Chỉ hiển thị hoạt chất khi có nguồn đối chiếu rõ ràng.'}
           {isSeoExpanded && (
             <span style={{ display: 'block', marginTop: '8px' }}>
               Dù bạn sở hữu làn da dầu mụn cần kiểm soát bã nhờn với BHA/Niacinamide, hay làn da khô nhạy cảm cần bổ sung Ceramide và Hyaluronic Acid đa tầng, Aura Beauty Mall đều cung cấp các giải pháp chuẩn y khoa từ các thương hiệu hàng đầu như Innisfree, La Roche-Posay, CeraVe, Cosrx.
@@ -552,6 +604,17 @@ export default function CatalogView({
         ))}
       </div>
 
+      {/* Live Catalog Status / Error Recovery Banner (QA-FE-02) */}
+      {catalogError && (
+        <ErrorRecoveryCard
+          compact
+          title="Chế độ xem dự phòng đang bật"
+          message={catalogError}
+          isRetrying={catalogLoading}
+          onRetry={() => setCatalogRetryTick((t) => t + 1)}
+        />
+      )}
+
       {/* 3.1.4 Toolbar */}
       <div
         style={{
@@ -565,8 +628,13 @@ export default function CatalogView({
           marginBottom: '20px'
         }}
       >
-        <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Hiển thị <strong>{filteredProducts.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredProducts.length)}</strong> trên <strong>{filteredProducts.length}</strong> sản phẩm
+        <div style={{ fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <span>Hiển thị <strong>{filteredProducts.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredProducts.length)}</strong> trên <strong>{filteredProducts.length}</strong> sản phẩm</span>
+          {catalogSource === 'live' && (
+            <span className="badge-pill badge-green" style={{ fontSize: '11px', padding: '2px 9px' }}>
+              {liveProducts.length} sản phẩm đã công bố
+            </span>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
@@ -603,7 +671,7 @@ export default function CatalogView({
                 cursor: 'pointer',
                 transition: 'color 180ms ease'
               }}
-              title="Chế độ Bộ sưu tập: Ảnh lớn tỷ lệ 3:4 chuẩn boutique mỹ phẩm cao cấp kèm nút Thử AR trực tiếp"
+              title="Chế độ Bộ sưu tập: Ảnh lớn tỷ lệ 3:4 chuẩn boutique mỹ phẩm cao cấp kèm nút Thử Màu trực tiếp"
             >
               {curationMode === 'lookbook' && (
                 <motion.span
@@ -643,7 +711,7 @@ export default function CatalogView({
                 cursor: 'pointer',
                 transition: 'color 180ms ease'
               }}
-              title="Chế độ Soi hoạt chất: Hiển thị ngay thành phần INCI khoa học, nồng độ % và chỉ số an toàn da liễu"
+              title="Chế độ Soi hoạt chất: Lọc theo thành phần INCI đã đối chiếu với nguồn công bố của hãng"
             >
               {curationMode === 'apothecary' && (
                 <motion.span
@@ -1211,7 +1279,7 @@ export default function CatalogView({
                                 boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
                               }}
                             >
-                              <Sparkles size={11} style={{ color: '#C5A059' }} /> Thử AR
+                              <Sparkles size={11} style={{ color: '#C5A059' }} /> Thử Màu
                             </button>
                           )}
                         </div>
@@ -1312,7 +1380,7 @@ export default function CatalogView({
                       {/* Clinical Image Header */}
                       <div style={{ position: 'relative', width: '100%', height: '190px', background: '#F8FAFC', overflow: 'hidden' }}>
                         <ProductImage
-                          src={prod.images?.[0] || prod.image || prod.imageUrl}
+                          src={inciProfile?.imagePath || prod.images?.[0] || prod.image || prod.imageUrl}
                           images={prod.images}
                           alt={prod.name}
                           brand={prod.brand}
@@ -1321,15 +1389,19 @@ export default function CatalogView({
                           onClick={() => onSelectProduct(prod)}
                         />
 
-                        {/* Clinical Badges */}
-                        <div style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                          <span style={{ background: '#CCFBF1', color: '#0F766E', padding: '2px 8px', borderRadius: '6px', fontSize: '10.5px', fontWeight: 750, display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <ShieldCheck size={11} /> Bít tắc {inciProfile.maxComedogenic}/5
-                          </span>
-                          <span style={{ background: '#F0FDF4', color: '#166534', padding: '2px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 650 }}>
-                            ✓ {inciProfile.safetyFlags[0]}
-                          </span>
-                        </div>
+                        {/* Ingredient evidence links to the manufacturer's page */}
+                        {inciProfile.evidenceUrl && (
+                          <a
+                            href={inciProfile.evidenceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 2, background: '#F0FDFA', color: '#0F766E', border: '1px solid #99F6E4', padding: '3px 8px', borderRadius: '9999px', fontSize: '10px', fontWeight: 750, display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}
+                            title="Mở nguồn thành phần do hãng công bố"
+                          >
+                            <ShieldCheck size={11} /> Nguồn hãng
+                          </a>
+                        )}
 
                         {/* Wishlist */}
                         <LuxuryHeartButton
@@ -1354,7 +1426,7 @@ export default function CatalogView({
                             {prod.brand}
                           </span>
                           <span style={{ fontSize: '10px', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '58%' }}>
-                            {inciProfile.cbmp ? `CBMP: ${inciProfile.cbmp}` : `Hợp: ${inciProfile.skinFit}`}
+                            Thành phần đã đối chiếu
                           </span>
                         </div>
 
@@ -1374,7 +1446,7 @@ export default function CatalogView({
                           {prod.name}
                         </h4>
 
-                        {/* Danh sách hoạt chất nổi bật + Công dụng siêu gọn */}
+                        {/* Ingredient names only; no inferred safety or benefit claims */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '12px' }}>
                           {inciProfile.topActives.map((act, actIdx) => (
                             <div
@@ -1392,11 +1464,11 @@ export default function CatalogView({
                               }}
                             >
                               <span style={{ fontWeight: 700, color: '#0F172A', display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap' }}>
-                                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: act.safety === 'CAUTION' ? '#F59E0B' : '#10B981', flexShrink: 0 }} />
+                                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#0F766E', flexShrink: 0 }} />
                                 {act.name}
                               </span>
                               <span style={{ color: '#475569', fontSize: '10.5px', textAlign: 'right', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                {act.benefit}
+                                Hãng công bố
                               </span>
                             </div>
                           ))}
@@ -1485,7 +1557,7 @@ export default function CatalogView({
                               gap: '3px'
                             }}
                           >
-                            ✨ Thử AR
+                            ✨ Thử Màu
                           </button>
                         )}
                       </div>

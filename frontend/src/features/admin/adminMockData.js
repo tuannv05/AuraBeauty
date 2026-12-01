@@ -72,7 +72,7 @@ export const CATEGORY_BREAKDOWN = [
   { name: 'Serum & Tinh chất đặc trị', revenue: 64200000, share: 40.1, color: '#C5A059' },
   { name: 'Kem dưỡng & Phục hồi da', revenue: 44800000, share: 28.0, color: '#E56B85' },
   { name: 'Nước hoa & Tinh dầu cao cấp', revenue: 25600000, share: 16.0, color: '#3B82F6' },
-  { name: 'Son môi & Trang điểm AR', revenue: 16000000, share: 10.0, color: '#10B981' },
+  { name: 'Son môi & Trang điểm', revenue: 16000000, share: 10.0, color: '#10B981' },
   { name: 'Chống nắng & Làm sạch da', revenue: 9600000, share: 5.9, color: '#8B5CF6' }
 ];
 
@@ -139,80 +139,80 @@ export const TOP_SELLERS = [
 export const APM_MICROSERVICES = [
   {
     id: 'gw-8080',
-    name: 'API Gateway (Edge Router)',
+    name: 'Cổng Điều Hướng & Bảo Mật',
     port: 8080,
     status: 'UP',
     latency: '12ms',
     throughput: '1,420 req/s',
     uptime: '99.99%',
     memory: '142 MB',
-    type: 'Reactive Vert.x Non-blocking'
+    type: 'Định tuyến tốc độ cao'
   },
   {
     id: 'acc-8081',
-    name: 'Account & RBAC Service',
+    name: 'Quản Lý Tài Khoản & Phân Quyền',
     port: 8081,
     status: 'UP',
     latency: '18ms',
     throughput: '380 req/s',
     uptime: '99.98%',
     memory: '198 MB',
-    type: 'Quarkus 3.15 Mutiny + PostgreSQL'
+    type: 'Xác thực & Hồ sơ da'
   },
   {
     id: 'cat-8082',
-    name: 'Catalog & INCI Safety Service',
+    name: 'Danh Mục & Kiểm Định INCI',
     port: 8082,
     status: 'UP',
     latency: '24ms',
     throughput: '620 req/s',
     uptime: '99.95%',
     memory: '215 MB',
-    type: 'Quarkus + Panache MongoDB'
+    type: 'Sản phẩm & Bảng màu'
   },
   {
     id: 'inv-8083',
-    name: 'Inventory CAS & FEFO Engine',
+    name: 'Quản Lý Tồn Kho & Hạn Dùng',
     port: 8083,
     status: 'UP',
     latency: '15ms',
     throughput: '890 req/s',
     uptime: '100.0%',
     memory: '180 MB',
-    type: 'Atomic CAS Concurrency'
+    type: 'Kiểm soát lô hàng theo HSD'
   },
   {
     id: 'ord-8084',
-    name: 'Order Saga Choreography Service',
+    name: 'Điều Phối & Tách Đơn Hàng',
     port: 8084,
     status: 'UP',
     latency: '22ms',
     throughput: '410 req/s',
     uptime: '99.97%',
     memory: '240 MB',
-    type: 'Quarkus + Kafka Outbox'
+    type: 'Xử lý đơn đa gian hàng'
   },
   {
     id: 'pay-8085',
-    name: 'Payment & Double-Entry Ledger',
+    name: 'Thanh Toán & Đối Soát Công Nợ',
     port: 8085,
     status: 'UP',
     latency: '16ms',
     throughput: '350 req/s',
     uptime: '100.0%',
     memory: '210 MB',
-    type: 'Double-Entry Invariant (Debit=Credit)'
+    type: 'Đối soát 10% Sàn / 90% Shop'
   },
   {
     id: 'ai-8086',
-    name: 'AI Advisor & RAG Cosmeceutical',
+    name: 'Tư Vấn Da Liễu Chuyên Sâu',
     port: 8086,
     status: 'UP',
     latency: '45ms',
     throughput: '140 req/s',
     uptime: '99.92%',
     memory: '310 MB',
-    type: 'ASEAN INCI Safety Screener'
+    type: 'Kiểm định an toàn hoạt chất'
   }
 ];
 

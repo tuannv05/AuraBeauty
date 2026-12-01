@@ -4,6 +4,7 @@ const path = require('path');
 const { MongoClient } = require('mongodb');
 const { Client: PgClient } = require('pg');
 const { INCI_DICTIONARY } = require('./inciEnricher');
+const { collectStockCandidates, insertPublishedStock, stockSeedSql } = require('../../../infra/scripts/published-stock.cjs');
 
 const OUTPUT_DIR = path.join(__dirname, 'output');
 const CATALOG_RESOURCES_DIR = path.join(__dirname, '../../services/catalog-service/src/main/resources');
@@ -47,18 +48,7 @@ async function exportArtifacts(products) {
   console.log(`📁 Exported ${INCI_DICTIONARY.length} INCI ingredients to: ${inciPath}`);
 
   // 3. Export inventory_seed.sql
-  const inventoryRows = [];
-  products.forEach(p => {
-    p.variants.forEach(v => {
-      inventoryRows.push({
-        skuCode: v.skuCode,
-        productId: p.id,
-        shopId: p.shopId,
-        onHand: 100,
-        reserved: 0
-      });
-    });
-  });
+  const inventoryRows = collectStockCandidates(products);
 
   const sqlStatements = [
     "-- Generated Inventory Seed SQL for inventory_db",
@@ -72,13 +62,7 @@ async function exportArtifacts(products) {
     ");\n"
   ];
 
-  inventoryRows.forEach(r => {
-    sqlStatements.push(
-      `INSERT INTO stock_items (sku_code, product_id, shop_id, on_hand, reserved) ` +
-      `VALUES ('${r.skuCode}', '${r.productId}', '${r.shopId}', ${r.onHand}, ${r.reserved}) ` +
-      `ON CONFLICT (sku_code) DO UPDATE SET on_hand = EXCLUDED.on_hand, reserved = EXCLUDED.reserved;`
-    );
-  });
+  sqlStatements.push(stockSeedSql(inventoryRows));
 
   const sqlPath = path.join(OUTPUT_DIR, 'inventory_seed.sql');
   fs.writeFileSync(sqlPath, sqlStatements.join('\n'), 'utf-8');
@@ -115,6 +99,7 @@ async function importDatabase() {
 
   // 1. IMPORT TO MONGODB (catalog_db)
   console.log(`\n🍃 Connecting to MongoDB at ${MONGO_URI}/${MONGO_DB}...`);
+  let catalogSynced = false;
   try {
     const mongoClient = new MongoClient(MONGO_URI);
     await mongoClient.connect();
@@ -133,6 +118,7 @@ async function importDatabase() {
       );
       productUpsertCount++;
     }
+    catalogSynced = true;
     console.log(`   ✓ Successfully upserted ${productUpsertCount} products into MongoDB 'products' collection!`);
 
     console.log("   - Upserting INCI dictionary collection...");
@@ -176,6 +162,7 @@ async function importDatabase() {
   // 3. IMPORT TO POSTGRESQL (inventory_db - Stock Items)
   console.log(`\n🐘 Connecting to PostgreSQL inventory_db...`);
   try {
+    if (!catalogSynced) throw new Error('Catalog sync did not complete; stock was not imported.');
     const inventoryPg = new PgClient({ ...PG_CONFIG, database: 'inventory_db' });
     await inventoryPg.connect();
 
@@ -191,20 +178,11 @@ async function importDatabase() {
       );
     `);
 
-    let stockItemCount = 0;
-    for (const p of products) {
-      for (const v of p.variants) {
-        await inventoryPg.query(`
-          INSERT INTO stock_items (sku_code, product_id, shop_id, on_hand, reserved)
-          VALUES ($1, $2, $3, 100, 0)
-          ON CONFLICT (sku_code) DO UPDATE
-          SET on_hand = EXCLUDED.on_hand;
-        `, [v.skuCode, p.id, p.shopId]);
-        stockItemCount++;
-      }
+    try {
+      await insertPublishedStock(inventoryPg, products);
+    } finally {
+      await inventoryPg.end();
     }
-    console.log(`   ✓ Successfully upserted ${stockItemCount} stock items (initial on_hand = 100) into inventory_db!`);
-    await inventoryPg.end();
   } catch (err) {
     console.error(`⚠️ inventory_db import failed: ${err.message}`);
   }

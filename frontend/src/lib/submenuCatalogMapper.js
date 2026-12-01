@@ -180,9 +180,9 @@ export const SUBMENU_DEFINITIONS = [
     parent: 'Trang điểm',
     keywords: ['má hồng', 'blush', 'phấn má', 'kem má', 'má kem', 'cheek'],
     banner: {
-      title: 'Má Hồng Căng Mọng & Ửng Hồng Tự Nhiên (Hỗ Trợ AR Try-On)',
+      title: 'Má Hồng Căng Mọng & Ửng Hồng Tự Nhiên',
       desc: 'Sắc thái má hồng đa dạng phù hợp mọi tone da Warm/Cool/Neutral, dễ dàng tán đều và bám màu 8-12 tiếng.',
-      badge: 'Hỗ Trợ AR VTO'
+      badge: 'Thử Màu Trực Tiếp'
     }
   },
   {
@@ -191,9 +191,9 @@ export const SUBMENU_DEFINITIONS = [
     parent: 'Trang điểm',
     keywords: ['tạo khối', 'contour', 'highlight', 'bắt sáng', 'bronzer', 'nhũ'],
     banner: {
-      title: 'Bảng Tạo Khối V-Line & Bắt Sáng Ngọc Trai 3D',
+      title: 'Bảng Tạo Khối V-Line & Bắt Sáng Ngọc Trai',
       desc: 'Tôn đường nét thon gọn khuôn mặt, điểm bắt sáng lấp lánh phản chiếu ánh sáng đa chiều tinh tế.',
-      badge: 'Định Hình 3D'
+      badge: 'Bắt Sáng Tự Nhiên'
     }
   },
   {
@@ -246,9 +246,9 @@ export const SUBMENU_DEFINITIONS = [
     parent: 'Trang điểm',
     keywords: ['son thỏi', 'son lì', 'matte lipstick', 'satin', 'rouge', 'mac', 'romand'],
     banner: {
-      title: 'BST Son Thỏi Lì Cao Cấp Mịn Như Nhung (Hỗ Trợ AR Try-On)',
-      desc: 'Lên màu chuẩn chỉ với một đường lướt, chất son nhẹ tênh làm mờ rãnh môi cùng khả năng thử màu thực tế ảo AR webcam.',
-      badge: 'Hỗ Trợ AR VTO'
+      title: 'BST Son Thỏi Lì Cao Cấp Mịn Như Nhung',
+      desc: 'Lên màu chuẩn chỉ với một đường lướt, chất son nhẹ tênh làm mờ rãnh môi và hỗ trợ thử màu trực tiếp ngay trên màn hình.',
+      badge: 'Thử Màu Trực Tiếp'
     }
   },
   {

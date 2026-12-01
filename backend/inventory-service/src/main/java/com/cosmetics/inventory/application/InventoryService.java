@@ -47,16 +47,16 @@ public class InventoryService {
 
     public Mono<StockItemEntity> getStock(String skuCode) {
         return stockItemRepository.findById(skuCode)
-                .switchIfEmpty(Mono.error(new BusinessException("STOCK_NOT_FOUND", "SKU not found: " + skuCode)));
+                .switchIfEmpty(Mono.error(new BusinessException(404, "STOCK_NOT_FOUND", "SKU not found: " + skuCode)));
     }
 
-    public Mono<StockItemEntity> updateOnHand(String skuCode, int onHand) {
-        return stockItemRepository.findById(skuCode)
-                .switchIfEmpty(Mono.error(new BusinessException("STOCK_NOT_FOUND", "SKU not found: " + skuCode)))
-                .flatMap(item -> {
-                    item.setOnHand(onHand);
-                    return stockItemRepository.save(item);
-                });
+    public Mono<StockItemEntity> updateOnHand(String skuCode, UUID shopId, Integer onHand) {
+        if (onHand == null || onHand < 0) {
+            return Mono.error(new BusinessException(400, "INVALID_STOCK", "Tồn kho phải là số nguyên không âm"));
+        }
+        return stockItemRepository.updateOnHand(skuCode, shopId, onHand)
+                .switchIfEmpty(Mono.error(new BusinessException(409, "STOCK_CONFLICT",
+                        "Không thể đặt tồn kho thấp hơn số lượng đang được giữ")));
     }
 
     @Transactional
@@ -155,5 +155,27 @@ public class InventoryService {
                             return reservationRepository.save(r);
                         })))
                 .then();
+    }
+
+    void startExpiryWorker(@jakarta.enterprise.event.Observes io.quarkus.runtime.StartupEvent ev, io.vertx.core.Vertx vertx) {
+        vertx.setPeriodic(60_000L, timerId -> releaseExpiredReservations().subscribe(
+                count -> {
+                    if (count > 0) log.info("Inventory expiry worker released {} expired reservations", count);
+                },
+                err -> log.warn("Inventory expiry worker error: {}", err.getMessage())
+        ));
+    }
+
+    public Mono<Integer> releaseExpiredReservations() {
+        return reservationRepository.findExpiredActive(Instant.now())
+                .concatMap(r -> reservationRepository.markExpiredAtomic(r.getId())
+                        .flatMap(updated -> {
+                            if (updated != null && updated > 0) {
+                                return stockItemRepository.atomicRelease(r.getSkuCode(), r.getQuantity())
+                                        .thenReturn(1);
+                            }
+                            return Mono.just(0);
+                        }))
+                .reduce(0, Integer::sum);
     }
 }

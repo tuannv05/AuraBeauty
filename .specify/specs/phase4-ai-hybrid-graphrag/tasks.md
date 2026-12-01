@@ -1,0 +1,8 @@
+# Tasks: Phase 4 — AI / Hybrid GraphRAG
+
+- [x] **T4.1:** Cấu hình Gemini (`gemini-2.5-flash`, `text-embedding-004`), tạo `GeminiApiClient` non-blocking (`java.net.http.HttpClient.sendAsync`) và nâng cấp `EmbeddingModelService` (384-dim Gemini + Semantic Feature Hashing fallback) -> `Verify: EmbeddingModelServiceTest/HybridGraphRagTest pass`.
+- [x] **T4.2:** Bổ sung `findTopKLexical` + `findByProductIds` vào `VectorStoreRepository` và tạo domain thuần `HybridGraphRagEngine` (`extractMentionedActives`, `fuseCandidates`, `computeRecallAtK`, `filterVerifiedProductIds`) -> `Verify: HexagonalArchitectureTest pass`.
+- [x] **T4.3:** Tạo `MicroserviceToolClient` gọi non-blocking `catalog-service`, `inventory-service`, `order-service` lấy sản phẩm thật, tồn kho và đơn hàng Buyer -> `Verify: timeout/fallback an toàn không block EventLoop`.
+- [x] **T4.4:** Tích hợp 3-Way Hybrid GraphRAG + ConversationMemory + Gemini Grounded Generation + Tool Calling vào `AiAdvisorService` & `AiAdvisorController` (thêm `GET /api/advisor/status` + header `X-User-Id`) -> `Verify: SSE trả intent_meta, graph_insight, product_recommendations, token`.
+- [x] **T4.5:** Nâng cấp `streamAdvisorChat` trong `frontend/src/api.js` (JWT auth header, `conversationId` sessionStorage, timeout 12s, truyền `intentMeta`) và `RichChatMessage.jsx` -> `Verify: npm --prefix frontend run build pass`.
+- [x] **T4.6:** Viết `HybridGraphRagTest`, chạy toàn bộ `mvn -T 1 test package -pl backend/ai-advisor-service`, khởi động lại service và kiểm thử SSE + Tool Calling thực tế qua Gateway -> `Verify: Recall@5 >= 0.80, 100% INCI conflict, 0% bịa sản phẩm`.

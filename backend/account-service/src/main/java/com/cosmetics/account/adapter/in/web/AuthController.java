@@ -43,4 +43,11 @@ public class AuthController {
         return Uni.createFrom().converter(UniReactorConverters.fromMono(), authService.refreshToken(request.getRefreshToken()))
                 .map(ApiResponse::ok);
     }
+
+    @POST
+    @Path("/logout")
+    public Uni<ApiResponse<String>> logout(@Valid RefreshTokenRequest request) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), authService.logout(request.getRefreshToken()))
+                .replaceWith(ApiResponse.ok("Đã đăng xuất và thu hồi refresh token"));
+    }
 }

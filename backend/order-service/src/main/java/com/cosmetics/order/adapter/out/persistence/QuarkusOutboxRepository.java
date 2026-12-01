@@ -57,6 +57,14 @@ public class QuarkusOutboxRepository {
                 .convert().with(UniReactorConverters.toMono());
     }
 
+    public Mono<Integer> deleteSentOlderThanDays(int days) {
+        String sql = "DELETE FROM outbox_messages WHERE status = 'SENT' AND sent_at IS NOT NULL AND sent_at < CURRENT_TIMESTAMP - ($1 * INTERVAL '1 day')";
+        return pgPool.preparedQuery(sql)
+                .execute(Tuple.of(days))
+                .map(rows -> rows.rowCount())
+                .convert().with(UniReactorConverters.toMono());
+    }
+
     private OutboxMessage toEntity(Row row) {
         OutboxMessage m = new OutboxMessage();
         m.setId(row.getUUID("id"));

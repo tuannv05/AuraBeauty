@@ -7,12 +7,48 @@ export const USER_ROLES = {
 };
 
 export function getAuthHeaders(user) {
-  return {
-    'Content-Type': 'application/json',
-    'X-User-Id': user.id,
-    'X-User-Role': user.role,
-    'X-User-Email': user.email
+  const headers = {
+    'Content-Type': 'application/json'
   };
+  if (user?.accessToken) {
+    headers['Authorization'] = `Bearer ${user.accessToken}`;
+  }
+  if (user?.id || user?.userId) {
+    headers['X-User-Id'] = user.id || user.userId;
+  }
+  if (user?.role) {
+    headers['X-User-Role'] = user.role;
+  }
+  if (user?.email) {
+    headers['X-User-Email'] = user.email;
+  }
+  return headers;
+}
+
+export async function apiRefreshToken(refreshToken) {
+  if (!refreshToken) return null;
+  try {
+    const res = await fetch(`${API_BASE}/auth/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken })
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const d = data?.data;
+    if (!d) return null;
+    const resolvedRole = d.role || (d.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : d.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER');
+    return {
+      ...d,
+      id: d.id || d.userId,
+      userId: d.userId || d.id,
+      name: d.fullName || d.name || d.email,
+      fullName: d.fullName || d.name || d.email,
+      role: resolvedRole
+    };
+  } catch {
+    return null;
+  }
 }
 
 // Global Products Mock Catalog
@@ -40536,11 +40572,11 @@ export const MOCK_COMBOS = [
 export const MOCK_VOUCHERS = [
   {
     code: 'NEW10',
-    discountAmount: 50000,
+    maxDiscount: 100000,
     discountPercent: 10,
-    minOrderAmount: 299000,
-    title: 'Giảm 10% Đơn Hàng Đầu Tiên',
-    description: 'Giảm tối đa 50.000đ cho khách hàng mua sắm lần đầu.',
+    minOrderAmount: 200000,
+    title: 'Giảm 10% đơn từ 200.000đ',
+    description: 'Giảm tối đa 100.000đ.',
     expiry: '31/12/2026',
     isEligible: true
   },
@@ -40555,15 +40591,14 @@ export const MOCK_VOUCHERS = [
     isEligible: true
   },
   {
-    code: 'VIP100K',
-    discountAmount: 100000,
+    code: 'AURA50K',
+    discountAmount: 50000,
     discountPercent: null,
-    minOrderAmount: 1000000,
-    title: 'Giảm 100.000đ Cho Đơn Hàng Từ 1 Triệu',
-    description: 'Áp dụng cho mọi sản phẩm skincare & makeup.',
+    minOrderAmount: 400000,
+    title: 'Giảm 50.000đ cho đơn từ 400.000đ',
+    description: 'Áp dụng trên tổng tiền hàng.',
     expiry: '31/12/2026',
-    isEligible: false,
-    reason: 'Đơn hàng cần tối thiểu 1.000.000đ'
+    isEligible: true
   }
 ];
 
@@ -40835,174 +40870,85 @@ export async function fetchProducts(search = '', brand = '', skinType = '', cate
 }
 
 // 2. Place Order
-export async function placeOrder(user, items, address, paymentMethod = 'COD', notes = '') {
+export async function placeOrder(user, items, address, paymentMethod = 'COD', notes = '', options = {}) {
+  if (!user?.accessToken) throw new Error('Vui lòng đăng nhập để đặt hàng.');
+  const body = JSON.stringify({
+    recipientName: user.name, recipientPhone: user.phone, shippingAddress: address, paymentMethod, notes,
+    voucherCode: options.voucherCode, shippingMethod: options.shippingMethod,
+    expectedTotal: options.expectedTotal, fromCart: Boolean(options.fromCart),
+    items: items.map(item => ({
+      productId: item.productId, skuCode: item.variantSku || item.skuCode, quantity: item.quantity
+    }))
+  });
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((user.id || user.userId) + '|' + body));
+  const storageKey = 'aura.checkout.' + Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  const idempotencyKey = sessionStorage.getItem(storageKey) || crypto.randomUUID();
+  sessionStorage.setItem(storageKey, idempotencyKey);
+  const response = await fetch(API_BASE + '/orders', {
+    method: 'POST', headers: { ...getAuthHeaders(user), 'Idempotency-Key': idempotencyKey },
+    body, signal: AbortSignal.timeout(20000)
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.success || !result.data?.id) {
+    throw new Error(result?.message || 'Chưa xác nhận được đơn hàng. Vui lòng thử lại.');
+  }
+  const order = result.data;
+  const parts = await orderRequest(user, '/orders/' + order.id + '/sub-orders');
+  const subOrders = await Promise.all(parts.map(async part => {
+    const lines = await orderRequest(user, '/orders/sub-orders/' + part.id + '/lines');
+    return { ...part, subOrderId: part.id, shopName: 'Gian hàng ' + part.shopId, items: lines };
+  }));
+  sessionStorage.removeItem(storageKey);
+  return { success: true, data: {
+    ...order, orderId: order.id, phone: order.recipientPhone, subOrders, isSplitOrder: subOrders.length > 1
+  } };
+}
+
+
+async function orderRequest(user, path, method = 'GET') {
+  if (!user?.accessToken) throw new Error('Vui lòng đăng nhập để xem đơn hàng của bạn.');
+  const response = await fetch(API_BASE + path, { method, headers: getAuthHeaders(user), signal: AbortSignal.timeout(20000) });
+  const result = await response.json();
+  if (!response.ok || !result.success) throw new Error(result.message || 'Không thể tải thông tin đơn hàng.');
+  return result.data;
+}
+
+export function confirmPaymentSimulation(orderId, user) {
+  return orderRequest(user, '/payments/' + encodeURIComponent(orderId) + '/mock-pay', 'POST');
+}
+
+export function expireOrderSimulation(orderId, user) {
+  return orderRequest(user, '/orders/' + encodeURIComponent(orderId) + '/expire', 'PUT');
+}
+
+export async function lookupOrder(orderId, phone, user) {
   try {
-    const res = await fetch(`${API_BASE}/orders`, {
-      method: 'POST',
-      headers: getAuthHeaders(user),
-      body: JSON.stringify({
-        shippingAddress: address,
-        paymentMethod: paymentMethod,
-        notes: notes,
-        items: items.map(i => ({
-          productId: i.productId,
-          variantSku: i.variantSku || i.skuCode,
-          skuCode: i.variantSku || i.skuCode,
-          shopId: i.shopId,
-          productName: i.productName,
-          variantTitle: i.variantTitle,
-          unitPrice: i.price,
-          quantity: i.quantity
-        }))
-      })
-    });
-    if (res.ok) return await res.json();
-  } catch (err) {
-    // console.warn('PlaceOrder backend unreachable, simulated result');
-  }
-
-  const total = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  const newOrderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-  const isOnline = ['MOMO', 'QR', 'VIETQR', 'WALLET', 'CARD'].includes(paymentMethod);
-  const initialStatus = isOnline ? 'PENDING_PAYMENT' : 'CONFIRMED';
-  const expiresAt = isOnline ? Date.now() + 15 * 60 * 1000 : null; // 15 phút đếm ngược
-  
-  // Multi-vendor Split Order: partition items by shop/brand
-  const subOrderMap = {};
-  items.forEach(it => {
-    const sId = it.shopId || it.brand || 'shop-001';
-    if (!subOrderMap[sId]) {
-      subOrderMap[sId] = {
-        shopId: sId,
-        shopName: it.brand || 'Aura Flagship Boutique',
-        items: []
-      };
-    }
-    subOrderMap[sId].items.push(it);
-  });
-
-  const subOrders = Object.values(subOrderMap).map((grp, idx) => {
-    const subTotal = grp.items.reduce((s, i) => s + i.price * i.quantity, 0);
-    const subId = `SUB-${newOrderId.replace('ORD-', '')}-${idx + 1}`;
-    return {
-      subOrderId: subId,
-      masterOrderId: newOrderId,
-      shopId: grp.shopId,
-      shopName: grp.shopName,
-      items: grp.items,
-      subTotal: subTotal,
-      status: initialStatus,
-      trackingNumber: 'GHTK-' + Math.floor(10000000 + Math.random() * 90000000),
-      carrierName: 'Giao Hàng Tiết Kiệm (GHTK)'
-    };
-  });
-
-  const createdOrder = {
-    subOrders: subOrders,
-    isSplitOrder: subOrders.length > 1,
-    orderId: newOrderId,
-    status: initialStatus,
-    totalAmount: total,
-    recipientName: user?.name || 'Khách Hàng',
-    phone: user?.phone || '0901234567',
-    shippingAddress: address || '123 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. HCM',
-    paymentMethod: paymentMethod,
-    trackingNumber: 'GHTK-' + Math.floor(10000000 + Math.random() * 90000000),
-    carrierName: 'Giao Hàng Tiết Kiệm (GHTK)',
-    orderDate: new Date().toLocaleString('vi-VN'),
-    expiresAt: expiresAt,
-    timeline: isOnline ? [
-      { step: 'Khởi tạo đơn hàng (Chờ thanh toán)', time: 'Vừa xong', done: true, active: false },
-      { step: 'Ký quỹ MoMo / VietQR (Đang giữ đơn 15 phút)', time: 'Đang chờ', done: false, active: true },
-      { step: 'Gian hàng xác nhận & đóng gói', time: 'Sau khi nhận tiền ký quỹ', done: false },
-      { step: 'Đã bàn giao vận chuyển', time: 'Dự kiến hôm nay', done: false },
-      { step: 'Đang giao hàng', time: 'Dự kiến 1-2 ngày tới', done: false },
-      { step: 'Giao hàng thành công', time: 'Dự kiến 2-3 ngày tới', done: false }
-    ] : [
-      { step: 'Đặt hàng thành công (COD)', time: 'Vừa xong', done: true, active: true },
-      { step: 'Gian hàng xác nhận', time: 'Dự kiến trong 30 phút', done: false },
-      { step: 'Đang đóng gói hàng', time: 'Dự kiến hôm nay', done: false },
-      { step: 'Đã bàn giao vận chuyển', time: 'Dự kiến hôm nay', done: false },
-      { step: 'Đang giao hàng', time: 'Dự kiến 1-2 ngày tới', done: false },
-      { step: 'Thanh toán tiền mặt khi nhận hàng', time: 'Dự kiến 2-3 ngày tới', done: false }
-    ],
-    items: items,
-    bankInfo: {
-      gateway: paymentMethod === 'MOMO' ? 'MOMO' : 'VIETQR',
-      bankName: paymentMethod === 'MOMO' ? 'Ví Điện Tử MoMo (Ký Quỹ Shop)' : 'Ngân hàng TMCP Quân Đội (MB Bank)',
-      accountNumber: paymentMethod === 'MOMO' ? '0901234567' : '999988886666',
-      accountHolder: 'CONG TY CP THUONG MAI AURA BEAUTY MALL - TAI KHOAN KY QUY SHOP',
-      transferContent: 'AURA ' + newOrderId,
-      timeoutSeconds: 900,
-      expiresAt: expiresAt,
-      qrUrl: paymentMethod === 'MOMO'
-        ? `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=2|99|0901234567|MOMO|0901234567|${total}|${newOrderId}`
-        : `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=2|99|0901234567|MBBANK|999988886666|${total}|${newOrderId}`
-    }
-  };
-
-  // Add to local mock database for tracking test
-  MOCK_ORDERS.unshift(createdOrder);
-
-  return {
-    success: true,
-    data: createdOrder
-  };
-}
-
-
-// 2.1 Simulators for Webhook and Expiration
-export async function confirmPaymentSimulation(orderId) {
-  const ord = MOCK_ORDERS.find(o => o.orderId === orderId);
-  if (ord) {
-    ord.status = 'CONFIRMED';
-    ord.paidAt = new Date().toLocaleString('vi-VN');
-    if (ord.timeline && ord.timeline.length > 1) {
-      ord.timeline[0].done = true;
-      ord.timeline[0].active = false;
-      ord.timeline[1].step = 'Ký quỹ MoMo / VietQR thành công (Sàn giữ tiền)';
-      ord.timeline[1].time = 'Vừa xác nhận';
-      ord.timeline[1].done = true;
-      ord.timeline[1].active = false;
-      if (ord.timeline[2]) {
-        ord.timeline[2].active = true;
-      }
-    }
-  }
-  return { success: true, order: ord };
-}
-
-export async function expireOrderSimulation(orderId) {
-  const ord = MOCK_ORDERS.find(o => o.orderId === orderId);
-  if (ord) {
-    ord.status = 'EXPIRED';
-    if (ord.timeline) {
-      ord.timeline.push({
-        step: 'Đơn hàng hết hạn thanh toán (Tự động hủy và hoàn kho)',
-        time: new Date().toLocaleTimeString('vi-VN'),
-        done: true,
-        active: false
+    if (!user?.accessToken) {
+      if (!phone?.trim()) throw new Error('Vui lòng nhập số điện thoại nhận hàng.');
+      const response = await fetch(API_BASE + '/orders/lookup', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: orderId.trim(), phone: phone.trim() })
       });
+      if (!response.ok) throw new Error('Không tìm thấy đơn hàng với thông tin đã nhập.');
+      const { data } = await response.json();
+      return { success: true, data: { ...data, orderDate: new Date(data.createdAt).toLocaleString('vi-VN'),
+        items: data.items.map(line => ({ ...line, price: line.unitPrice, variantTitle: line.skuCode })) } };
     }
-  }
-  return { success: true, order: ord };
-}
-
-// 3. Order Lookup
-export async function lookupOrder(orderId, phone) {
-  await new Promise(r => setTimeout(r, 600)); // simulated latency
-  const cleanId = orderId?.trim().toUpperCase();
-  const cleanPhone = phone?.trim();
-
-  const found = MOCK_ORDERS.find(o => 
-    o.orderId.toUpperCase() === cleanId && 
-    (!cleanPhone || o.phone.includes(cleanPhone))
-  );
-
-  if (found) {
-    return { success: true, data: found };
-  } else {
-    return { success: false, message: 'Không tìm thấy đơn hàng phù hợp. Vui lòng kiểm tra lại Mã đơn và Số điện thoại!' };
+    const orders = await orderRequest(user, '/orders/my');
+    const order = orders.find(item => item.id.toLowerCase() === orderId.trim().toLowerCase());
+    if (!order || (phone?.trim() && order.recipientPhone !== phone.trim())) {
+      return { success: false, message: 'Không tìm thấy đơn của bạn với thông tin đã nhập.' };
+    }
+    const parts = await orderRequest(user, '/orders/' + order.id + '/sub-orders');
+    const groups = await Promise.all(parts.map(part => orderRequest(user, '/orders/sub-orders/' + part.id + '/lines')));
+    return { success: true, data: {
+      ...order, orderId: order.id, phone: order.recipientPhone,
+      orderDate: new Date(order.createdAt).toLocaleString('vi-VN'),
+      items: groups.flat().map(line => ({ ...line, price: line.unitPrice, variantTitle: line.skuCode })),
+      timeline: parts.map(part => ({ step: 'Kiện ' + part.id + ' · ' + part.status, active: true }))
+    } };
+  } catch (error) {
+    return { success: false, message: error.message || 'Chưa tải được đơn hàng. Vui lòng thử lại.' };
   }
 }
 
@@ -41015,15 +40961,27 @@ export async function streamAdvisorChat(question, skinProfile, onChunk, onComple
   let backendStreamSuccess = false;
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000); // 4s timeout for fast offline fallback
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    const storedConvId = (typeof window !== 'undefined' && window.sessionStorage)
+      ? window.sessionStorage.getItem('aura_advisor_conv_id')
+      : null;
+    const conversationId = (storedConvId && /^[0-9a-f-]{36}$/i.test(storedConvId))
+      ? storedConvId
+      : (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : '00000000-0000-4000-8000-000000000042');
+    if (typeof window !== 'undefined' && window.sessionStorage && !storedConvId) {
+      window.sessionStorage.setItem('aura_advisor_conv_id', conversationId);
+    }
+    const authHeaders = currentUser ? getAuthHeaders(currentUser) : {};
 
     const response = await fetch('/api/advisor/chat', {
       method: 'POST',
       headers: {
+        ...authHeaders,
         'Content-Type': 'application/json',
         'Accept': 'text/event-stream'
       },
       body: JSON.stringify({
+        conversationId: conversationId,
         query: question,
         skinType: skinType,
         allergies: allergies
@@ -41243,7 +41201,7 @@ export function runLocalFiveStageGenerator(question, skinProfile, onChunk, onCom
   if (/(thử son|thu son|màu môi|mau moi|son môi|son moi|đánh son|danh son|undertone|ar|vto|thử màu|thu mau|romand|fudge|tint|lipstick|makeup|trang điểm|má hồng|cushion)/i.test(qLower)) {
     intentMeta = {
       intentMode: 'VIRTUAL_TRY_ON',
-      modeTitle: 'Thử màu AR 60 FPS',
+      modeTitle: 'Thử màu trực tiếp',
       blueprint: {
         shouldShowProducts: true,
         shouldShowArButton: true,
@@ -41251,11 +41209,11 @@ export function runLocalFiveStageGenerator(question, skinProfile, onChunk, onCom
         shouldShowComparisonTable: false,
         shouldShowRoutine28d: false,
         maxProductCount: 2,
-        thinkingSteps: ['Nhận diện sắc tố da ITA và Undertone...', 'Gợi ý sắc thái son tôn da chuẩn CIELAB...']
+        thinkingSteps: ['Nhận diện sắc tố da tự nhiên...', 'Gợi ý sắc thái son tôn da hài hòa nhất...']
       }
     };
 
-    fullReply = `💄 **Tư Vấn Sắc Độ & Trải Nghiệm Gương AR 60 FPS**:
+    fullReply = `💄 **Tư Vấn Sắc Độ & Thử Màu Trực Tiếp**:
 Dựa trên phân tích sắc thái nền da (${skinTypeDesc}), các tone son sau đây sẽ nâng tông da rực rỡ và hài hòa nhất:
 
 • 💋 **Gợi ý theo Undertone**:
@@ -41264,10 +41222,10 @@ Dựa trên phân tích sắc thái nền da (${skinTypeDesc}), các tone son sa
   - *Neutral (Trung tính)*: Hòa hợp hoàn hảo với cả tone Đỏ thuần và Cam san hô.
 • 🎨 **Chất son Blur Fudge**: Kết cấu mousse mịn lì xốp nhẹ, làm mờ rãnh môi tự nhiên mà không gây căng tức hay tróc vảy.
 
-👉 **Bấm nút [Thử Màu AR 60 FPS] bên dưới để mở camera ướm thử màu son 3D thời gian thực nhé!**`;
+👉 **Bấm nút [Thử Màu Trực Tiếp] bên dưới để mở gương ướm thử sắc son ngay nhé!**`;
 
     actionCards = [
-      { id: 'AR_TRYON', type: 'AR_TRYON', title: '[Thử Màu AR 60 FPS]', variant: 'accent', icon: 'Sparkles' },
+      { id: 'AR_TRYON', type: 'AR_TRYON', title: '[Thử Màu Trực Tiếp]', variant: 'accent', icon: 'Sparkles' },
       { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' }
     ];
     targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-006'), MOCK_PRODUCTS.find(p => p.id === 'PROD-CRW-038')].filter(Boolean);
@@ -41418,11 +41376,11 @@ Tại Aura Beauty Mall, 100% dòng dược mỹ phẩm nhạy cảm (La Roche-Po
         shouldShowInciGraph: false,
         shouldShowComparisonTable: false,
         maxProductCount: 0,
-        thinkingSteps: ['Tra cứu tiến độ vận chuyển & SLAs kho vận...', 'Kiểm toán chính sách Escrow Sổ cái kép...']
+        thinkingSteps: ['Tra cứu tiến độ vận chuyển & thời gian giao hàng...', 'Kiểm tra chính sách bảo vệ người mua...']
       }
     };
 
-    fullReply = `📦 **Thông Tin Vận Hành Kho Vận, Escrow Sổ Cái Kép & Chính Sách Aura Mall**:
+    fullReply = `📦 **Thông Tin Vận Chuyển & Chính Sách Bảo Vệ Người Mua Aura Mall**:
 Aura Beauty Mall cam kết bảo đảm quyền lợi người tiêu dùng với cơ chế minh bạch tuyệt đối:
 
 • 🚚 **Thời Gian Giao Hàng Toàn Quốc**:
@@ -41430,10 +41388,10 @@ Aura Beauty Mall cam kết bảo đảm quyền lợi người tiêu dùng với
   - *Các tỉnh thành miền Bắc & Nam (Hưng Yên, Hải Phòng, Cần Thơ, Bình Dương...)*: 1 đến 2 ngày làm việc qua GHN/SPX.
   - *Miền Trung & vùng xa*: 2 đến 3 ngày làm việc.
   - *Chính sách Freeship*: Miễn phí vận chuyển toàn quốc cho đơn từ 299.000 ₫.
-• 🛡️ **Quản Lý Hạn Sử Dụng FEFO (First-Expired, First-Out)**:
+• 🛡️ **Cam Kết Hạn Sử Dụng Mới Nhất**:
   - Tự động **khóa xuất kho các lô hàng cận hạn dưới 180 ngày (< 6 tháng)**, cam kết sản phẩm luôn là date mới tinh.
-• ⚖️ **Ký Quỹ Escrow (Sổ Cái Kép 10% / 90%)**:
-  - Tiền của bạn được giữ an toàn tại tài khoản trung gian của sàn. Chỉ khi bạn nhận hàng thành công và hài lòng, hệ thống mới giải ngân 90% cho Shop và 10% hoa hồng sàn.
+• ⚖️ **Chính Sách Bảo Vệ Thanh Toán 100%**:
+  - Tiền của bạn được bảo vệ an toàn tại tài khoản trung gian của sàn. Chỉ khi bạn nhận hàng thành công và hài lòng, hệ thống mới hoàn tất quyết toán cho Gian hàng.
 • 💯 **Đổi Trả 7 Ngày Miễn Phí & Đền Bù 200%**: Hoàn tiền 100% và bồi thường thêm 100% nếu phát hiện sản phẩm không chính hãng.`;
 
     actionCards = [
@@ -41442,7 +41400,7 @@ Aura Beauty Mall cam kết bảo đảm quyền lợi người tiêu dùng với
       { id: 'HOTLINE_SUPPORT', type: 'HOTLINE_SUPPORT', title: '[Hotline CSKH 1900 6868]', variant: 'info', icon: 'PhoneCall' }
     ];
     targetedProducts = []; // ZERO PRODUCTS DUMPED!
-    followUpSuggestions = ['Kiểm tra mã vận đơn của tôi', 'Chính sách hoàn tiền Escrow', 'Hotline hỗ trợ khẩn cấp'];
+    followUpSuggestions = ['Kiểm tra mã vận đơn của tôi', 'Chính sách hoàn tiền 100%', 'Hotline hỗ trợ khẩn cấp'];
   }
 
   // 6. INTENT: DIAGNOSTIC_TRIAGE (Da xấu quá, da có vấn đề, bị mụn - Chưa rõ loại da)
@@ -41492,7 +41450,7 @@ Dược sĩ rất thấu cảm với sự lo lắng của bạn khi làn da có 
       }
     };
 
-    fullReply = `✨ **Dược Sĩ Da Liễu AI Aura Beauty Mall** xin chào ${userName}!
+    fullReply = `✨ **Chuyên Gia Da Liễu Aura Beauty Mall** xin chào ${userName}!
 Rất vui được đồng hành cùng bạn trên hành trình chăm sóc sắc đẹp và gìn giữ làn da khỏe mạnh. Tại Aura Mall, mọi tư vấn đều dựa trên kiến thức da liễu khoa học và 100% sản phẩm chính hãng có số tiếp nhận CBMP từ Bộ Y Tế.
 
 👉 **Hôm nay bạn đang quan tâm hoặc muốn chia sẻ điều gì về làn da của mình?**
@@ -41716,13 +41674,25 @@ export async function apiLogin(identifier, password) {
     if (res.ok) {
       const data = await res.json();
       if (data?.data) {
+        const d = data.data;
+        const resolvedRole = d.role || (d.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : d.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER');
         return {
-          ...data.data,
-          role: data.data.role || (data.data.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : data.data.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER')
+          ...d,
+          id: d.id || d.userId,
+          userId: d.userId || d.id,
+          name: d.fullName || d.name || d.email,
+          fullName: d.fullName || d.name || d.email,
+          role: resolvedRole
         };
       }
+    } else if (res.status === 400 || res.status === 401 || res.status === 403) {
+      const errData = await res.json().catch(() => null);
+      throw new Error(errData?.message || errData?.detail || 'Email hoặc mật khẩu không chính xác.');
     }
   } catch (err) {
+    if (err?.message && !err.message.toLowerCase().includes('fetch') && !err.message.toLowerCase().includes('network')) {
+      throw err;
+    }
     // Backend offline / network fallback to authentic account verification
   }
 
@@ -41794,11 +41764,34 @@ export async function apiRegister(payload) {
     if (res.ok) {
       const data = await res.json();
       if (data?.data) {
-        saveRegisteredAccount({ ...data.data, password: cleanPwd });
-        return data.data;
+        const d = data.data;
+        const resolvedRole = d.role || (d.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : d.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER');
+        const normalized = {
+          ...d,
+          id: d.id || d.userId,
+          userId: d.userId || d.id,
+          name: d.fullName || d.name || cleanFullName,
+          fullName: d.fullName || d.name || cleanFullName,
+          role: resolvedRole
+        };
+        saveRegisteredAccount({
+          id: normalized.id,
+          email: normalized.email,
+          fullName: normalized.fullName,
+          name: normalized.name,
+          role: normalized.role,
+          roles: normalized.roles
+        });
+        return normalized;
       }
+    } else if (res.status >= 400 && res.status < 500) {
+      const errData = await res.json().catch(() => null);
+      throw new Error(errData?.message || errData?.detail || 'Không thể đăng ký tài khoản. Vui lòng kiểm tra lại thông tin.');
     }
   } catch (err) {
+    if (err?.message && !err.message.toLowerCase().includes('fetch') && !err.message.toLowerCase().includes('network')) {
+      throw err;
+    }
     // Backend offline / fallback persistence
   }
 

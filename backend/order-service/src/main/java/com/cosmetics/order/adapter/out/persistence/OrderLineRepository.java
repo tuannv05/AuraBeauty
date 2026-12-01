@@ -30,6 +30,10 @@ public class OrderLineRepository {
     }
 
     public Mono<OrderLineEntity> save(OrderLineEntity line) {
+        return save(pgPool, line);
+    }
+
+    public Mono<OrderLineEntity> save(io.vertx.mutiny.sqlclient.SqlClient client, OrderLineEntity line) {
         if (line.getId() == null) {
             line.setId(UUID.randomUUID());
         }
@@ -44,7 +48,7 @@ public class OrderLineRepository {
                 unit_price = EXCLUDED.unit_price,
                 line_total = EXCLUDED.line_total
         """;
-        return pgPool.preparedQuery(sql)
+        return client.preparedQuery(sql)
                 .execute(Tuple.wrap(Arrays.asList(
                         line.getId(),
                         line.getSubOrderId(),

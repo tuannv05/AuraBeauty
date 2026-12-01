@@ -2,6 +2,7 @@ package com.cosmetics.order.adapter.out.messaging;
 
 import com.cosmetics.common.outbox.OutboxMessage;
 import com.cosmetics.order.adapter.out.persistence.QuarkusOutboxRepository;
+import com.cosmetics.order.adapter.out.persistence.QuarkusProcessedEventRepository;
 import io.quarkus.scheduler.Scheduled;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -24,13 +25,16 @@ public class OutboxRelayService {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelayService.class);
 
     private final QuarkusOutboxRepository outboxRepository;
+    private final QuarkusProcessedEventRepository processedEventRepository;
     private final KafkaSender<String, String> sender;
 
     public OutboxRelayService(
             QuarkusOutboxRepository outboxRepository,
+            QuarkusProcessedEventRepository processedEventRepository,
             @ConfigProperty(name = "kafka.bootstrap.servers", defaultValue = "localhost:9092") String bootstrapServers
     ) {
         this.outboxRepository = outboxRepository;
+        this.processedEventRepository = processedEventRepository;
 
         Map<String, Object> props = new HashMap<>();
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
@@ -65,5 +69,15 @@ public class OutboxRelayService {
         } catch (Exception e) {
             log.warn("Outbox polling error: {}", e.getMessage());
         }
+    }
+
+    @Scheduled(every = "12h")
+    public void cleanupOldOutboxAndProcessedEvents() {
+        outboxRepository.deleteSentOlderThanDays(30)
+                .zipWith(processedEventRepository.deleteOlderThanDays(30))
+                .subscribe(
+                        tuple -> log.info("Order Outbox cleanup (30d): deleted {} outbox, {} processed_events", tuple.getT1(), tuple.getT2()),
+                        err -> log.warn("Order Outbox cleanup failed: {}", err.getMessage())
+                );
     }
 }

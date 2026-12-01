@@ -76,6 +76,13 @@ public class AiAdvisorController {
     }
 
     @GET
+    @Path("/status")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Uni<ApiResponse<java.util.Map<String, Object>>> getAdvisorStatus() {
+        return Uni.createFrom().item(() -> ApiResponse.ok(advisorService.getServiceStatus()));
+    }
+
+    @GET
     @Path("/chat")
     @Produces(MediaType.SERVER_SENT_EVENTS)
     public Multi<OutboundSseEvent> streamChatGet(
@@ -88,9 +95,11 @@ public class AiAdvisorController {
             @QueryParam("vtoFinishType") String vtoFinishType,
             @QueryParam("detectedUndertone") String detectedUndertone,
             @QueryParam("productId") String productId,
-            @QueryParam("productName") String productName
+            @QueryParam("productName") String productName,
+            @HeaderParam("X-User-Id") String headerUserId
     ) {
         UUID convId = conversationId != null ? conversationId : UUID.randomUUID();
+        UUID userId = com.cosmetics.common.web.SecurityHeaderUtils.parseUserId(headerUserId);
         List<String> allergyList = (allergies != null && !allergies.isBlank())
                 ? Arrays.stream(allergies.split(",")).map(String::trim).toList()
                 : List.of();
@@ -102,7 +111,7 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChatEvents(convId, q, skinType, allergyList, vtoContext)
+                advisorService.streamAdvisorChatEvents(convId, q, skinType, allergyList, vtoContext, userId)
         ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
@@ -110,8 +119,12 @@ public class AiAdvisorController {
     @Path("/chat")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.SERVER_SENT_EVENTS)
-    public Multi<OutboundSseEvent> streamChatPost(ChatRequest request) {
+    public Multi<OutboundSseEvent> streamChatPost(
+            ChatRequest request,
+            @HeaderParam("X-User-Id") String headerUserId
+    ) {
         UUID convId = request.getConversationId() != null ? request.getConversationId() : UUID.randomUUID();
+        UUID userId = com.cosmetics.common.web.SecurityHeaderUtils.parseUserId(headerUserId);
         VtoChatContext vtoContext = null;
         if (request.getVtoHexColor() != null || request.getVtoShadeName() != null) {
             vtoContext = new VtoChatContext(
@@ -126,7 +139,7 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext, userId)
         ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
@@ -134,8 +147,12 @@ public class AiAdvisorController {
     @Path("/multi-stage-stream")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.SERVER_SENT_EVENTS)
-    public Multi<OutboundSseEvent> streamMultiStageChat(ChatRequest request) {
+    public Multi<OutboundSseEvent> streamMultiStageChat(
+            ChatRequest request,
+            @HeaderParam("X-User-Id") String headerUserId
+    ) {
         UUID convId = request.getConversationId() != null ? request.getConversationId() : UUID.randomUUID();
+        UUID userId = com.cosmetics.common.web.SecurityHeaderUtils.parseUserId(headerUserId);
         VtoChatContext vtoContext = null;
         if (request.getVtoHexColor() != null || request.getVtoShadeName() != null) {
             vtoContext = new VtoChatContext(
@@ -150,7 +167,7 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext, userId)
         ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 

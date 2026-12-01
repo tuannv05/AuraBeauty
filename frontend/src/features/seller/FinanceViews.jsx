@@ -90,10 +90,10 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
           <div>
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <DollarSign className="text-emerald-600" size={24} />
-              Doanh Thu &amp; Đối Soát Sổ Cái Kép (Double-Entry Ledger)
+              Doanh Thu &amp; Đối Soát Công Nợ Minh Bạch
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Hạch toán minh bạch: Tổng tiền đơn hàng (100%) = Phí hoa hồng sàn (10%) + Thực nhận của Shop (90%).
+              Hạch toán tự động: Tổng tiền đơn hàng (100%) = Phí hoa hồng sàn (10%) + Thực nhận của Shop (90%).
             </p>
           </div>
           <button
@@ -107,7 +107,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
         {/* 3 KPI Thống Kê Kế Toán */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-xs text-slate-500 font-semibold">Đang giữ tại Ký quỹ Escrow (Chưa quyết toán)</span>
+            <span className="text-xs text-slate-500 font-semibold">Đang giữ tạm ứng (Chờ đối soát đơn)</span>
             <div className="text-2xl font-extrabold text-pink-600 mt-1">
               <NumberTicker value={finance.escrowHolding} suffix="₫" />
             </div>
@@ -140,7 +140,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
                 Xu Hướng Dòng Tiền &amp; Doanh Thu Thực Nhận (7 Ngày Qua)
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Mô phỏng minh bạch luồng tiền hạch toán tự động theo tỷ lệ Sổ cái kép.
+                Mô phỏng minh bạch luồng tiền hạch toán tự động theo tỷ lệ quyết toán chuẩn.
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs font-semibold">
@@ -214,7 +214,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
             {[
-              { id: 'UNSETTLED', label: 'Chưa Quyết Toán (Đang giữ trong Escrow)' },
+              { id: 'UNSETTLED', label: 'Chưa Quyết Toán (Đang tạm giữ chờ giao)' },
               { id: 'SETTLED', label: 'Đã Quyết Toán (Đã cộng vào số dư ví Shop)' }
             ].map((tab) => (
               <button
@@ -238,7 +238,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
                   <th className="p-3">Tổng thanh toán</th>
                   <th className="p-3">Hoa hồng sàn (10%)</th>
                   <th className="p-3">Thực nhận của Shop (90%)</th>
-                  <th className="p-3 text-right">Trạng thái Escrow</th>
+                  <th className="p-3 text-right">Trạng thái quyết toán</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -325,7 +325,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
               <NumberTicker value={finance.sellerPayableBalance} suffix="₫" />
             </div>
             <div className="text-xs text-emerald-400 mt-2 flex items-center gap-1">
-              <ShieldCheck size={14} /> Tiền sạch đã quyết toán qua Sổ cái kép
+              <ShieldCheck size={14} /> Tiền sạch đã quyết toán minh bạch
             </div>
           </div>
           <div className="text-right">

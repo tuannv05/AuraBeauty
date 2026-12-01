@@ -54,7 +54,7 @@ export default function ProductChatCard({
     } else if (onAddToast) {
       onAddToast({
         type: 'info',
-        message: `Khởi động camera AR Thử màu ${selectedShade ? selectedShade.name : '3D'} cho ${product.name}!`
+        message: `Đang mở gương thử màu ${selectedShade ? selectedShade.name : ''} cho ${product.name}!`
       });
     }
   };
@@ -283,7 +283,7 @@ export default function ProductChatCard({
       {/* AR Color Swatches Bar (if Makeup/Lipstick/Blush) */}
       {product.colorSwatches && product.colorSwatches.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '2px 0' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Màu sắc AR:</span>
+          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Bảng màu:</span>
           <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
             {product.colorSwatches.map((swatch, sIdx) => {
               const isSelected = selectedShade?.hex === swatch.hex;
@@ -388,7 +388,7 @@ export default function ProductChatCard({
             }}
           >
             <Camera size={13} />
-            <span>Thử AR 3D</span>
+            <span>Thử Màu</span>
           </button>
         )}
 

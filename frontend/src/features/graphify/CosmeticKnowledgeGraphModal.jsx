@@ -94,9 +94,9 @@ export default function CosmeticKnowledgeGraphModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-slate-800">Bản Đồ Tri Thức Hoạt Chất & Sản Phẩm (Graphify AI)</h3>
+                <h3 className="text-lg font-bold text-slate-800">Bản Đồ Hoạt Chất & Sản Phẩm</h3>
                 <span className="px-2 py-0.5 text-[10px] font-bold bg-rose-100 text-rose-700 rounded-full border border-rose-200">
-                  GRAPH-RAG
+                  HOẠT CHẤT INCI
                 </span>
               </div>
               <p className="text-xs text-slate-500">
@@ -184,7 +184,7 @@ export default function CosmeticKnowledgeGraphModal({
                 </div>
                 <h4 className="font-semibold text-slate-700 text-sm">Đang tải và tính toán liên kết đồ thị...</h4>
                 <p className="text-xs text-slate-400 mt-1 max-w-sm">
-                  Động cơ Graphify đang bóc tách phân cụm hoạt chất và quét ma trận tương thích dược lý.
+                  Đang tổng hợp tương tác giữa các hoạt chất và kiểm tra mức độ tương thích cho làn da.
                 </p>
               </div>
             ) : error ? (
@@ -300,7 +300,7 @@ export default function CosmeticKnowledgeGraphModal({
                       onClick={() => onOpenVto(selectedNode.rawId)}
                       className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                     >
-                      <Eye size={14} /> Thử son ảo AR Virtual Try-On
+                      <Eye size={14} /> Thử màu son trực tiếp
                     </button>
                   )}
                 </div>
@@ -311,7 +311,7 @@ export default function CosmeticKnowledgeGraphModal({
 
         {/* Footer */}
         <div className="px-6 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>Động cơ Đồ thị Tri thức Graphify Clean-room • Cập nhật 157 sản phẩm chính hãng</span>
+          <span>Dữ liệu thành phần mỹ phẩm Aura Beauty Mall • Cập nhật 157 sản phẩm chính hãng</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium rounded-lg transition-colors"

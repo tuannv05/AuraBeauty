@@ -28,11 +28,11 @@ export default function CartView({
 
   // Voucher calculation
   let voucherDiscount = 0;
-  if (appliedVoucher) {
+  if (appliedVoucher && subtotal >= appliedVoucher.minOrderAmount) {
     if (appliedVoucher.discountAmount) {
       voucherDiscount = appliedVoucher.discountAmount;
     } else if (appliedVoucher.discountPercent) {
-      voucherDiscount = Math.round((subtotal * appliedVoucher.discountPercent) / 100);
+      voucherDiscount = Math.min(appliedVoucher.maxDiscount, Math.round((subtotal * appliedVoucher.discountPercent) / 100));
     }
   }
 
@@ -399,7 +399,7 @@ export default function CartView({
                     voucherDiscount,
                     shippingFee,
                     grandTotal,
-                    appliedVoucher,
+                    appliedVoucher: voucherDiscount > 0 ? appliedVoucher : null,
                     orderNotes
                   });
                 }}

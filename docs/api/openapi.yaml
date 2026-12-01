@@ -1,16 +1,117 @@
 openapi: 3.0.3
 info:
   title: Aura Beauty Mall (WebBanMP) API Gateway
-  description: Hệ thống API REST & SSE cho Sàn Thương Mại Điện Tử Mỹ Phẩm Đa Người Bán
-  version: 1.0.0
+  description: >-
+    Đặc tả API REST & SSE cho Sàn TMĐT Mỹ Phẩm Đa Người Bán Aura Beauty Mall
+    (Quarkus 3.15 Reactive API Gateway + 6 Microservices miền + Hybrid GraphRAG AI).
+  version: 2.0.0
 servers:
   - url: http://localhost:8080
-    description: API Gateway (Spring Cloud Gateway WebFlux)
+    description: Quarkus Vert.x Reactive API Gateway
+
+tags:
+  - name: Account & Auth
+    description: Đăng ký, đăng nhập JWT, Refresh Token Rotation & Logout (account-service:8081)
+  - name: Catalog & Feedback
+    description: Tìm kiếm 8 Facet, duyệt sản phẩm Admin, đánh giá & hỏi đáp (catalog-service:8082)
+  - name: Inventory & FEFO
+    description: Tồn kho nguyên tử CAS & worker giải phóng giữ kho hết hạn (inventory-service:8083)
+  - name: Order & Split Saga
+    description: Giỏ hàng, tách đơn đa shop, Voucher, Idempotency-Key & vận đơn Seller (order-service:8084)
+  - name: Payment & Ledger
+    description: Ký/xác thực HMAC Webhook sandbox, chống phát lại & Sổ cái kép 10%/90% (payment-service:8085)
+  - name: AI Cosmetic Advisor
+    description: Hybrid GraphRAG 3 chiều (pgvector + FTS + Graphify), Gemini 2.5 Flash & Tool Calling SSE (ai-advisor-service:8086)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    hmacSignature:
+      type: apiKey
+      in: header
+      name: X-Aura-Signature
+
+  schemas:
+    ApiResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        data: {}
+        errorCode: { type: string, nullable: true }
+        timestamp: { type: string, format: date-time }
+
+    ErrorResponse:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        message: { type: string }
+        errorCode: { type: string }
+        timestamp: { type: string, format: date-time }
+
+    AuthResponse:
+      type: object
+      properties:
+        userId: { type: string, format: uuid }
+        email: { type: string, format: email }
+        fullName: { type: string }
+        roles:
+          type: array
+          items: { type: string }
+        accessToken: { type: string }
+        refreshToken: { type: string }
+
+    OrderEntity:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        buyerId: { type: string, format: uuid }
+        totalAmount: { type: number }
+        discountAmount: { type: number }
+        voucherCode: { type: string, nullable: true }
+        idempotencyKey: { type: string, nullable: true }
+        paymentMethod: { type: string, example: VIETQR }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    SubOrderEntity:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        orderId: { type: string, format: uuid }
+        shopId: { type: string, format: uuid }
+        shopName: { type: string }
+        subTotal: { type: number }
+        status: { type: string, enum: [PENDING, CONFIRMED, SHIPPING, DELIVERED, REJECTED, CANCELLED] }
+        trackingNumber: { type: string, nullable: true }
+
+    LedgerSummary:
+      type: object
+      properties:
+        totalPlatformRevenue: { type: number }
+        totalSellerPayable: { type: number }
+        totalEntriesCount: { type: integer }
+        commissionRule: { type: string, example: "10% Platform Fee / 90% Seller Net Payout" }
+
+    AdvisorStatus:
+      type: object
+      properties:
+        llmConfigured: { type: boolean }
+        llmMode: { type: string }
+        chatModel: { type: string, example: gemini-2.5-flash }
+        embeddingModel: { type: string, example: text-embedding-004 }
+        embeddingDim: { type: integer, example: 384 }
+        retrievalMode: { type: string, example: HYBRID_3WAY_RRF }
+        graphNodes: { type: integer }
+        graphEdges: { type: integer }
 
 paths:
   /api/auth/register:
     post:
-      summary: Đăng ký tài khoản người dùng
+      summary: Đăng ký tài khoản mới (Buyer / Seller)
       tags: [Account & Auth]
       requestBody:
         required: true
@@ -18,17 +119,21 @@ paths:
           application/json:
             schema:
               type: object
+              required: [email, password, fullName]
               properties:
-                email: { type: string }
+                email: { type: string, format: email }
                 password: { type: string }
                 fullName: { type: string }
+                phone: { type: string }
+                role: { type: string, enum: [BUYER, SELLER], default: BUYER }
+                shopName: { type: string }
       responses:
-        '201':
-          description: Đăng ký thành công
+        '201': { description: Đăng ký thành công }
+        '409': { description: Email đã tồn tại }
 
   /api/auth/login:
     post:
-      summary: Đăng nhập cấp mã định danh JWT
+      summary: Đăng nhập cấp cặp Access JWT & Refresh Token
       tags: [Account & Auth]
       requestBody:
         required: true
@@ -36,64 +141,35 @@ paths:
           application/json:
             schema:
               type: object
+              required: [email, password]
               properties:
                 email: { type: string }
                 password: { type: string }
       responses:
-        '200':
-          description: Đăng nhập thành công, trả về JWT Token và User Profile
+        '200': { description: Thành công, trả về AuthResponse }
+        '401': { description: Sai email hoặc mật khẩu }
 
-  /api/products:
-    get:
-      summary: Tìm kiếm và lọc sản phẩm theo 8 phân hệ Facet
-      tags: [Catalog & Search]
-      parameters:
-        - name: query
-          in: query
-          schema: { type: string }
-        - name: skinType
-          in: query
-          schema: { type: string }
-        - name: page
-          in: query
-          schema: { type: integer, default: 0 }
-        - name: size
-          in: query
-          schema: { type: integer, default: 12 }
-      responses:
-        '200':
-          description: Danh sách sản phẩm và tổng hợp bộ lọc Facet
-
-  /api/products/{id}:
-    get:
-      summary: Chi tiết sản phẩm, bảng INCI và biến thể SKU
-      tags: [Catalog & Search]
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema: { type: string }
-      responses:
-        '200':
-          description: Chi tiết sản phẩm
-
-  /api/inventory/{sku}:
-    get:
-      summary: Tra cứu số lượng tồn kho khả dụng của SKU
-      tags: [Inventory]
-      parameters:
-        - name: sku
-          in: path
-          required: true
-          schema: { type: string }
-      responses:
-        '200':
-          description: Thông tin tồn kho (on_hand, reserved)
-
-  /api/orders:
+  /api/auth/refresh:
     post:
-      summary: Tạo đơn hàng tách đơn (Split Order) và kích hoạt Saga
-      tags: [Order & Checkout]
+      summary: Đổi Access JWT mới (Refresh Token Rotation + phát hiện Reuse Attack)
+      tags: [Account & Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200': { description: Cấp cặp token mới và thu hồi token cũ }
+        '401': { description: Refresh token hết hạn, đã thu hồi hoặc bị dùng lại }
+
+  /api/auth/logout:
+    post:
+      summary: Đăng xuất và thu hồi Refresh Token hiện tại
+      tags: [Account & Auth]
       security:
         - bearerAuth: []
       requestBody:
@@ -102,31 +178,92 @@ paths:
           application/json:
             schema:
               type: object
+              required: [refreshToken]
               properties:
-                items:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      sku: { type: string }
-                      quantity: { type: integer }
-                      shopId: { type: string }
+                refreshToken: { type: string }
       responses:
-        '201':
-          description: Tạo Master Order và các Sub-orders thành công
+        '200': { description: Đã thu hồi phiên đăng nhập }
 
-  /api/orders/my:
+  /api/products:
     get:
-      summary: Danh sách đơn hàng của khách mua
-      tags: [Order & Checkout]
+      summary: Tìm kiếm và lọc sản phẩm theo 8 phân hệ Facet
+      tags: [Catalog & Feedback]
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: skinType, in: query, schema: { type: string } }
+        - { name: concern, in: query, schema: { type: string } }
+        - { name: activeGroup, in: query, schema: { type: string } }
       responses:
-        '200':
-          description: Danh sách đơn hàng cá nhân
-
-  /api/payments:
+        '200': { description: Danh sách ProductDocument }
     post:
-      summary: Tiếp nhận thanh toán và hạch toán Sổ cái kép
-      tags: [Payment & Ledger]
+      summary: Tạo bản nháp sản phẩm mới (Seller)
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      responses:
+        '201': { description: Đã tạo ProductDocument ở trạng thái DRAFT }
+
+  /api/products/{id}:
+    get:
+      summary: Chi tiết sản phẩm, bảng INCI, biến thể SKU & cấu hình VTO
+      tags: [Catalog & Feedback]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Chi tiết sản phẩm }
+
+  /api/products/{id}/submit:
+    put:
+      summary: Seller gửi duyệt sản phẩm (DRAFT -> SUBMITTED)
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Đã chuyển trạng thái SUBMITTED }
+
+  /api/products/admin/{id}/approve:
+    put:
+      summary: Admin duyệt xuất bản sản phẩm (chặn 403 nếu không có ROLE_ADMIN)
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Đã duyệt PUBLISHED }
+        '403': { description: Không đủ quyền ROLE_ADMIN }
+
+  /api/products/admin/{id}/reject:
+    put:
+      summary: Admin từ chối sản phẩm (chỉ ROLE_ADMIN)
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: reason, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Đã chuyển REJECTED }
+        '403': { description: Không đủ quyền ROLE_ADMIN }
+
+  /api/products/{id}/reviews:
+    get:
+      summary: Lấy danh sách đánh giá sản phẩm từ MongoDB
+      tags: [Catalog & Feedback]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Danh sách đánh giá }
+    post:
+      summary: Gửi đánh giá sản phẩm mới
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       requestBody:
         required: true
         content:
@@ -134,25 +271,414 @@ paths:
             schema:
               type: object
               properties:
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string }
+                skinType: { type: string }
+      responses:
+        '201': { description: Đã lưu đánh giá }
+
+  /api/products/{id}/questions:
+    get:
+      summary: Lấy danh sách hỏi đáp (Q&A) sản phẩm
+      tags: [Catalog & Feedback]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Danh sách câu hỏi & câu trả lời }
+    post:
+      summary: Đặt câu hỏi cho sản phẩm
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string }
+      responses:
+        '201': { description: Đã tạo câu hỏi }
+
+  /api/products/{id}/questions/{questionId}/answer:
+    put:
+      summary: Seller/Admin trả lời câu hỏi sản phẩm
+      tags: [Catalog & Feedback]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: questionId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer]
+              properties:
+                answer: { type: string }
+      responses:
+        '200': { description: Đã cập nhật câu trả lời }
+
+  /api/inventory/{skuCode}:
+    get:
+      summary: Tra cứu tồn kho nguyên tử (onHand, reserved) theo SKU
+      tags: [Inventory & FEFO]
+      parameters:
+        - { name: skuCode, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Thông tin tồn kho SKU }
+
+  /api/inventory/{skuCode}/stock:
+    put:
+      summary: Cập nhật số lượng onHand cho SKU
+      tags: [Inventory & FEFO]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: skuCode, in: path, required: true, schema: { type: string } }
+        - { name: onHand, in: query, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Cập nhật tồn kho thành công }
+
+  /api/inventory/maintenance/release-expired:
+    post:
+      summary: Giải phóng thủ công các reservation giữ kho đã quá hạn
+      tags: [Inventory & FEFO]
+      security:
+        - bearerAuth: []
+      responses:
+        '200': { description: Trả về releasedCount }
+
+  /api/cart:
+    get:
+      summary: Lấy giỏ hàng hiện tại của Buyer
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      responses:
+        '200': { description: Danh sách CartItemEntity }
+
+  /api/cart/items:
+    post:
+      summary: Thêm sản phẩm vào giỏ hàng
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [skuCode, productName, shopId, unitPrice, quantity]
+              properties:
+                skuCode: { type: string }
+                productName: { type: string }
+                shopId: { type: string, format: uuid }
+                shopName: { type: string }
+                unitPrice: { type: number }
+                quantity: { type: integer }
+      responses:
+        '200': { description: Đã thêm/cập nhật item trong giỏ }
+
+  /api/cart/items/{skuCode}:
+    delete:
+      summary: Xóa SKU khỏi giỏ hàng
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: skuCode, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Đã xóa thành công }
+
+  /api/orders:
+    post:
+      summary: Đặt hàng Split Order (hỗ trợ Idempotency-Key & Voucher NEW10/AURA50K/FREESHIP)
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipientName, recipientPhone, shippingAddress]
+              properties:
+                recipientName: { type: string }
+                recipientPhone: { type: string }
+                shippingAddress: { type: string }
+                paymentMethod: { type: string, enum: [COD, MOMO, VIETQR, VNPAY, WALLET, CARD] }
+                voucherCode: { type: string, enum: [NEW10, AURA50K, FREESHIP] }
+      responses:
+        '200': { description: Master Order đã tạo (hoặc trả lại đơn cũ nếu trùng Idempotency-Key) }
+        '400': { description: Giỏ hàng rỗng hoặc Voucher không đủ điều kiện }
+
+  /api/orders/my:
+    get:
+      summary: Danh sách đơn hàng của Buyer hiện tại
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      responses:
+        '200': { description: Danh sách OrderEntity }
+
+  /api/orders/{id}:
+    get:
+      summary: Chi tiết Master Order
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Chi tiết OrderEntity }
+
+  /api/orders/{orderId}/sub-orders:
+    get:
+      summary: Danh sách đơn tách theo Shop (SubOrders) của 1 Master Order
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Danh sách SubOrderEntity }
+
+  /api/orders/sub-orders/{subOrderId}/confirm:
+    put:
+      summary: Seller xác nhận đơn hàng con (PENDING -> CONFIRMED)
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: subOrderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: SubOrder đã chuyển CONFIRMED }
+
+  /api/orders/sub-orders/{subOrderId}/ship:
+    put:
+      summary: Seller giao vận (CONFIRMED -> SHIPPING)
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: subOrderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: SubOrder đã chuyển SHIPPING kèm mã vận đơn }
+
+  /api/orders/sub-orders/{subOrderId}/deliver:
+    put:
+      summary: Hoàn tất giao hàng (SHIPPING -> DELIVERED) và kích hoạt Outbox hạch toán Sổ cái 10/90
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: subOrderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: SubOrder DELIVERED }
+
+  /api/orders/sub-orders/{subOrderId}/reject:
+    put:
+      summary: Seller từ chối đơn (hoàn tiền & nhả tồn kho)
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: subOrderId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: reason, in: query, schema: { type: string } }
+      responses:
+        '200': { description: SubOrder REJECTED }
+
+  /api/orders/{id}/cancel:
+    put:
+      summary: Hủy Master Order và kích hoạt bù trừ Saga
+      tags: [Order & Split Saga]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: reason, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Order CANCELLED }
+
+  /api/payments/{orderId}:
+    get:
+      summary: Tra cứu giao dịch thanh toán theo Order ID
+      tags: [Payment & Ledger]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Thông tin PaymentEntity }
+        '404': { description: Không tìm thấy thanh toán }
+
+  /api/payments/{orderId}/escrow-qr:
+    get:
+      summary: Lấy thông tin mã VietQR ký quỹ Sandbox theo Order ID
+      tags: [Payment & Ledger]
+      security:
+        - bearerAuth: []
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Payload QR thanh toán sandbox }
+
+  /api/payments/webhook/sandbox-sign:
+    post:
+      summary: Sinh chữ ký HMAC-SHA256 mẫu để giả lập Webhook VietQR/MoMo/VNPay
+      tags: [Payment & Ledger]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, amount]
+              properties:
+                gateway: { type: string, enum: [VIETQR, MOMO, VNPAY], default: MOMO }
                 orderId: { type: string }
                 amount: { type: number }
-                paymentMethod: { type: string }
+                status: { type: string, default: SUCCESS }
+      responses:
+        '200': { description: Trả về canonicalPayload & signature HMAC-SHA256 hex 64 ký tự }
+
+  /api/payments/webhook/{gateway}:
+    post:
+      summary: Tiếp nhận Webhook thanh toán có xác thực chữ ký HMAC & chống phát lại Idempotent
+      tags: [Payment & Ledger]
+      security:
+        - hmacSignature: []
+      parameters:
+        - { name: gateway, in: path, required: true, schema: { type: string, enum: [VIETQR, MOMO, VNPAY] } }
+        - { name: X-Aura-Signature, in: header, required: true, schema: { type: string } }
+        - { name: X-Webhook-Event-Id, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, amount]
+              properties:
+                orderId: { type: string }
+                amount: { type: number }
+                status: { type: string, default: SUCCESS }
+      responses:
+        '200': { description: Xác nhận SUCCESS hoặc DUPLICATE_IGNORED nếu trùng eventId }
+        '401': { description: Chữ ký HMAC không hợp lệ hoặc bị thiếu }
+
+  /api/ledger/entries:
+    get:
+      summary: Danh sách bút toán Sổ cái kép (Double-Entry Ledger)
+      tags: [Payment & Ledger]
+      security:
+        - bearerAuth: []
+      responses:
+        '200': { description: Danh sách LedgerEntryEntity }
+
+  /api/ledger/summary:
+    get:
+      summary: Báo cáo tổng hợp Doanh thu sàn 10% & Công nợ Seller 90% (chỉ ROLE_ADMIN)
+      tags: [Payment & Ledger]
+      security:
+        - bearerAuth: []
+      responses:
+        '200': { description: LedgerSummary }
+        '403': { description: Yêu cầu quyền ROLE_ADMIN }
+
+  /api/advisor/status:
+    get:
+      summary: Kiểm tra chế độ LLM (Gemini 2.5 Flash / Clinical Fallback) & thống kê GraphRAG
+      tags: [AI Cosmetic Advisor]
+      responses:
+        '200': { description: AdvisorStatus }
+
+  /api/advisor/chat:
+    post:
+      summary: Tư vấn da liễu & tra đơn/tồn kho streaming SSE (3-Way Hybrid GraphRAG + Gemini)
+      tags: [AI Cosmetic Advisor]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                conversationId: { type: string, format: uuid }
+                query: { type: string }
+                skinType: { type: string, enum: [NORMAL, OILY, DRY, COMBINATION, SENSITIVE] }
+                allergies:
+                  type: array
+                  items: { type: string }
       responses:
         '200':
-          description: Thanh toán thành công, ghi sổ cái 10/90
+          description: Luồng SSE (intent_meta, actions, graph_insight, product_recommendations, token, done)
+          content:
+            text/event-stream:
+              schema: { type: string }
 
-  /api/v1/ai/chat/stream:
+  /api/advisor/multi-stage-stream:
+    post:
+      summary: Alias luồng SSE tư vấn đa tầng
+      tags: [AI Cosmetic Advisor]
+      responses:
+        '200': { description: Luồng SSE text/event-stream }
+
+  /api/advisor/history/{conversationId}:
     get:
-      summary: Chat tư vấn da liễu streaming thời gian thực (SSE)
+      summary: Lịch sử hội thoại theo conversationId
       tags: [AI Cosmetic Advisor]
       parameters:
-        - name: prompt
-          in: query
-          required: true
-          schema: { type: string }
-        - name: skinType
-          in: query
-          schema: { type: string }
+        - { name: conversationId, in: path, required: true, schema: { type: string, format: uuid } }
       responses:
-        '200':
-          description: Luồng Server-Sent Events (text/event-stream)
+        '200': { description: Danh sách ChatMessageEntity }
+
+  /api/advisor/graph/product/{productId}:
+    get:
+      summary: Ego Graph 2-hop của một sản phẩm và các hoạt chất INCI liên quan
+      tags: [AI Cosmetic Advisor]
+      parameters:
+        - { name: productId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: KnowledgeGraphDto }
+
+  /api/advisor/graph/routine-check:
+    post:
+      summary: Kiểm tra xung đột & cộng hưởng INCI cho bộ sản phẩm trong routine
+      tags: [AI Cosmetic Advisor]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productIds]
+              properties:
+                productIds:
+                  type: array
+                  items: { type: string }
+                skinType: { type: string }
+      responses:
+        '200': { description: SkinRoutineGraphAnalysis }
+
+  /api/advisor/graph/full-cosmetics:
+    get:
+      summary: Toàn bộ Knowledge Graph mỹ phẩm INCI (246 nodes, 610 edges)
+      tags: [AI Cosmetic Advisor]
+      responses:
+        '200': { description: KnowledgeGraphDto }

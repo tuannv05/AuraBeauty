@@ -382,7 +382,7 @@ export default function Footer({
               <AuraBrandLogo3D theme="light" className="h-10 w-auto" />
             </div>
             <p style={{ fontSize: '13px', color: '#A3988E', lineHeight: 1.65, margin: '0 0 20px', maxWidth: '310px' }}>
-              Hệ sinh thái thương mại điện tử mỹ phẩm cao cấp tích hợp thử màu AR 3D, soi da AI chuẩn y khoa và kiểm duyệt CBMP minh bạch.
+              Điểm đến mỹ phẩm cao cấp chính hãng với trải nghiệm thử màu trực tuyến, tư vấn chăm sóc da chuyên sâu và kiểm duyệt CBMP minh bạch.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '12.5px', color: '#B7ABA0' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
@@ -517,7 +517,7 @@ export default function Footer({
               </li>
               <li>
                 <button type="button" onClick={() => setActiveArticle('api-kho-van')} className={linkClass}>
-                  Hệ thống API kết nối kho vận (OpenAPI)
+                  Giải pháp kết nối kho vận đối tác
                 </button>
               </li>
             </ul>

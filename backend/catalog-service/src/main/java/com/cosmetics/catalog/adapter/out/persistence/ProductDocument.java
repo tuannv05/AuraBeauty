@@ -26,6 +26,7 @@ public class ProductDocument {
     private List<String> categoryPath = new ArrayList<>();
     private String subCategory;
     private String registrationNo;
+    private String rejectionReason;
     private List<String> suitableSkinTypes = new ArrayList<>();
     private List<String> skinConcerns = new ArrayList<>();
     private List<String> keyActiveGroups = new ArrayList<>();
@@ -83,6 +84,14 @@ public class ProductDocument {
             this.attributes = attributes;
         }
 
+        // Some catalog imports store the variant identifier under "sku".
+        @org.bson.codecs.pojo.annotations.BsonProperty("sku")
+        @com.fasterxml.jackson.annotation.JsonSetter("sku")
+        public void setSku(String value) {
+            if ((skuCode == null || skuCode.isBlank()) && value != null && !value.isBlank()) skuCode = value;
+        }
+        @com.fasterxml.jackson.annotation.JsonIgnore
+        public String getSku() { return skuCode; }
         public String getSkuCode() { return skuCode; }
         public void setSkuCode(String skuCode) { this.skuCode = skuCode; }
         public String getName() { return name; }
@@ -115,6 +124,8 @@ public class ProductDocument {
 
     public String getSubCategory() { return subCategory; }
     public void setSubCategory(String subCategory) { this.subCategory = subCategory; }
+    public String getRejectionReason() { return rejectionReason; }
+    public void setRejectionReason(String reason) { this.rejectionReason = reason; }
     public String getRegistrationNo() { return registrationNo; }
     public void setRegistrationNo(String registrationNo) { this.registrationNo = registrationNo; }
     public List<String> getSuitableSkinTypes() { return suitableSkinTypes; }

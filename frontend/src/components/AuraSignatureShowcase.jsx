@@ -44,7 +44,7 @@ const MASTERPIECES = [
     ],
     highlights: ['Lưu hương thượng đỉnh 8–12H', 'Chính hãng 100% Tem Vàng CBMP', 'Giao Concierge 2H Nơ Lụa'],
     hasAr: true,
-    arActionText: '✨ Khám Phá Nốt Hương AR'
+    arActionText: '✨ Khám Phá Nốt Hương'
   },
   {
     id: 'mp-dior-jadore',
@@ -98,9 +98,9 @@ const MASTERPIECES = [
       { step: 'Thiết kế', desc: 'Vỏ thỏi vàng khối thanh mảnh, cắt vát vuông sắc nét' },
       { step: 'Màu sắc', desc: 'Sắc đỏ thuần tôn da, chuẩn xác ngay lần lướt đầu tiên' }
     ],
-    highlights: ['Thử màu trực tiếp trên Gương AR 60 FPS', '100% Chống lem trôi bền màu', 'Tặng bao da YSL cao cấp'],
+    highlights: ['Thử màu son trực tiếp trên gương', '100% Chống lem trôi bền màu', 'Tặng bao da YSL cao cấp'],
     hasAr: true,
-    arActionText: '✨ Thử Màu Son AR 60 FPS'
+    arActionText: '✨ Thử Màu Son Trực Tiếp'
   },
   {
     id: 'mp-estee-lauder',
@@ -501,7 +501,7 @@ export default function AuraSignatureShowcase({
                     }}
                   >
                     <Sparkles size={13} />
-                    Thử AR Online
+                    Thử Màu Online
                   </button>
                 ) : (
                   <button

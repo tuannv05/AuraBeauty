@@ -88,7 +88,7 @@ Kết quả:
 - [x] Đã chốt 4 Hotspots (Sub-order cancellation, Reservation TTL 15m, Snapshot Price, Variant-based inventory)
 - [x] Có Context Map và bảng aggregate + invariants ([docs/domain/context-map.md](file:///d:/A_javaFW/WebBanMP/docs/domain/context-map.md), [docs/domain/aggregates.md](file:///d:/A_javaFW/WebBanMP/docs/domain/aggregates.md))
 - [x] Backlog tuần 2-4 đã chi tiết hóa theo Epic & User Story ([docs/backlog.md](file:///d:/A_javaFW/WebBanMP/docs/backlog.md))
-- [x] 4 ADRs đã được soạn thảo đầy đủ ([docs/adr/](file:///d:/A_javaFW/WebBanMP/docs/adr/))
+- [x] 4 ADRs đã được soạn thảo đầy đủ ([docs/architecture/adr/](../../architecture/adr/))
 - [x] Docker Compose chạy hoàn hảo, 4 container healthy, pgvector và Kafka test thành công
 - [x] Thư mục `docs/evidence/week-1/` lưu trữ đầy đủ log minh chứng
 - [x] Đã commit mã nguồn và gắn git tag `week-1`

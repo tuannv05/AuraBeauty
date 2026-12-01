@@ -19,6 +19,9 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
   const [isActionLoading, setIsActionLoading] = useState(false);
   const [selectedDisputeOrder, setSelectedDisputeOrder] = useState(null);
   const [disputeReasonInput, setDisputeReasonInput] = useState('');
+  const [rejectTargetOrder, setRejectTargetOrder] = useState(null);
+  const [rejectReasonPreset, setRejectReasonPreset] = useState('');
+  const [rejectReasonDetail, setRejectReasonDetail] = useState('');
 
   // Reload orders on cross-zone sync
   React.useEffect(() => {
@@ -76,7 +79,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
       setShowAwbModal(true);
       setSelectedOrderIds([]);
       setIsActionLoading(false);
-      onAddToast?.({ type: 'success', message: `Đã xuất kho FEFO & tạo vận đơn hàng loạt cho ${targetIds.length} đơn hàng!` });
+      onAddToast?.({ type: 'success', message: `Đã xuất kho theo hạn dùng & tạo vận đơn hàng loạt cho ${targetIds.length} đơn hàng!` });
     }, 600);
   };
 
@@ -97,6 +100,25 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
     onAddToast?.({ type: 'success', message: `Đã chuyển khiếu nại đơn ${order.subOrderId} sang Tòa Trọng Tài Sàn (Admin Disputes).` });
   };
 
+  const handleConfirmRejectOrder = () => {
+    if (!rejectTargetOrder || !rejectReasonPreset) return;
+    setIsActionLoading(true);
+    const fullReason = rejectReasonDetail.trim()
+      ? `${rejectReasonPreset} — ${rejectReasonDetail.trim()}`
+      : rejectReasonPreset;
+    setTimeout(() => {
+      crossZoneSync.updateOrderStatus(rejectTargetOrder.subOrderId, 'CANCELLED');
+      setIsActionLoading(false);
+      onAddToast?.({
+        type: 'warning',
+        message: `Đã từ chối đơn ${rejectTargetOrder.subOrderId} (${fullReason}). Lưu ý: +1 điểm Sao Quả Tạ đã được ghi nhận.`
+      });
+      setRejectTargetOrder(null);
+      setRejectReasonPreset('');
+      setRejectReasonDetail('');
+    }, 350);
+  };
+
   // =========================================================================
   // VIEW 1: orders/all (TẤT CẢ ĐƠN HÀNG)
   // =========================================================================
@@ -111,7 +133,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
               Quản Lý Tất Cả Đơn Hàng
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Phân tách đơn con đa gian hàng (Split Order) • Xuất kho FEFO • Giữ kho nguyên tử CAS
+              Phân tách đơn con đa gian hàng • Xuất kho theo hạn dùng • Giữ tồn kho chính xác
             </p>
           </div>
           <div className="flex items-center gap-2.5">
@@ -359,22 +381,48 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                         </td>
                         <td className="p-3 text-right space-y-1">
                           {order.status === 'PENDING_CONFIRMATION' && (
-                            <button
-                              onClick={() => handleConfirmOrder(order.subOrderId)}
-                              disabled={isActionLoading}
-                              className="w-full px-3 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition"
-                            >
-                              Xác Nhận Đơn
-                            </button>
+                            <div className="flex flex-col gap-1">
+                              <button
+                                onClick={() => handleConfirmOrder(order.subOrderId)}
+                                disabled={isActionLoading}
+                                className="w-full px-3 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-sm transition"
+                              >
+                                Xác Nhận Đơn
+                              </button>
+                              <button
+                                onClick={() => {
+                                  setRejectTargetOrder(order);
+                                  setRejectReasonPreset('');
+                                  setRejectReasonDetail('');
+                                }}
+                                disabled={isActionLoading}
+                                className="w-full px-3 py-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"
+                              >
+                                Từ chối
+                              </button>
+                            </div>
                           )}
                           {order.status === 'PROCESSING' && (
-                            <button
-                              onClick={() => handleTriggerMassShip([order.subOrderId])}
-                              disabled={isActionLoading}
-                              className="w-full px-3 py-1.5 text-xs font-bold text-white bg-pink-600 hover:bg-pink-700 rounded-lg shadow-sm transition"
-                            >
-                              Giao Hàng &amp; In AWB
-                            </button>
+                            <div className="flex flex-col gap-1">
+                              <button
+                                onClick={() => handleTriggerMassShip([order.subOrderId])}
+                                disabled={isActionLoading}
+                                className="w-full px-3 py-1.5 text-xs font-bold text-white bg-pink-600 hover:bg-pink-700 rounded-lg shadow-sm transition"
+                              >
+                                Giao Hàng &amp; In AWB
+                              </button>
+                              <button
+                                onClick={() => {
+                                  setRejectTargetOrder(order);
+                                  setRejectReasonPreset('');
+                                  setRejectReasonDetail('');
+                                }}
+                                disabled={isActionLoading}
+                                className="w-full px-3 py-1 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"
+                              >
+                                Từ chối / Hủy
+                              </button>
+                            </div>
                           )}
                           {order.status === 'RETURN_REQUESTED' && (
                             <div className="flex flex-col gap-1">
@@ -425,7 +473,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                       Phiếu Vận Đơn Điện Tử AWB (Air Waybill) Hàng Loạt
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Đã gán mã vận đơn &amp; xuất kho theo đúng lô cận hạn FEFO
+                      Đã gán mã vận đơn &amp; xuất kho theo lô hạn dùng chuẩn xác
                     </p>
                   </div>
                   <button onClick={() => setShowAwbModal(false)} className="text-slate-400 hover:text-slate-600 p-1">
@@ -550,6 +598,102 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
             </div>
           )}
         </AnimatePresence>
+
+        {/* Modal: Xác Nhận Từ Chối / Hủy Đơn Hàng (QA-FE-03) */}
+        <AnimatePresence>
+          {rejectTargetOrder && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className="bg-white rounded-3xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl"
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <ShieldAlert className="text-rose-600" size={18} />
+                    Xác Nhận Từ Chối / Hủy Đơn Hàng
+                  </h3>
+                  <button onClick={() => setRejectTargetOrder(null)} className="text-slate-400 hover:text-slate-600">
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="my-4 space-y-3 text-xs">
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center">
+                    <div>
+                      <div className="font-bold text-slate-900">Đơn: {rejectTargetOrder.subOrderId}</div>
+                      <div className="text-slate-500">Khách hàng: {rejectTargetOrder.buyerName}</div>
+                    </div>
+                    <strong className="text-rose-700">{(rejectTargetOrder.totalAmount || 0).toLocaleString('vi-VN')}₫</strong>
+                  </div>
+
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 leading-relaxed">
+                    <strong>Cảnh báo ảnh hưởng vận hành:</strong> Hủy/từ chối đơn từ phía Shop sẽ cộng <strong>+1 điểm Sao Quả Tạ</strong> và làm tăng <strong>Tỷ lệ đơn hàng không thành công (NFR)</strong> của gian hàng.
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-800 mb-1.5">Chọn lý do bắt buộc:</label>
+                    <div className="space-y-1.5">
+                      {[
+                        'Hết lô tồn kho đạt chuẩn hạn dùng',
+                        'Sản phẩm lỗi kiểm định chất lượng trước khi đóng gói',
+                        'Khách yêu cầu hủy qua Chat',
+                        'Lý do khác'
+                      ].map((reason) => (
+                        <label
+                          key={reason}
+                          className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
+                            rejectReasonPreset === reason
+                              ? 'border-rose-500 bg-rose-50/70 text-rose-900 font-semibold'
+                              : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="rejectReasonPreset"
+                            checked={rejectReasonPreset === reason}
+                            onChange={() => setRejectReasonPreset(reason)}
+                          />
+                          <span>{reason}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">Chi tiết bổ sung (tùy chọn):</label>
+                    <input
+                      type="text"
+                      value={rejectReasonDetail}
+                      onChange={(e) => setRejectReasonDetail(e.target.value)}
+                      placeholder="Nhập ghi chú đối soát cho Admin..."
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-rose-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => setRejectTargetOrder(null)}
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  >
+                    Quay lại
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmRejectOrder}
+                    disabled={!rejectReasonPreset || isActionLoading}
+                    className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-50 rounded-xl shadow-sm"
+                  >
+                    {isActionLoading ? 'Đang xử lý...' : 'Xác Nhận Từ Chối Đơn'}
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
       </div>
     );
   }
@@ -568,7 +712,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
               Giao Hàng Loạt &amp; In Phiếu AWB
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Tối ưu cho ca đóng gói cao điểm: tự động lấy hàng theo nguyên tắc FEFO và in nhãn AWB đồng loạt.
+              Tối ưu cho ca đóng gói cao điểm: tự động lấy hàng theo hạn dùng và in nhãn vận đơn đồng loạt.
             </p>
           </div>
           <button
@@ -582,12 +726,12 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200">
-            <span className="text-xs text-emerald-700 font-semibold">Tồn kho nguyên tử CAS</span>
+            <span className="text-xs text-emerald-700 font-semibold">Tồn kho khả dụng thực tế</span>
             <div className="text-xl font-bold text-emerald-900 mt-1">100% Khả Dụng</div>
             <p className="text-xs text-emerald-600 mt-0.5">Không xảy ra xung đột giữ hàng âm</p>
           </div>
           <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200">
-            <span className="text-xs text-blue-700 font-semibold">Lô hàng ưu tiên (FEFO)</span>
+            <span className="text-xs text-blue-700 font-semibold">Ưu tiên lô hạn dùng gần</span>
             <div className="text-xl font-bold text-blue-900 mt-1">LOT-202409 / 10</div>
             <p className="text-xs text-blue-600 mt-0.5">Hạn dùng xa 2027, date đạt chuẩn Mall</p>
           </div>
@@ -729,7 +873,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                       onClick={() => handleAcceptReturn(o.subOrderId)}
                       className="px-4 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition"
                     >
-                      ✓ Đồng Ý Hoàn Tiền (Rút Từ Escrow)
+                      ✓ Đồng Ý Hoàn Tiền (Trích Từ Quỹ Tạm Giữ)
                     </button>
                     <button
                       onClick={() => setSelectedDisputeOrder(o)}
