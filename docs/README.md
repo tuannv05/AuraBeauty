@@ -23,6 +23,8 @@
 ---
 </div>
 
+Kiểm thử khi cập nhật code: [GitHub CI và hồi quy ba vai trò](modules/ci/README.md).
+
 ## 🌟 TỔNG QUAN ĐỀ ÁN
 
 **Aura Beauty Mall (Aura Maison Ultra-Engineering)** là nền tảng thương mại điện tử chuyên biệt thế hệ mới dành cho ngành làm đẹp, mỹ phẩm cao cấp và dược mỹ phẩm đa người bán (Multi-Vendor Luxury Cosmetic Marketplace). Dự án giải quyết trọn vẹn hai bài toán công nghệ thách thức nhất hiện nay:

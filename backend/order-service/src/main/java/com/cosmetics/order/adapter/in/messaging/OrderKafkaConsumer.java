@@ -7,6 +7,7 @@ import com.cosmetics.common.events.payloads.InventoryReservedPayload;
 import com.cosmetics.common.events.payloads.PaymentFailedPayload;
 import com.cosmetics.common.events.payloads.PaymentSucceededPayload;
 import com.cosmetics.order.application.OrderService;
+import com.cosmetics.order.application.FulfillmentService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.runtime.StartupEvent;
@@ -32,15 +33,18 @@ public class OrderKafkaConsumer {
 
     private final OrderService orderService;
     private final ObjectMapper objectMapper;
+    private final FulfillmentService fulfillment;
     private final ReceiverOptions<String, String> receiverOptions;
 
     public OrderKafkaConsumer(
             OrderService orderService,
             ObjectMapper objectMapper,
+            FulfillmentService fulfillment,
             @ConfigProperty(name = "kafka.bootstrap.servers", defaultValue = "localhost:9092") String bootstrapServers
     ) {
         this.orderService = orderService;
         this.objectMapper = objectMapper;
+        this.fulfillment = fulfillment;
 
         Map<String, Object> props = new HashMap<>();
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
@@ -86,7 +90,16 @@ public class OrderKafkaConsumer {
                             .doOnSuccess(v -> record.receiverOffset().acknowledge());
                 }
             } else if (KafkaTopics.PAYMENT_EVENTS.equals(topic)) {
-                if (json.contains("\"PaymentSucceeded\"")) {
+                if (json.contains("\"SubOrderRefunded\"") || json.contains("\"SubOrderRefundFailed\"")) {
+                    EventEnvelope<Map<String, Object>> envelope = objectMapper.readValue(json,
+                            new TypeReference<EventEnvelope<Map<String, Object>>>() {});
+                    Map<String, Object> payload = envelope.getPayload();
+                    return fulfillment.refundResult(envelope.getEventId(),
+                                    java.util.UUID.fromString(payload.get("refundId").toString()),
+                                    java.util.UUID.fromString(payload.get("subOrderId").toString()),
+                                    json.contains("\"SubOrderRefunded\""), payload.getOrDefault("reason", "").toString())
+                            .doOnSuccess(v -> record.receiverOffset().acknowledge());
+                } else if (json.contains("\"PaymentSucceeded\"")) {
                     EventEnvelope<PaymentSucceededPayload> envelope = objectMapper.readValue(
                             json, new TypeReference<EventEnvelope<PaymentSucceededPayload>>() {}
                     );

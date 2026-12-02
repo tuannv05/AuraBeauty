@@ -1,11 +1,11 @@
 package com.cosmetics.order.adapter.in.web;
 
 import com.cosmetics.common.web.ApiResponse;
-import com.cosmetics.common.web.SecurityHeaderUtils;
 import com.cosmetics.order.adapter.out.persistence.OrderEntity;
 import com.cosmetics.order.adapter.out.persistence.OrderLineEntity;
 import com.cosmetics.order.adapter.out.persistence.SubOrderEntity;
 import com.cosmetics.order.application.OrderService;
+import com.cosmetics.order.application.FulfillmentService;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -21,43 +21,98 @@ import java.util.UUID;
 @ApplicationScoped
 public class OrderController {
     private final OrderService orderService;
+    private final OrderAccess access;
+    private final FulfillmentService fulfillment;
 
-    public OrderController(OrderService orderService) {
+    public OrderController(OrderService orderService, OrderAccess access, FulfillmentService fulfillment) {
         this.orderService = orderService;
+        this.access = access;
+        this.fulfillment = fulfillment;
     }
 
-    private UUID resolveUserId(String headerUserId) {
-        UUID userId = SecurityHeaderUtils.parseUserId(headerUserId);
-        if (userId == null) {
-            return UUID.fromString("00000000-0000-0000-0000-000000000003"); // default buyer
-        }
-        return userId;
+    public record DisputeRequest(String reason, String evidence) {}
+    public record ResolutionRequest(String decision, String reason) {}
+
+    @GET
+    @Path("/admin/sub-orders")
+    public Uni<ApiResponse<List<SubOrderEntity>>> allSubOrders(@HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                access.admin(auth).then(fulfillment.allSubOrders().collectList())).map(ApiResponse::ok);
+    }
+
+    @GET
+    @Path("/disputes")
+    public Uni<ApiResponse<List<FulfillmentService.Dispute>>> disputes(@HeaderParam("Authorization") String auth,
+                                                                    @QueryParam("shopId") UUID shopId) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                access.identity(auth).flatMap(actor -> {
+                    if (shopId != null) return access.shop(auth, shopId).then(fulfillment.list(null, shopId).collectList());
+                    return fulfillment.list(actor.roles().contains("ROLE_ADMIN") ? null : actor.id(), null).collectList();
+                })).map(ApiResponse::ok);
+    }
+
+    @POST
+    @Path("/sub-orders/{id}/disputes")
+    public Uni<ApiResponse<FulfillmentService.Dispute>> openDispute(@PathParam("id") UUID id,
+            @HeaderParam("Authorization") String auth, DisputeRequest request) {
+        if (request == null) throw new BadRequestException("Thiếu nội dung yêu cầu");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                access.buyer(auth).flatMap(actor -> fulfillment.openDispute(id, actor.id(), request.reason(), request.evidence())))
+                .map(ApiResponse::ok);
+    }
+
+    @PUT
+    @Path("/disputes/{id}/escalate")
+    public Uni<ApiResponse<FulfillmentService.Dispute>> escalate(@PathParam("id") UUID id,
+            @HeaderParam("Authorization") String auth, DisputeRequest request) {
+        if (request == null) throw new BadRequestException("Thiếu lý do chuyển tranh chấp");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                fulfillment.findDispute(id).flatMap(dispute -> access.manage(auth, dispute.subOrderId(), false)
+                        .then(fulfillment.escalate(id, request.reason())))).map(ApiResponse::ok);
+    }
+
+    @PUT
+    @Path("/sub-orders/{id}/refund")
+    public Uni<ApiResponse<FulfillmentService.Dispute>> refund(@PathParam("id") UUID id,
+            @HeaderParam("Authorization") String auth, DisputeRequest request) {
+        if (request == null) throw new BadRequestException("Thiếu lý do hoàn tiền");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                access.manage(auth, id, false).then(fulfillment.refund(id, request.reason()))).map(ApiResponse::ok);
+    }
+
+    @PUT
+    @Path("/disputes/{id}/resolve")
+    public Uni<ApiResponse<FulfillmentService.Dispute>> resolve(@PathParam("id") UUID id,
+            @HeaderParam("Authorization") String auth, ResolutionRequest request) {
+        if (request == null) throw new BadRequestException("Thiếu quyết định xử lý");
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                access.admin(auth).then(fulfillment.resolve(id, request.decision(), request.reason()))).map(ApiResponse::ok);
     }
 
     @POST
     public Uni<ApiResponse<OrderEntity>> placeOrder(
             OrderService.CheckoutRequest request,
-            @HeaderParam("X-User-Id") String headerUserId,
+            @HeaderParam("Authorization") String auth,
             @HeaderParam("Idempotency-Key") String idempotencyKey
     ) {
-        UUID buyerId = SecurityHeaderUtils.parseUserId(headerUserId);
-        if (buyerId == null) throw new com.cosmetics.common.web.BusinessException(401, "LOGIN_REQUIRED", "Vui lòng đăng nhập để đặt hàng");
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.placeOrder(buyerId, request, idempotencyKey))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.buyer(auth).flatMap(actor -> orderService.placeOrder(actor.id(), request, idempotencyKey)))
                 .map(ApiResponse::ok);
     }
 
     @GET
     @Path("/{id}")
-    public Uni<ApiResponse<OrderEntity>> getOrder(@PathParam("id") UUID id) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getOrderById(id))
+    public Uni<ApiResponse<OrderEntity>> getOrder(@PathParam("id") UUID id,
+                                                 @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), access.order(auth, id))
                 .map(ApiResponse::ok);
     }
 
     @GET
     @Path("/my")
-    public Uni<ApiResponse<List<OrderEntity>>> getMyOrders(@HeaderParam("X-User-Id") String headerUserId) {
-        UUID buyerId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getMyOrders(buyerId).collectList())
+    public Uni<ApiResponse<List<OrderEntity>>> getMyOrders(@HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.buyer(auth).flatMap(actor -> orderService.getMyOrders(actor.id()).collectList()))
                 .map(ApiResponse::ok);
     }
 
@@ -84,22 +139,28 @@ public class OrderController {
 
     @GET
     @Path("/{orderId}/sub-orders")
-    public Uni<ApiResponse<List<SubOrderEntity>>> getSubOrdersByOrder(@PathParam("orderId") UUID orderId) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getSubOrdersByOrder(orderId).collectList())
+    public Uni<ApiResponse<List<SubOrderEntity>>> getSubOrdersByOrder(@PathParam("orderId") UUID orderId,
+                                                                   @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.order(auth, orderId).flatMap(order -> orderService.getSubOrdersByOrder(orderId).collectList()))
                 .map(ApiResponse::ok);
     }
 
     @GET
     @Path("/sub-orders/{subOrderId}/lines")
-    public Uni<ApiResponse<List<OrderLineEntity>>> getOrderLines(@PathParam("subOrderId") UUID subOrderId) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getOrderLines(subOrderId).collectList())
+    public Uni<ApiResponse<List<OrderLineEntity>>> getOrderLines(@PathParam("subOrderId") UUID subOrderId,
+                                                               @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.lines(auth, subOrderId).flatMap(sub -> orderService.getOrderLines(subOrderId).collectList()))
                 .map(ApiResponse::ok);
     }
 
     @GET
     @Path("/sub-orders/shop/{shopId}")
-    public Uni<ApiResponse<List<SubOrderEntity>>> getSubOrdersByShop(@PathParam("shopId") UUID shopId) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getSubOrdersByShop(shopId).collectList())
+    public Uni<ApiResponse<List<SubOrderEntity>>> getSubOrdersByShop(@PathParam("shopId") UUID shopId,
+                                                                  @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.shop(auth, shopId).then(orderService.getSubOrdersByShop(shopId).collectList()))
                 .map(ApiResponse::ok);
     }
 
@@ -107,10 +168,10 @@ public class OrderController {
     @Path("/sub-orders/{subOrderId}/confirm")
     public Uni<ApiResponse<SubOrderEntity>> confirmSubOrder(
             @PathParam("subOrderId") UUID subOrderId,
-            @HeaderParam("X-User-Id") String headerUserId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID userId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.confirmSubOrder(subOrderId, userId))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.manage(auth, subOrderId, false).flatMap(sub -> orderService.confirmSubOrder(subOrderId, sub.getShopId())))
                 .map(ApiResponse::ok);
     }
 
@@ -118,10 +179,10 @@ public class OrderController {
     @Path("/sub-orders/{subOrderId}/ship")
     public Uni<ApiResponse<SubOrderEntity>> shipSubOrder(
             @PathParam("subOrderId") UUID subOrderId,
-            @HeaderParam("X-User-Id") String headerUserId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID userId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.shipSubOrder(subOrderId, userId))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.manage(auth, subOrderId, false).flatMap(sub -> orderService.shipSubOrder(subOrderId, sub.getShopId())))
                 .map(ApiResponse::ok);
     }
 
@@ -129,10 +190,10 @@ public class OrderController {
     @Path("/sub-orders/{subOrderId}/deliver")
     public Uni<ApiResponse<SubOrderEntity>> deliverSubOrder(
             @PathParam("subOrderId") UUID subOrderId,
-            @HeaderParam("X-User-Id") String headerUserId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID userId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.deliverSubOrder(subOrderId, userId))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.manage(auth, subOrderId, true).flatMap(sub -> orderService.deliverSubOrder(subOrderId, sub.getShopId())))
                 .map(ApiResponse::ok);
     }
 
@@ -141,17 +202,19 @@ public class OrderController {
     public Uni<ApiResponse<SubOrderEntity>> rejectSubOrder(
             @PathParam("subOrderId") UUID subOrderId,
             @QueryParam("reason") @DefaultValue("Out of stock or cannot fulfill") String reason,
-            @HeaderParam("X-User-Id") String headerUserId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID userId = resolveUserId(headerUserId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.rejectSubOrder(subOrderId, userId, reason))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.manage(auth, subOrderId, false).flatMap(sub -> orderService.rejectSubOrder(subOrderId, sub.getShopId(), reason)))
                 .map(ApiResponse::ok);
     }
 
     @PUT
     @Path("/{id}/expire")
-    public Uni<ApiResponse<OrderEntity>> expireOrder(@PathParam("id") UUID id) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.expireOrder(id))
+    public Uni<ApiResponse<OrderEntity>> expireOrder(@PathParam("id") UUID id,
+                                                    @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.order(auth, id).flatMap(order -> orderService.expireOrder(id)))
                 .map(ApiResponse::ok);
     }
 
@@ -159,9 +222,11 @@ public class OrderController {
     @Path("/{id}/cancel")
     public Uni<ApiResponse<OrderEntity>> cancelOrder(
             @PathParam("id") UUID id,
-            @QueryParam("reason") @DefaultValue("Cancelled by user") String reason
+            @QueryParam("reason") @DefaultValue("Cancelled by user") String reason,
+            @HeaderParam("Authorization") String auth
     ) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.cancelOrder(id, reason))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.order(auth, id).flatMap(order -> orderService.cancelOrder(id, reason)))
                 .map(ApiResponse::ok);
     }
 }

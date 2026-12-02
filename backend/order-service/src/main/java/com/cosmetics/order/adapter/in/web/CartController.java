@@ -1,7 +1,6 @@
 package com.cosmetics.order.adapter.in.web;
 
 import com.cosmetics.common.web.ApiResponse;
-import com.cosmetics.common.web.SecurityHeaderUtils;
 import com.cosmetics.order.adapter.out.persistence.CartItemEntity;
 import com.cosmetics.order.application.CartService;
 import io.smallrye.mutiny.Uni;
@@ -20,17 +19,11 @@ import java.util.UUID;
 @ApplicationScoped
 public class CartController {
     private final CartService cartService;
+    private final OrderAccess access;
 
-    public CartController(CartService cartService) {
+    public CartController(CartService cartService, OrderAccess access) {
         this.cartService = cartService;
-    }
-
-    private UUID resolveBuyerId(String headerUserId, String headerBuyerId) {
-        UUID userId = SecurityHeaderUtils.parseUserId(headerUserId);
-        if (userId != null) return userId;
-        UUID buyerId = SecurityHeaderUtils.parseUserId(headerBuyerId);
-        if (buyerId != null) return buyerId;
-        return UUID.fromString("00000000-0000-0000-0000-000000000003");
+        this.access = access;
     }
 
     public static class AddToCartRequest {
@@ -59,11 +52,10 @@ public class CartController {
 
     @GET
     public Uni<ApiResponse<List<CartItemEntity>>> getCart(
-            @HeaderParam("X-User-Id") String headerUserId,
-            @HeaderParam("X-Buyer-Id") String headerBuyerId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID buyerId = resolveBuyerId(headerUserId, headerBuyerId);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), cartService.getCart(buyerId).collectList())
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.buyer(auth).flatMap(actor -> cartService.getCart(actor.id()).collectList()))
                 .map(ApiResponse::ok);
     }
 
@@ -71,16 +63,14 @@ public class CartController {
     @Path("/items")
     public Uni<ApiResponse<CartItemEntity>> addToCart(
             AddToCartRequest req,
-            @HeaderParam("X-User-Id") String headerUserId,
-            @HeaderParam("X-Buyer-Id") String headerBuyerId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID buyerId = resolveBuyerId(headerUserId, headerBuyerId);
         return Uni.createFrom().converter(UniReactorConverters.fromMono(),
-                cartService.addToCart(
-                        buyerId, req.getSkuCode(), req.getProductName(), req.getShopId(),
+                access.buyer(auth).flatMap(actor -> cartService.addToCart(
+                        actor.id(), req.getSkuCode(), req.getProductName(), req.getShopId(),
                         req.getShopName() != null ? req.getShopName() : "Official Store",
                         req.getUnitPrice(), req.getQuantity() > 0 ? req.getQuantity() : 1
-                )
+                ))
         ).map(ApiResponse::ok);
     }
 
@@ -88,23 +78,21 @@ public class CartController {
     @Path("/items/{skuCode}")
     public Uni<ApiResponse<Void>> removeItem(
             @PathParam("skuCode") String skuCode,
-            @HeaderParam("X-User-Id") String headerUserId,
-            @HeaderParam("X-Buyer-Id") String headerBuyerId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID buyerId = resolveBuyerId(headerUserId, headerBuyerId);
         return Uni.createFrom().converter(UniReactorConverters.fromMono(),
-                cartService.removeItem(buyerId, skuCode).thenReturn(ApiResponse.<Void>ok(null))
+                access.buyer(auth).flatMap(actor ->
+                        cartService.removeItem(actor.id(), skuCode).thenReturn(ApiResponse.<Void>ok(null)))
         );
     }
 
     @DELETE
     public Uni<ApiResponse<Void>> clearCart(
-            @HeaderParam("X-User-Id") String headerUserId,
-            @HeaderParam("X-Buyer-Id") String headerBuyerId
+            @HeaderParam("Authorization") String auth
     ) {
-        UUID buyerId = resolveBuyerId(headerUserId, headerBuyerId);
         return Uni.createFrom().converter(UniReactorConverters.fromMono(),
-                cartService.clearCart(buyerId).thenReturn(ApiResponse.<Void>ok(null))
+                access.buyer(auth).flatMap(actor ->
+                        cartService.clearCart(actor.id()).thenReturn(ApiResponse.<Void>ok(null)))
         );
     }
 }

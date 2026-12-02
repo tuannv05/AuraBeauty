@@ -57,7 +57,10 @@ public class PaymentKafkaConsumer {
         ));
 
         KafkaReceiver.create(options).receive()
-                .concatMap(this::handleRecord)
+                .concatMap(record -> Mono.defer(() -> handleRecord(record)).retryWhen(
+                        reactor.util.retry.Retry.backoff(Long.MAX_VALUE, java.time.Duration.ofSeconds(1))
+                                .maxBackoff(java.time.Duration.ofSeconds(30))
+                                .doBeforeRetry(signal -> log.warn("Payment event will be retried: {}", signal.failure().getMessage()))))
                 .subscribe();
     }
 
@@ -85,6 +88,20 @@ public class PaymentKafkaConsumer {
                     BigDecimal subTotal = new BigDecimal(payload.get("subTotal").toString());
 
                     return paymentService.handleSubOrderDelivered(envelope.getEventId(), subOrderId, orderId, shopId, subTotal)
+                            .doOnSuccess(v -> record.receiverOffset().acknowledge());
+                } else if (json.contains("\"SubOrderRefundRequested\"")) {
+                    EventEnvelope<Map<String, Object>> envelope = objectMapper.readValue(
+                            json, new TypeReference<EventEnvelope<Map<String, Object>>>() {}
+                    );
+                    Map<String, Object> payload = envelope.getPayload();
+                    return paymentService.handleRefundRequested(
+                                    envelope.getEventId(),
+                                    UUID.fromString(payload.get("refundId").toString()),
+                                    UUID.fromString(payload.get("subOrderId").toString()),
+                                    UUID.fromString(payload.get("orderId").toString()),
+                                    UUID.fromString(payload.get("shopId").toString()),
+                                    new BigDecimal(payload.get("subTotal").toString()),
+                                    payload.getOrDefault("reason", "Refund approved").toString())
                             .doOnSuccess(v -> record.receiverOffset().acknowledge());
                 } else if (json.contains("\"SubOrderRejected\"")) {
                     EventEnvelope<Map<String, Object>> envelope = objectMapper.readValue(

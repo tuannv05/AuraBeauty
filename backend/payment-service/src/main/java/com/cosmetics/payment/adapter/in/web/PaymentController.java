@@ -8,7 +8,6 @@ import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
-import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
 
@@ -17,15 +16,19 @@ import java.util.UUID;
 @Consumes(MediaType.APPLICATION_JSON)
 public class PaymentController {
     private final PaymentService paymentService;
+    private final PaymentAccess access;
 
-    public PaymentController(PaymentService paymentService) {
+    public PaymentController(PaymentService paymentService, PaymentAccess access) {
         this.paymentService = paymentService;
+        this.access = access;
     }
 
     @GET
     @Path("/{orderId}")
-    public Uni<ApiResponse<PaymentEntity>> getPayment(@PathParam("orderId") UUID orderId) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.getPaymentByOrderId(orderId))
+    public Uni<ApiResponse<PaymentEntity>> getPayment(@PathParam("orderId") UUID orderId,
+                                                     @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.order(auth, orderId).flatMap(order -> paymentService.getPaymentByOrderId(orderId)))
                 .map(ApiResponse::ok);
     }
 
@@ -33,16 +36,24 @@ public class PaymentController {
     @Path("/{orderId}/mock-pay")
     public Uni<ApiResponse<PaymentEntity>> mockPay(
             @PathParam("orderId") UUID orderId,
-            @QueryParam("success") @DefaultValue("true") boolean success
+            @QueryParam("success") @DefaultValue("true") boolean success,
+            @HeaderParam("Authorization") String auth
     ) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.mockPay(orderId, success))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.sandboxAdmin(auth).then(access.order(auth, orderId)).flatMap(order -> {
+                            access.pending(order);
+                            return paymentService.mockPay(orderId, success);
+                        }))
                 .map(ApiResponse::ok);
     }
 
     @POST
     @Path("/webhook/sandbox-sign")
-    public Uni<ApiResponse<Map<String, Object>>> sandboxSignWebhook(Map<String, Object> payload) {
-        return Uni.createFrom().item(() -> ApiResponse.ok(paymentService.signSandboxWebhook(payload)));
+    public Uni<ApiResponse<Map<String, Object>>> sandboxSignWebhook(Map<String, Object> payload,
+                                                                   @HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.sandboxAdmin(auth).then(reactor.core.publisher.Mono.fromSupplier(() -> paymentService.signSandboxWebhook(payload))))
+                .map(ApiResponse::ok);
     }
 
     @POST
@@ -64,10 +75,13 @@ public class PaymentController {
     @Path("/{orderId}/escrow-qr")
     public Uni<ApiResponse<Map<String, Object>>> getEscrowQr(
             @PathParam("orderId") UUID orderId,
-            @QueryParam("gateway") @DefaultValue("MOMO") String gateway,
-            @QueryParam("amount") @DefaultValue("500000") BigDecimal amount
+            @HeaderParam("Authorization") String auth
     ) {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.generateEscrowQr(orderId, gateway, amount))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.order(auth, orderId).flatMap(order -> {
+                            access.pending(order);
+                            return paymentService.generateEscrowQr(orderId, access.gateway(order), order.totalAmount());
+                        }))
                 .map(ApiResponse::ok);
     }
 }

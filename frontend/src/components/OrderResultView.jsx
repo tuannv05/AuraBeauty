@@ -4,7 +4,7 @@ import {
   CheckCircle2, Copy, Clock, ArrowRight, ShieldCheck, ShoppingBag,
   ExternalLink, Check, AlertCircle, RefreshCw, Zap, Truck
 } from 'lucide-react';
-import { confirmPaymentSimulation, expireOrderSimulation, getAuthHeaders } from '../api';
+import { lookupOrder, expireOrderSimulation, getAuthHeaders } from '../api';
 
 export default function OrderResultView({
   user,
@@ -78,17 +78,18 @@ export default function OrderResultView({
   const handleSimulatePaymentWebhook = async () => {
     setIsSimulating(true);
     try {
-      await confirmPaymentSimulation(orderData?.orderId, user);
-      setCurrentStatus('CONFIRMED');
+      const result = await lookupOrder(orderData?.orderId, orderData?.phone || orderData?.recipientPhone, user);
+      if (!result.success) throw new Error(result.message);
+      setCurrentStatus(result.data.status);
       if (onAddToast) {
         onAddToast({
           type: 'success',
-          message: '🎉 Thanh toán MoMo/VietQR đã được xác nhận! Đơn hàng của bạn đang được chuẩn bị xuất kho.'
+          message: 'Trạng thái đơn hàng từ hệ thống: ' + result.data.status
         });
       }
     } catch (err) {
       if (onAddToast) {
-        onAddToast({ type: 'error', message: 'Lỗi mô phỏng thanh toán.' });
+        onAddToast({ type: 'error', message: err.message || 'Chưa kiểm tra được thanh toán. Vui lòng thử lại.' });
       }
     } finally {
       setIsSimulating(false);
@@ -397,7 +398,7 @@ export default function OrderResultView({
                   </div>
                 </div>
 
-                {/* Simulation button for Webhook / Callback */}
+                {/* Refresh the status confirmed by the server */}
                 <button
                   onClick={handleSimulatePaymentWebhook}
                   disabled={isSimulating}
@@ -419,7 +420,7 @@ export default function OrderResultView({
                   }}
                 >
                   <Zap size={14} />
-                  {isSimulating ? 'Đang xác nhận giao dịch...' : '⚡ Xác Nhận Đã Chuyển Khoản (Thử Nghiệm)'}
+                  {isSimulating ? 'Đang kiểm tra...' : 'Kiểm tra trạng thái thanh toán'}
                 </button>
               </div>
             </div>

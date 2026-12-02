@@ -1,6 +1,5 @@
 package com.cosmetics.account.adapter.in.web;
 
-import com.cosmetics.account.adapter.out.jwt.JwtTokenProvider;
 import com.cosmetics.account.application.UserService;
 import com.cosmetics.account.application.dto.AddressDto;
 import com.cosmetics.account.application.dto.ChangePasswordRequest;
@@ -8,8 +7,6 @@ import com.cosmetics.account.application.dto.SkinProfileDto;
 import com.cosmetics.account.application.dto.UpdateProfileRequest;
 import com.cosmetics.account.application.dto.UserProfileDto;
 import com.cosmetics.common.web.ApiResponse;
-import com.cosmetics.common.web.BusinessException;
-import com.cosmetics.common.web.SecurityHeaderUtils;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import jakarta.validation.Valid;
@@ -25,34 +22,19 @@ import java.util.UUID;
 @Consumes(MediaType.APPLICATION_JSON)
 public class UserController {
     private final UserService userService;
-    private final JwtTokenProvider tokenProvider;
+    private final AccountIdentity identity;
 
-    public UserController(UserService userService, JwtTokenProvider tokenProvider) {
+    public UserController(UserService userService, AccountIdentity identity) {
         this.userService = userService;
-        this.tokenProvider = tokenProvider;
-    }
-
-    private UUID resolveUserId(String userIdHeader, String authHeader) {
-        UUID userId = SecurityHeaderUtils.parseUserId(userIdHeader);
-        if (userId != null) return userId;
-
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-            if (tokenProvider.validateToken(token)) {
-                return tokenProvider.getUserId(token);
-            }
-        }
-        throw new BusinessException(401, "AUTH_REQUIRED", "Yêu cầu đăng nhập tài khoản");
+        this.identity = identity;
     }
 
     @GET
     @Path("/me")
     public Uni<ApiResponse<UserProfileDto>> getMyProfile(
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.getProfile(userId))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader))
                 .map(ApiResponse::ok);
     }
 
@@ -60,11 +42,9 @@ public class UserController {
     @Path("/profile")
     public Uni<ApiResponse<UserProfileDto>> updateProfile(
             @Valid UpdateProfileRequest request,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.updateProfile(userId, request))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.updateProfile(profile.getId(), request)))
                 .map(ApiResponse::ok);
     }
 
@@ -72,22 +52,18 @@ public class UserController {
     @Path("/change-password")
     public Uni<ApiResponse<String>> changePassword(
             @Valid ChangePasswordRequest request,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.changePassword(userId, request))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.changePassword(profile.getId(), request)))
                 .map(v -> ApiResponse.ok("Đổi mật khẩu thành công"));
     }
 
     @GET
     @Path("/skin-profile")
     public Uni<ApiResponse<SkinProfileDto>> getSkinProfile(
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.getSkinProfile(userId))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.getSkinProfile(profile.getId())))
                 .map(ApiResponse::ok);
     }
 
@@ -95,11 +71,9 @@ public class UserController {
     @Path("/skin-profile")
     public Uni<ApiResponse<SkinProfileDto>> updateSkinProfile(
             SkinProfileDto dto,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.updateSkinProfile(userId, dto))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.updateSkinProfile(profile.getId(), dto)))
                 .map(ApiResponse::ok);
     }
 
@@ -107,11 +81,9 @@ public class UserController {
     @GET
     @Path("/addresses")
     public Uni<ApiResponse<List<AddressDto>>> getAddresses(
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.getAddresses(userId).collectList())
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.getAddresses(profile.getId()).collectList()))
                 .map(ApiResponse::ok);
     }
 
@@ -119,11 +91,9 @@ public class UserController {
     @Path("/addresses")
     public Uni<Response> addAddress(
             AddressDto dto,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.addAddress(userId, dto))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.addAddress(profile.getId(), dto)))
                 .map(addr -> Response.status(Response.Status.CREATED).entity(ApiResponse.ok(addr)).build());
     }
 
@@ -131,11 +101,9 @@ public class UserController {
     @Path("/addresses/{id}")
     public Uni<ApiResponse<String>> deleteAddress(
             @PathParam("id") UUID id,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.deleteAddress(userId, id))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.deleteAddress(profile.getId(), id)))
                 .map(v -> ApiResponse.ok("Đã xóa địa chỉ thành công"));
     }
 
@@ -143,11 +111,9 @@ public class UserController {
     @Path("/addresses/{id}/default")
     public Uni<ApiResponse<AddressDto>> setDefaultAddress(
             @PathParam("id") UUID id,
-            @HeaderParam("X-User-Id") String userIdHeader,
             @HeaderParam("Authorization") String authHeader
     ) {
-        UUID userId = resolveUserId(userIdHeader, authHeader);
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), userService.setDefaultAddress(userId, id))
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), identity.profile(authHeader).flatMap(profile -> userService.setDefaultAddress(profile.getId(), id)))
                 .map(ApiResponse::ok);
     }
 }

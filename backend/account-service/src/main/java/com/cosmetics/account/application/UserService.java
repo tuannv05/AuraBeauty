@@ -162,19 +162,25 @@ public class UserService {
 
     public Mono<Void> deleteAddress(UUID userId, UUID addressId) {
         return addressRepository.findById(addressId)
-                .filter(addr -> addr.getUserId().equals(userId))
+                .switchIfEmpty(Mono.error(new BusinessException(404, "ADDRESS_NOT_FOUND", "Địa chỉ không tồn tại")))
+                .flatMap(addr -> addr.getUserId().equals(userId) ? Mono.just(addr)
+                        : Mono.error(new BusinessException(403, "ADDRESS_FORBIDDEN", "Địa chỉ thuộc tài khoản khác")))
                 .flatMap(addressRepository::delete);
     }
 
     public Mono<AddressDto> setDefaultAddress(UUID userId, UUID addressId) {
-        return addressRepository.findAllByUserIdOrderByCreatedAtDesc(userId)
-                .flatMap(addr -> {
+        return addressRepository.findById(addressId)
+                .switchIfEmpty(Mono.error(new BusinessException(404, "ADDRESS_NOT_FOUND", "Địa chỉ không tồn tại")))
+                .flatMap(addr -> addr.getUserId().equals(userId) ? Mono.just(addr)
+                        : Mono.error(new BusinessException(403, "ADDRESS_FORBIDDEN", "Địa chỉ thuộc tài khoản khác")))
+                .flatMapMany(target -> addressRepository.findAllByUserIdOrderByCreatedAtDesc(userId))
+                .concatMap(addr -> {
                     boolean isTarget = addr.getId().equals(addressId);
                     addr.setIsDefault(isTarget);
                     return addressRepository.save(addr);
                 })
-                .filter(AddressEntity::getIsDefault)
-                .next()
+                .collectList()
+                .flatMap(addresses -> Mono.justOrEmpty(addresses.stream().filter(AddressEntity::getIsDefault).findFirst()))
                 .map(this::toAddressDto);
     }
 

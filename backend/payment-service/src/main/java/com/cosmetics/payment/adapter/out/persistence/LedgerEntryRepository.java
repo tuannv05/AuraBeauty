@@ -41,7 +41,7 @@ public class LedgerEntryRepository {
     }
 
     public Mono<BigDecimal> sumPlatformRevenue() {
-        String sql = "SELECT COALESCE(SUM(amount), 0) as total FROM ledger_entries WHERE account_credit = 'PLATFORM_REVENUE'";
+        String sql = "SELECT COALESCE(SUM(CASE WHEN account_credit='PLATFORM_REVENUE' THEN amount ELSE -amount END),0) as total FROM ledger_entries WHERE account_credit='PLATFORM_REVENUE' OR account_debit='PLATFORM_REVENUE'";
         return pgPool.query(sql)
                 .execute()
                 .map(rows -> {
@@ -52,7 +52,7 @@ public class LedgerEntryRepository {
     }
 
     public Mono<BigDecimal> sumSellerPayable() {
-        String sql = "SELECT COALESCE(SUM(amount), 0) as total FROM ledger_entries WHERE account_credit = 'SELLER_PAYABLE'";
+        String sql = "SELECT COALESCE(SUM(CASE WHEN account_credit='SELLER_PAYABLE' THEN amount ELSE -amount END),0) as total FROM ledger_entries WHERE account_credit='SELLER_PAYABLE' OR account_debit='SELLER_PAYABLE'";
         return pgPool.query(sql)
                 .execute()
                 .map(rows -> {

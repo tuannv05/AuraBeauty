@@ -34,8 +34,12 @@ public class OrderRepository {
     }
 
     public Mono<OrderEntity> findById(UUID id) {
-        String sql = "SELECT " + SELECT_COLS + " FROM orders WHERE id = $1";
-        return pgPool.preparedQuery(sql)
+        return findById(pgPool, id, false);
+    }
+
+    public Mono<OrderEntity> findById(io.vertx.mutiny.sqlclient.SqlClient client, UUID id, boolean lock) {
+        String sql = "SELECT " + SELECT_COLS + " FROM orders WHERE id = $1" + (lock ? " FOR UPDATE" : "");
+        return client.preparedQuery(sql)
                 .execute(Tuple.of(id))
                 .map(rows -> {
                     var it = rows.iterator();

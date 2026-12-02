@@ -8,7 +8,7 @@ import {
   Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle, Search
 } from 'lucide-react';
 import { useManagementQuery } from '../features/catalog/managementApi';
-import { crossZoneSync } from '../lib/crossZoneSync';
+import { ORDER_CHANGE_EVENT } from '../features/orders/operationsApi';
 import {
   OrderManagementViews,
   ProductManagementViews,
@@ -169,21 +169,19 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
   const [showNotifications, setShowNotifications] = useState(false);
 
   // Real-time notification counters from sync
-  const [badgeCounters, setBadgeCounters] = useState({
-    ordersPending: 1,
-    ordersRefund: 1,
-    unreadChat: 1
-  });
-
+  const badgeOrders = useManagementQuery(user, currentShop ? '/orders/sub-orders/shop/' + currentShop.id : null);
+  const badgeDisputes = useManagementQuery(user, currentShop ? '/orders/disputes?shopId=' + currentShop.id : null);
+  const badgeCounters = {
+    ordersPending: (badgeOrders.data || []).filter(order => order.status === 'PENDING').length,
+    ordersRefund: (badgeDisputes.data || []).filter(dispute => ['OPEN', 'ESCALATED', 'REFUND_FAILED'].includes(dispute.status)).length,
+    unreadChat: 0
+  };
+  useEffect(() => { badgeOrders.reload(); badgeDisputes.reload(); }, [activeRouteKey, currentShop?.id]);
   useEffect(() => {
-    if (!currentShop) return;
-    return crossZoneSync.subscribe(() => {
-      const orders = crossZoneSync.getOrders(currentShop.id);
-      const pending = orders.filter((o) => o.status === 'PENDING_CONFIRMATION').length;
-      const refund = orders.filter((o) => o.status === 'RETURN_REQUESTED').length;
-      setBadgeCounters((prev) => ({ ...prev, ordersPending: pending, ordersRefund: refund }));
-    });
-  }, [currentShop?.id]);
+    const refresh = () => { badgeOrders.reload(); badgeDisputes.reload(); };
+    window.addEventListener(ORDER_CHANGE_EVENT, refresh);
+    return () => window.removeEventListener(ORDER_CHANGE_EVENT, refresh);
+  }, [currentShop?.id, user?.accessToken]);
 
   // Derive active section & sub-menu label for Dynamic Breadcrumb
   const { currentSectionTitle, currentSubmenuLabel } = useMemo(() => {
@@ -506,6 +504,7 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
           {/* RENDER VIEW THEO ACTIVE ROUTE KEY */}
           {secPrefix === 'orders' && (
             <OrderManagementViews
+              user={user}
               subTab={subPart}
               currentShop={currentShop}
               onAddToast={onAddToast}

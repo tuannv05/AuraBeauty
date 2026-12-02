@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   User, Shield, Sparkles, MapPin, KeyRound, Package, Check, AlertCircle,
   Plus, Trash2, Edit2, CheckCircle2, Lock, Eye, EyeOff, Save, Phone, Mail,
-  Calendar, Building, Home, ArrowLeft, RefreshCw
+  Calendar, Building, Home, ArrowLeft, RefreshCw, Loader2
 } from 'lucide-react';
 import {
   apiUpdateProfile,
@@ -47,10 +47,13 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
   // Tab 2: Skin Profile State
   const [skinType, setSkinType] = useState('COMBINATION');
   const [skinTone, setSkinTone] = useState('NATURAL'); // 'FAIR' | 'NATURAL' | 'TAN'
-  const [selectedConcerns, setSelectedConcerns] = useState(['Mụn cám & Đầu đen', 'Thâm mụn (PIH/PIE)']);
-  const [selectedAllergies, setSelectedAllergies] = useState(['Cồn khô (Alcohol Denat)']);
+  const [selectedConcerns, setSelectedConcerns] = useState([]);
+  const [selectedAllergies, setSelectedAllergies] = useState([]);
   const [customAllergyInput, setCustomAllergyInput] = useState('');
   const [isSavingSkin, setIsSavingSkin] = useState(false);
+  const [skinLoading, setSkinLoading] = useState(true);
+  const [skinError, setSkinError] = useState('');
+  const [hasSkinProfile, setHasSkinProfile] = useState(false);
 
   // Tab: Followed Shops State
   const [followedShops, setFollowedShops] = useState([
@@ -61,6 +64,10 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
 
   // Tab 3: Address Book State
   const [addresses, setAddresses] = useState([]);
+  const [addressesLoading, setAddressesLoading] = useState(true);
+  const [addressesError, setAddressesError] = useState('');
+  const [addressBusy, setAddressBusy] = useState(false);
+  const [deleteAddressId, setDeleteAddressId] = useState(null);
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
   const [newAddress, setNewAddress] = useState({
     recipientName: '',
@@ -83,52 +90,84 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
 
   // Load initial data
   useEffect(() => {
-    loadUserSkinProfile();
-    loadUserAddresses();
+    let current = true;
+    const isCurrent = () => current;
+    loadUserSkinProfile(isCurrent);
+    loadUserAddresses(isCurrent);
+    return () => { current = false; };
   }, [user]);
 
-  const loadUserSkinProfile = async () => {
-    const sp = await apiGetSkinProfile(user);
-    if (sp) {
-      if (sp.skinType) setSkinType(sp.skinType);
-      if (sp.concerns && sp.concerns.length > 0) setSelectedConcerns(sp.concerns);
-      if (sp.allergies && sp.allergies.length > 0) setSelectedAllergies(sp.allergies);
+  const loadUserSkinProfile = async (isCurrent = () => true) => {
+    setSkinLoading(true);
+    setSkinError('');
+    try {
+      const sp = await apiGetSkinProfile(user);
+      if (!isCurrent()) return;
+      setHasSkinProfile(Boolean(sp));
+      setSkinType(sp?.skinType || 'COMBINATION');
+      setSelectedConcerns(sp?.concerns || []);
+      setSelectedAllergies(sp?.allergies || []);
+    } catch (err) {
+      if (isCurrent()) setSkinError(err.message);
+    } finally {
+      if (isCurrent()) setSkinLoading(false);
     }
   };
 
-  const loadUserAddresses = async () => {
-    const addrs = await apiGetAddresses(user);
-    setAddresses(addrs);
+  const loadUserAddresses = async (isCurrent = () => true) => {
+    setAddressesLoading(true);
+    setAddressesError('');
+    try {
+      const addrs = await apiGetAddresses(user);
+      if (isCurrent()) setAddresses(addrs);
+    } catch (err) {
+      if (isCurrent()) setAddressesError(err.message);
+    } finally {
+      if (isCurrent()) setAddressesLoading(false);
+    }
   };
 
   // Handle Profile Update
   const handleSaveProfile = async (e) => {
     e.preventDefault();
+    if (isUpdatingProfile) return;
     if (!fullName.trim()) {
       onAddToast({ type: 'error', message: 'Họ và tên không được để trống' });
       return;
     }
     setIsUpdatingProfile(true);
-    const updated = await apiUpdateProfile(user, { fullName, phone });
-    setIsUpdatingProfile(false);
-    onUpdateUser({ ...user, name: fullName, fullName, phone });
-    onAddToast({ type: 'success', message: 'Cập nhật hồ sơ cá nhân thành công!' });
+    try {
+      const updated = await apiUpdateProfile(user, { fullName, phone });
+      onUpdateUser({ ...user, ...updated, name: updated.fullName || updated.name });
+      onAddToast({ type: 'success', message: 'Cập nhật hồ sơ cá nhân thành công!' });
+    } catch (err) {
+      onAddToast({ type: 'error', message: err.message });
+    } finally {
+      setIsUpdatingProfile(false);
+    }
   };
 
   // Handle Skin Profile Save
   const handleSaveSkinProfile = async () => {
+    if (isSavingSkin || skinLoading || skinError) return;
     setIsSavingSkin(true);
     const payload = {
       skinType,
       concerns: selectedConcerns,
       allergies: selectedAllergies
     };
-    await apiSaveSkinProfile(user, payload);
-    setIsSavingSkin(false);
-    onAddToast({
-      type: 'success',
-      message: 'Hồ sơ da liễu đã được lưu! Hệ thống sẽ dùng thông tin này để cá nhân hóa gợi ý sản phẩm và hoạt chất phù hợp cho bạn.'
-    });
+    try {
+      await apiSaveSkinProfile(user, payload);
+      setHasSkinProfile(true);
+      onAddToast({
+        type: 'success',
+        message: 'Hồ sơ da liễu đã được lưu!'
+      });
+    } catch (err) {
+      onAddToast({ type: 'error', message: err.message });
+    } finally {
+      setIsSavingSkin(false);
+    }
   };
 
   const toggleConcern = (item) => {
@@ -171,6 +210,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
 
   const handleChangePasswordSubmit = async (e) => {
     e.preventDefault();
+    if (isChangingPwd) return;
     if (newPassword.length < 8) {
       onAddToast({ type: 'error', message: 'Mật khẩu mới phải có tối thiểu 8 ký tự' });
       return;
@@ -183,50 +223,77 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
     setIsChangingPwd(true);
     try {
       await apiChangePassword(user, { currentPassword, newPassword });
-      setIsChangingPwd(false);
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
       onAddToast({ type: 'success', message: 'Đổi mật khẩu tài khoản thành công!' });
     } catch (err) {
-      setIsChangingPwd(false);
       onAddToast({ type: 'error', message: err.message || 'Mật khẩu hiện tại không chính xác' });
+    } finally {
+      setIsChangingPwd(false);
     }
   };
 
   // Handle Address Actions
   const handleAddNewAddress = async (e) => {
     e.preventDefault();
+    if (addressBusy) return;
     if (!newAddress.recipientName.trim() || !newAddress.phone.trim() || !newAddress.streetAddress.trim()) {
       onAddToast({ type: 'error', message: 'Vui lòng điền đầy đủ thông tin địa chỉ' });
       return;
     }
-    const created = await apiAddAddress(user, newAddress);
-    setAddresses([created, ...addresses]);
-    setIsAddressModalOpen(false);
-    setNewAddress({
-      recipientName: '',
-      phone: '',
-      province: 'TP. Hồ Chí Minh',
-      district: 'Quận 1',
-      ward: 'Phường Bến Nghé',
-      streetAddress: '',
-      isDefault: false,
-      label: 'HOME'
-    });
-    onAddToast({ type: 'success', message: 'Đã thêm địa chỉ nhận hàng mới' });
+    setAddressBusy(true);
+    try {
+      const created = await apiAddAddress(user, newAddress);
+      setAddresses(prev => [created, ...prev.map(address => ({
+        ...address, isDefault: created.isDefault ? false : address.isDefault
+      }))]);
+      setIsAddressModalOpen(false);
+      setNewAddress({
+        recipientName: '',
+        phone: '',
+        province: 'TP. Hồ Chí Minh',
+        district: 'Quận 1',
+        ward: 'Phường Bến Nghé',
+        streetAddress: '',
+        isDefault: false,
+        label: 'HOME'
+      });
+      onAddToast({ type: 'success', message: 'Đã thêm địa chỉ nhận hàng mới' });
+    } catch (err) {
+      onAddToast({ type: 'error', message: err.message });
+    } finally {
+      setAddressBusy(false);
+    }
   };
 
   const handleDeleteAddress = async (id) => {
-    await apiDeleteAddress(user, id);
-    setAddresses(addresses.filter((a) => a.id !== id));
-    onAddToast({ type: 'info', message: 'Đã xóa địa chỉ' });
+    if (addressBusy) return;
+    setAddressBusy(true);
+    try {
+      await apiDeleteAddress(user, id);
+      setAddresses(prev => prev.filter((a) => a.id !== id));
+      setDeleteAddressId(null);
+      onAddToast({ type: 'info', message: 'Đã xóa địa chỉ' });
+    } catch (err) {
+      onAddToast({ type: 'error', message: err.message });
+    } finally {
+      setAddressBusy(false);
+    }
   };
 
   const handleSetDefault = async (id) => {
-    await apiSetDefaultAddress(user, id);
-    setAddresses(addresses.map((a) => ({ ...a, isDefault: a.id === id })));
-    onAddToast({ type: 'success', message: 'Đã đặt làm địa chỉ mặc định' });
+    if (addressBusy) return;
+    setAddressBusy(true);
+    try {
+      await apiSetDefaultAddress(user, id);
+      setAddresses(prev => prev.map((a) => ({ ...a, isDefault: a.id === id })));
+      onAddToast({ type: 'success', message: 'Đã đặt làm địa chỉ mặc định' });
+    } catch (err) {
+      onAddToast({ type: 'error', message: err.message });
+    } finally {
+      setAddressBusy(false);
+    }
   };
 
   const roleBadgeText = user?.role === 'ADMIN' ? 'Quản Trị Viên Sàn' : user?.role === 'SELLER' ? 'Đối Tác Bán Hàng' : 'Khách Mua Thành Viên';
@@ -583,7 +650,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                       boxShadow: '0 4px 12px rgba(236,72,153,0.3)'
                     }}
                   >
-                    <Save size={16} />
+                    {isUpdatingProfile ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                     {isUpdatingProfile ? 'Đang lưu...' : 'Lưu Thay Đổi'}
                   </button>
                 </div>
@@ -594,6 +661,9 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
           {/* TAB 2: HỒ SƠ DA LIỄU ĐỘC QUYỀN */}
           {activeTab === 'skin' && (
             <div>
+              {skinLoading ? <p role="status">Đang tải hồ sơ da…</p> : skinError ? (
+                <p role="alert">{skinError} <button type="button" onClick={() => loadUserSkinProfile()}>Thử lại</button></p>
+              ) : !hasSkinProfile && <p>Bạn chưa lưu hồ sơ da. Hãy chọn thông tin bên dưới để tạo hồ sơ.</p>}
               <div style={{ borderBottom: '1px solid #f1f5f9', paddingBottom: '16px', marginBottom: '24px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ fontSize: '20px' }}>🌿</span>
@@ -757,7 +827,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
               <button
                 type="button"
                 onClick={handleSaveSkinProfile}
-                disabled={isSavingSkin}
+                disabled={isSavingSkin || skinLoading || Boolean(skinError)}
                 style={{
                   background: '#ec4899',
                   color: '#ffffff',
@@ -773,7 +843,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                   boxShadow: '0 4px 14px rgba(236,72,153,0.35)'
                 }}
               >
-                <Save size={16} />
+                {isSavingSkin ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 {isSavingSkin ? 'Đang lưu...' : 'Lưu Hồ Sơ Da Liễu'}
               </button>
             </div>
@@ -791,6 +861,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                 </div>
                 <button
                   onClick={() => setIsAddressModalOpen(true)}
+                  disabled={addressBusy || addressesLoading || Boolean(addressesError)}
                   style={{
                     background: '#ec4899',
                     color: '#ffffff',
@@ -811,7 +882,9 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
 
               {/* Address List */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {addresses.length === 0 ? (
+                {addressesLoading ? <p role="status">Đang tải sổ địa chỉ…</p> : addressesError ? (
+                  <p role="alert">{addressesError} <button type="button" onClick={() => loadUserAddresses()}>Thử lại</button></p>
+                ) : addresses.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '40px 0', color: '#94a3b8' }}>
                     <MapPin size={36} style={{ margin: '0 auto 10px', opacity: 0.5 }} />
                     <p style={{ fontSize: '14px' }}>Bạn chưa có địa chỉ nhận hàng nào được lưu.</p>
@@ -861,17 +934,19 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                         {!addr.isDefault && (
                           <button
                             onClick={() => handleSetDefault(addr.id)}
+                            disabled={addressBusy}
                             style={{ background: 'none', border: '1px solid #cbd5e1', borderRadius: '6px', padding: '4px 10px', fontSize: '12px', color: '#475569', cursor: 'pointer' }}
                           >
-                            Đặt mặc định
+                            {addressBusy && <Loader2 size={12} className="inline animate-spin" />} Đặt mặc định
                           </button>
                         )}
                         <button
-                          onClick={() => handleDeleteAddress(addr.id)}
+                          onClick={() => setDeleteAddressId(addr.id)}
+                          disabled={addressBusy}
                           style={{ background: 'none', border: 'none', color: '#ef4444', padding: '6px', cursor: 'pointer' }}
                           title="Xóa địa chỉ"
                         >
-                          <Trash2 size={16} />
+                          {addressBusy ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
                         </button>
                       </div>
                     </div>
@@ -1087,7 +1162,7 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                       gap: '8px'
                     }}
                   >
-                    <Save size={16} />
+                    {isChangingPwd ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                     {isChangingPwd ? 'Đang cập nhật...' : 'Cập Nhật Mật Khẩu'}
                   </button>
                 </div>
@@ -1098,6 +1173,19 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
       </div>
 
       {/* Modal Thêm Địa Chỉ Nhận Hàng Mới */}
+      {deleteAddressId && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Xác nhận xóa địa chỉ">
+          <div className="modal-dialog" style={{ background: 'var(--canvas-surface)', padding: '24px', maxWidth: '460px' }}>
+            <h3>Xóa địa chỉ nhận hàng?</h3>
+            <p>Địa chỉ này sẽ bị gỡ khỏi sổ địa chỉ. Bạn cần nhập lại nếu muốn dùng lần sau.</p>
+            <button type="button" disabled={addressBusy} onClick={() => setDeleteAddressId(null)}>Quay lại</button>
+            <button type="button" disabled={addressBusy} onClick={() => handleDeleteAddress(deleteAddressId)}>
+              {addressBusy && <Loader2 size={14} className="inline animate-spin" />}
+              {addressBusy ? 'Đang xóa…' : 'Xóa địa chỉ'}
+            </button>
+          </div>
+        </div>
+      )}
       {isAddressModalOpen && (
         <div
           style={{
@@ -1242,9 +1330,10 @@ export default function AccountProfileView({ user, onUpdateUser, onAddToast, onN
                 </button>
                 <button
                   type="submit"
+                  disabled={addressBusy}
                   style={{ padding: '8px 20px', borderRadius: '8px', border: 'none', background: '#ec4899', color: '#fff', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}
                 >
-                  Lưu Địa Chỉ
+                  {addressBusy && <Loader2 size={14} className="inline animate-spin" />} {addressBusy ? 'Đang lưu…' : 'Lưu Địa Chỉ'}
                 </button>
               </div>
             </form>

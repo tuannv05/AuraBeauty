@@ -12,6 +12,8 @@ import {
   AdminSecuritySystemViews
 } from '../features/admin';
 import { crossZoneSync } from '../lib/crossZoneSync';
+import { useManagementQuery } from '../features/catalog/managementApi';
+import { ORDER_CHANGE_EVENT } from '../features/orders/operationsApi';
 import { AuraBrandLogo2D } from './ui';
 
 export default function AdminZone({ user, onNavigateHome, activeTab: propTab, onTabChange, onAddToast }) {
@@ -26,6 +28,15 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
     }
   };
 
+  const disputeQuery = useManagementQuery(user, '/orders/disputes');
+  useEffect(() => { disputeQuery.reload(); }, [activeTab]);
+  useEffect(() => {
+    const refresh = () => disputeQuery.reload();
+    window.addEventListener(ORDER_CHANGE_EVENT, refresh);
+    return () => window.removeEventListener(ORDER_CHANGE_EVENT, refresh);
+  }, [user?.accessToken]);
+  const pendingDisputes = (disputeQuery.data || []).filter(d => ['OPEN', 'ESCALATED', 'REFUND_FAILED'].includes(d.status)).length;
+
   // Badges state from crossZoneSync
   const [badgeCounts, setBadgeCounts] = useState({
     pendingDisputes: 0,
@@ -34,8 +45,7 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
 
   useEffect(() => {
     const updateBadges = () => {
-      const disputes = crossZoneSync?.getDisputes ? crossZoneSync.getDisputes() : [];
-      const pendingDisputes = disputes.filter(d => d.status === 'ARBITRATION_PENDING' || d.status === 'UNDER_REVIEW').length;
+      const pendingDisputes = 0;
       const fin = crossZoneSync?.getFinance ? crossZoneSync.getFinance() : null;
       const pendingPayouts = fin?.pendingWithdrawRequests?.length || 0;
       setBadgeCounts({ pendingDisputes, pendingPayouts });
@@ -71,7 +81,7 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
   const navigationItems = [
     { id: 'overview', label: '0. Bàn Điều Hành (Overview)', icon: LayoutDashboard },
     { id: 'orders', label: '1. Vận Đơn Toàn Sàn', icon: Package },
-    { id: 'disputes', label: '2. Xử Lý Tranh Chấp', icon: Scale, badge: badgeCounts.pendingDisputes },
+    { id: 'disputes', label: '2. Xử Lý Tranh Chấp', icon: Scale, badge: pendingDisputes },
     { id: 'merchants', label: '3. Thẩm Định Mall & CBMP', icon: Store, badge: 1 },
     { id: 'products', label: '4. Kiểm duyệt sản phẩm', icon: ShieldAlert },
     { id: 'finance', label: '5. Tài Chính & Quyết Toán', icon: DollarSign, badge: badgeCounts.pendingPayouts },
@@ -228,12 +238,12 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
 
               {/* TAB 1: CROSS-SHOP ORDERS */}
               {activeTab === 'orders' && (
-                <AdminOrderDisputeViews subTab="orders" onAddToast={onAddToast} />
+                <AdminOrderDisputeViews user={user} subTab="orders" onAddToast={onAddToast} />
               )}
 
               {/* TAB 2: DISPUTE ARBITRATION ESCROW */}
               {activeTab === 'disputes' && (
-                <AdminOrderDisputeViews subTab="disputes" onAddToast={onAddToast} />
+                <AdminOrderDisputeViews user={user} subTab="disputes" onAddToast={onAddToast} />
               )}
 
               {/* TAB 3: MERCHANTS & MALL KYC */}

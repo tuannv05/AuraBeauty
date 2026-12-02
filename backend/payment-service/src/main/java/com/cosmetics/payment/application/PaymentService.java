@@ -33,22 +33,29 @@ public class PaymentService {
     private final QuarkusProcessedEventRepository processedEventRepository;
     private final QuarkusOutboxHelper outboxHelper;
     private final String webhookSecret;
+    private final SubOrderAccounting accounting;
 
     public PaymentService(
             PaymentRepository paymentRepository,
             LedgerEntryRepository ledgerEntryRepository,
             QuarkusProcessedEventRepository processedEventRepository,
             QuarkusOutboxHelper outboxHelper,
+            SubOrderAccounting accounting,
             @org.eclipse.microprofile.config.inject.ConfigProperty(
                     name = "payment.webhook.secret",
-                    defaultValue = "aura-sandbox-hmac-secret-2026"
-            ) String webhookSecret
+                    defaultValue = ""
+            ) Optional<String> webhookSecret,
+            @org.eclipse.microprofile.config.inject.ConfigProperty(
+                    name = "payment.sandbox.enabled", defaultValue = "false"
+            ) boolean sandboxEnabled
     ) {
         this.paymentRepository = paymentRepository;
         this.ledgerEntryRepository = ledgerEntryRepository;
         this.processedEventRepository = processedEventRepository;
         this.outboxHelper = outboxHelper;
-        this.webhookSecret = webhookSecret;
+        this.accounting = accounting;
+        String configuredSecret = webhookSecret.orElse("");
+        this.webhookSecret = configuredSecret.isBlank() && sandboxEnabled ? "aura-sandbox-hmac-secret-2026" : configuredSecret;
     }
 
     public Mono<PaymentEntity> getPaymentByOrderId(UUID orderId) {
@@ -58,27 +65,19 @@ public class PaymentService {
 
     @Transactional
     public Mono<PaymentEntity> initPendingPayment(UUID orderId, BigDecimal amount) {
-        return paymentRepository.findByOrderId(orderId)
-                .flatMap(existing -> {
-                    existing.setAmount(amount);
-                    existing.setStatus("PENDING");
-                    return paymentRepository.save(existing);
-                })
-                .switchIfEmpty(Mono.defer(() -> {
-                    PaymentEntity p = new PaymentEntity(UUID.randomUUID(), orderId, UUID.randomUUID(), amount, "MOCK_GATEWAY", "PENDING");
-                    return paymentRepository.save(p);
-                }));
+        return paymentRepository.insertPending(orderId, amount).flatMap(existing ->
+                existing.getAmount().compareTo(amount) == 0 ? Mono.just(existing)
+                        : Mono.error(new BusinessException(409, "PAYMENT_AMOUNT_CONFLICT", "Số tiền đơn hàng đã thay đổi")));
     }
 
     @Transactional
     public Mono<PaymentEntity> mockPay(UUID orderId, boolean success) {
         return paymentRepository.findByOrderId(orderId)
-                .switchIfEmpty(Mono.defer(() -> {
-                    // Create payment if not created by event yet
-                    PaymentEntity p = new PaymentEntity(UUID.randomUUID(), orderId, UUID.randomUUID(), BigDecimal.valueOf(500000), "MOCK_GATEWAY", "PENDING");
-                    return paymentRepository.save(p);
-                }))
+                .switchIfEmpty(Mono.error(new BusinessException(404, "PAYMENT_NOT_FOUND", "Chưa có thanh toán cho đơn hàng")))
                 .flatMap(payment -> {
+                    if ("SUCCESS".equals(payment.getStatus()) && success) return Mono.just(payment);
+                    if (!"PENDING".equals(payment.getStatus()))
+                        return Mono.error(new BusinessException(409, "PAYMENT_FINALIZED", "Thanh toán đã kết thúc"));
                     if (success) {
                         payment.setStatus("SUCCESS");
                         LedgerEntryEntity entry = new LedgerEntryEntity(
@@ -116,62 +115,17 @@ public class PaymentService {
                 });
     }
 
-    @Transactional
     public Mono<Void> handleSubOrderDelivered(UUID eventId, UUID subOrderId, UUID orderId, UUID shopId, BigDecimal subTotal) {
-        return processedEventRepository.existsById(eventId)
-                .flatMap(exists -> {
-                    if (Boolean.TRUE.equals(exists)) return Mono.empty();
-
-                    BigDecimal commissionRate = BigDecimal.valueOf(0.10); // 10%
-                    BigDecimal commissionAmount = subTotal.multiply(commissionRate).setScale(2, RoundingMode.HALF_UP);
-                    BigDecimal sellerPayout = subTotal.subtract(commissionAmount);
-
-                    LedgerEntryEntity commissionEntry = new LedgerEntryEntity(
-                            UUID.randomUUID(),
-                            subOrderId,
-                            AccountType.ESCROW_HOLDING.name(),
-                            AccountType.PLATFORM_REVENUE.name(),
-                            commissionAmount,
-                            EntryType.COMMISSION_FEE.name(),
-                            "10% Platform commission on delivered SubOrder " + subOrderId
-                    );
-
-                    LedgerEntryEntity payoutEntry = new LedgerEntryEntity(
-                            UUID.randomUUID(),
-                            subOrderId,
-                            AccountType.ESCROW_HOLDING.name(),
-                            AccountType.SELLER_PAYABLE.name(),
-                            sellerPayout,
-                            EntryType.SELLER_PAYOUT.name(),
-                            "90% Seller payout for Shop " + shopId + " on delivered SubOrder " + subOrderId
-                    );
-
-                    return ledgerEntryRepository.saveAll(List.of(commissionEntry, payoutEntry))
-                            .then(processedEventRepository.save(new ProcessedEvent(eventId, "SubOrderDelivered")))
-                            .then();
-                });
+        return accounting.delivered(eventId, subOrderId, orderId, shopId, subTotal);
     }
 
-    @Transactional
     public Mono<Void> handleSubOrderRejected(UUID eventId, UUID subOrderId, UUID orderId, UUID shopId, BigDecimal subTotal, String reason) {
-        return processedEventRepository.existsById(eventId)
-                .flatMap(exists -> {
-                    if (Boolean.TRUE.equals(exists)) return Mono.empty();
+        return accounting.refund(eventId, subOrderId, subOrderId, orderId, shopId, subTotal, reason);
+    }
 
-                    LedgerEntryEntity refundEntry = new LedgerEntryEntity(
-                            UUID.randomUUID(),
-                            subOrderId,
-                            AccountType.ESCROW_HOLDING.name(),
-                            AccountType.BUYER_ACCOUNT.name(),
-                            subTotal,
-                            EntryType.REFUND.name(),
-                            "Refund to buyer for rejected SubOrder " + subOrderId + ": " + reason
-                    );
-
-                    return ledgerEntryRepository.save(refundEntry)
-                            .then(processedEventRepository.save(new ProcessedEvent(eventId, "SubOrderRejected")))
-                            .then();
-                });
+    public Mono<Void> handleRefundRequested(UUID eventId, UUID refundId, UUID subOrderId, UUID orderId,
+                                           UUID shopId, BigDecimal amount, String reason) {
+        return accounting.refund(eventId, refundId, subOrderId, orderId, shopId, amount, reason);
     }
 
     public Flux<LedgerEntryEntity> getAllLedgerEntries() {
@@ -238,6 +192,9 @@ public class PaymentService {
             String signature,
             String webhookEventId
     ) {
+        if (webhookSecret.isBlank()) {
+            return Mono.error(new BusinessException(503, "WEBHOOK_NOT_CONFIGURED", "Chưa cấu hình xác thực nhà cung cấp thanh toán"));
+        }
         if (payload == null) payload = Map.of();
         String gw = gateway != null && !gateway.isBlank() ? gateway.trim().toUpperCase() : "MOMO";
         String orderIdStr = payload.get("orderId") != null ? String.valueOf(payload.get("orderId")) : null;
@@ -288,7 +245,12 @@ public class PaymentService {
         final UUID targetOrderId = orderId;
         final UUID targetEventUuid = eventUuid;
         final boolean finalSuccess = isSuccess;
-        return processedEventRepository.existsById(targetEventUuid)
+        final BigDecimal confirmedAmount = amount;
+        return getPaymentByOrderId(targetOrderId).flatMap(existingPayment -> {
+            if (confirmedAmount.signum() <= 0 || confirmedAmount.compareTo(existingPayment.getAmount()) != 0) {
+                return Mono.error(new BusinessException(400, "PAYMENT_AMOUNT_MISMATCH", "Số tiền thanh toán không khớp"));
+            }
+            return processedEventRepository.existsById(targetEventUuid)
                 .flatMap(alreadyProcessed -> {
                     if (Boolean.TRUE.equals(alreadyProcessed)) {
                         return Mono.just(Map.<String, Object>of(
@@ -311,6 +273,7 @@ public class PaymentService {
                                             "message", finalSuccess ? "Payment confirmed via webhook" : "Payment failed via webhook"
                                     )));
                 });
+        });
     }
 
     public UUID parseOrderUuid(String orderIdStr) {

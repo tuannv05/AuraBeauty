@@ -61,6 +61,15 @@ public class PaymentRepository {
                 .convert().with(UniReactorConverters.toMono());
     }
 
+    public Mono<PaymentEntity> insertPending(UUID orderId, BigDecimal amount) {
+        return pgPool.preparedQuery("""
+                INSERT INTO payments(id,order_id,buyer_id,amount,payment_method,status)
+                VALUES($1,$2,$3,$4,'MOCK_GATEWAY','PENDING') ON CONFLICT(order_id) DO NOTHING
+                """).execute(Tuple.of(UUID.randomUUID(), orderId, UUID.randomUUID(), amount))
+                .convert().with(UniReactorConverters.toMono())
+                .then(Mono.defer(() -> findByOrderId(orderId)));
+    }
+
     private PaymentEntity toEntity(Row row) {
         PaymentEntity p = new PaymentEntity();
         p.setId(row.getUUID("id"));

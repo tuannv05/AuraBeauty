@@ -41,6 +41,7 @@ public class OrderService {
     private final PgPool pool;
     private final CheckoutCatalog catalog;
     private final ObjectMapper json;
+    private final FulfillmentService fulfillment;
 
     public OrderService(
             OrderRepository orderRepository,
@@ -48,7 +49,7 @@ public class OrderService {
             OrderLineRepository orderLineRepository,
             CartItemRepository cartItemRepository,
             QuarkusProcessedEventRepository processedEventRepository,
-            QuarkusOutboxHelper outboxHelper, PgPool pool, CheckoutCatalog catalog, ObjectMapper json
+            QuarkusOutboxHelper outboxHelper, PgPool pool, CheckoutCatalog catalog, ObjectMapper json, FulfillmentService fulfillment
     ) {
         this.orderRepository = orderRepository;
         this.subOrderRepository = subOrderRepository;
@@ -59,6 +60,7 @@ public class OrderService {
         this.pool = pool;
         this.catalog = catalog;
         this.json = json;
+        this.fulfillment = fulfillment;
     }
 
     public static class CheckoutRequest {
@@ -335,58 +337,25 @@ public class OrderService {
         return orderLineRepository.findBySubOrderId(subOrderId);
     }
 
+    public Mono<SubOrderEntity> getSubOrderById(UUID id) {
+        return subOrderRepository.findById(id)
+                .switchIfEmpty(Mono.error(new BusinessException(404, "SUB_ORDER_NOT_FOUND", "Sub-order not found")));
+    }
+
     public Mono<SubOrderEntity> confirmSubOrder(UUID subOrderId, UUID shopId) {
-        return subOrderRepository.findById(subOrderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "SUB_ORDER_NOT_FOUND", "Sub-order not found")))
-                .flatMap(sub -> {
-                    sub.setStatus("CONFIRMED");
-                    sub.setUpdatedAt(Instant.now());
-                    return subOrderRepository.save(sub);
-                });
+        return fulfillment.transition(subOrderId, shopId, "CONFIRMED", "");
     }
 
     public Mono<SubOrderEntity> shipSubOrder(UUID subOrderId, UUID shopId) {
-        return subOrderRepository.findById(subOrderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "SUB_ORDER_NOT_FOUND", "Sub-order not found")))
-                .flatMap(sub -> {
-                    sub.setStatus("SHIPPED");
-                    sub.setUpdatedAt(Instant.now());
-                    return subOrderRepository.save(sub);
-                });
+        return fulfillment.transition(subOrderId, shopId, "SHIPPED", "");
     }
 
     public Mono<SubOrderEntity> deliverSubOrder(UUID subOrderId, UUID shopId) {
-        return subOrderRepository.findById(subOrderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "SUB_ORDER_NOT_FOUND", "Sub-order not found")))
-                .flatMap(sub -> {
-                    sub.setStatus("DELIVERED");
-                    sub.setUpdatedAt(Instant.now());
-                    return subOrderRepository.save(sub)
-                            .flatMap(saved -> outboxHelper.recordEvent(
-                                    KafkaTopics.ORDER_EVENTS,
-                                    "SubOrder",
-                                    saved.getId().toString(),
-                                    "SubOrderDelivered",
-                                    Map.of("subOrderId", saved.getId(), "orderId", saved.getOrderId(), "shopId", saved.getShopId(), "subTotal", saved.getSubTotal())
-                            ).thenReturn(saved));
-                });
+        return fulfillment.transition(subOrderId, shopId, "DELIVERED", "");
     }
 
     public Mono<SubOrderEntity> rejectSubOrder(UUID subOrderId, UUID shopId, String reason) {
-        return subOrderRepository.findById(subOrderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "SUB_ORDER_NOT_FOUND", "Sub-order not found")))
-                .flatMap(sub -> {
-                    sub.setStatus("REJECTED");
-                    sub.setUpdatedAt(Instant.now());
-                    return subOrderRepository.save(sub)
-                            .flatMap(saved -> outboxHelper.recordEvent(
-                                    KafkaTopics.ORDER_EVENTS,
-                                    "SubOrder",
-                                    saved.getId().toString(),
-                                    "SubOrderRejected",
-                                    Map.of("subOrderId", saved.getId(), "orderId", saved.getOrderId(), "shopId", saved.getShopId(), "subTotal", saved.getSubTotal(), "reason", reason)
-                            ).thenReturn(saved));
-                });
+        return fulfillment.transition(subOrderId, shopId, "REJECTED", reason);
     }
 
     // Saga event listeners
@@ -426,12 +395,14 @@ public class OrderService {
                     if (Boolean.TRUE.equals(exists)) return Mono.empty();
                     return orderRepository.findById(orderId)
                             .flatMap(order -> {
+                                if (!Set.of("CONFIRMED", "CREATED", "PENDING_PAYMENT").contains(order.getStatus())) return Mono.just(order);
                                 order.setStatus("PAID");
                                 order.setUpdatedAt(Instant.now());
                                 return orderRepository.save(order);
                             })
                             .then(subOrderRepository.findByOrderId(orderId)
                                     .flatMap(sub -> {
+                                        if (!Set.of("PENDING", "PENDING_PAYMENT").contains(sub.getStatus())) return Mono.just(sub);
                                         sub.setStatus("READY_FOR_PROCESSING");
                                         return subOrderRepository.save(sub);
                                     }).then())
@@ -468,55 +439,10 @@ public class OrderService {
     }
 
     public Mono<OrderEntity> expireOrder(UUID orderId) {
-        return orderRepository.findById(orderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "ORDER_NOT_FOUND", "Order not found: " + orderId)))
-                .flatMap(order -> {
-                    if ("PAID".equals(order.getStatus()) || "COMPLETED".equals(order.getStatus())) {
-                        return Mono.error(new BusinessException(400, "ORDER_ALREADY_PAID", "Order already paid"));
-                    }
-                    order.setStatus("EXPIRED");
-                    order.setUpdatedAt(Instant.now());
-                    return orderRepository.save(order)
-                            .then(subOrderRepository.findByOrderId(orderId)
-                                    .flatMap(sub -> {
-                                        sub.setStatus("CANCELLED");
-                                        sub.setUpdatedAt(Instant.now());
-                                        return subOrderRepository.save(sub);
-                                    }).then())
-                            .then(outboxHelper.recordEvent(
-                                    KafkaTopics.ORDER_EVENTS,
-                                    "Order",
-                                    orderId.toString(),
-                                    "ReleaseStock",
-                                    new ReleaseStockPayload(orderId, "Payment expired (15-minute timeout)")
-                            ))
-                            .thenReturn(order);
-                });
+        return fulfillment.finishOrder(orderId, "EXPIRED", "Payment expired");
     }
 
     public Mono<OrderEntity> cancelOrder(UUID orderId, String reason) {
-        return orderRepository.findById(orderId)
-                .switchIfEmpty(Mono.error(new BusinessException(404, "ORDER_NOT_FOUND", "Order not found: " + orderId)))
-                .flatMap(order -> {
-                    if ("COMPLETED".equals(order.getStatus())) {
-                        return Mono.error(new BusinessException(400, "ORDER_COMPLETED", "Cannot cancel completed order"));
-                    }
-                    order.setStatus("CANCELLED");
-                    order.setUpdatedAt(Instant.now());
-                    return orderRepository.save(order)
-                            .then(subOrderRepository.findByOrderId(orderId)
-                                    .flatMap(sub -> {
-                                        sub.setStatus("REJECTED");
-                                        return subOrderRepository.save(sub);
-                                    }).then())
-                            .then(outboxHelper.recordEvent(
-                                    KafkaTopics.ORDER_EVENTS,
-                                    "Order",
-                                    orderId.toString(),
-                                    "ReleaseStock",
-                                    new ReleaseStockPayload(orderId, reason != null ? reason : "Order cancelled by buyer/system")
-                            ))
-                            .thenReturn(order);
-                });
+        return fulfillment.finishOrder(orderId, "CANCELLED", reason);
     }
 }

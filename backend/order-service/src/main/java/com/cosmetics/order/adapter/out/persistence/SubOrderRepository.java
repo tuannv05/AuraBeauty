@@ -41,14 +41,24 @@ public class SubOrderRepository {
     }
 
     public Mono<SubOrderEntity> findById(UUID id) {
-        String sql = "SELECT id, order_id, shop_id, status, sub_total, created_at, updated_at FROM sub_orders WHERE id = $1";
-        return pgPool.preparedQuery(sql)
+        return findById(pgPool, id, false);
+    }
+
+    public Mono<SubOrderEntity> findById(io.vertx.mutiny.sqlclient.SqlClient client, UUID id, boolean lock) {
+        String sql = "SELECT id, order_id, shop_id, status, sub_total, created_at, updated_at FROM sub_orders WHERE id = $1" + (lock ? " FOR UPDATE" : "");
+        return client.preparedQuery(sql)
                 .execute(Tuple.of(id))
                 .map(rows -> {
                     var it = rows.iterator();
                     return it.hasNext() ? toEntity(it.next()) : null;
                 })
                 .convert().with(UniReactorConverters.toMono());
+    }
+
+    public Flux<SubOrderEntity> findAll() {
+        return pgPool.query("SELECT id, order_id, shop_id, status, sub_total, created_at, updated_at FROM sub_orders ORDER BY created_at DESC")
+                .execute().onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(this::toEntity).convert().with(MultiReactorConverters.toFlux());
     }
 
     public Mono<SubOrderEntity> save(SubOrderEntity s) {

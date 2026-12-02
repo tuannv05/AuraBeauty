@@ -88,7 +88,7 @@ public class GatewayRouter {
         boolean isPublicPrefix = (path.equals("/api/orders/lookup") && serverReq.method() == HttpMethod.POST)
                 || path.startsWith("/api/auth/")
                 || path.startsWith("/api/advisor/")
-                || path.startsWith("/api/payments/webhook/");
+                || (path.startsWith("/api/payments/webhook/") && !path.equals("/api/payments/webhook/sandbox-sign"));
         boolean isPublicGet = serverReq.method() == HttpMethod.GET &&
                 (path.startsWith("/api/products") || path.startsWith("/api/shops") || path.startsWith("/api/advisor")
                         || path.startsWith("/api/inventory/availability/"));
@@ -120,7 +120,8 @@ public class GatewayRouter {
         // 3.5 RBAC Guard for Admin routes
         boolean requiresAdmin = path.startsWith("/api/admin/")
                 || path.startsWith("/api/products/admin/")
-                || path.equals("/api/ledger/summary");
+                || path.startsWith("/api/ledger/")
+                || path.equals("/api/payments/webhook/sandbox-sign");
         if (requiresAdmin) {
             boolean hasAdminRole = java.util.Arrays.stream(roles.split(","))
                     .map(String::trim)

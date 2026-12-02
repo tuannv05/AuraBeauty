@@ -84,6 +84,21 @@ public class DatabaseInitializer {
                 event_type VARCHAR(100) NOT NULL,
                 processed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS order_disputes (
+                id UUID PRIMARY KEY,
+                sub_order_id UUID UNIQUE NOT NULL REFERENCES sub_orders(id),
+                order_id UUID NOT NULL REFERENCES orders(id),
+                shop_id UUID NOT NULL,
+                buyer_id UUID NOT NULL,
+                status VARCHAR(30) NOT NULL,
+                reason TEXT NOT NULL,
+                evidence TEXT NOT NULL DEFAULT '',
+                resolution TEXT NOT NULL DEFAULT '',
+                amount NUMERIC(15, 2) NOT NULL CHECK (amount >= 0),
+                created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
         """).execute().subscribe().with(
             rows -> log.info("order_db schema initialized successfully via Quarkus!"),
             err -> log.error("Failed to initialize order_db schema: ", err)

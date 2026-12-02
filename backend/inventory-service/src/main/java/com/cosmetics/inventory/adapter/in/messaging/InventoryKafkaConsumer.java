@@ -3,9 +3,7 @@ package com.cosmetics.inventory.adapter.in.messaging;
 import com.cosmetics.common.events.EventEnvelope;
 import com.cosmetics.common.events.KafkaTopics;
 import com.cosmetics.common.events.payloads.OrderPlacedPayload;
-import com.cosmetics.common.events.payloads.PaymentFailedPayload;
 import com.cosmetics.common.events.payloads.ProductPublishedPayload;
-import com.cosmetics.common.events.payloads.ReleaseStockPayload;
 import com.cosmetics.inventory.adapter.out.persistence.StockItemRepository;
 import com.cosmetics.inventory.application.InventoryService;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -31,17 +29,20 @@ public class InventoryKafkaConsumer {
 
     private final InventoryService inventoryService;
     private final StockItemRepository stockItemRepository;
+    private final com.cosmetics.inventory.adapter.out.persistence.FulfillmentStock fulfillmentStock;
     private final ObjectMapper objectMapper;
     private final ReceiverOptions<String, String> receiverOptions;
 
     public InventoryKafkaConsumer(
             InventoryService inventoryService,
             StockItemRepository stockItemRepository,
+            com.cosmetics.inventory.adapter.out.persistence.FulfillmentStock fulfillmentStock,
             ObjectMapper objectMapper,
             @ConfigProperty(name = "kafka.bootstrap.servers", defaultValue = "localhost:9092") String bootstrapServers
     ) {
         this.inventoryService = inventoryService;
         this.stockItemRepository = stockItemRepository;
+        this.fulfillmentStock = fulfillmentStock;
         this.objectMapper = objectMapper;
 
         Map<String, Object> props = new HashMap<>();
@@ -81,24 +82,14 @@ public class InventoryKafkaConsumer {
                     String eventType = node.has("eventType") ? node.get("eventType").asText() : "";
                     UUID eventId = node.has("eventId") ? UUID.fromString(node.get("eventId").asText()) : UUID.randomUUID();
 
-                    if ("OrderPlaced".equalsIgnoreCase(eventType)) {
+                    if (Set.of("SubOrderConfirmed", "SubOrderShipped", "SubOrderRejected", "PaymentSucceeded", "ReleaseStock", "PaymentFailed").contains(eventType)) {
+                        return fulfillmentStock.process(eventId, eventType, node.path("payload"));
+                    } else if ("OrderPlaced".equalsIgnoreCase(eventType)) {
                         EventEnvelope<OrderPlacedPayload> envelope = objectMapper.convertValue(
                                 node,
                                 new TypeReference<EventEnvelope<OrderPlacedPayload>>() {}
                         );
                         return inventoryService.processOrderPlaced(eventId, envelope.getPayload());
-                    } else if ("PaymentFailed".equalsIgnoreCase(eventType)) {
-                        EventEnvelope<PaymentFailedPayload> envelope = objectMapper.convertValue(
-                                node,
-                                new TypeReference<EventEnvelope<PaymentFailedPayload>>() {}
-                        );
-                        return inventoryService.releaseOrderStock(envelope.getPayload().getOrderId(), "Payment Failed");
-                    } else if ("ReleaseStock".equalsIgnoreCase(eventType)) {
-                        EventEnvelope<ReleaseStockPayload> envelope = objectMapper.convertValue(
-                                node,
-                                new TypeReference<EventEnvelope<ReleaseStockPayload>>() {}
-                        );
-                        return inventoryService.releaseOrderStock(envelope.getPayload().getOrderId(), envelope.getPayload().getReason());
                     } else if ("ProductPublished".equalsIgnoreCase(eventType)) {
                         EventEnvelope<ProductPublishedPayload> envelope = objectMapper.convertValue(
                                 node,

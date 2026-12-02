@@ -16,22 +16,26 @@ import java.util.Map;
 @Consumes(MediaType.APPLICATION_JSON)
 public class LedgerController {
     private final PaymentService paymentService;
+    private final PaymentAccess access;
 
-    public LedgerController(PaymentService paymentService) {
+    public LedgerController(PaymentService paymentService, PaymentAccess access) {
         this.paymentService = paymentService;
+        this.access = access;
     }
 
     @GET
     @Path("/entries")
-    public Uni<ApiResponse<List<LedgerEntryEntity>>> getAllEntries() {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.getAllLedgerEntries().collectList())
+    public Uni<ApiResponse<List<LedgerEntryEntity>>> getAllEntries(@HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.admin(auth).then(paymentService.getAllLedgerEntries().collectList()))
                 .map(ApiResponse::ok);
     }
 
     @GET
     @Path("/summary")
-    public Uni<ApiResponse<Map<String, Object>>> getSummary() {
-        return Uni.createFrom().converter(UniReactorConverters.fromMono(), paymentService.getAccountingSummary())
+    public Uni<ApiResponse<Map<String, Object>>> getSummary(@HeaderParam("Authorization") String auth) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(),
+                        access.admin(auth).then(paymentService.getAccountingSummary()))
                 .map(ApiResponse::ok);
     }
 }

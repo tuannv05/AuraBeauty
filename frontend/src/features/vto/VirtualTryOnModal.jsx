@@ -566,6 +566,7 @@ export default function VirtualTryOnModal({
       setTimeout(() => setSkinSaveSuccess(false), 3000);
     } catch (err) {
       console.error('Failed to save skin profile:', err);
+      onAddToast?.({ type: 'error', message: err.message || 'Chưa lưu được hồ sơ da. Vui lòng thử lại.' });
     } finally {
       setIsSavingSkin(false);
     }

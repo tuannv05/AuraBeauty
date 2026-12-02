@@ -52,6 +52,16 @@ public class DatabaseInitializer {
                 event_type VARCHAR(100) NOT NULL,
                 processed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
+            CREATE TABLE IF NOT EXISTS sub_order_financials (
+                sub_order_id UUID PRIMARY KEY,
+                order_id UUID NOT NULL,
+                shop_id UUID NOT NULL,
+                amount NUMERIC(15,2) NOT NULL CHECK (amount > 0),
+                settled BOOLEAN NOT NULL DEFAULT FALSE,
+                refunded BOOLEAN NOT NULL DEFAULT FALSE,
+                refund_id UUID UNIQUE,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
         """).execute().subscribe().with(
             rows -> log.info("payment_db schema initialized successfully via Quarkus!"),
             err -> log.error("Failed to initialize payment_db schema: ", err)

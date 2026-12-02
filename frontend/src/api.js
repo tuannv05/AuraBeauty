@@ -41824,142 +41824,56 @@ export async function apiRegister(payload) {
   };
 }
 
-export async function apiUpdateProfile(user, { fullName, phone }) {
+async function profileRequest(user, path, method = 'GET', payload) {
+  if (!user?.accessToken) throw new Error('Vui lòng đăng nhập để quản lý hồ sơ.');
+  let response;
   try {
-    const res = await fetch(`${API_BASE}/users/profile`, {
-      method: 'PUT',
-      headers: getAuthHeaders(user),
-      body: JSON.stringify({ fullName, phone })
+    response = await fetch(API_BASE + '/users' + path, {
+      method, headers: getAuthHeaders(user),
+      body: payload === undefined ? undefined : JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000)
     });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch (err) {}
-  return { ...user, name: fullName, fullName, phone };
+  } catch {
+    throw new Error('Chưa kết nối được máy chủ. Vui lòng thử lại.');
+  }
+  const result = await response.json().catch(() => null);
+  if (response.status === 401) throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+  if (response.status === 403) throw new Error('Bạn chưa có quyền truy cập thông tin này.');
+  if (!response.ok || !result?.success) {
+    throw new Error(result?.message || 'Không thể hoàn tất thao tác. Vui lòng thử lại.');
+  }
+  return result.data;
+}
+
+export function apiUpdateProfile(user, { fullName, phone }) {
+  return profileRequest(user, '/profile', 'PUT', { fullName, phone });
 }
 
 export async function apiChangePassword(user, { currentPassword, newPassword }) {
-  try {
-    const res = await fetch(`${API_BASE}/users/change-password`, {
-      method: 'PUT',
-      headers: getAuthHeaders(user),
-      body: JSON.stringify({ currentPassword, newPassword })
-    });
-    if (!res.ok) {
-      const data = await res.json();
-      throw new Error(data.message || data.detail || 'Mật khẩu hiện tại không đúng');
-    }
-    return true;
-  } catch (err) {
-    if (err.message && !err.message.includes('fetch')) {
-      throw err;
-    }
-    return true;
-  }
-}
-
-export async function apiGetSkinProfile(user) {
-  try {
-    const res = await fetch(`${API_BASE}/users/skin-profile`, {
-      headers: getAuthHeaders(user)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch (err) {}
-  return null;
-}
-
-export async function apiSaveSkinProfile(user, profile) {
-  try {
-    const res = await fetch(`${API_BASE}/users/skin-profile`, {
-      method: 'PUT',
-      headers: getAuthHeaders(user),
-      body: JSON.stringify(profile)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch (err) {}
-  return profile;
-}
-
-export async function apiGetAddresses(user) {
-  try {
-    const res = await fetch(`${API_BASE}/users/addresses`, {
-      headers: getAuthHeaders(user)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data || [];
-    }
-  } catch (err) {}
-
-  // Fallback default address book
-  return [
-    {
-      id: 'addr-001',
-      recipientName: user.name || 'Nguyễn Văn Mua',
-      phone: user.phone || '0901234567',
-      province: 'TP. Hồ Chí Minh',
-      district: 'Quận 1',
-      ward: 'Phường Bến Nghé',
-      streetAddress: '123 Đường Nguyễn Huệ, Căn hộ 4B',
-      isDefault: true,
-      label: 'HOME'
-    },
-    {
-      id: 'addr-002',
-      recipientName: user.name || 'Nguyễn Văn Mua',
-      phone: '0987654321',
-      province: 'TP. Hà Nội',
-      district: 'Quận Hoàn Kiếm',
-      ward: 'Phường Tràng Tiền',
-      streetAddress: '45 Phố Lý Thường Kiệt, Tòa nhà Techcombank',
-      isDefault: false,
-      label: 'OFFICE'
-    }
-  ];
-}
-
-export async function apiAddAddress(user, address) {
-  try {
-    const res = await fetch(`${API_BASE}/users/addresses`, {
-      method: 'POST',
-      headers: getAuthHeaders(user),
-      body: JSON.stringify(address)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch (err) {}
-  return { ...address, id: 'addr-' + Date.now() };
-}
-
-export async function apiDeleteAddress(user, addressId) {
-  try {
-    await fetch(`${API_BASE}/users/addresses/${addressId}`, {
-      method: 'DELETE',
-      headers: getAuthHeaders(user)
-    });
-  } catch (err) {}
+  await profileRequest(user, '/change-password', 'PUT', { currentPassword, newPassword });
   return true;
 }
 
-export async function apiSetDefaultAddress(user, addressId) {
-  try {
-    const res = await fetch(`${API_BASE}/users/addresses/${addressId}/default`, {
-      method: 'PUT',
-      headers: getAuthHeaders(user)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch (err) {}
-  return true;
+export function apiGetSkinProfile(user) {
+  return profileRequest(user, '/skin-profile');
+}
+
+export function apiSaveSkinProfile(user, profile) {
+  return profileRequest(user, '/skin-profile', 'PUT', profile);
+}
+
+export function apiGetAddresses(user) {
+  return profileRequest(user, '/addresses');
+}
+
+export function apiAddAddress(user, address) {
+  return profileRequest(user, '/addresses', 'POST', address);
+}
+
+export function apiDeleteAddress(user, addressId) {
+  return profileRequest(user, '/addresses/' + encodeURIComponent(addressId), 'DELETE');
+}
+
+export function apiSetDefaultAddress(user, addressId) {
+  return profileRequest(user, '/addresses/' + encodeURIComponent(addressId) + '/default', 'PUT');
 }
