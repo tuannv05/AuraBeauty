@@ -1,6 +1,6 @@
 # ⚙️ BACKEND SERVICES CONSTITUTION (AURA BEAUTY MALL)
 
-> **Phạm vi:** `/backend/` | Java 21 | Spring Boot 3 WebFlux Reactive
+> **Phạm vi:** `/BE-Microservices/` | Java 21 | Quarkus 3.15 Reactive
 
 ## 1. RANH GIỚI BẤT KHẢ XÂM PHẠM
 - **Chỉ phụ trách:** API REST/SSE, Domain logic, Port & Adapters, R2DBC / MongoDB Reactive, Transactional Outbox Relay, Kafka Messaging.

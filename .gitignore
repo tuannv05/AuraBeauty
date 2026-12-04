@@ -34,4 +34,4 @@ frontend/test-*.mjs
 .superpowers/
 *.dump
 *.dumpstream
-backend/*/src/main/resources/application.yml
+BE-Microservices/*/src/main/resources/application.yml

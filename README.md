@@ -24,7 +24,7 @@
 
 **Aura Beauty Mall** là nền tảng thương mại điện tử mỹ phẩm & dược mỹ phẩm đa người bán (**Multi-Vendor Marketplace**) được thiết kế theo chuẩn kiến trúc phân tán doanh nghiệp và trải nghiệm người dùng thế hệ mới:
 
-### Backend & Distributed Systems ([Xem chi tiết tại `BACKEND_GUIDE.md`](./BACKEND_GUIDE.md))
+- **Backend Hub:** [`BACKEND_GUIDE.md`](./BACKEND_GUIDE.md) · [`BE-Microservices/README.md`](./BE-Microservices/README.md)
 - **7 Quarkus 3.15 Reactive Microservices + 3 Shared Libraries:** `api-gateway` (`8080`), `account-service` (`8081`), `catalog-service` (`8082`), `inventory-service` (`8083`), `order-service` (`8084`), `payment-service` (`8085`), `ai-advisor-service` (`8086`), cùng `common-web`, `common-events`, `common-outbox`.
 - **Hexagonal Architecture (Ports & Adapters):** Tách biệt hoàn toàn lớp nghiệp vụ thuần Java 21 (`domain`) khỏi công nghệ hạ tầng (`adapter`), được kiểm chứng tự động bằng **ArchUnit** (`HexagonalArchitectureTest`, `GatewayArchitectureTest`).
 - **Split-Order Checkout Saga & Transactional Outbox:** Tự động tách giỏ hàng đa gian hàng thành nhiều `sub_orders` độc lập; đảm bảo nhất quán phân tán qua Outbox Relay (`outbox_messages`) + Idempotent Consumer (`processed_events`) trên **Apache Kafka KRaft**.
@@ -81,7 +81,8 @@ WebBanMP/
 ├── pom.xml                         # Maven Multi-Module Aggregator (10 modules backend)
 ├── .env.example                    # Mẫu biến môi trường cho cấu hình cục bộ
 ├── .github/workflows/ci.yml        # GitHub Actions CI (Maven Tests + Frontend Verify & Build)
-├── backend/                        # Toàn bộ mã nguồn Backend Java 21 / Quarkus 3.15
+├── BE-Microservices/               # Toàn bộ 7 Microservices + 3 Shared Libraries (Java 21 / Quarkus 3.15)
+│   ├── README.md                   # Chỉ mục từng Microservice cho Giảng viên / Reviewer
 │   ├── api-gateway/                # Port 8080: Reverse Proxy, JWT Validator, CORS
 │   ├── account-service/            # Port 8081: Auth, RBAC, Shop Registry, Skin Profile
 │   ├── catalog-service/            # Port 8082: Sản phẩm MongoDB, INCI, VTO Config
@@ -173,8 +174,8 @@ Vite dev server tự động proxy mọi request `/api/*` sang API Gateway tại
    ```
 5. Chạy 7 Microservices từ **Maven Tool Window** (cạnh phải màn hình):
    - Mở lần lượt `api-gateway`, `account-service`, `catalog-service`, `inventory-service`, `order-service`, `payment-service`, `ai-advisor-service` → **Plugins → quarkus → `quarkus:dev`**.
-   - *Mẹo chạy nhanh 1 click:* Tạo **Run/Debug Configurations → Maven** cho từng service với Working Directory là gốc dự án và Command Line `-pl backend/<tên-service> quarkus:dev` (VM Options: `-Xmx512m`), sau đó gộp cả 7 vào một **Compound Run Configuration**.
-6. Chạy Unit & ArchUnit Tests ngay trong IDE: chuột phải vào `backend/` hoặc từng lớp `*Test.java` (ví dụ `AtomicStockConcurrencyTest`, `DoubleEntryLedgerTest`, `HexagonalArchitectureTest`) → **Run Tests**.
+   - *Mẹo chạy nhanh 1 click:* Tạo **Run/Debug Configurations → Maven** cho từng service với Working Directory là gốc dự án và Command Line `-pl BE-Microservices/<tên-service> quarkus:dev` (VM Options: `-Xmx512m`), sau đó gộp cả 7 vào một **Compound Run Configuration**.
+6. Chạy Unit & ArchUnit Tests ngay trong IDE: chuột phải vào `BE-Microservices/` hoặc từng lớp `*Test.java` (ví dụ `AtomicStockConcurrencyTest`, `DoubleEntryLedgerTest`, `HexagonalArchitectureTest`) → **Run Tests**.
 7. Chạy Frontend ở Terminal tích hợp: `npm --prefix frontend run dev`.
 
 ### 2. Visual Studio Code / Cursor (Khuyến nghị cho Full-Stack & Frontend)
@@ -202,14 +203,14 @@ Vite dev server tự động proxy mọi request `/api/*` sang API Gateway tại
 2. Chọn toàn bộ project cha `cosmetics-platform` và 10 module con → **Finish**.
 3. Đảm bảo JDK 21 được cấu hình tại **Window → Preferences → Java → Installed JREs** và **Compiler compliance level = 21**.
 4. Bật Docker Compose ngoài terminal (`docker compose -f infra/docker-compose.yml up -d`).
-5. Chuột phải từng module trong `backend/` → **Run As → Maven build...** → nhập Goals: `quarkus:dev` → tab **JRE** thêm VM arguments `-Xmx1g` → **Run**.
+5. Chuột phải từng module trong `BE-Microservices/` → **Run As → Maven build...** → nhập Goals: `quarkus:dev` → tab **JRE** thêm VM arguments `-Xmx1g` → **Run**.
 6. Chạy Frontend ngoài terminal: `npm --prefix frontend run dev`.
 
 ---
 
 ## Tài Khoản Demo Mặc Định
 
-Dữ liệu mẫu được đồng bộ 100% giữa `account-service` ([`DatabaseInitializer.java`](./backend/account-service/src/main/java/com/cosmetics/account/config/DatabaseInitializer.java)) và Frontend ([`frontend/src/api.js`](./frontend/src/api.js)):
+Dữ liệu mẫu được đồng bộ 100% giữa `account-service` ([`DatabaseInitializer.java`](./BE-Microservices/account-service/src/main/java/com/cosmetics/account/config/DatabaseInitializer.java)) và Frontend ([`frontend/src/api.js`](./frontend/src/api.js)):
 
 | Vai trò | Email đăng nhập | Mật khẩu | Phạm vi truy cập |
 | :--- | :--- | :--- | :--- |

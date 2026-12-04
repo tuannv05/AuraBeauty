@@ -42,7 +42,7 @@ $services = @(
 Write-Host "`n[2/2] Khoi dong 7 Quarkus Microservices o che do quarkus:dev..." -ForegroundColor Green
 foreach ($svc in $services) {
     $title = "Aura-$($svc.Name)-$($svc.Port)"
-    $cmd = "`$Host.UI.RawUI.WindowTitle = '$title'; `$env:MAVEN_OPTS='-Xmx512m'; mvn -pl backend/$($svc.Name) quarkus:dev"
+    $cmd = "`$Host.UI.RawUI.WindowTitle = '$title'; `$env:MAVEN_OPTS='-Xmx512m'; mvn -pl BE-Microservices/$($svc.Name) quarkus:dev"
     Write-Host "  -> Starting $($svc.Name) on port $($svc.Port)..."
     Start-Process powershell -ArgumentList "-NoExit", "-Command", $cmd -WorkingDirectory $RepoRoot
     Start-Sleep -Milliseconds 700
