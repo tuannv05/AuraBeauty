@@ -3,6 +3,7 @@ import { Sparkles, Star, ShoppingBag, Eye, Camera, ShieldCheck, Check } from 'lu
 
 export default function ProductChatCard({
   product,
+  expanded = false,
   onSelectProduct,
   onOpenTryOn,
   onAddToCart,
@@ -84,9 +85,9 @@ export default function ProductChatCard({
       }}
     >
       {/* Top Section: Image + Primary Details */}
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', gap: expanded ? '14px' : '12px', alignItems: 'flex-start' }}>
         {/* Product Image Thumbnail */}
-        <div style={{ position: 'relative', width: '84px', height: '84px', flexShrink: 0 }}>
+        <div style={{ position: 'relative', width: expanded ? '108px' : '84px', height: expanded ? '108px' : '84px', flexShrink: 0, transition: 'all 0.2s ease' }}>
           <img
             src={imgSrc}
             alt={product.name}
@@ -94,10 +95,10 @@ export default function ProductChatCard({
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
+              objectFit: 'contain',
               borderRadius: '12px',
               border: '1px solid #f1f5f9',
-              background: '#f8fafc'
+              background: '#ffffff'
             }}
           />
           {/* Official Mall Badge */}
@@ -165,11 +166,11 @@ export default function ProductChatCard({
           <h4
             onClick={() => onSelectProduct && onSelectProduct(product)}
             style={{
-              fontSize: '13px',
+              fontSize: expanded ? '14px' : '13px',
               fontWeight: 700,
               color: '#0f172a',
               margin: '0 0 6px 0',
-              lineHeight: 1.35,
+              lineHeight: 1.4,
               cursor: 'pointer',
               display: '-webkit-box',
               WebkitLineClamp: 2,
@@ -182,6 +183,12 @@ export default function ProductChatCard({
           >
             {product.name}
           </h4>
+
+          {expanded && product.skinMatchReason && (
+            <p style={{ fontSize: '11.5px', color: '#475569', margin: '0 0 6px 0', lineHeight: 1.35 }}>
+              {product.skinMatchReason}
+            </p>
+          )}
 
           {/* Price Row */}
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>

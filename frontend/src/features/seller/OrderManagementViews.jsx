@@ -94,7 +94,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
     crossZoneSync.requestReturnRefund(order.subOrderId, disputeReasonInput, order.returnEvidence || 'Biên bản đồng kiểm bưu tá');
     setSelectedDisputeOrder(null);
     setDisputeReasonInput('');
-    onAddToast?.({ type: 'success', message: `Đã chuyển khiếu nại đơn ${order.subOrderId} sang Tòa Trọng Tài Sàn (Admin Disputes).` });
+    onAddToast?.({ type: 'success', message: `Đã chuyển khiếu nại đơn ${order.subOrderId} lên Trung Tâm Xử Lý Khiếu Nại Sàn.` });
   };
 
   // =========================================================================
@@ -503,7 +503,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     <ShieldAlert className="text-rose-600" size={18} />
-                    Khiếu Nại Đơn Hàng Lên Tòa Trọng Tài Sàn
+                    Gửi Yêu Cầu Hỗ Trợ Khiếu Nại Lên Sàn
                   </h3>
                   <button onClick={() => setSelectedDisputeOrder(null)} className="text-slate-400 hover:text-slate-600">
                     <X size={18} />
@@ -520,7 +520,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
 
                   <div>
                     <label className="font-bold text-slate-700 block mb-1">
-                      Minh chứng &amp; Lập luận của Shop (Gửi Admin phán quyết):
+                      Minh chứng &amp; Phản hồi của Shop (Gửi bộ phận xử lý khiếu nại):
                     </label>
                     <textarea
                       rows={3}
@@ -735,7 +735,7 @@ export function OrderManagementViews({ subTab = 'all', currentShop, onAddToast, 
                       onClick={() => setSelectedDisputeOrder(o)}
                       className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-sm transition"
                     >
-                      🚨 Khiếu Nại Lên Tòa Trọng Tài Sàn
+                      Gửi Yêu Cầu Khiếu Nại Lên Sàn
                     </button>
                   </div>
                 )}

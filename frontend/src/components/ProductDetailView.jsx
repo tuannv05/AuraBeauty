@@ -10,6 +10,7 @@ import { MOCK_PRODUCTS } from '../api';
 import VirtualTryOnModal from './VirtualTryOnModal';
 import VariantColorPicker from './VariantColorPicker';
 import { ProductImage, MagneticButton } from './ui';
+import { resolveVerifiedInciIngredients } from '../lib/verifiedInciRegistry';
 
 export default function ProductDetailView({
   product,
@@ -25,11 +26,9 @@ export default function ProductDetailView({
   onNavigateBrandStore,
   onBack
 }) {
-  if (!product) return null;
-
-  const images = (product.images && product.images.length > 0)
+  const images = (product?.images && product.images.length > 0)
     ? product.images
-    : [product.image || product.imageUrl || '/brand/aura-logo-3d-full-transparent.png'];
+    : [product?.image || product?.imageUrl || '/brand/aura-logo-3d-full-transparent.png'];
 
   // Gallery States
   const [activeImgIdx, setActiveImgIdx] = useState(0);
@@ -38,19 +37,18 @@ export default function ProductDetailView({
 
   // Buy box states
   const [selectedVariant, setSelectedVariant] = useState(
-    () => product.variants?.[0] || {
-      skuCode: `${product.id}-STD`,
-      name: product.name,
-      price: product.price || 0,
-      originalPrice: product.originalPrice || null,
-      onHand: product.inStock !== false ? 120 : 0
+    () => product?.variants?.[0] || {
+      skuCode: `${product?.id || 'ITEM'}-STD`,
+      name: product?.name || '',
+      price: product?.price || 0,
+      originalPrice: product?.originalPrice || null,
+      onHand: product?.inStock !== false ? 120 : 0
     }
   );
   const [quantity, setQuantity] = useState(1);
   const [selectedProvince, setSelectedProvince] = useState('TP. Hồ Chí Minh');
   const [isCopiedLink, setIsCopiedLink] = useState(false);
   const [isTryOnOpen, setIsTryOnOpen] = useState(false);
-  const [activeSkinToneModel, setActiveSkinToneModel] = useState('fair');
   const [showStickyBar, setShowStickyBar] = useState(false);
 
   // Floating sticky purchase bar trigger on scroll
@@ -64,6 +62,7 @@ export default function ProductDetailView({
 
   // Reset variant, image index, and quantity when product changes
   React.useEffect(() => {
+    if (!product) return;
     setActiveImgIdx(0);
     setSelectedVariant(
       product.variants?.[0] || {
@@ -90,11 +89,13 @@ export default function ProductDetailView({
   const [userLikedReviews, setUserLikedReviews] = useState([]);
 
   // Frequently bought together bundle checkboxes
-  const upsellBundleItems = MOCK_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 2);
+  const upsellBundleItems = product ? MOCK_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 2) : [];
   const [bundleChecked, setBundleChecked] = useState([true, true]);
 
   // Reviews Section Ref for smooth scroll
   const reviewsRef = useRef(null);
+
+  if (!product) return null;
 
   // Magnifier Zoom Lens Effect on Hover
   const handleMouseMove = (e) => {
@@ -432,47 +433,6 @@ export default function ProductDetailView({
 
             return (
               <>
-                {/* 3-Skin-Tone Swatches Live Preview System */}
-                <div style={{ marginBottom: '22px', padding: '14px', background: '#FAF9F6', borderRadius: '14px', border: '1px solid rgba(197, 160, 89, 0.25)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#121212' }}>
-                      Xem Màu Trên 3 Tông Da Thực Tế:
-                    </span>
-                    <span style={{ fontSize: '11px', color: '#C5A059', fontWeight: 600 }}>MediaPipe 478 Verified</span>
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-                    {[
-                      { id: 'fair', label: 'Fair Radiant', sub: 'Tone Sáng', hex: '#F6DDD0' },
-                      { id: 'medium', label: 'Neutral Medium', sub: 'Tone Tự Nhiên', hex: '#E2B895' },
-                      { id: 'warm', label: 'Asian Warm', sub: 'Tone Ấm / Bánh Mật', hex: '#E8C6A8' }
-                    ].map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => setActiveSkinToneModel(m.id)}
-                        style={{
-                          padding: '8px',
-                          borderRadius: '10px',
-                          border: activeSkinToneModel === m.id ? '2px solid #121212' : '1px solid rgba(0,0,0,0.08)',
-                          background: activeSkinToneModel === m.id ? '#ffffff' : 'rgba(255,255,255,0.6)',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          textAlign: 'left',
-                          transition: 'all 180ms ease'
-                        }}
-                      >
-                        <span style={{ width: '16px', height: '16px', borderRadius: '50%', background: m.hex, border: '1px solid rgba(0,0,0,0.1)', flexShrink: 0 }} />
-                        <div>
-                          <div style={{ fontSize: '11px', fontWeight: 700, color: '#121212' }}>{m.label}</div>
-                          <div style={{ fontSize: '9px', color: '#66615B' }}>{m.sub}</div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Concierge Row: Số Lượng */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
                   <span style={{ width: '100px', flexShrink: 0, fontSize: '13px', color: '#121212', fontWeight: 600, letterSpacing: '0.02em' }}>
@@ -892,22 +852,43 @@ export default function ProductDetailView({
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '24px' }}>
-            {product.inciIngredients?.map((inci, idx) => (
-              <button
-                key={idx}
-                onClick={() => setActiveInciPopover(inci)}
-                className="btn-pill-soft"
-                style={{
-                  fontSize: '13px',
-                  padding: '8px 16px',
-                  background: activeInciPopover?.name === inci.name ? 'var(--ink)' : 'var(--canvas-soft)',
-                  color: activeInciPopover?.name === inci.name ? '#ffffff' : 'var(--ink)',
-                  border: '1px solid var(--hairline)'
-                }}
-              >
-                🔬 {inci.name}
-              </button>
-            ))}
+            {(() => {
+              const verifiedInciList = resolveVerifiedInciIngredients(product);
+              if (verifiedInciList.length === 0) {
+                return (
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
+                    Sản phẩm thuộc nhóm phụ kiện / thiết bị hoặc chưa công bố bảng hoạt chất hóa học chi tiết.
+                  </p>
+                );
+              }
+              return verifiedInciList.map((rawInci, idx) => {
+                const inci = typeof rawInci === 'string'
+                  ? { name: rawInci, functionCategory: 'Thành phần công thức chính hãng', comedogenicRating: 0, irritationRating: 0 }
+                  : {
+                      ...rawInci,
+                      name: rawInci.name || rawInci.inciName,
+                      functionCategory: rawInci.functionCategory || rawInci.function || 'Thành phần công thức chính hãng',
+                      comedogenicRating: rawInci.comedogenicRating ?? 0,
+                      irritationRating: rawInci.irritationRating ?? 0
+                    };
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveInciPopover(inci)}
+                    className="btn-pill-soft"
+                    style={{
+                      fontSize: '13px',
+                      padding: '8px 16px',
+                      background: activeInciPopover?.name === inci.name ? 'var(--ink)' : 'var(--canvas-soft)',
+                      color: activeInciPopover?.name === inci.name ? '#ffffff' : 'var(--ink)',
+                      border: '1px solid var(--hairline)'
+                    }}
+                  >
+                    🔬 {inci.name}
+                  </button>
+                );
+              });
+            })()}
           </div>
 
           {/* INCI Active Popover Detail Box */}
@@ -1197,7 +1178,25 @@ export default function ProductDetailView({
         onClose={() => setIsTryOnOpen(false)}
         initialProduct={product}
         initialVariant={selectedVariant}
-        onAddToCart={onAddToCart}
+        onAddToCart={(item) =>
+          onAddToCart?.(
+            {
+              id: item.id,
+              name: item.name,
+              brand: item.brand || product?.brand,
+              shopId: item.shopId || product?.shopId,
+              images: [item.image],
+              image: item.image
+            },
+            {
+              skuCode: item.variantSku || item.skuCode,
+              sku: item.variantSku || item.skuCode,
+              title: item.variantTitle,
+              price: item.price
+            },
+            item.quantity || 1
+          )
+        }
         onAddToast={onAddToast}
       />
 

@@ -1,18 +1,34 @@
+import { getEnrichedCatalog } from './lib/submenuCatalogMapper.js';
+import {
+  generateConsultativeReply,
+  recommendVerifiedProducts,
+  buildLlmGroundingContext
+} from './lib/aiDermatologistEngine.js';
+import { retrieveGroundedProducts } from './lib/catalogRagRetriever.js';
+
 const API_BASE = '/api';
 
 export const USER_ROLES = {
-  BUYER: { id: 'buyer-001', name: 'Nguyễn Văn Mua', role: 'BUYER', email: 'buyer@cosmetics.com', phone: '0901234567' },
-  SELLER: { id: 'seller-001', shopId: 'shop-001', name: 'Trần Thị Bán (Innisfree VN)', role: 'SELLER', email: 'seller@cosmetics.com' },
-  ADMIN: { id: 'admin-001', name: 'Quản Trị Viên Sàn', role: 'ADMIN', email: 'admin@cosmetics.com' }
+  BUYER: { id: '00000000-0000-0000-0000-000000000003', name: 'Nguyễn Văn Mua', role: 'BUYER', roles: ['ROLE_BUYER'], email: 'buyer@cosmetics.com', phone: '0901234567' },
+  SELLER: { id: '00000000-0000-0000-0000-000000000002', shopId: '00000000-0000-0000-0000-000000000010', name: 'Trần Thị Bán (Innisfree VN)', role: 'SELLER', roles: ['ROLE_SELLER', 'ROLE_BUYER'], email: 'seller@cosmetics.com' },
+  ADMIN: { id: '00000000-0000-0000-0000-000000000001', name: 'Quản Trị Viên Sàn', role: 'ADMIN', roles: ['ROLE_ADMIN', 'ROLE_BUYER'], email: 'admin@cosmetics.com' }
 };
 
 export function getAuthHeaders(user) {
-  return {
+  const token = user?.accessToken || (typeof localStorage !== 'undefined' ? localStorage.getItem('aura_access_token') : null);
+  const rolesHeader = Array.isArray(user?.roles) && user.roles.length > 0
+    ? user.roles.join(',')
+    : (user?.role ? (user.role.startsWith('ROLE_') ? user.role : `ROLE_${user.role}`) : '');
+  const headers = {
     'Content-Type': 'application/json',
-    'X-User-Id': user.id,
-    'X-User-Role': user.role,
-    'X-User-Email': user.email
+    'X-User-Id': user?.id || '',
+    'X-User-Roles': rolesHeader,
+    'X-User-Email': user?.email || ''
   };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
 }
 
 // Global Products Mock Catalog
@@ -28707,7 +28723,7 @@ export const MOCK_PRODUCTS = [
     ],
     "variants": [
       {
-        "skuCode": "SKU-BR-A38",
+        "skuCode": "SKU-BR138-A38",
         "name": "A38 Pumpkin Count (Cam bí ngô)",
         "price": 189000,
         "originalPrice": 226800,
@@ -28722,7 +28738,7 @@ export const MOCK_PRODUCTS = [
         "image": "/products/PROD-CRW-138.jpg"
       },
       {
-        "skuCode": "SKU-BR-A39",
+        "skuCode": "SKU-BR138-A39",
         "name": "A39 Fuchsia Brown (Hồng đất MLBB)",
         "price": 189000,
         "originalPrice": 226800,
@@ -28737,7 +28753,7 @@ export const MOCK_PRODUCTS = [
         "image": "/products/PROD-CRW-138.jpg"
       },
       {
-        "skuCode": "SKU-BR-A40",
+        "skuCode": "SKU-BR138-A40",
         "name": "A40 Summer Dahlia (Đỏ cánh hồng mùa hè)",
         "price": 189000,
         "originalPrice": 226800,
@@ -28752,7 +28768,7 @@ export const MOCK_PRODUCTS = [
         "image": "/products/PROD-CRW-138.jpg"
       },
       {
-        "skuCode": "SKU-BR-A41",
+        "skuCode": "SKU-BR138-A41",
         "name": "A41 Take Me (Cam đào ánh gạch)",
         "price": 189000,
         "originalPrice": 226800,
@@ -28767,7 +28783,7 @@ export const MOCK_PRODUCTS = [
         "image": "/products/PROD-CRW-138.jpg"
       },
       {
-        "skuCode": "SKU-BR-A42",
+        "skuCode": "SKU-BR138-A42",
         "name": "A42 Blacktea Soul (Đỏ trà đen thanh lịch)",
         "price": 189000,
         "originalPrice": 226800,
@@ -28844,7 +28860,7 @@ export const MOCK_PRODUCTS = [
       "finishType": "VELVET",
       "shades": [
         {
-          "skuCode": "SKU-BR-A38",
+          "skuCode": "SKU-BR138-A38",
           "shadeName": "A38 Pumpkin Count (Cam bí ngô)",
           "hexColor": "#C15C3D",
           "finishType": "VELVET",
@@ -28852,7 +28868,7 @@ export const MOCK_PRODUCTS = [
           "bestUndertone": "WARM"
         },
         {
-          "skuCode": "SKU-BR-A39",
+          "skuCode": "SKU-BR138-A39",
           "shadeName": "A39 Fuchsia Brown (Hồng đất MLBB)",
           "hexColor": "#A7525E",
           "finishType": "VELVET",
@@ -28860,7 +28876,7 @@ export const MOCK_PRODUCTS = [
           "bestUndertone": "COOL"
         },
         {
-          "skuCode": "SKU-BR-A40",
+          "skuCode": "SKU-BR138-A40",
           "shadeName": "A40 Summer Dahlia (Đỏ cánh hồng mùa hè)",
           "hexColor": "#B8383B",
           "finishType": "VELVET",
@@ -28868,7 +28884,7 @@ export const MOCK_PRODUCTS = [
           "bestUndertone": "ALL"
         },
         {
-          "skuCode": "SKU-BR-A41",
+          "skuCode": "SKU-BR138-A41",
           "shadeName": "A41 Take Me (Cam đào ánh gạch)",
           "hexColor": "#CA553B",
           "finishType": "VELVET",
@@ -28876,7 +28892,7 @@ export const MOCK_PRODUCTS = [
           "bestUndertone": "WARM"
         },
         {
-          "skuCode": "SKU-BR-A42",
+          "skuCode": "SKU-BR138-A42",
           "shadeName": "A42 Blacktea Soul (Đỏ trà đen thanh lịch)",
           "hexColor": "#852C28",
           "finishType": "VELVET",
@@ -35904,20 +35920,20 @@ export const MOCK_PRODUCTS = [
     "originCountry": "USA",
     "variants": [
       {
-        "sku": "DOVE-POLISH-POMEGRANATE-298G",
+        "sku": "DOVE-NICHE-MACADAMIA-298G",
+        "title": "Hũ 298g Mắc-ca & Sữa Gạo",
+        "price": 249000,
+        "originalPrice": 285000,
+        "onHand": 140,
+        "image": "/products/dove-macadamia-main.jpg"
+      },
+      {
+        "sku": "DOVE-NICHE-POMEGRANATE-298G",
         "title": "Hũ 298g Hương Hạt Lựu & Bơ Hạt Mỡ",
         "price": 249000,
         "originalPrice": 285000,
         "onHand": 175,
         "image": "/products/dove-pomegranate-main.jpg"
-      },
-      {
-        "sku": "DOVE-POLISH-MACADAMIA-298G",
-        "title": "Hũ 298g Mắc-ca & Sữa Gạo",
-        "price": 249000,
-        "originalPrice": 285000,
-        "onHand": 140,
-        "image": "/products/dove-pomegranate-cream-texture.jpg"
       }
     ],
     "inciIngredients": [
@@ -41006,16 +41022,52 @@ export async function lookupOrder(orderId, phone) {
   }
 }
 
-// 4. Stream AI Advisor Chat with Adaptive Cognitive & Hybrid Graph-RAG Architecture
-export async function streamAdvisorChat(question, skinProfile, onChunk, onComplete, onError, currentUser = null) {
+// 4. Stream AI Advisor Chat (Grounded Real LLM SSE + Answer-First Local Brain)
+export async function streamAdvisorChat(
+  question,
+  skinProfile,
+  onChunk,
+  onComplete,
+  onError,
+  currentUser = null,
+  conversationHistory = [],
+  conversationId = null,
+  options = {}
+) {
+  const {
+    activeProduct = null,
+    imageBase64 = null,
+    imageMimeType = null,
+    signal = null
+  } = options || {};
+
   const skinType = skinProfile?.skinType || 'NORMAL';
   const allergies = skinProfile?.allergies || [];
+  const compactHistory = (conversationHistory || [])
+    .slice(-12)
+    .map((m) => ({
+      sender: m.sender || m.role || 'user',
+      text: (m.text || m.content || '').slice(0, 700)
+    }));
 
-  // Attempt 1: Connect to Backend SSE Streaming at /api/advisor/chat
-  let backendStreamSuccess = false;
+  const catalog = getEnrichedCatalog(MOCK_PRODUCTS);
+  const grounding = buildLlmGroundingContext({
+    question,
+    history: compactHistory,
+    skinProfile,
+    catalogProducts: catalog,
+    activeProduct
+  });
+
+  // Attempt 1: Connect to Backend Java (8086) or Vite Server-Side AI Proxy (/api/advisor/chat)
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000); // 4s timeout for fast offline fallback
+    const timeoutController = new AbortController();
+    const abortHandler = () => timeoutController.abort();
+    if (signal) {
+      if (signal.aborted) return;
+      signal.addEventListener('abort', abortHandler, { once: true });
+    }
+    const timeoutId = setTimeout(() => timeoutController.abort(), 20000);
 
     const response = await fetch('/api/advisor/chat', {
       method: 'POST',
@@ -41024,35 +41076,68 @@ export async function streamAdvisorChat(question, skinProfile, onChunk, onComple
         'Accept': 'text/event-stream'
       },
       body: JSON.stringify({
+        conversationId: conversationId || undefined,
         query: question,
-        skinType: skinType,
-        allergies: allergies
+        skinType: grounding.memory?.skinType || skinType,
+        allergies: grounding.memory?.allergies || allergies,
+        conversationHistory: compactHistory,
+        activeProduct: grounding.activeProductContext,
+        catalogContext: grounding.catalogContext,
+        safetyNotes: grounding.safetyNotes,
+        shouldShowProducts: grounding.shouldShowProducts,
+        imageBase64: imageBase64 || undefined,
+        imageMimeType: imageMimeType || undefined
       }),
-      signal: controller.signal
+      signal: timeoutController.signal
     });
 
     clearTimeout(timeoutId);
+    if (signal) signal.removeEventListener('abort', abortHandler);
 
-    if (response.ok && response.body) {
+    const contentType = response.headers.get('content-type') || '';
+    if (response.ok && contentType.includes('application/json')) {
+      const jsonProbe = await response.json().catch(() => null);
+      if (jsonProbe?.fallback) {
+        // Offline mode cleanly signaled by dev proxy -> proceed immediately to upgraded local engine
+        return runLocalFiveStageGenerator(
+          question,
+          skinProfile,
+          onChunk,
+          onComplete,
+          onError,
+          currentUser,
+          conversationHistory,
+          { activeProduct, imageBase64, signal }
+        );
+      }
+    }
+
+    if (response.ok && response.body && contentType.includes('text/event-stream')) {
       const reader = response.body.getReader();
       const decoder = new TextDecoder('utf-8');
       let buffer = '';
       let accumulatedText = '';
       let structuredActions = [];
       let intentMeta = null;
-      let graphInsight = null;
       let comparisonMatrix = null;
       let routine28Days = null;
       let serverRecommendedProducts = [];
       let followUpSuggestions = [];
 
       while (true) {
+        if (signal?.aborted) {
+          try { await reader.cancel(); } catch {}
+          if (onComplete && accumulatedText.trim()) {
+            onComplete(accumulatedText, [], structuredActions, { intentMeta, graphInsight: null });
+          }
+          return;
+        }
         const { done, value } = await reader.read();
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split('\n');
-        buffer = lines.pop(); // preserve trailing incomplete chunk
+        buffer = lines.pop() || '';
 
         let currentEvent = 'message';
         for (const line of lines) {
@@ -41060,61 +41145,31 @@ export async function streamAdvisorChat(question, skinProfile, onChunk, onComple
             currentEvent = line.replace(/^event:\s*/, '').trim();
           } else if (line.startsWith('data:')) {
             const dataStr = line.replace(/^data:\s?/, '');
-            if (dataStr.trim() === '[DONE]') {
-              continue;
-            }
+            if (dataStr.trim() === '[DONE]') continue;
 
             if (currentEvent === 'intent_meta') {
-              try {
-                intentMeta = JSON.parse(dataStr);
-              } catch (e) {
-                console.warn('[SSE intent_meta parse warning]', e);
-              }
+              try { intentMeta = JSON.parse(dataStr); } catch {}
             } else if (currentEvent === 'actions') {
               try {
                 const parsed = JSON.parse(dataStr);
                 if (parsed && Array.isArray(parsed.actions)) {
                   structuredActions = [...structuredActions, ...parsed.actions];
                 }
-              } catch (e) {
-                console.warn('[SSE actions parse warning]', e);
-              }
-            } else if (currentEvent === 'graph_insight') {
-              try {
-                graphInsight = JSON.parse(dataStr);
-              } catch (e) {
-                console.warn('[SSE graph_insight parse warning]', e);
-              }
+              } catch {}
             } else if (currentEvent === 'comparison_matrix') {
-              try {
-                comparisonMatrix = JSON.parse(dataStr);
-              } catch (e) {
-                console.warn('[SSE comparison_matrix parse warning]', e);
-              }
+              try { comparisonMatrix = JSON.parse(dataStr); } catch {}
             } else if (currentEvent === 'routine_28_days') {
-              try {
-                routine28Days = JSON.parse(dataStr);
-              } catch (e) {
-                console.warn('[SSE routine_28_days parse warning]', e);
-              }
+              try { routine28Days = JSON.parse(dataStr); } catch {}
             } else if (currentEvent === 'product_recommendations') {
               try {
                 const parsed = JSON.parse(dataStr);
-                if (Array.isArray(parsed)) {
-                  serverRecommendedProducts = parsed;
-                }
-              } catch (e) {
-                console.warn('[SSE product_recommendations parse warning]', e);
-              }
+                if (Array.isArray(parsed)) serverRecommendedProducts = parsed;
+              } catch {}
             } else if (currentEvent === 'follow_up_suggestions') {
               try {
                 const parsed = JSON.parse(dataStr);
-                if (Array.isArray(parsed)) {
-                  followUpSuggestions = parsed;
-                }
-              } catch (e) {
-                console.warn('[SSE follow_up_suggestions parse warning]', e);
-              }
+                if (Array.isArray(parsed)) followUpSuggestions = parsed;
+              } catch {}
             } else if (currentEvent === 'message' || currentEvent === 'token') {
               accumulatedText += dataStr.length > 0 ? dataStr : '\n';
               if (onChunk) onChunk(accumulatedText, intentMeta);
@@ -41126,24 +41181,29 @@ export async function streamAdvisorChat(question, skinProfile, onChunk, onComple
       }
 
       if (accumulatedText.trim().length > 0) {
-        backendStreamSuccess = true;
         let matched = [];
-        // CRITICAL GUARDRAIL: Only display products if blueprint explicitly permits it
-        const shouldShowProducts = intentMeta?.blueprint?.shouldShowProducts ?? false;
-        if (shouldShowProducts) {
+        const allowProducts = intentMeta?.blueprint?.shouldShowProducts ?? grounding.shouldShowProducts;
+        if (allowProducts) {
           if (serverRecommendedProducts.length > 0) {
             matched = serverRecommendedProducts;
           } else {
-            matched = getMatchedProductsForQuery(question, accumulatedText);
+            // Prioritize catalog products actually referenced in the LLM's reply
+            const mentionedInReply = grounding.matchedProducts.filter((p) =>
+              accumulatedText.toLowerCase().includes((p.name || '').slice(0, 18).toLowerCase()) ||
+              accumulatedText.toLowerCase().includes((p.brand || '').toLowerCase())
+            );
+            matched = mentionedInReply.length > 0 ? mentionedInReply : grounding.matchedProducts;
           }
         }
 
         const metaPayload = {
           intentMeta,
-          graphInsight,
+          graphInsight: null,
           comparisonMatrix,
           routine28Days,
-          followUpSuggestions
+          followUpSuggestions: followUpSuggestions.length > 0
+            ? followUpSuggestions
+            : ['Tìm lựa chọn giá mềm hơn', 'Cách sắp xếp sáng – tối chuẩn', 'Kiểm tra xung đột thành phần']
         };
 
         if (onComplete) onComplete(accumulatedText, matched, structuredActions, metaPayload);
@@ -41151,11 +41211,20 @@ export async function streamAdvisorChat(question, skinProfile, onChunk, onComple
       }
     }
   } catch (err) {
-    console.info('[AdvisorChat] Backend SSE offline/unavailable, activating adaptive internal engine:', err?.message || err);
+    if (signal?.aborted) return;
   }
 
-  // Attempt 2: Smooth Local Fallback to Adaptive Cognitive Framework
-  runLocalFiveStageGenerator(question, skinProfile, onChunk, onComplete, onError, currentUser);
+  // Attempt 2: Answer-First Local Clinical Brain (Zero External API Key Needed)
+  return runLocalFiveStageGenerator(
+    question,
+    skinProfile,
+    onChunk,
+    onComplete,
+    onError,
+    currentUser,
+    conversationHistory,
+    { activeProduct, imageBase64, signal }
+  );
 }
 
 // Helper: Look up specific product mentioned in user query
@@ -41218,413 +41287,63 @@ function formatVnd(val) {
   return Number(val).toLocaleString('vi-VN') + ' ₫';
 }
 
-// Internal Direct-Answer & Adaptive Cognitive Diagnostic Engine (Offline / Local Fallback)
-export function runLocalFiveStageGenerator(question, skinProfile, onChunk, onComplete, onError, currentUser = null) {
-  const qLower = (question || '').trim().toLowerCase();
-  const userName = currentUser?.name ? `${currentUser.name}` : 'bạn';
+// Internal Answer-First Consultative Dermatologist Engine (Offline / Local Fallback)
+export function runLocalFiveStageGenerator(
+  question,
+  skinProfile,
+  onChunk,
+  onComplete,
+  onError,
+  currentUser = null,
+  conversationHistory = [],
+  options = {}
+) {
+  const { activeProduct = null, imageBase64 = null, signal = null } = options || {};
+  const catalog = getEnrichedCatalog(MOCK_PRODUCTS);
+  const {
+    fullReply,
+    targetedProducts,
+    actionCards,
+    metaPayload
+  } = generateConsultativeReply({
+    question,
+    history: conversationHistory,
+    skinProfile,
+    currentUser,
+    catalogProducts: catalog,
+    activeProduct,
+    hasImage: Boolean(imageBase64)
+  });
 
-  const skinTypeDesc = skinProfile?.skinType === 'OILY' ? 'Da dầu (Oily Skin)' :
-    skinProfile?.skinType === 'DRY' ? 'Da khô (Dry Skin)' :
-    skinProfile?.skinType === 'SENSITIVE' ? 'Da nhạy cảm (Sensitive Skin)' :
-    skinProfile?.skinType === 'COMBINATION' ? 'Da hỗn hợp (Combination Skin)' : 'Da thường (Normal Skin)';
-
-  let fullReply = '';
-  let actionCards = [];
-  let targetedProducts = [];
-  let intentMeta = null;
-  let graphInsight = null;
-  let comparisonMatrix = null;
-  let routine28Days = null;
-  let followUpSuggestions = [];
-
-  const foundProduct = findProductFromQuery(qLower);
-
-  // 1. INTENT: VTO_COLOR_STYLING (Thử màu AR, Son môi, Phấn má, Undertone)
-  if (/(thử son|thu son|màu môi|mau moi|son môi|son moi|đánh son|danh son|undertone|ar|vto|thử màu|thu mau|romand|fudge|tint|lipstick|makeup|trang điểm|má hồng|cushion)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'VIRTUAL_TRY_ON',
-      modeTitle: 'Thử màu AR 60 FPS',
-      blueprint: {
-        shouldShowProducts: true,
-        shouldShowArButton: true,
-        shouldShowInciGraph: false,
-        shouldShowComparisonTable: false,
-        shouldShowRoutine28d: false,
-        maxProductCount: 2,
-        thinkingSteps: ['Nhận diện sắc tố da ITA và Undertone...', 'Gợi ý sắc thái son tôn da chuẩn CIELAB...']
-      }
-    };
-
-    fullReply = `💄 **Tư Vấn Sắc Độ & Trải Nghiệm Gương AR 60 FPS**:
-Dựa trên phân tích sắc thái nền da (${skinTypeDesc}), các tone son sau đây sẽ nâng tông da rực rỡ và hài hòa nhất:
-
-• 💋 **Gợi ý theo Undertone**:
-  - *Warm Undertone (Ấm/vàng)*: Sắc Cam đất, Đỏ gạch (Romand Blur Fudge Tint #02 Rosiental, #03 Musky) tôn da ấm áp, sáng bừng khuôn mặt.
-  - *Cool Undertone (Lạnh/hồng)*: Tương phản nổi bật với Đỏ cherry, Hồng đất lạnh (Romand #04 Radwood, #07 Cool Rose Up).
-  - *Neutral (Trung tính)*: Hòa hợp hoàn hảo với cả tone Đỏ thuần và Cam san hô.
-• 🎨 **Chất son Blur Fudge**: Kết cấu mousse mịn lì xốp nhẹ, làm mờ rãnh môi tự nhiên mà không gây căng tức hay tróc vảy.
-
-👉 **Bấm nút [Thử Màu AR 60 FPS] bên dưới để mở camera ướm thử màu son 3D thời gian thực nhé!**`;
-
-    actionCards = [
-      { id: 'AR_TRYON', type: 'AR_TRYON', title: '[Thử Màu AR 60 FPS]', variant: 'accent', icon: 'Sparkles' },
-      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' }
-    ];
-    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-006'), MOCK_PRODUCTS.find(p => p.id === 'PROD-CRW-038')].filter(Boolean);
-    followUpSuggestions = ['Thử màu son tone cam đất', 'Son kem lì cho môi khô', 'Cách phân biệt Undertone'];
-  }
-
-  // 2. INTENT: PRODUCT_COMPARISON (So sánh sản phẩm & Nhận định trực diện)
-  else if (/(so sánh|so sanh|khác nhau|khac nhau|nên chọn|nen chon|giữa .* và|hay là|versus|\bvs\b)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'PRODUCT_COMPARISON',
-      modeTitle: 'So sánh & Thẩm định',
-      blueprint: {
-        shouldShowProducts: true,
-        shouldShowComparisonTable: true,
-        shouldShowInciGraph: false,
-        shouldShowRoutine28d: false,
-        maxProductCount: 2,
-        thinkingSteps: ['Đối chiếu bảng thành phần INCI...', 'Đưa ra nhận định lâm sàng trực diện...']
-      }
-    };
-
-    fullReply = `⚖️ **Nhận Định Chuyên Gia & Thẩm Định So Sánh Trực Diện**:
-
-💡 **KẾT LUẬN NGAY TỪ DƯỢC SĨ**: Nếu mục tiêu hàng đầu của bạn là **phục hồi da đang bong tróc, làm dịu mẩn đỏ sau treatment**, **La Roche-Posay B5+** là lựa chọn số 1. Còn nếu bạn cần **làm dịu khẩn cấp nốt mụn viêm sưng trên nền da dầu dễ bí bách**, **Klairs Midnight Blue** sẽ thoáng nhẹ và ráo mặt hơn.
-
-📋 **Bảng Đối Chiếu Thành Phần & Công Năng Chuẩn CBMP**:
-• 🧪 **La Roche-Posay B5+**: Panthenol 5% + Madecassoside + Phức hợp Tribioma độc quyền giúp tái thiết lập hệ vi sinh da. Chất kem balm đậm đặc, tạo màng khóa ẩm vững chắc.
-• 🌿 **Klairs Midnight Blue**: Guaiazulene (chiết xuất hoa cúc tự nhiên mang màu xanh đặc trưng) + Rau má Centella Asiatica. Chất kem ẩm mượt, thẩm thấu nhanh không gây bít tắc chân lông.`;
-
-    comparisonMatrix = {
-      columns: ['Tiêu chí', 'La Roche-Posay B5+ (PROD-CRW-078)', 'Klairs Midnight Blue (PROD-CRW-095)'],
-      rows: [
-        ['Hoạt chất cốt lõi', 'Panthenol 5% + Madecassoside', 'Guaiazulene + Rau má Centella'],
-        ['Kết cấu (Texture)', 'Balm đậm đặc, màng khóa ẩm dày', 'Kem màu xanh mát, thấm nhanh'],
-        ['Nền da khuyên dùng', 'Da khô, da bong tróc, sau peel', 'Da dầu mụn, da ửng đỏ, nhạy cảm'],
-        ['Độ tương thích lâm sàng', '95% (Chuẩn Bộ Y Tế)', '92% (Lành tính dịu nhẹ)']
-      ]
-    };
-
-    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-003'), MOCK_PRODUCTS.find(p => p.id === 'prod-010')].filter(Boolean);
-    followUpSuggestions = ['Cách thoa B5 không bị bí da', 'Kem dưỡng cho da dầu mụn ẩn', 'Routine phục hồi sau treatment'];
-  }
-
-  // 3. INTENT: PERSONALIZED_ROUTINE_28D (Chỉ khi khách thực sự yêu cầu lập lộ trình / routine)
-  else if (/(routine|chu trình|chu trinh|lộ trình|lo trinh|phác đồ|phac do|skin cycling|28 ngày|28 ngay|4 đêm|4 dem|các bước sáng tối|sang toi)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'PERSONALIZED_ROUTINE_28D',
-      modeTitle: 'Lộ trình 28 ngày',
-      blueprint: {
-        shouldShowProducts: true,
-        shouldShowRoutine28d: true,
-        shouldShowInciGraph: false,
-        shouldShowComparisonTable: false,
-        maxProductCount: 3,
-        thinkingSteps: ['Khởi tạo chu kỳ Skin Cycling 4 đêm...', 'Thiết lập lịch trình 28 ngày theo nền da...']
-      }
-    };
-
-    fullReply = `📅 **Phác Đồ Tái Tạo Biểu Bì 28 Ngày & Chu Trình Skin Cycling 4 Đêm Cho Nền Da ${skinTypeDesc}**:
-Chu kỳ sừng hóa tự nhiên của biểu bì kéo dài 28 ngày. Áp dụng Skin Cycling luân phiên 4 đêm giúp da hấp thu tối đa hoạt chất mà không bao giờ bị quá tải màng ẩm:
-
-• 🌙 **Lịch Trình 4 Đêm Luân Phiên (Lặp lại suốt 28 ngày)**:
-  - **Đêm 1 - Tẩy Tế Bào Chết (Exfoliation)**: Dùng BHA 2% làm sạch sâu bã nhờn cổ nang lông.
-  - **Đêm 2 - Kích Hoạt Tái Tạo (Retinoid)**: Thoa Retinol nồng độ vừa phải để kích thích tăng sinh collagen.
-  - **Đêm 3 & Đêm 4 - Phục Hồi Chuyên Sâu (Recovery)**: Đệm đẫm Vitamin B5, Ceramide NP và Dịch ốc sên để củng cố màng lipid sinh học.
-
-• ☀️ **Buổi Sáng Hàng Ngày**: Sữa rửa mặt pH 5.5 → Serum cấp nước HA/B5 → Kem chống nắng quang phổ rộng SPF50+ PA++++ (thoa đủ 2mg/cm²).
-
-👉 Lịch trình 28 ngày và các sản phẩm đã được kiểm định an toàn da liễu hiển thị ngay bên dưới:`;
-
-    routine28Days = {
-      cycleDays: 28,
-      skinType: skinProfile?.skinType || 'NORMAL',
-      scheduleSummary: 'Skin Cycling 4 đêm luân phiên: Tẩy da chết -> Retinoid -> Phục hồi -> Phục hồi'
-    };
-
-    actionCards = [
-      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' },
-      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' }
-    ];
-    targetedProducts = getMatchedProductsForQuery(question).slice(0, 3);
-    followUpSuggestions = ['Xem chi tiết đêm phục hồi B5', 'Cách thoa kem chống nắng đúng lượng', 'Khi nào da bắt đầu căng bóng?'];
-  }
-
-  // 4. INTENT: DEEP_INGREDIENT_GRAPH (Hoạt chất INCI, xung đột, có cồn không, bà bầu)
-  else if (/(có cồn|co con|cồn không|con khong|chứa cồn|chua con|alcohol|paraben|hương liệu|huong lieu|fragrance|bà bầu|ba bau|mang thai|kích ứng|di ứng|dị ứng|an toàn không|an toan khong|thành phần|thanh phan|inci|salicylic|bha|aha|retinol|niacinamide|ceramide|b5|panthenol|vitamin c|kết hợp|ket hop|xung đột|xung dot)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'DEEP_INGREDIENT_GRAPH',
-      modeTitle: 'Phân tích hoạt chất & Graph',
-      blueprint: {
-        shouldShowProducts: true,
-        shouldShowInciGraph: true,
-        shouldShowComparisonTable: false,
-        shouldShowRoutine28d: false,
-        maxProductCount: 2,
-        thinkingSteps: ['Truy vấn đồ thị tri thức INCI Graphify...', 'Đánh giá nguy cơ xung đột hoạt chất chéo...']
-      }
-    };
-
-    if (/cồn|alcohol/i.test(qLower)) {
-      fullReply = `🧪 **Phân Tích An Toàn Thành Phần Cồn Trong Mỹ Phẩm Chuẩn CBMP**:
-Tại Aura Beauty Mall, 100% dòng dược mỹ phẩm nhạy cảm (La Roche-Posay, Klairs, CeraVe, Cosrx) đều đạt chuẩn **Alcohol-Free (Không chứa cồn khô gây hại)**.
-
-• ❌ **Cồn khô cần tránh (Alcohol Denat, Ethanol, Isopropyl)**: Dễ hòa tan màng lipid bảo vệ, gây căng rát và tăng mất nước qua biểu bì (TEWL).
-• ✅ **Cồn béo có lợi (Cetyl Alcohol, Cetearyl Alcohol)**: Đóng vai trò chất dưỡng ẩm, làm mềm bề mặt da và hoàn toàn lành tính.
-• 🛡️ **Bảo chứng**: Không paraben, không chất cấm Corticoid theo Hiệp định Mỹ phẩm ASEAN.`;
-    } else if (/retinol/i.test(qLower) && /bha|aha|salicylic/i.test(qLower)) {
-      fullReply = `🚨 **Cảnh Báo Lâm Sàng: Kết Hợp Retinoid + BHA/AHA**:
-• **Cơ chế xung đột**: Cả Retinol và Direct Acid đều kích thích thay mới sừng. Dùng chung trong một buổi tối dễ làm sụt giảm pH sinh lý và tổn thương màng ẩm.
-• **Phương án an toàn**: Tách cữ theo phương pháp Skin Cycling 4 đêm (Đêm 1 BHA, Đêm 2 Retinol, Đêm 3 & 4 Phục hồi B5/Ceramide).
-• 🌿 Đồ thị tương tác bên dưới mô tả trực quan liên kết xung đột đỏ giữa Retinol và Acid.`;
-    } else {
-      fullReply = `🧪 **Đánh Giá Khoa Học Bảng Thành Phần INCI & Độ An Toàn**:
-Để tối ưu hiệu quả điều trị và bảo vệ màng sinh lý da (${skinTypeDesc}):
-• 💧 **Cộng hưởng phục hồi (Synergy)**: Hoạt chất đặc trị luôn cần đi kèm hoạt chất làm dịu như Panthenol (B5) và Ceramide NP.
-• 🛡️ **Chứng nhận**: Mọi sản phẩm đều có Phiếu Công Bố Sản Phẩm Mỹ Phẩm hợp lệ từ Cục Quản Lý Dược / Bộ Y Tế.`;
-    }
-
-    graphInsight = {
-      centerActive: 'INCI_KNOWLEDGE',
-      nodes: [
-        { id: 'ING:RETINOL', label: 'Retinol', type: 'ACTIVE_INGREDIENT' },
-        { id: 'ING:SALICYLIC', label: 'Salicylic Acid (BHA)', type: 'ACTIVE_INGREDIENT' },
-        { id: 'ING:PANTHENOL_B5', label: 'Panthenol (B5)', type: 'ACTIVE_INGREDIENT' },
-        { id: 'ING:CERAMIDE_NP', label: 'Ceramide NP', type: 'ACTIVE_INGREDIENT' }
-      ],
-      edges: [
-        { source: 'ING:RETINOL', target: 'ING:SALICYLIC', relationship: 'CONFLICTS_WITH', description: 'Tránh thoa cùng buổi tối' },
-        { source: 'ING:PANTHENOL_B5', target: 'ING:CERAMIDE_NP', relationship: 'SYNERGY_WITH', description: 'Cộng hưởng phục hồi màng ẩm' }
-      ]
-    };
-
-    actionCards = [
-      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' }
-    ];
-    targetedProducts = [MOCK_PRODUCTS.find(p => p.id === 'prod-003')].filter(Boolean);
-    followUpSuggestions = ['Thành phần an toàn cho bà bầu', 'Cách kết hợp Niacinamide và B5', 'Xem phác đồ phục hồi 72H'];
-  }
-
-  // 5. INTENT: ORDER_STORE_COPILOT (Vận chuyển, giao hàng, Escrow, FEFO, đổi trả, đền 200%)
-  else if (/(đơn hàng|don hang|vận đơn|van don|vận chuyển|van chuyen|freeship|mấy ngày|may ngay|bao lâu|bao lau|giao tới|giao toi|hưng yên|hà nội|sài gòn|hồ chí minh|đà nẵng|cần thơ|hải phòng|đổi trả|doi tra|hoàn tiền|hoan tien|hạn sử dụng|han su dung|fefo|ký quỹ|ky quy|escrow|sổ cái|so cai|10%|90%|đền 200%|den 200%)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'ORDER_STORE_COPILOT',
-      modeTitle: 'Tra cứu đơn & Sàn',
-      blueprint: {
-        shouldShowProducts: false,
-        shouldShowRoutine28d: false,
-        shouldShowInciGraph: false,
-        shouldShowComparisonTable: false,
-        maxProductCount: 0,
-        thinkingSteps: ['Tra cứu tiến độ vận chuyển & SLAs kho vận...', 'Kiểm toán chính sách Escrow Sổ cái kép...']
-      }
-    };
-
-    fullReply = `📦 **Thông Tin Vận Hành Kho Vận, Escrow Sổ Cái Kép & Chính Sách Aura Mall**:
-Aura Beauty Mall cam kết bảo đảm quyền lợi người tiêu dùng với cơ chế minh bạch tuyệt đối:
-
-• 🚚 **Thời Gian Giao Hàng Toàn Quốc**:
-  - *Nội thành Hà Nội & TP.HCM*: Giao hỏa tốc 2 giờ hoặc trong ngày (12 - 24 giờ).
-  - *Các tỉnh thành miền Bắc & Nam (Hưng Yên, Hải Phòng, Cần Thơ, Bình Dương...)*: 1 đến 2 ngày làm việc qua GHN/SPX.
-  - *Miền Trung & vùng xa*: 2 đến 3 ngày làm việc.
-  - *Chính sách Freeship*: Miễn phí vận chuyển toàn quốc cho đơn từ 299.000 ₫.
-• 🛡️ **Quản Lý Hạn Sử Dụng FEFO (First-Expired, First-Out)**:
-  - Tự động **khóa xuất kho các lô hàng cận hạn dưới 180 ngày (< 6 tháng)**, cam kết sản phẩm luôn là date mới tinh.
-• ⚖️ **Ký Quỹ Escrow (Sổ Cái Kép 10% / 90%)**:
-  - Tiền của bạn được giữ an toàn tại tài khoản trung gian của sàn. Chỉ khi bạn nhận hàng thành công và hài lòng, hệ thống mới giải ngân 90% cho Shop và 10% hoa hồng sàn.
-• 💯 **Đổi Trả 7 Ngày Miễn Phí & Đền Bù 200%**: Hoàn tiền 100% và bồi thường thêm 100% nếu phát hiện sản phẩm không chính hãng.`;
-
-    actionCards = [
-      { id: 'ORDER_TRACKING', type: 'ORDER_TRACKING', title: '[Xem Lộ Trình Vận Đơn]', variant: 'success', icon: 'Truck' },
-      { id: 'REFUND_REQUEST', type: 'REFUND_REQUEST', title: '[Yêu Cầu Hoàn Tiền]', variant: 'danger', icon: 'RotateCcw' },
-      { id: 'HOTLINE_SUPPORT', type: 'HOTLINE_SUPPORT', title: '[Hotline CSKH 1900 6868]', variant: 'info', icon: 'PhoneCall' }
-    ];
-    targetedProducts = []; // ZERO PRODUCTS DUMPED!
-    followUpSuggestions = ['Kiểm tra mã vận đơn của tôi', 'Chính sách hoàn tiền Escrow', 'Hotline hỗ trợ khẩn cấp'];
-  }
-
-  // 6. INTENT: DIAGNOSTIC_TRIAGE (Da xấu quá, da có vấn đề, bị mụn - Chưa rõ loại da)
-  else if (/(da.*(xấu|tệ|chán|không đẹp|bị mụn|có vấn đề|khó chịu|sạm quá)|mặt.*(mụn|xấu|chán)|chán da)/i.test(qLower)) {
-    intentMeta = {
-      intentMode: 'DIAGNOSTIC_TRIAGE',
-      modeTitle: 'Chẩn đoán phân tầng',
-      blueprint: {
-        shouldShowProducts: false,
-        shouldShowRoutine28d: false,
-        shouldShowInciGraph: false,
-        shouldShowComparisonTable: false,
-        shouldAskClarifyingQuestions: true,
-        maxProductCount: 0,
-        thinkingSteps: ['Tiếp nhận dấu hiệu da lâm sàng sơ bộ...', 'Xác định các câu hỏi phân loại cốt lõi...']
-      }
-    };
-
-    fullReply = `✨ **Chẩn Đoán Phân Tầng & Đồng Cảm Chăm Sóc Da Liễu**:
-Dược sĩ rất thấu cảm với sự lo lắng của bạn khi làn da có dấu hiệu mệt mỏi, kém mịn màng hoặc nổi mụn bất thường. Trong y khoa da liễu, việc vội vàng mua sản phẩm khi chưa hiểu rõ gốc rễ vấn đề rất dễ làm hàng rào sinh học của da bị suy yếu thêm.
-
-📋 **Để giúp bạn xác định đúng nguyên nhân và đưa ra hướng xử lý an toàn nhất, bạn chia sẻ thêm giúp mình 2 chi tiết nhé**:
-1. **Nền da thực tế**: Sau khi rửa mặt 30 phút, da bạn có cảm giác bóng nhờn nhiều ở vùng chữ T, hay căng rát, bong tróc ở hai bên má?
-2. **Hiện trạng khuyết điểm**: Da bạn hiện tại chủ yếu là mụn ẩn li ti, mụn đầu đen hay có nốt mụn sưng viêm đỏ, đau nhức?
-
-👉 Bạn có thể bấm chọn nhanh gợi ý bên dưới hoặc mô tả thêm để Dược sĩ định hướng ngay nhé!`;
-
-    actionCards = [
-      { id: 'RECOVERY_72H', type: 'RECOVERY_72H', title: '[Xem Phác Đồ Phục Hồi 72H]', variant: 'warning', icon: 'ShieldCheck' }
-    ];
-    targetedProducts = []; // ZERO PRODUCTS DUMPED!
-    followUpSuggestions = ['Da dầu vùng chữ T & mụn cám', 'Da khô ráp & bong tróc', 'Da ửng đỏ & nhạy cảm kích ứng'];
-  }
-
-  // 7. INTENT: CONVERSATIONAL_EMPATHY (Chào hỏi, hỏi thăm, trò chuyện tự nhiên)
-  else {
-    intentMeta = {
-      intentMode: 'CONVERSATIONAL_EMPATHY',
-      modeTitle: 'Trò chuyện & Đồng cảm',
-      blueprint: {
-        shouldShowProducts: false,
-        shouldShowRoutine28d: false,
-        shouldShowInciGraph: false,
-        shouldShowComparisonTable: false,
-        maxProductCount: 0,
-        thinkingSteps: ['Lắng nghe và thấu cảm cảm xúc khách hàng...', 'Tra cứu kiến thức da liễu tổng quan...']
-      }
-    };
-
-    fullReply = `✨ **Dược Sĩ Da Liễu AI Aura Beauty Mall** xin chào ${userName}!
-Rất vui được đồng hành cùng bạn trên hành trình chăm sóc sắc đẹp và gìn giữ làn da khỏe mạnh. Tại Aura Mall, mọi tư vấn đều dựa trên kiến thức da liễu khoa học và 100% sản phẩm chính hãng có số tiếp nhận CBMP từ Bộ Y Tế.
-
-👉 **Hôm nay bạn đang quan tâm hoặc muốn chia sẻ điều gì về làn da của mình?**
-• Bạn có thể mô tả tình trạng da hiện tại (dầu nhờn, khô ráp, nhạy cảm hay đang nổi mụn).
-• Hoặc bạn muốn tìm hiểu về một hoạt chất cụ thể (Niacinamide, Retinol, B5, Vitamin C)?
-
-Dược sĩ luôn sẵn sàng lắng nghe và giải đáp chi tiết nhất cho bạn nhé!`;
-
-    actionCards = [
-      { id: 'HOTLINE_SUPPORT', type: 'HOTLINE_SUPPORT', title: '[Hotline CSKH 1900 6868]', variant: 'info', icon: 'PhoneCall' }
-    ];
-    targetedProducts = []; // ZERO PRODUCTS DUMPED!
-    followUpSuggestions = ['Routine chăm sóc da cơ bản', 'Cách nhận biết loại da', 'Tư vấn thành phần an toàn'];
-  }
-
-  // Append inline action tags for action parser
-  if (actionCards.length > 0) {
-    fullReply += '\n\n' + actionCards.map(c => `[ACTION:${c.type}|${c.title.replace(/^\[/, '').replace(/\]$/, '')}]`).join(' ') + '\n';
-  }
-
-  const metaPayload = {
-    intentMeta,
-    graphInsight,
-    comparisonMatrix,
-    routine28Days,
-    followUpSuggestions
-  };
-
-  // Progressive streaming simulation (simulates smooth chunked token stream)
+  // Progressive streaming simulation with clean AbortSignal cancellation support
   let current = '';
   const tokens = fullReply.split(/(?<=\s+)|(?<=\n)/);
   let idx = 0;
   const interval = setInterval(() => {
+    if (signal?.aborted) {
+      clearInterval(interval);
+      if (onComplete) onComplete(current || fullReply, [], [], metaPayload);
+      return;
+    }
     if (idx < tokens.length) {
       current += tokens[idx];
-      if (onChunk) onChunk(current, intentMeta);
+      if (onChunk) onChunk(current, metaPayload.intentMeta);
       idx++;
     } else {
       clearInterval(interval);
       if (onComplete) onComplete(fullReply, targetedProducts, actionCards, metaPayload);
     }
-  }, 16);
+  }, 12);
 }
 
-// Helper to resolve intelligent product recommendations
+// Helper to resolve intelligent product recommendations over verified 355-product catalog
 export function getMatchedProductsForQuery(query = '', answerText = '') {
-  const combined = (query + ' ' + answerText).toLowerCase();
-  const matched = [];
-
-  const add = (id, matchReason = '') => {
-    const p = MOCK_PRODUCTS.find(x => x.id === id);
-    if (p && !matched.some(m => m.id === id)) {
-      matched.push({
-        ...p,
-        skinMatchReason: matchReason || (p.concerns ? p.concerns.join(', ') : 'Chính hãng chuẩn CBMP')
-      });
-    }
-  };
-
-  // Mụn, dầu, BHA, Niacinamide, lỗ chân lông
-  if (/mụn|mun|dầu|bã nhờn|lỗ chân lông|bha|salicylic|niacinamide|kẽm|zinc/i.test(combined)) {
-    add('prod-009', 'Paula\'s Choice BHA 2% gom cồi mụn thu nhỏ lỗ chân lông');
-    add('prod-012', 'Some By Mi AHA-BHA-PHA làm sạch mụn 30 ngày');
-    add('prod-020', 'Innisfree hút sạch bã nhờn se khít lỗ chân lông');
-    add('prod-002', 'Đặc trị mụn viêm, mờ thâm sau mụn');
-    add('prod-005', 'Làm sạch sâu bã nhờn chuẩn da liễu');
-    add('prod-008', 'Kiềm dầu 10% Niacinamide & ZinC');
-  }
-
-  // Khô, cấp ẩm, phục hồi, Ceramide, HA, B5, bong tróc
-  if (/khô|kho|ẩm|cấp ẩm|ha|hyaluronic|ceramide|b5|panthenol|bong tróc|phục hồi|rau má|diếp cá/i.test(combined)) {
-    add('prod-010', 'Klairs cấp ẩm sâu dịu nhẹ da nhạy cảm');
-    add('prod-014', 'Anua Diếp Cá 77% hạ nhiệt làm dịu kích ứng');
-    add('prod-018', 'CeraVe khóa ẩm phục hồi màng bảo vệ da với 3 Ceramides');
-    add('prod-011', 'Klairs Midnight Blue cấp cứu phục hồi da tổn thương');
-    add('prod-001', 'Cấp nước đa tầng 5 size Hyaluronic');
-    add('prod-007', 'Khóa ẩm màng lipid sâu suốt 24H');
-  }
-
-  // Chống nắng, UV, SPF
-  if (/chống nắng|chong nang|uv|spf|sunscreen|anessa|joseon|uvmune/i.test(combined)) {
-    add('prod-016', 'Beauty of Joseon chống nắng dưỡng ẩm cám gạo màng lọc hiện đại');
-    add('prod-019', 'La Roche-Posay UVMune 400 quang phổ rộng chống tia UVA cực dài');
-    add('prod-004', 'Anessa chống nắng bảo vệ kiềm dầu SPF50+ PA++++');
-  }
-
-  // Son, makeup, làm sạch, tẩy trang
-  if (/tẩy trang|tay trang|làm sạch sâu|cleansing oil|dầu tẩy trang/i.test(combined)) {
-    add('prod-015', 'Anua Dầu Tẩy Trang diếp cá làm tan mụn đầu đen');
-    add('prod-005', 'Gel rửa mặt ngừa mụn kiềm dầu dịu nhẹ');
-  }
-
-  // Son, makeup, môi
-  if (/son|môi|moi|tint|makeup|trang điểm|romand/i.test(combined)) {
-    add('prod-006', 'Son tint mịn màng không khô môi Romand');
-  }
-
-  // Lão hóa, Retinol, nếp nhăn, Arbutin, ốc sên
-  if (/retinol|lão hóa|lao hoa|nếp nhăn|nep nhan|chống già|peptide|snail|ốc sên/i.test(combined)) {
-    add('prod-011', 'Klairs Peptide EGF/bFGF tái sinh tế bào trẻ hóa');
-    add('prod-013', 'Some By Mi Snail Truecica làm đầy sẹo rỗ phục hồi');
-    add('prod-003', 'Tăng sinh collagen & phục hồi 96% ốc sên');
-  }
-
-  // Nám, tàn nhang, thâm, vitamin c, sáng da, arbutin
-  if (/nám|nam|tàn nhang|tan nhang|thâm|tham|sáng da|trắng da|vitamin c|arbutin|rice/i.test(combined)) {
-    add('prod-017', 'Beauty of Joseon Cám Gạo 68% + Arbutin 2% mờ nám sáng da');
-    add('prod-008', 'Mờ đốm nâu & làm sáng đều màu da');
-    add('prod-002', 'Ngăn ngừa vết thâm sau viêm');
-  }
-
-  // Brand direct match
-  if (/paula/i.test(combined)) add('prod-009', 'Chính hãng Paula\'s Choice Official Mall');
-  if (/klairs/i.test(combined)) { add('prod-010', 'Klairs Official'); add('prod-011', 'Klairs Official'); }
-  if (/some by mi/i.test(combined)) { add('prod-012', 'Some By Mi Official'); add('prod-013', 'Some By Mi Official'); }
-  if (/anua/i.test(combined)) { add('prod-014', 'Anua Official Store'); add('prod-015', 'Anua Official Store'); }
-  if (/joseon/i.test(combined)) { add('prod-016', 'Beauty of Joseon Official'); add('prod-017', 'Beauty of Joseon Official'); }
-  if (/cerave/i.test(combined)) add('prod-018', 'CeraVe Official Mall');
-  if (/la roche/i.test(combined)) { add('prod-019', 'La Roche-Posay Official'); add('prod-002', 'La Roche-Posay Official'); }
-  if (/innisfree/i.test(combined)) { add('prod-020', 'Innisfree Official Store'); add('prod-001', 'Innisfree Official Store'); }
-  if (/peripera|pure blushed/i.test(combined)) add('PROD-CRW-038', 'Phấn má hồng Peripera chính hãng chuẩn CBMP');
-  if (/colourpop|coconuts/i.test(combined)) add('PROD-CRW-069', 'Bảng phấn mắt ColourPop chính hãng chuẩn CBMP');
-
-  // Default recommendations only if the context suggests beauty / cosmetics interest
-  if (matched.length === 0 && /mỹ phẩm|my pham|da|kem|serum|son|phấn|phan|sản phẩm|san pham|mua|bán chạy|best seller/i.test(combined)) {
-    add('prod-019', 'La Roche-Posay bảo vệ phục hồi màng ẩm');
-    add('PROD-CRW-038', 'Phấn má hồng Peripera kiểm soát dầu thừa');
-    add('PROD-CRW-069', 'Phấn mắt ColourPop tone trung tính');
-    add('prod-016', 'Beauty of Joseon chống nắng dưỡng ẩm cám gạo');
-  }
-
-  return matched.slice(0, 4);
+  const catalog = getEnrichedCatalog(MOCK_PRODUCTS);
+  return retrieveGroundedProducts({
+    query: `${query} ${answerText}`,
+    catalogProducts: catalog,
+    limit: 3
+  });
 }
 
 
@@ -41634,7 +41353,7 @@ export function getMatchedProductsForQuery(query = '', answerText = '') {
 
 export const DEFAULT_SYSTEM_ACCOUNTS = [
   {
-    id: 'buyer-001',
+    id: '00000000-0000-0000-0000-000000000003',
     email: 'buyer@cosmetics.com',
     phone: '0901234567',
     password: 'buyer123456',
@@ -41646,8 +41365,8 @@ export const DEFAULT_SYSTEM_ACCOUNTS = [
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80'
   },
   {
-    id: 'seller-001',
-    shopId: 'shop-001',
+    id: '00000000-0000-0000-0000-000000000002',
+    shopId: '00000000-0000-0000-0000-000000000010',
     shopName: 'Innisfree Vietnam Official Mall',
     email: 'seller@cosmetics.com',
     phone: '0907654321',
@@ -41660,7 +41379,7 @@ export const DEFAULT_SYSTEM_ACCOUNTS = [
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80'
   },
   {
-    id: 'admin-001',
+    id: '00000000-0000-0000-0000-000000000001',
     email: 'admin@cosmetics.com',
     phone: '0909999999',
     password: 'admin123456',
@@ -41721,9 +41440,21 @@ export async function apiLogin(identifier, password) {
           role: data.data.role || (data.data.roles?.includes('ROLE_ADMIN') ? 'ADMIN' : data.data.roles?.includes('ROLE_SELLER') ? 'SELLER' : 'BUYER')
         };
       }
+    } else if (res.status === 401 || res.status === 403) {
+      let errMsg = 'Email hoặc mật khẩu không chính xác.';
+      try {
+        const errData = await res.json();
+        errMsg = errData?.message || errData?.detail || errMsg;
+      } catch (parseErr) {}
+      throw new Error(errMsg);
     }
   } catch (err) {
-    // Backend offline / network fallback to authentic account verification
+    if (err?.message && !/failed to fetch|networkerror|load failed|abort/i.test(err.message)) {
+      // Only propagate explicit backend auth rejections, otherwise fall back when offline
+      if (!/status|http|fetch|network/i.test(err.message)) {
+        throw err;
+      }
+    }
   }
 
   // 2. Strict Credential Verification against registered accounts registry

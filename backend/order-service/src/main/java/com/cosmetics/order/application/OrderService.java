@@ -363,4 +363,69 @@ public class OrderService {
                             .thenReturn(order);
                 });
     }
+
+    public Flux<SubOrderEntity> getAllSubOrders(String status, UUID shopId) {
+        Flux<SubOrderEntity> base = shopId != null
+                ? subOrderRepository.findByShopIdOrderByCreatedAtDesc(shopId)
+                : subOrderRepository.findAllOrderByCreatedAtDesc();
+        if (status != null && !status.isBlank() && !"ALL".equalsIgnoreCase(status)) {
+            return base.filter(s -> status.equalsIgnoreCase(s.getStatus()));
+        }
+        return base;
+    }
+
+    public Mono<Map<String, Object>> getPlatformAnalytics(String period) {
+        return aggregateSubOrders(subOrderRepository.findAllOrderByCreatedAtDesc(), period);
+    }
+
+    public Mono<Map<String, Object>> getShopAnalytics(UUID shopId, String period) {
+        return aggregateSubOrders(subOrderRepository.findByShopIdOrderByCreatedAtDesc(shopId), period);
+    }
+
+    private Mono<Map<String, Object>> aggregateSubOrders(Flux<SubOrderEntity> stream, String period) {
+        Instant cutoff = resolvePeriodCutoff(period);
+        return stream
+                .filter(s -> s.getCreatedAt() == null || !s.getCreatedAt().isBefore(cutoff))
+                .collectList()
+                .map(list -> {
+                    BigDecimal totalGmv = BigDecimal.ZERO;
+                    Map<String, Long> statusCounts = new LinkedHashMap<>();
+                    long pendingCount = 0;
+
+                    for (SubOrderEntity sub : list) {
+                        BigDecimal amt = sub.getSubTotal() != null ? sub.getSubTotal() : BigDecimal.ZERO;
+                        if (!"CANCELLED".equalsIgnoreCase(sub.getStatus()) && !"REJECTED".equalsIgnoreCase(sub.getStatus())) {
+                            totalGmv = totalGmv.add(amt);
+                        }
+                        String st = sub.getStatus() != null ? sub.getStatus().toUpperCase() : "UNKNOWN";
+                        statusCounts.merge(st, 1L, Long::sum);
+                        if ("PENDING".equals(st) || "PENDING_PAYMENT".equals(st) || "PENDING_CONFIRMATION".equals(st)) {
+                            pendingCount++;
+                        }
+                    }
+
+                    long totalOrders = list.size();
+                    long aov = totalOrders > 0 ? totalGmv.longValue() / totalOrders : 0L;
+                    Map<String, Object> result = new LinkedHashMap<>();
+                    result.put("period", period != null ? period : "7d");
+                    result.put("totalGmv", totalGmv.longValue());
+                    result.put("totalOrders", totalOrders);
+                    result.put("aov", aov);
+                    result.put("pendingCount", pendingCount);
+                    result.put("statusDistribution", statusCounts);
+                    return result;
+                });
+    }
+
+    private Instant resolvePeriodCutoff(String period) {
+        Instant now = Instant.now();
+        if (period == null) return now.minusSeconds(7L * 86400);
+        return switch (period.toLowerCase()) {
+            case "today" -> now.minusSeconds(86400);
+            case "30d" -> now.minusSeconds(30L * 86400);
+            case "quarter" -> now.minusSeconds(90L * 86400);
+            case "year" -> now.minusSeconds(365L * 86400);
+            default -> now.minusSeconds(7L * 86400);
+        };
+    }
 }

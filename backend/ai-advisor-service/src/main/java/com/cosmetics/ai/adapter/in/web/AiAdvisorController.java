@@ -23,6 +23,7 @@ import jakarta.ws.rs.sse.Sse;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Path("/api/advisor")
@@ -50,6 +51,13 @@ public class AiAdvisorController {
         private String detectedUndertone;
         private String productId;
         private String productName;
+        private List<Map<String, String>> conversationHistory;
+        private Map<String, Object> activeProduct;
+        private List<Map<String, Object>> catalogContext;
+        private String safetyNotes;
+        private Boolean shouldShowProducts;
+        private String imageBase64;
+        private String imageMimeType;
 
         public ChatRequest() {}
 
@@ -73,6 +81,20 @@ public class AiAdvisorController {
         public void setProductId(String productId) { this.productId = productId; }
         public String getProductName() { return productName; }
         public void setProductName(String productName) { this.productName = productName; }
+        public List<Map<String, String>> getConversationHistory() { return conversationHistory; }
+        public void setConversationHistory(List<Map<String, String>> conversationHistory) { this.conversationHistory = conversationHistory; }
+        public Map<String, Object> getActiveProduct() { return activeProduct; }
+        public void setActiveProduct(Map<String, Object> activeProduct) { this.activeProduct = activeProduct; }
+        public List<Map<String, Object>> getCatalogContext() { return catalogContext; }
+        public void setCatalogContext(List<Map<String, Object>> catalogContext) { this.catalogContext = catalogContext; }
+        public String getSafetyNotes() { return safetyNotes; }
+        public void setSafetyNotes(String safetyNotes) { this.safetyNotes = safetyNotes; }
+        public Boolean getShouldShowProducts() { return shouldShowProducts; }
+        public void setShouldShowProducts(Boolean shouldShowProducts) { this.shouldShowProducts = shouldShowProducts; }
+        public String getImageBase64() { return imageBase64; }
+        public void setImageBase64(String imageBase64) { this.imageBase64 = imageBase64; }
+        public String getImageMimeType() { return imageMimeType; }
+        public void setImageMimeType(String imageMimeType) { this.imageMimeType = imageMimeType; }
     }
 
     @GET
@@ -126,7 +148,20 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+                advisorService.streamAdvisorChatEvents(
+                        convId,
+                        request.getQuery(),
+                        request.getSkinType(),
+                        request.getAllergies(),
+                        vtoContext,
+                        request.getConversationHistory(),
+                        request.getActiveProduct(),
+                        request.getCatalogContext(),
+                        request.getSafetyNotes(),
+                        request.getShouldShowProducts(),
+                        request.getImageBase64(),
+                        request.getImageMimeType()
+                )
         ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 
@@ -150,7 +185,20 @@ public class AiAdvisorController {
 
         return Multi.createFrom().converter(
                 MultiReactorConverters.fromFlux(),
-                advisorService.streamAdvisorChatEvents(convId, request.getQuery(), request.getSkinType(), request.getAllergies(), vtoContext)
+                advisorService.streamAdvisorChatEvents(
+                        convId,
+                        request.getQuery(),
+                        request.getSkinType(),
+                        request.getAllergies(),
+                        vtoContext,
+                        request.getConversationHistory(),
+                        request.getActiveProduct(),
+                        request.getCatalogContext(),
+                        request.getSafetyNotes(),
+                        request.getShouldShowProducts(),
+                        request.getImageBase64(),
+                        request.getImageMimeType()
+                )
         ).map(event -> sse.newEventBuilder().name(event.eventName()).data(event.data()).build());
     }
 

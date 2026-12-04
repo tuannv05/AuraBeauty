@@ -23,6 +23,7 @@ import {
 } from './ui';
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 import AuraSignatureShowcase from './AuraSignatureShowcase';
+import { HeroProductShowcaseSection } from '../features/hero3d';
 import ErrorBoundary from './ErrorBoundary';
 
 const HERO_SLIDES = [
@@ -855,6 +856,17 @@ export default function HomeView({
           onOpenTryOn={onOpenTryOn}
           onToggleWishlist={onToggleWishlist}
           wishlistIds={wishlistIds}
+        />
+      </ErrorBoundary>
+
+      {/* =========================================================================
+          ACT I.8: TRÌNH CHIẾU KIỆT TÁC YSL LIBRE (CHỤP THỰC TẾ + SOI CẬN CHI TIẾT)
+         ========================================================================= */}
+      <ErrorBoundary>
+        <HeroProductShowcaseSection
+          onAddToCart={onAddToCart}
+          onSelectProduct={onSelectProduct}
+          onAddToast={onAddToast}
         />
       </ErrorBoundary>
 

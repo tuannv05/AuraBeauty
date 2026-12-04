@@ -8,12 +8,14 @@ import com.cosmetics.ai.domain.model.graph.KnowledgeGraphDto;
 import com.cosmetics.ai.domain.model.graph.KnowledgeGraphEdge;
 import com.cosmetics.ai.domain.model.graph.KnowledgeGraphNode;
 import com.cosmetics.ai.domain.model.graph.SkinRoutineGraphAnalysis;
+import com.cosmetics.ai.domain.port.out.LlmChatPort;
 import com.cosmetics.common.events.payloads.ProductPublishedPayload;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.runtime.StartupEvent;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
+import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import reactor.core.publisher.Flux;
@@ -33,6 +35,7 @@ public class AiAdvisorService {
     private final ChatMessageRepository chatMessageRepository;
     private final EmbeddingModelService embeddingModelService;
     private final ObjectMapper objectMapper;
+    private final LlmChatPort llmChatPort;
 
     private final Map<String, KnowledgeGraphNode> graphNodes = new ConcurrentHashMap<>();
     private final List<KnowledgeGraphEdge> graphEdges = new CopyOnWriteArrayList<>();
@@ -55,10 +58,22 @@ public class AiAdvisorService {
             EmbeddingModelService embeddingModelService,
             ObjectMapper objectMapper
     ) {
+        this(vectorStoreRepository, chatMessageRepository, embeddingModelService, objectMapper, LlmChatPort.disabled());
+    }
+
+    @Inject
+    public AiAdvisorService(
+            VectorStoreRepository vectorStoreRepository,
+            ChatMessageRepository chatMessageRepository,
+            EmbeddingModelService embeddingModelService,
+            ObjectMapper objectMapper,
+            LlmChatPort llmChatPort
+    ) {
         this.vectorStoreRepository = vectorStoreRepository;
         this.chatMessageRepository = chatMessageRepository;
         this.embeddingModelService = embeddingModelService;
         this.objectMapper = objectMapper;
+        this.llmChatPort = llmChatPort != null ? llmChatPort : LlmChatPort.disabled();
     }
 
     void onStart(@Observes StartupEvent ev) {
@@ -291,9 +306,30 @@ public class AiAdvisorService {
             List<String> allergies,
             VtoChatContext vtoContext
     ) {
+        return streamAdvisorChatEvents(
+                conversationId, query, skinType, allergies, vtoContext,
+                List.of(), null, null, null, null, null, null
+        );
+    }
+
+    public Flux<AdvisorStreamEvent> streamAdvisorChatEvents(
+            UUID conversationId,
+            String query,
+            String skinType,
+            List<String> allergies,
+            VtoChatContext vtoContext,
+            List<Map<String, String>> conversationHistory,
+            Map<String, Object> activeProduct,
+            List<Map<String, Object>> catalogContext,
+            String safetyNotes,
+            Boolean shouldShowProductsOverride,
+            String imageBase64,
+            String imageMimeType
+    ) {
         String effectiveQuery = (query != null && !query.isBlank())
                 ? query
-                : (vtoContext != null ? "Tư vấn màu sắc " + vtoContext.shadeName() + " " + vtoContext.productName() : "Tư vấn mỹ phẩm");
+                : (vtoContext != null ? "Tư vấn màu sắc " + vtoContext.shadeName() + " " + vtoContext.productName()
+                : (imageBase64 != null && !imageBase64.isBlank() ? "Hãy phân tích bảng thành phần trong ảnh giúp mình." : "Tư vấn mỹ phẩm"));
 
         // 1. Save user query asynchronously
         UUID userMsgId = UUID.randomUUID();
@@ -301,73 +337,183 @@ public class AiAdvisorService {
                 new ChatMessageEntity(userMsgId, conversationId, "USER", effectiveQuery, "")
         );
 
-        // 2. Adaptive Cognitive Intent Routing & Proportional Streaming
+        ConversationMemoryWindow memoryWindow = buildMemoryWindow(conversationId, conversationHistory, activeProduct, vtoContext, allergies);
+
+        // 2. Adaptive Cognitive Intent Routing + Real LLM Streaming (with Deterministic Fallback)
         return saveUserMsg.thenMany(
-                Mono.fromCallable(() -> generateAdaptiveResult(effectiveQuery, skinType, allergies, vtoContext))
+                Mono.fromCallable(() -> generateAdaptiveResult(effectiveQuery, skinType, allergies, vtoContext, memoryWindow))
                         .flatMapMany(result -> {
-                            List<AdvisorStreamEvent> events = new ArrayList<>();
+                            boolean allowProducts = shouldShowProductsOverride != null
+                                    ? shouldShowProductsOverride
+                                    : result.blueprint().shouldShowProducts();
 
-                            // 2.1 Emit Intent Meta & Blueprint
-                            Map<String, Object> metaMap = new LinkedHashMap<>();
-                            metaMap.put("intentMode", result.intent().modeName());
-                            metaMap.put("blueprint", result.blueprint());
-                            metaMap.put("thinkingSteps", result.blueprint().thinkingSteps());
-                            metaMap.put("quickReplies", result.blueprint().quickReplyOptions());
-                            events.add(new AdvisorStreamEvent("intent_meta", toJson(metaMap)));
+                            List<Map<String, Object>> groundedProducts = (catalogContext != null && !catalogContext.isEmpty())
+                                    ? catalogContext
+                                    : result.recommendedProducts();
 
-                            // 2.2 Emit Action Cards
-                            if (result.actionCards() != null && !result.actionCards().isEmpty()) {
-                                events.add(new AdvisorStreamEvent("actions", toJson(Map.of("actions", result.actionCards()))));
+                            if (!llmChatPort.isConfigured()) {
+                                return streamDeterministicEvents(conversationId, result);
                             }
 
-                            // 2.3 Emit Graph Insight if enabled by blueprint
-                            if (result.blueprint().shouldShowInciGraph() && result.graphInsight() != null) {
-                                events.add(new AdvisorStreamEvent("graph_insight", toJson(result.graphInsight())));
-                            }
-
-                            // 2.4 Emit Comparison Matrix if enabled by blueprint
-                            if (result.blueprint().shouldShowComparisonTable() && result.comparisonMatrix() != null) {
-                                events.add(new AdvisorStreamEvent("comparison_matrix", toJson(result.comparisonMatrix())));
-                            }
-
-                            // 2.5 Emit 28-day routine if enabled by blueprint
-                            if (result.blueprint().shouldShowRoutine28d() && result.routine28Days() != null) {
-                                events.add(new AdvisorStreamEvent("routine_28_days", toJson(result.routine28Days())));
-                            }
-
-                            // 2.6 Emit Product Recommendations if enabled by blueprint
-                            if (result.blueprint().shouldShowProducts() && result.recommendedProducts() != null && !result.recommendedProducts().isEmpty()) {
-                                events.add(new AdvisorStreamEvent("product_recommendations", toJson(result.recommendedProducts())));
-                            }
-
-                            // 2.7 Emit Conversational Tokens
-                            for (String token : result.streamTokens()) {
-                                events.add(new AdvisorStreamEvent("token", token));
-                                events.add(new AdvisorStreamEvent("message", token)); // backward compatibility
-                            }
-
-                            // 2.8 Emit Follow-up Suggestions
-                            if (result.blueprint().quickReplyOptions() != null && !result.blueprint().quickReplyOptions().isEmpty()) {
-                                events.add(new AdvisorStreamEvent("follow_up_suggestions", toJson(result.blueprint().quickReplyOptions())));
-                            }
-
-                            // 2.9 Stream termination
-                            events.add(new AdvisorStreamEvent("done", "[DONE]"));
-
-                            // Save assistant response at end of stream
-                            ChatMessageEntity assistantMsg = new ChatMessageEntity(
-                                    UUID.randomUUID(),
-                                    conversationId,
-                                    "ASSISTANT",
-                                    result.fullFormattedResponse(),
-                                    result.intent().modeName()
+                            String activeProdSummary = summarizeActiveProduct(activeProduct);
+                            String catalogJson = allowProducts && groundedProducts != null && !groundedProducts.isEmpty()
+                                    ? toJson(groundedProducts)
+                                    : "";
+                            String systemPrompt = PharmacistPromptBuilder.buildSystemPrompt(
+                                    skinType,
+                                    allergies,
+                                    activeProdSummary,
+                                    catalogJson,
+                                    safetyNotes
+                            );
+                            List<LlmChatPort.LlmTurn> turns = toLlmTurns(conversationHistory);
+                            LlmChatPort.LlmChatRequest llmReq = new LlmChatPort.LlmChatRequest(
+                                    systemPrompt,
+                                    turns,
+                                    effectiveQuery,
+                                    imageBase64,
+                                    imageMimeType
                             );
 
-                            return Flux.fromIterable(events)
-                                    .delayElements(Duration.ofMillis(18))
-                                    .doOnComplete(() -> chatMessageRepository.save(assistantMsg).subscribe());
+                            return Flux.<AdvisorStreamEvent>create(sink -> {
+                                Map<String, Object> metaMap = new LinkedHashMap<>();
+                                metaMap.put("intentMode", result.intent().modeName());
+                                metaMap.put("blueprint", result.blueprint());
+                                metaMap.put("quickReplies", result.blueprint().quickReplyOptions());
+                                sink.next(new AdvisorStreamEvent("intent_meta", toJson(metaMap)));
+
+                                if (result.actionCards() != null && !result.actionCards().isEmpty()) {
+                                    sink.next(new AdvisorStreamEvent("actions", toJson(Map.of("actions", result.actionCards()))));
+                                }
+
+                                llmChatPort.streamChat(llmReq, token -> {
+                                    sink.next(new AdvisorStreamEvent("token", token));
+                                    sink.next(new AdvisorStreamEvent("message", token));
+                                }).whenComplete((fullText, err) -> {
+                                    if (err != null || fullText == null || fullText.isBlank()) {
+                                        log.warn("LLM stream fallback triggered ({}): {}", llmChatPort.providerName(), err != null ? err.getMessage() : "empty");
+                                        streamDeterministicEvents(conversationId, result).subscribe(
+                                                sink::next,
+                                                sink::error,
+                                                sink::complete
+                                        );
+                                        return;
+                                    }
+                                    if (allowProducts && groundedProducts != null && !groundedProducts.isEmpty()) {
+                                        sink.next(new AdvisorStreamEvent("product_recommendations", toJson(groundedProducts)));
+                                    }
+                                    if (result.blueprint().quickReplyOptions() != null && !result.blueprint().quickReplyOptions().isEmpty()) {
+                                        sink.next(new AdvisorStreamEvent("follow_up_suggestions", toJson(result.blueprint().quickReplyOptions())));
+                                    }
+                                    sink.next(new AdvisorStreamEvent("done", "[DONE]"));
+                                    sink.complete();
+
+                                    ChatMessageEntity assistantMsg = new ChatMessageEntity(
+                                            UUID.randomUUID(),
+                                            conversationId,
+                                            "ASSISTANT",
+                                            fullText,
+                                            result.intent().modeName()
+                                    );
+                                    chatMessageRepository.save(assistantMsg).subscribe();
+                                });
+                            });
                         })
         );
+    }
+
+    private Flux<AdvisorStreamEvent> streamDeterministicEvents(UUID conversationId, AdaptiveChatResult result) {
+        List<AdvisorStreamEvent> events = new ArrayList<>();
+
+        Map<String, Object> metaMap = new LinkedHashMap<>();
+        metaMap.put("intentMode", result.intent().modeName());
+        metaMap.put("blueprint", result.blueprint());
+        metaMap.put("thinkingSteps", result.blueprint().thinkingSteps());
+        metaMap.put("quickReplies", result.blueprint().quickReplyOptions());
+        events.add(new AdvisorStreamEvent("intent_meta", toJson(metaMap)));
+
+        if (result.actionCards() != null && !result.actionCards().isEmpty()) {
+            events.add(new AdvisorStreamEvent("actions", toJson(Map.of("actions", result.actionCards()))));
+        }
+        if (result.blueprint().shouldShowComparisonTable() && result.comparisonMatrix() != null) {
+            events.add(new AdvisorStreamEvent("comparison_matrix", toJson(result.comparisonMatrix())));
+        }
+        if (result.blueprint().shouldShowRoutine28d() && result.routine28Days() != null) {
+            events.add(new AdvisorStreamEvent("routine_28_days", toJson(result.routine28Days())));
+        }
+        if (result.blueprint().shouldShowProducts() && result.recommendedProducts() != null && !result.recommendedProducts().isEmpty()) {
+            events.add(new AdvisorStreamEvent("product_recommendations", toJson(result.recommendedProducts())));
+        }
+        for (String token : result.streamTokens()) {
+            events.add(new AdvisorStreamEvent("token", token));
+            events.add(new AdvisorStreamEvent("message", token));
+        }
+        if (result.blueprint().quickReplyOptions() != null && !result.blueprint().quickReplyOptions().isEmpty()) {
+            events.add(new AdvisorStreamEvent("follow_up_suggestions", toJson(result.blueprint().quickReplyOptions())));
+        }
+        events.add(new AdvisorStreamEvent("done", "[DONE]"));
+
+        ChatMessageEntity assistantMsg = new ChatMessageEntity(
+                UUID.randomUUID(),
+                conversationId,
+                "ASSISTANT",
+                result.fullFormattedResponse(),
+                result.intent().modeName()
+        );
+
+        return Flux.fromIterable(events)
+                .delayElements(Duration.ofMillis(14))
+                .doOnComplete(() -> chatMessageRepository.save(assistantMsg).subscribe());
+    }
+
+    private ConversationMemoryWindow buildMemoryWindow(
+            UUID conversationId,
+            List<Map<String, String>> history,
+            Map<String, Object> activeProduct,
+            VtoChatContext vtoContext,
+            List<String> allergies
+    ) {
+        List<ChatMessage> recent = new ArrayList<>();
+        if (history != null) {
+            int start = Math.max(0, history.size() - 12);
+            for (int i = start; i < history.size(); i++) {
+                Map<String, String> item = history.get(i);
+                if (item == null) continue;
+                String sender = item.getOrDefault("sender", item.getOrDefault("role", "user"));
+                String role = "user".equalsIgnoreCase(sender) ? "USER" : "ASSISTANT";
+                String content = item.getOrDefault("text", item.getOrDefault("content", ""));
+                if (!content.isBlank()) {
+                    recent.add(new ChatMessage(UUID.randomUUID(), conversationId, role, content, ""));
+                }
+            }
+        }
+        String viewingId = activeProduct != null && activeProduct.get("id") != null
+                ? String.valueOf(activeProduct.get("id"))
+                : (vtoContext != null ? vtoContext.productId() : null);
+        String hex = vtoContext != null ? vtoContext.hexColor() : null;
+        return ConversationMemoryWindow.of(recent, viewingId, hex, List.of(), allergies);
+    }
+
+    private List<LlmChatPort.LlmTurn> toLlmTurns(List<Map<String, String>> history) {
+        if (history == null || history.isEmpty()) return List.of();
+        List<LlmChatPort.LlmTurn> turns = new ArrayList<>();
+        int start = Math.max(0, history.size() - 12);
+        for (int i = start; i < history.size(); i++) {
+            Map<String, String> item = history.get(i);
+            if (item == null) continue;
+            String sender = item.getOrDefault("sender", item.getOrDefault("role", "user"));
+            String role = "user".equalsIgnoreCase(sender) ? "user" : "assistant";
+            String content = item.getOrDefault("text", item.getOrDefault("content", ""));
+            if (!content.isBlank()) {
+                turns.add(new LlmChatPort.LlmTurn(role, content));
+            }
+        }
+        return turns;
+    }
+
+    private String summarizeActiveProduct(Map<String, Object> activeProduct) {
+        if (activeProduct == null || activeProduct.isEmpty()) return null;
+        return toJson(activeProduct);
     }
 
     public record AdaptiveChatResult(
@@ -523,13 +669,24 @@ public class AiAdvisorService {
             List<String> allergies,
             VtoChatContext vtoContext
     ) {
+        return generateAdaptiveResult(query, skinType, allergies, vtoContext, ConversationMemoryWindow.empty());
+    }
+
+    public AdaptiveChatResult generateAdaptiveResult(
+            String query,
+            String skinType,
+            List<String> allergies,
+            VtoChatContext vtoContext,
+            ConversationMemoryWindow memoryWindow
+    ) {
         boolean isVto = (vtoContext != null && (vtoContext.hexColor() != null || vtoContext.shadeName() != null));
         String effectiveSkinType = skinType != null ? skinType : "NORMAL";
+        ConversationMemoryWindow effectiveMemory = memoryWindow != null ? memoryWindow : ConversationMemoryWindow.empty();
 
         // Route intent
         ConversationIntent intent = CognitiveIntentRouter.route(
                 query,
-                ConversationMemoryWindow.empty(),
+                effectiveMemory,
                 effectiveSkinType,
                 isVto
         );

@@ -60,6 +60,8 @@ export default function BeautyPassModal({
   user,
   onAddToast
 }) {
+  const [redeemedVouchers, setRedeemedVouchers] = useState([]);
+
   if (!isOpen) return null;
 
   const currentSpend = user?.spentAmount || 4200000; // default sample 4.2M -> Silver
@@ -82,8 +84,6 @@ export default function BeautyPassModal({
   const spendProgress = nextTier
     ? Math.min(100, Math.round(((currentSpend - activeTier.minSpend) / (nextTier.minSpend - activeTier.minSpend)) * 100))
     : 100;
-
-  const [redeemedVouchers, setRedeemedVouchers] = useState([]);
 
   const handleRedeemVoucher = (code, pts, value) => {
     if (currentPoints < pts) {

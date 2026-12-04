@@ -10,7 +10,10 @@ const STORAGE_KEYS = {
   FINANCE: 'aura_sync_finance',
   MARKETING: 'aura_sync_marketing',
   SHOP_SETTINGS: 'aura_sync_shop_settings',
-  NOTIFICATIONS: 'aura_sync_notifications'
+  NOTIFICATIONS: 'aura_sync_notifications',
+  BROADCASTS: 'aura_sync_broadcasts',
+  AUDIT_LOGS: 'aura_sync_audit_logs',
+  ASSIGNMENTS: 'aura_sync_assignments'
 };
 
 const SYNC_EVENT = 'aura:cross-zone-sync';
@@ -565,5 +568,122 @@ export const crossZoneSync = {
     allSettings[shopId] = { ...(allSettings[shopId] || {}), ...newSettings, updatedAt: new Date().toISOString() };
     saveStorage(STORAGE_KEYS.SHOP_SETTINGS, allSettings, { action: 'SHOP_SETTINGS_UPDATED', shopId });
     return allSettings[shopId];
+  },
+
+  // 6. PLATFORM BROADCAST ANNOUNCEMENTS (ADMIN -> SELLERS)
+  getBroadcasts() {
+    return loadStorage(STORAGE_KEYS.BROADCASTS, [
+      {
+        id: 'BRD-2026-01',
+        title: 'Chiến dịch Mega Beauty 12.12 — Mở cổng đăng ký Flash Sale',
+        message: 'Các gian hàng Official Mall vui lòng kiểm tra tồn kho CAS và hạn sử dụng FEFO trước 20:00 tối nay.',
+        severity: 'INFO',
+        targetRole: 'SELLER',
+        sender: 'Ban Điều Hành Sàn Aura',
+        createdAt: 'Hôm nay 09:00',
+        read: false
+      }
+    ]);
+  },
+
+  publishBroadcast({ title, message, severity = 'INFO', targetRole = 'SELLER', sender = 'Tổng Quản Trị Sàn' }) {
+    const list = this.getBroadcasts();
+    const item = {
+      id: `BRD-${Date.now().toString().slice(-6)}`,
+      title,
+      message,
+      severity,
+      targetRole,
+      sender,
+      createdAt: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
+      read: false
+    };
+    const updated = [item, ...list].slice(0, 30);
+    saveStorage(STORAGE_KEYS.BROADCASTS, updated, { action: 'BROADCAST_PUBLISHED', id: item.id });
+    this.addAuditLog({
+      actor: sender,
+      role: 'ROLE_ADMIN',
+      action: 'PUBLISH_BROADCAST',
+      target: targetRole,
+      detail: `Phát thông báo toàn sàn: "${title}"`,
+      severity
+    });
+    return item;
+  },
+
+  markBroadcastsRead() {
+    const list = this.getBroadcasts().map((b) => ({ ...b, read: true }));
+    saveStorage(STORAGE_KEYS.BROADCASTS, list, { action: 'BROADCASTS_READ' });
+    return list;
+  },
+
+  // 7. OPERATIONS AUDIT LOGS
+  getAuditLogs() {
+    return loadStorage(STORAGE_KEYS.AUDIT_LOGS, [
+      {
+        id: 'AUD-1001',
+        actor: 'Hoàng Minh (Kế Toán)',
+        role: 'STAFF_ACCOUNTANT',
+        action: 'VERIFY_LEDGER',
+        target: 'DOUBLE_ENTRY_LEDGER',
+        detail: 'Đối soát Sổ cái kép chu kỳ T11: Tổng Nợ = Tổng Có (Chênh lệch 0₫).',
+        severity: 'INFO',
+        timestamp: '29/11/2026 08:30'
+      },
+      {
+        id: 'AUD-1002',
+        actor: 'Lê Thanh (Kiểm Duyệt)',
+        role: 'STAFF_AUDITOR',
+        action: 'FLAG_INCI_TOXIC',
+        target: 'Kem Trắng Da Cấp Tốc X',
+        detail: 'Gắn cờ cảnh báo Corticoid / Thủy ngân theo ASEAN Cosmetic Directive.',
+        severity: 'WARNING',
+        timestamp: '29/11/2026 09:15'
+      }
+    ]);
+  },
+
+  addAuditLog({ actor = 'Admin Sàn', role = 'ROLE_ADMIN', action, target, detail, severity = 'INFO' }) {
+    const logs = this.getAuditLogs();
+    const entry = {
+      id: `AUD-${Date.now().toString().slice(-5)}`,
+      actor,
+      role,
+      action,
+      target,
+      detail,
+      severity,
+      timestamp: new Date().toLocaleString('vi-VN', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      })
+    };
+    const updated = [entry, ...logs].slice(0, 80);
+    saveStorage(STORAGE_KEYS.AUDIT_LOGS, updated, { action: 'AUDIT_LOG_ADDED' });
+    return entry;
+  },
+
+  // 8. STAFF DISPATCH ASSIGNMENTS (ADMIN -> AUDITOR / ACCOUNTANT)
+  getAssignments() {
+    return loadStorage(STORAGE_KEYS.ASSIGNMENTS, {
+      disputes: 'ROLE_ADMIN (Tổng Quản Trị)',
+      payouts: 'Hoàng Minh (STAFF_ACCOUNTANT)',
+      inciSafety: 'Lê Thanh (STAFF_AUDITOR)',
+      merchants: 'Lê Thanh (STAFF_AUDITOR)'
+    });
+  },
+
+  assignTask(queueKey, assignee) {
+    const current = this.getAssignments();
+    const updated = { ...current, [queueKey]: assignee };
+    saveStorage(STORAGE_KEYS.ASSIGNMENTS, updated, { action: 'TASK_ASSIGNED', queueKey, assignee });
+    this.addAuditLog({
+      actor: 'Tổng Quản Trị Viên',
+      role: 'ROLE_ADMIN',
+      action: 'ASSIGN_STAFF',
+      target: queueKey.toUpperCase(),
+      detail: `Điều phối hàng đợi [${queueKey}] cho phụ trách: ${assignee}`,
+      severity: 'INFO'
+    });
+    return updated;
   }
 };

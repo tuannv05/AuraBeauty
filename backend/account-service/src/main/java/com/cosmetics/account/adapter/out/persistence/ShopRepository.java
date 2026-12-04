@@ -39,6 +39,15 @@ public class ShopRepository {
                 .convert().with(MultiReactorConverters.toFlux());
     }
 
+    public Flux<ShopEntity> findAllOrderByCreatedAtDesc() {
+        String sql = "SELECT id, owner_id, shop_name, description, status, business_registration_no, created_at, updated_at FROM shops ORDER BY created_at DESC";
+        return pgPool.query(sql)
+                .execute()
+                .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(this::toEntity)
+                .convert().with(MultiReactorConverters.toFlux());
+    }
+
     public Mono<Boolean> existsByShopName(String shopName) {
         String sql = "SELECT 1 FROM shops WHERE LOWER(shop_name) = LOWER($1) LIMIT 1";
         return pgPool.preparedQuery(sql)

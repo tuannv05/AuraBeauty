@@ -13,6 +13,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Path("/api/orders")
@@ -139,6 +140,35 @@ public class OrderController {
             @QueryParam("reason") @DefaultValue("Cancelled by user") String reason
     ) {
         return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.cancelOrder(id, reason))
+                .map(ApiResponse::ok);
+    }
+
+    @GET
+    @Path("/analytics/platform")
+    public Uni<ApiResponse<Map<String, Object>>> getPlatformAnalytics(
+            @QueryParam("period") @DefaultValue("7d") String period
+    ) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getPlatformAnalytics(period))
+                .map(ApiResponse::ok);
+    }
+
+    @GET
+    @Path("/analytics/shop/{shopId}")
+    public Uni<ApiResponse<Map<String, Object>>> getShopAnalytics(
+            @PathParam("shopId") UUID shopId,
+            @QueryParam("period") @DefaultValue("30d") String period
+    ) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getShopAnalytics(shopId, period))
+                .map(ApiResponse::ok);
+    }
+
+    @GET
+    @Path("/admin/all")
+    public Uni<ApiResponse<List<SubOrderEntity>>> getAllSubOrders(
+            @QueryParam("status") String status,
+            @QueryParam("shopId") UUID shopId
+    ) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), orderService.getAllSubOrders(status, shopId).collectList())
                 .map(ApiResponse::ok);
     }
 }

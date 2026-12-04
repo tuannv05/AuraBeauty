@@ -14,7 +14,7 @@ import { AuraMonogramEmblem } from './AuraBrandLogo2D';
  */
 
 const INTRO_DURATION_MS = 2700;
-const INTRO_STORAGE_KEY = 'aura_cinema_intro_v10';
+const INTRO_STORAGE_KEY = 'aura_cinema_intro_v11';
 
 export default function AuraIntroOverlay({ isOpen = true, onComplete }) {
   const [isVisible, setIsVisible] = useState(isOpen);

@@ -87,6 +87,17 @@ public class ShopController {
     }
 
     @GET
+    @Path("/admin/shops")
+    public Uni<ApiResponse<List<ShopResponseDto>>> getAllShops(
+            @HeaderParam("X-User-Roles") String userRolesHeader,
+            @HeaderParam("Authorization") String authHeader
+    ) {
+        verifyAdminRole(userRolesHeader, authHeader);
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), shopService.getAllShops().collectList())
+                .map(ApiResponse::ok);
+    }
+
+    @GET
     @Path("/admin/shops/pending")
     public Uni<ApiResponse<List<ShopResponseDto>>> getPendingShops(
             @HeaderParam("X-User-Roles") String userRolesHeader,

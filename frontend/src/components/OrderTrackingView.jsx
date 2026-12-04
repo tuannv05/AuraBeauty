@@ -253,15 +253,15 @@ export default function OrderTrackingView({
                     <button
                       onClick={() => {
                         setDisputeEscalated(true);
-                        onAddToast({ type: 'warning', message: 'Đã gửi hồ sơ khiếu nại lên Hội Đồng Trọng Tài Admin Sàn xem xét!' });
+                        onAddToast({ type: 'warning', message: 'Đã gửi hồ sơ khiếu nại lên Trung Tâm Xử Lý Khiếu Nại Sàn Aura!' });
                       }}
                       style={{ background: '#f59e0b', color: '#fff', border: 'none', borderRadius: '9999px', padding: '6px 12px', fontSize: '11.5px', fontWeight: 700, cursor: 'pointer' }}
                     >
-                      ⚖ Khiếu nại lên Admin Sàn
+                      Khiếu nại lên Admin Sàn
                     </button>
                   ) : (
                     <span style={{ fontSize: '11px', color: '#b45309', background: '#fef3c7', padding: '6px 10px', borderRadius: '9999px', fontWeight: 700 }}>
-                      ⚖ Admin đang thụ lý phân xử
+                      Sàn đang xử lý yêu cầu
                     </span>
                   )}
                 </div>

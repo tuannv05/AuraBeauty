@@ -10,22 +10,46 @@ import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.handler.BodyHandler;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
+import jakarta.inject.Inject;
+import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @ApplicationScoped
 public class GatewayRouter {
     private static final Logger log = LoggerFactory.getLogger(GatewayRouter.class);
 
     private final JwtValidator jwtValidator;
+    private final String serviceHost;
+    private final Set<String> allowedOrigins;
     private HttpClient httpClient;
 
-    public GatewayRouter(JwtValidator jwtValidator) {
+    @Inject
+    public GatewayRouter(
+            JwtValidator jwtValidator,
+            @ConfigProperty(name = "gateway.service.host", defaultValue = "localhost") String serviceHost,
+            @ConfigProperty(name = "gateway.cors.allowed-origins", defaultValue = "http://localhost:3000,http://127.0.0.1:3000") String allowedOriginsConfig
+    ) {
         this.jwtValidator = jwtValidator;
+        this.serviceHost = (serviceHost == null || serviceHost.isBlank()) ? "localhost" : serviceHost.trim();
+        this.allowedOrigins = parseAllowedOrigins(allowedOriginsConfig);
+    }
+
+    private static Set<String> parseAllowedOrigins(String config) {
+        if (config == null || config.isBlank()) {
+            return Set.of("http://localhost:3000", "http://127.0.0.1:3000");
+        }
+        return Arrays.stream(config.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     void init(@Observes StartupEvent ev, Router router, Vertx vertx) {
@@ -109,7 +133,7 @@ public class GatewayRouter {
         final String finalEmail = email;
         final String finalRoles = roles;
 
-        httpClient.request(serverReq.method(), targetPort, "localhost", serverReq.uri())
+        httpClient.request(serverReq.method(), targetPort, serviceHost, serverReq.uri())
                 .onSuccess(clientReq -> {
                     // Copy request headers
                     for (Map.Entry<String, String> header : serverReq.headers()) {
@@ -118,7 +142,7 @@ public class GatewayRouter {
                             clientReq.headers().add(key, header.getValue());
                         }
                     }
-                    clientReq.headers().set("Host", "localhost:" + targetPort);
+                    clientReq.headers().set("Host", serviceHost + ":" + targetPort);
                     clientReq.headers().set("X-Correlation-Id", finalCorrId);
                     if (finalUserId != null) clientReq.headers().set("X-User-Id", finalUserId);
                     if (finalEmail != null) clientReq.headers().set("X-User-Email", finalEmail);
@@ -160,14 +184,17 @@ public class GatewayRouter {
                     }
                 })
                 .onFailure(err -> {
-                    log.error("Connection failed to port {}: {}", targetPort, err.getMessage());
+                    log.error("Connection failed to {}:{} - {}", serviceHost, targetPort, err.getMessage());
                     if (!serverResp.ended()) {
                         serverResp.setStatusCode(503).end("Service Unavailable on port " + targetPort);
                     }
                 });
     }
 
-    private int resolveTargetPort(String path) {
+    int resolveTargetPort(String path) {
+        if (path == null) {
+            return -1;
+        }
         if (path.startsWith("/api/auth") || path.startsWith("/api/users") || path.startsWith("/api/v1/accounts") || path.startsWith("/api/shops") || path.startsWith("/api/admin/shops")) {
             return 8081; // account-service
         } else if (path.startsWith("/api/products")) {
@@ -186,10 +213,16 @@ public class GatewayRouter {
 
     private void addCorsHeaders(HttpServerRequest req, HttpServerResponse resp) {
         String origin = req.getHeader("Origin");
-        resp.putHeader("Access-Control-Allow-Origin", origin != null ? origin : "*");
-        resp.putHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS, HEAD");
-        resp.putHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept, X-Requested-With, X-Correlation-Id, X-User-Id, X-Buyer-Id");
-        resp.putHeader("Access-Control-Allow-Credentials", "true");
+        if (origin != null && !origin.isBlank()) {
+            boolean isLocalhost = origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:");
+            if (allowedOrigins.contains("*") || allowedOrigins.contains(origin) || isLocalhost) {
+                resp.putHeader("Access-Control-Allow-Origin", origin);
+                resp.putHeader("Access-Control-Allow-Credentials", "true");
+                resp.putHeader("Vary", "Origin");
+            }
+        }
+        resp.putHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD");
+        resp.putHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept, X-Requested-With, X-Correlation-Id, X-User-Id, X-User-Roles, X-User-Email, X-Buyer-Id, Idempotency-Key");
         resp.putHeader("Access-Control-Max-Age", "3600");
     }
 }

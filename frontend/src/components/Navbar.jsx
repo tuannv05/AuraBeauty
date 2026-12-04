@@ -382,6 +382,8 @@ export default function Navbar({
     return searchCatalogProducts(allCatalogProducts, searchTerm).slice(0, 6);
   }, [allCatalogProducts, searchTerm]);
 
+  const isSearchActive = isSearchFocused || Boolean(searchTerm.trim());
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -16 }}
@@ -409,7 +411,7 @@ export default function Navbar({
         className="main-header-wrapper"
         style={{
           borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
-          padding: isScrolled ? '8px 0' : '12px 0',
+          padding: isScrolled ? '6px 0' : '11px 0',
           transition: 'padding 260ms cubic-bezier(0.22, 1, 0.36, 1)',
           background: 'var(--canvas, #0c0907)'
         }}
@@ -417,18 +419,19 @@ export default function Navbar({
         <div
           className="header-fluid-container"
           style={{
-            maxWidth: '1720px',
+            maxWidth: isScrolled ? '1240px' : '1400px',
             width: '100%',
             margin: '0 auto',
-            padding: '0 clamp(16px, 3.5vw, 48px)',
+            padding: '0 clamp(16px, 2.5vw, 32px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 'clamp(20px, 3vw, 48px)'
+            gap: 'clamp(16px, 2vw, 28px)',
+            transition: 'max-width 260ms cubic-bezier(0.22, 1, 0.36, 1), gap 260ms ease'
           }}
         >
           {/* Logo & Mobile Menu Toggle */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="mobile-hamburger-btn"
@@ -452,14 +455,15 @@ export default function Navbar({
             />
           </div>
 
-          {/* Search Bar (Rộng rãi, thoáng đãng ở giữa kèm Auto-Suggest & Trending) */}
+          {/* Search Bar (Thu gọn khi chưa dùng, mở rộng mượt khi focus/nhập liệu) */}
           <div
             ref={searchContainerRef}
             className="search-bar-center"
             style={{
               flex: 1,
-              maxWidth: '740px',
-              position: 'relative'
+              maxWidth: isSearchActive ? '620px' : '520px',
+              position: 'relative',
+              transition: 'max-width 240ms cubic-bezier(0.22, 1, 0.36, 1)'
             }}
           >
             <div
@@ -469,12 +473,12 @@ export default function Navbar({
                 background: 'var(--canvas-soft, #1a130e)',
                 border: isSearchFocused ? '1.5px solid #F7D560' : '1.5px solid rgba(212, 175, 55, 0.35)',
                 borderRadius: '9999px',
-                padding: '4px 8px 4px 18px',
+                padding: isScrolled ? '3px 6px 3px 16px' : '4px 6px 4px 16px',
                 transition: 'all 200ms ease',
                 boxShadow: isSearchFocused ? '0 0 0 3px rgba(229,107,133,0.15)' : 'none'
               }}
             >
-              <Search size={17} style={{ color: isSearchFocused ? '#E56B85' : '#94a3b8', marginRight: '8px' }} />
+              <Search size={17} style={{ color: isSearchFocused ? '#E56B85' : '#94a3b8', marginRight: '8px', flexShrink: 0 }} />
               <input
                 type="text"
                 placeholder="Tìm hoạt chất, mỹ phẩm..."
@@ -487,9 +491,10 @@ export default function Navbar({
                 style={{
                   border: 'none',
                   background: 'transparent',
-                  padding: '8px 0',
+                  padding: isScrolled ? '6px 0' : '8px 0',
                   fontSize: '13px',
                   width: '100%',
+                  minWidth: 0,
                   outline: 'none',
                   color: '#1C1815'
                 }}
@@ -497,7 +502,7 @@ export default function Navbar({
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  style={{ background: 'none', border: 'none', color: '#94a3b8', padding: '4px 8px', cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', color: '#94a3b8', padding: '4px 8px', cursor: 'pointer', flexShrink: 0 }}
                 >
                   <X size={15} />
                 </button>
@@ -509,11 +514,13 @@ export default function Navbar({
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '9999px',
-                  padding: '7px 20px',
+                  padding: isScrolled ? '6px 15px' : '7px 16px',
                   fontSize: '13px',
                   fontWeight: 650,
                   cursor: 'pointer',
                   letterSpacing: '0.02em',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                   boxShadow: '0 4px 12px rgba(229, 107, 133, 0.35)',
                   transition: 'all 200ms ease'
                 }}
@@ -750,11 +757,11 @@ export default function Navbar({
           </div>
 
           {/* Utility Icons (Yêu thích, Tài khoản, Giỏ hàng có badge) */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
             {/* Wishlist */}
             <button
               onClick={() => onNavigateCatalog()}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', position: 'relative', padding: '8px', color: '#1C1815' }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', position: 'relative', padding: '6px', color: '#1C1815', flexShrink: 0 }}
               title="Sản phẩm yêu thích"
             >
               <Heart size={22} />
@@ -794,24 +801,25 @@ export default function Navbar({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '8px',
+                    gap: '7px',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
                     color: '#1C1815',
-                    padding: '6px 8px',
+                    padding: '5px 7px',
                     borderRadius: '8px',
-                    transition: 'background 0.2s'
+                    transition: 'background 0.2s',
+                    whiteSpace: 'nowrap'
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                 >
-                  <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#fdf2f8', border: '1.5px solid #fbcfe8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#fdf2f8', border: '1.5px solid #fbcfe8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <User size={18} style={{ color: '#ec4899' }} />
                   </div>
-                  <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
-                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600 }}>Tài khoản</span>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#1C1815' }}>{user.name || user.fullName || user.email}</span>
+                  <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25, whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600, whiteSpace: 'nowrap' }}>Tài khoản</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#1C1815', whiteSpace: 'nowrap' }}>{user.name || user.fullName || user.email}</span>
                   </div>
                 </button>
               ) : (
@@ -821,11 +829,12 @@ export default function Navbar({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '8px',
+                    gap: '7px',
                     background: '#FCFAF6', border: '1.5px solid rgba(197, 160, 89, 0.28)', cursor: 'pointer', color: '#1C1815',
-                    padding: '6px 12px',
+                    padding: '5px 7px',
                     borderRadius: '10px',
-                    transition: 'all 0.2s'
+                    transition: 'all 0.2s',
+                    whiteSpace: 'nowrap'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = '#fdf2f8';
@@ -836,12 +845,12 @@ export default function Navbar({
                     e.currentTarget.style.borderColor = '#e2e8f0';
                   }}
                 >
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#F5EFE6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#F5EFE6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <User size={18} style={{ color: '#ec4899' }} />
                   </div>
-                  <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25 }}>
-                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600 }}>Tài khoản</span>
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899' }}>Đăng nhập / Đăng ký</span>
+                  <div className="account-text-desktop" style={{ textAlign: 'left', lineHeight: 1.25, whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '12px', color: '#64748b', display: 'block', fontWeight: 600, whiteSpace: 'nowrap' }}>Tài khoản</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899', whiteSpace: 'nowrap' }}>Đăng nhập / Đăng ký</span>
                   </div>
                 </button>
               )}
@@ -985,15 +994,17 @@ export default function Navbar({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '7px',
                 background: '#ec4899',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '9999px',
-                padding: '9px 18px',
+                padding: isScrolled ? '7px 14px' : '8px 16px',
                 fontSize: '13px',
                 fontWeight: 650,
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 boxShadow: '0 4px 12px rgba(236,72,153,0.35)',
                 transition: 'all 150ms ease'
               }}
@@ -1055,24 +1066,27 @@ export default function Navbar({
           backdropFilter: 'blur(24px) saturate(160%)',
           WebkitBackdropFilter: 'blur(24px) saturate(160%)',
           boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.85)',
-          position: 'relative'
+          position: 'relative',
+          overflow: 'visible'
         }}
       >
         <div
           className="nav-fluid-container"
           style={{
-            maxWidth: '1720px',
+            maxWidth: isScrolled ? '1160px' : '1400px',
             width: '100%',
             margin: '0 auto',
-            padding: '0 clamp(16px, 3.5vw, 48px)',
+            padding: isScrolled ? '0 20px' : '0 clamp(16px, 2.5vw, 32px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            height: '48px'
+            gap: isScrolled ? '10px' : '16px',
+            height: isScrolled ? '40px' : '44px',
+            transition: 'max-width 260ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms ease, padding 220ms ease'
           }}
         >
           {/* ZONE 1: ANCHOR MEGA MENU BUTTON */}
-          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: '18px', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: isScrolled ? '10px' : '14px', flexShrink: 0 }}>
             <div
               onMouseEnter={() => openNavDropdown('categories')}
               onMouseLeave={closeNavDropdownDelayed}
@@ -1083,7 +1097,7 @@ export default function Navbar({
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '9px',
+                  gap: '7px',
                   background: hoveredNav === 'categories'
                     ? 'linear-gradient(135deg, #1C1815 0%, #2D251F 100%)'
                     : '#FFFFFF',
@@ -1092,11 +1106,12 @@ export default function Navbar({
                     ? '1px solid rgba(212, 175, 55, 0.55)'
                     : '1px solid rgba(197, 160, 89, 0.36)',
                   borderRadius: '9999px',
-                  padding: '7px 17px',
-                  fontSize: '11.5px',
+                  padding: isScrolled ? '5px 12px' : '6px 14px',
+                  fontSize: isScrolled ? '11px' : '11.5px',
                   fontWeight: 750,
                   cursor: 'pointer',
-                  letterSpacing: '0.08em',
+                  whiteSpace: 'nowrap',
+                  letterSpacing: '0.06em',
                   boxShadow: hoveredNav === 'categories'
                     ? '0 8px 20px -6px rgba(28, 24, 21, 0.32)'
                     : '0 2px 8px rgba(28, 24, 21, 0.04)',
@@ -1119,9 +1134,10 @@ export default function Navbar({
               display: 'flex',
               alignItems: 'center',
               height: '100%',
-              gap: 'clamp(10px, 1.6vw, 24px)',
+              gap: isScrolled ? 'clamp(6px, 0.9vw, 12px)' : 'clamp(8px, 1.15vw, 16px)',
               flexWrap: 'nowrap',
-              overflow: 'hidden'
+              overflow: 'hidden',
+              transition: 'gap 220ms ease'
             }}
           >
             {/* 1. Trang điểm */}
@@ -1232,14 +1248,14 @@ export default function Navbar({
           </div>
 
           {/* ZONE 3: RIGHT SERVICE GUARANTEES */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '11.5px', color: '#4A4138', fontWeight: 650, letterSpacing: '0.015em', flexShrink: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <ShieldCheck size={14} style={{ color: '#B58E43' }} />
+          <div className="nav-trust-guarantees" style={{ display: isScrolled ? 'none' : 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: '#4A4138', fontWeight: 650, letterSpacing: '0.015em', flexShrink: 0, whiteSpace: 'nowrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <ShieldCheck size={13} style={{ color: '#B58E43' }} />
               <span>100% Chính Hãng CBMP</span>
             </div>
             <span style={{ color: 'rgba(197, 160, 89, 0.45)', fontSize: '10px' }}>•</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#5A5047' }}>
-              <PackageCheck size={14} style={{ color: '#0F766E' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#5A5047' }}>
+              <PackageCheck size={13} style={{ color: '#0F766E' }} />
               <span>Freeship Đơn Từ 299K</span>
             </div>
           </div>
@@ -1263,9 +1279,9 @@ export default function Navbar({
             style={{
               position: 'absolute',
               top: '100%',
-              left: 'clamp(16px, 3.5vw, 48px)',
-              right: 'clamp(16px, 3.5vw, 48px)',
-              maxWidth: '1620px',
+              left: 'clamp(16px, 2.5vw, 32px)',
+              right: 'clamp(16px, 2.5vw, 32px)',
+              maxWidth: '1400px',
               margin: '10px auto 0',
               background: 'rgba(255, 253, 250, 0.98)',
               backdropFilter: 'blur(28px) saturate(160%)',
@@ -1518,7 +1534,7 @@ export default function Navbar({
               zIndex: 890
             }}
           >
-            <div style={{ maxWidth: '1720px', width: '100%', margin: '0 auto', padding: '0 clamp(16px, 3.5vw, 48px)', display: 'grid', gridTemplateColumns: '1fr 1fr 1.2fr', gap: '36px' }}>
+            <div style={{ maxWidth: '1400px', width: '100%', margin: '0 auto', padding: '0 clamp(16px, 2.5vw, 32px)', display: 'grid', gridTemplateColumns: '1fr 1fr 1.2fr', gap: '36px' }}>
               {/* Cột 1: Phân loại theo loại da */}
               <div>
                 <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1608,9 +1624,9 @@ export default function Navbar({
             style={{
               position: 'absolute',
               top: '100%',
-              left: 'clamp(16px, 3.5vw, 48px)',
-              right: 'clamp(16px, 3.5vw, 48px)',
-              maxWidth: '1620px',
+              left: 'clamp(16px, 2.5vw, 32px)',
+              right: 'clamp(16px, 2.5vw, 32px)',
+              maxWidth: '1400px',
               margin: '10px auto 0',
               background: 'rgba(255, 253, 250, 0.98)',
               backdropFilter: 'blur(28px) saturate(160%)',
@@ -2033,6 +2049,11 @@ export default function Navbar({
       </div>
 
       <style>{`
+        @media (max-width: 1280px) {
+          .nav-trust-guarantees {
+            display: none !important;
+          }
+        }
         @media (max-width: 992px) {
           .top-bar-left, .top-bar-right .account-text-desktop, .trending-keywords-sub, .main-navigation-bar {
             display: none !important;

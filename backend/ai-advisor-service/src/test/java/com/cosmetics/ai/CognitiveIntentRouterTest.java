@@ -171,4 +171,32 @@ class CognitiveIntentRouterTest {
         assertFalse(fused.isEmpty());
         assertEquals("P2", fused.get(0).item(), "P2 is ranked #1 in 2 lists and #2 in 1 list, should be top");
     }
+
+    @Test
+    @DisplayName("11. Vietnamese accented refund & return policy inquiry routes to OrderAndStoreCopilot")
+    void testVietnameseAccentedOrderReturnPolicy() {
+        var intent = CognitiveIntentRouter.route(
+                "Chính sách đổi trả và hoàn tiền đơn hàng như thế nào?",
+                ConversationMemoryWindow.empty(),
+                "NORMAL",
+                false
+        );
+
+        assertInstanceOf(ConversationIntent.OrderAndStoreCopilot.class, intent);
+        assertFalse(intent.blueprint().shouldShowProducts());
+    }
+
+    @Test
+    @DisplayName("12. Vietnamese accented blush & red lipstick inquiry routes to VirtualTryOnAndColorStyling")
+    void testVietnameseAccentedMakeupInquiry() {
+        var intent = CognitiveIntentRouter.route(
+                "Tư vấn phấn má và son tone đỏ hợp da ấm",
+                ConversationMemoryWindow.empty(),
+                "WARM",
+                false
+        );
+
+        assertInstanceOf(ConversationIntent.VirtualTryOnAndColorStyling.class, intent);
+        assertTrue(intent.blueprint().shouldShowArButton());
+    }
 }

@@ -40,6 +40,15 @@ public class SubOrderRepository {
                 .convert().with(MultiReactorConverters.toFlux());
     }
 
+    public Flux<SubOrderEntity> findAllOrderByCreatedAtDesc() {
+        String sql = "SELECT id, order_id, shop_id, status, sub_total, created_at, updated_at FROM sub_orders ORDER BY created_at DESC";
+        return pgPool.query(sql)
+                .execute()
+                .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(this::toEntity)
+                .convert().with(MultiReactorConverters.toFlux());
+    }
+
     public Mono<SubOrderEntity> findById(UUID id) {
         String sql = "SELECT id, order_id, shop_id, status, sub_total, created_at, updated_at FROM sub_orders WHERE id = $1";
         return pgPool.preparedQuery(sql)

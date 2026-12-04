@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Package, Scale, Search, Filter, CheckCircle2, XCircle, AlertTriangle,
+  Package, RotateCcw, Search, Filter, CheckCircle2, XCircle, AlertTriangle,
   Clock, ArrowUpRight, Eye, ShieldCheck, DollarSign, Truck, FileText,
   RefreshCw, Sparkles, AlertCircle
 } from 'lucide-react';
@@ -41,16 +41,16 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
         if (onAddToast) {
           onAddToast({
             type: 'success',
-            title: 'Phán quyết trọng tài thành công',
-            message: decision === 'REFUNDED_TO_BUYER' 
-              ? 'Đã chấp thuận hoàn tiền Escrow cho khách hàng.' 
-              : 'Đã bảo vệ người bán và giải ngân doanh thu cho Shop.'
+            title: 'Xử lý yêu cầu khiếu nại thành công',
+            message: decision === 'REFUNDED_TO_BUYER'
+              ? 'Đã duyệt hoàn tiền cho khách hàng từ quỹ tạm giữ đơn hàng.'
+              : 'Đã từ chối yêu cầu hoàn và giải ngân doanh thu về ví Shop.'
           });
         }
       }
     } catch (err) {
       console.error('Error resolving dispute:', err);
-      setErrorState('Không thể ghi nhận phán quyết tranh chấp');
+      setErrorState('Không thể cập nhật kết quả xử lý yêu cầu');
     }
   };
 
@@ -86,7 +86,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
   });
 
   return (
-    <WidgetErrorBoundary title="Lỗi phân hệ Đơn hàng & Trọng tài">
+    <WidgetErrorBoundary title="Lỗi phân hệ Đơn hàng & Khiếu nại">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
         
         {/* Navigation Sub-Tabs & Actions */}
@@ -144,8 +144,8 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                 cursor: 'pointer'
               }}
             >
-              <Scale size={15} />
-              <span>Tòa Trọng Tài Tranh Chấp Escrow</span>
+              <RotateCcw size={15} />
+              <span>Xử Lý Khiếu Nại &amp; Hoàn Tiền</span>
               {disputes.filter(d => d.status === 'ARBITRATION_PENDING' || d.status === 'UNDER_REVIEW').length > 0 && (
                 <span style={{ fontSize: '11px', background: '#DC2626', color: '#fff', padding: '1px 6px', borderRadius: '9999px', fontWeight: 800 }}>
                   {disputes.filter(d => d.status === 'ARBITRATION_PENDING' || d.status === 'UNDER_REVIEW').length}
@@ -316,7 +316,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
         )}
 
         {/* ===================================================================
-            VIEW 2: DISPUTE ARBITRATION TRIBUNAL
+            VIEW 2: CLAIMS & REFUND CENTER
         =================================================================== */}
         {activeSubTab === 'disputes' && (
           <div
@@ -329,14 +329,14 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
               boxShadow: '0 8px 24px rgba(229,107,133,0.04)'
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#1C1815', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Scale size={16} style={{ color: '#DC2626' }} />
-                  Tòa Trọng Tài Phán Quyết Khiếu Nại Sàn (Dispute Arbitration Tribunal)
+                  <RotateCcw size={16} style={{ color: '#DC2626' }} />
+                  Trung Tâm Xử Lý Khiếu Nại &amp; Hoàn Tiền (Claims &amp; Refund Center)
                 </h3>
                 <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0' }}>
-                  Phán quyết công bằng — Tiền hoàn được trích trực tiếp từ tài khoản Ký quỹ Escrow
+                  Tiếp nhận &amp; giải quyết yêu cầu đổi trả, hoàn tiền minh bạch từ quỹ tạm giữ đơn hàng
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '6px' }}>
@@ -355,7 +355,7 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                       cursor: 'pointer'
                     }}
                   >
-                    {st === 'ALL' ? 'Tất cả' : st === 'ARBITRATION_PENDING' ? 'Chờ phán quyết' : st === 'REFUNDED_TO_BUYER' ? 'Hoàn tiền Khách' : 'Bảo vệ Shop'}
+                    {st === 'ALL' ? 'Tất cả' : st === 'ARBITRATION_PENDING' ? 'Chờ xử lý' : st === 'REFUNDED_TO_BUYER' ? 'Đã hoàn tiền Khách' : 'Đã giải ngân Shop'}
                   </button>
                 ))}
               </div>
@@ -364,18 +364,19 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
             {filteredDisputes.length === 0 ? (
               <div style={{ padding: '48px 20px', textAlign: 'center', color: '#64748B' }}>
                 <CheckCircle2 size={40} style={{ color: '#10B981', margin: '0 auto 10px' }} />
-                <div style={{ fontSize: '14px', fontWeight: 700 }}>Không có khiếu nại tranh chấp nào tồn đọng</div>
+                <div style={{ fontSize: '14px', fontWeight: 700 }}>Không có yêu cầu khiếu nại hay hoàn tiền nào tồn đọng</div>
                 <div style={{ fontSize: '12px', color: '#94A3B8', marginTop: '4px' }}>
-                  Tất cả các vụ việc đã được giải quyết hoặc chưa có khiếu nại phát sinh.
+                  Tất cả yêu cầu đổi trả &amp; khiếu nại đã được xử lý hoàn tất.
                 </div>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {filteredDisputes.map((disp) => {
                   const isPending = disp.status === 'ARBITRATION_PENDING' || disp.status === 'UNDER_REVIEW';
+                  const dispKey = disp.disputeId || disp.id;
                   return (
                     <div
-                      key={disp.id}
+                      key={dispKey}
                       style={{
                         padding: '16px',
                         borderRadius: '14px',
@@ -388,8 +389,8 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815' }}>{disp.id}</span>
-                          <span style={{ fontSize: '11px', color: '#64748B' }}>Mã đơn: <strong>{disp.orderId}</strong></span>
+                          <span style={{ fontSize: '13px', fontWeight: 800, color: '#1C1815' }}>{dispKey}</span>
+                          <span style={{ fontSize: '11px', color: '#64748B' }}>Mã đơn: <strong>{disp.orderId || disp.subOrderId}</strong></span>
                           <span style={{ fontSize: '11px', color: '#64748B' }}>Gian hàng: <strong>{disp.shopName || disp.sellerStore}</strong></span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -406,31 +407,31 @@ export function AdminOrderDisputeViews({ subTab = 'orders', onAddToast }) {
                               color: '#fff'
                             }}
                           >
-                            {isPending ? 'CHỜ PHÁN QUYẾT' : disp.status}
+                            {isPending ? 'CHỜ XỬ LÝ' : disp.status === 'REFUNDED_TO_BUYER' ? 'ĐÃ HOÀN TIỀN KHÁCH' : 'ĐÃ GIẢI NGÂN SHOP'}
                           </span>
                         </div>
                       </div>
 
                       <div style={{ fontSize: '12px', color: '#334155', background: '#fff', padding: '10px 12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                        <div><strong>Lý do khiếu nại:</strong> {disp.reason || disp.claimReason || 'Khách báo bao bì có dấu hiệu bị cạy mở / nghi ngờ hàng giả'}</div>
-                        <div style={{ marginTop: '4px', color: '#64748B' }}><strong>Người mua:</strong> {disp.buyerName || 'Nguyễn Thu Trang'} | <strong>Bằng chứng:</strong> Ảnh chụp mã vạch & video unbox niêm phong</div>
+                        <div><strong>Lý do yêu cầu:</strong> {disp.reason || disp.claimReason || 'Khách báo bao bì có dấu hiệu bị cạy mở / nghi ngờ hàng giả'}</div>
+                        <div style={{ marginTop: '4px', color: '#64748B' }}><strong>Người mua:</strong> {disp.buyerName || 'Nguyễn Thu Trang'} | <strong>Chứng từ:</strong> {disp.evidenceMedia || 'Ảnh chụp mã vạch & video unbox niêm phong'}</div>
                       </div>
 
                       {isPending && (
                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '4px' }}>
                           <button
-                            onClick={() => handleResolveDispute(disp.id, 'REFUNDED_TO_BUYER')}
+                            onClick={() => handleResolveDispute(dispKey, 'REFUNDED_TO_BUYER')}
                             className="btn-pill-primary"
                             style={{ fontSize: '12px', padding: '8px 18px', background: '#DC2626' }}
                           >
-                            ✓ Phán quyết: Hoàn tiền cho Khách
+                            ✓ Duyệt Hoàn Tiền Cho Khách
                           </button>
                           <button
-                            onClick={() => handleResolveDispute(disp.id, 'SETTLED_TO_SELLER')}
+                            onClick={() => handleResolveDispute(dispKey, 'SETTLED_TO_SELLER')}
                             className="btn-pill-soft"
                             style={{ fontSize: '12px', padding: '8px 18px', background: '#fff', border: '1px solid #CBD5E1', color: '#166534', fontWeight: 750 }}
                           >
-                            ✓ Phán quyết: Bảo vệ Shop (Giải ngân)
+                            ✓ Từ Chối Hoàn — Giải Ngân Cho Shop
                           </button>
                         </div>
                       )}

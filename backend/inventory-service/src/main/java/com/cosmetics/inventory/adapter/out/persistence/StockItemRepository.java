@@ -1,9 +1,11 @@
 package com.cosmetics.inventory.adapter.out.persistence;
 
+import io.smallrye.mutiny.converters.multi.MultiReactorConverters;
 import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import io.vertx.mutiny.pgclient.PgPool;
 import io.vertx.mutiny.sqlclient.Tuple;
 import jakarta.enterprise.context.ApplicationScoped;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @ApplicationScoped
@@ -65,5 +67,20 @@ public class StockItemRepository {
                 .execute(Tuple.of(item.getSkuCode(), item.getProductId(), item.getShopId(), item.getOnHand(), item.getReserved()))
                 .map(rows -> item)
                 .convert().with(UniReactorConverters.toMono());
+    }
+
+    public Flux<StockItemEntity> findLowStock(int threshold) {
+        String sql = "SELECT sku_code, product_id, shop_id, on_hand, reserved FROM stock_items WHERE (on_hand - reserved) < $1 ORDER BY (on_hand - reserved) ASC";
+        return pgPool.preparedQuery(sql)
+                .execute(Tuple.of(threshold))
+                .onItem().transformToMulti(rows -> io.smallrye.mutiny.Multi.createFrom().iterable(rows))
+                .map(row -> new StockItemEntity(
+                        row.getString("sku_code"),
+                        row.getString("product_id"),
+                        row.getUUID("shop_id"),
+                        row.getInteger("on_hand"),
+                        row.getInteger("reserved")
+                ))
+                .convert().with(MultiReactorConverters.toFlux());
     }
 }

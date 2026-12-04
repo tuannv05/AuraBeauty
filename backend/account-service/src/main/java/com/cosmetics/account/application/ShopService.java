@@ -103,6 +103,10 @@ public class ShopService {
         return shopRepository.findByStatus("PENDING").map(this::toDto);
     }
 
+    public Flux<ShopResponseDto> getAllShops() {
+        return shopRepository.findAllOrderByCreatedAtDesc().map(this::toDto);
+    }
+
     private ShopResponseDto toDto(ShopEntity s) {
         return new ShopResponseDto(
                 s.getId(),

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, TrendingUp, Tag, PlusCircle, CheckCircle2, ShoppingBag } from 'lucide-react';
+import { toast } from 'sonner';
 import GraphCanvas from './GraphCanvas';
 
 /**
@@ -73,7 +74,7 @@ export default function SellerProductSynergyGraph({ onAddToast }) {
     if (onAddToast) {
       onAddToast(`Đã tạo chiến dịch Mua Kèm Deal Sốc cho "${combo.title}" thành công!`, 'success');
     } else {
-      alert(`Đã kích hoạt combo: ${combo.title}`);
+      toast.success(`Đã kích hoạt combo: ${combo.title}`);
     }
   };
 

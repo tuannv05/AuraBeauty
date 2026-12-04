@@ -8,6 +8,8 @@ import io.smallrye.mutiny.converters.uni.UniReactorConverters;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
+import java.util.List;
+
 @Path("/api/inventory")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -16,6 +18,15 @@ public class InventoryController {
 
     public InventoryController(InventoryService inventoryService) {
         this.inventoryService = inventoryService;
+    }
+
+    @GET
+    @Path("/alerts")
+    public Uni<ApiResponse<List<StockItemEntity>>> getLowStockAlerts(
+            @QueryParam("threshold") @DefaultValue("15") int threshold
+    ) {
+        return Uni.createFrom().converter(UniReactorConverters.fromMono(), inventoryService.getLowStockAlerts(threshold).collectList())
+                .map(ApiResponse::ok);
     }
 
     @GET

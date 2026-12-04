@@ -31,4 +31,7 @@ test-output/
 # Temporary Scratch Files & Test scripts
 scratch/
 frontend/test-*.mjs
-.superpowers/sdd/test-*.mjs
+.superpowers/
+*.dump
+*.dumpstream
+backend/*/src/main/resources/application.yml

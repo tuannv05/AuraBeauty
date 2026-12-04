@@ -31,14 +31,9 @@ export function resolveProductImage(img, category = '') {
   if (img.startsWith('http://') || img.startsWith('https://')) {
     return img;
   }
-  // If local path doesn't load or is a placeholder, provide a gorgeous beauty photo
+  // Preserve real local product images under /products/
   if (img.startsWith('/products/') || img.startsWith('products/')) {
-    const catUpper = (category || '').toUpperCase();
-    if (catUpper.includes('BLUSH')) return CATEGORY_FALLBACK_IMAGES.BLUSH;
-    if (catUpper.includes('EYESHADOW')) return CATEGORY_FALLBACK_IMAGES.EYESHADOW;
-    if (catUpper.includes('LIPSTICK') || catUpper.includes('SON')) return CATEGORY_FALLBACK_IMAGES.LIPSTICK;
-    if (catUpper.includes('SUN') || catUpper.includes('NẮNG')) return CATEGORY_FALLBACK_IMAGES.SUNSCREEN;
-    return img;
+    return img.startsWith('/') ? img : `/${img}`;
   }
   return img;
 }

@@ -110,7 +110,11 @@ export default function InciQuickModal({
 
               {/* Active Ingredients Concise List */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {profile.actives.map((act, i) => (
+                {profile.actives.length === 0 ? (
+                  <div style={{ padding: '12px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', fontSize: '12.5px', color: '#475569' }}>
+                    {profile.emptyNote || 'Chưa công bố hoạt chất chi tiết.'}
+                  </div>
+                ) : profile.actives.map((act, i) => (
                   <div
                     key={i}
                     style={{

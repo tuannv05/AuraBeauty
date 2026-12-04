@@ -59,6 +59,10 @@ public class InventoryService {
                 });
     }
 
+    public Flux<StockItemEntity> getLowStockAlerts(int threshold) {
+        return stockItemRepository.findLowStock(Math.max(1, threshold));
+    }
+
     @Transactional
     public Mono<Void> processOrderPlaced(UUID eventId, OrderPlacedPayload payload) {
         return processedEventRepository.existsById(eventId)

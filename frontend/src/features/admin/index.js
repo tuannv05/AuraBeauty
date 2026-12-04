@@ -1,4 +1,7 @@
 export { default as AdminDashboardView, WidgetErrorBoundary } from './AdminDashboardView';
+export { AdminBiAnalyticsView } from './AdminBiAnalyticsView';
+export { AdminRbacUsersView } from './AdminRbacUsersView';
+export { AdminCampaignsView } from './AdminCampaignsView';
 export { AdminOrderDisputeViews } from './AdminOrderDisputeViews';
 export { AdminSellerLedgerViews } from './AdminSellerLedgerViews';
 export { AdminCatalogModerationViews } from './AdminCatalogModerationViews';

@@ -143,7 +143,7 @@ export default function RichChatMessage({
                 gap: '3px'
               }}
             >
-              <CheckCircle2 size={10} /> RAG Verified
+              <CheckCircle2 size={10} /> Đã kiểm chứng INCI
             </span>
           </div>
 

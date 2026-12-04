@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, Component } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  TrendingUp, TrendingDown, DollarSign, ShoppingBag, Scale, Store,
+  TrendingUp, TrendingDown, DollarSign, ShoppingBag, RotateCcw, Store,
   Package, ShieldAlert, AlertTriangle, RefreshCw, CheckCircle2,
   ArrowUpRight, Clock, Award, Activity, Server, Eye, ExternalLink,
-  ChevronRight, Sparkles, Filter, ShieldCheck, Check, X, Info
+  ChevronRight, Sparkles, Filter, ShieldCheck, Check, X, Info,
+  Presentation, Download, FileText, Sliders, Megaphone
 } from 'lucide-react';
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip,
@@ -16,6 +17,8 @@ import {
   formatCurrency
 } from './adminMockData';
 import { crossZoneSync } from '../../lib/crossZoneSync';
+import { buildLocalAdminBiAnalytics, fetchAdminAnalytics } from '../../lib/analyticsService';
+import { exportToCsv, exportExecutivePdfReport } from '../../lib/reportExporter';
 import { NumberTicker, AnimatedBadge, MotionCard, SpringButton } from '../../components/ui';
 
 /**
@@ -148,19 +151,27 @@ const CustomBarTooltip = ({ active, payload }) => {
   return null;
 };
 
-export default function AdminDashboardView({ onNavigateTab }) {
+export default function AdminDashboardView({ onNavigateTab, onOpenPresentation, onOpenBroadcast, onAddToast }) {
   const [period, setPeriod] = useState('7d');
   const [simulatedState, setSimulatedState] = useState('data'); // 'data' | 'loading' | 'empty' | 'error'
+  const [showDiagnostics, setShowDiagnostics] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [analytics, setAnalytics] = useState(() => getAdminAnalytics('7d'));
+  const [analytics, setAnalytics] = useState(() => buildLocalAdminBiAnalytics('7d'));
+  const [assignments, setAssignments] = useState(() => crossZoneSync.getAssignments());
 
-  // Subscribe to reactive crossZoneSync
+  // Subscribe to reactive crossZoneSync + Hybrid API
   useEffect(() => {
+    let active = true;
+    fetchAdminAnalytics(period).then((res) => {
+      if (active) setAnalytics(res);
+    });
     const syncData = () => {
-      setAnalytics(getAdminAnalytics(period));
+      setAnalytics(buildLocalAdminBiAnalytics(period));
+      setAssignments(crossZoneSync.getAssignments());
     };
     const unsubscribe = crossZoneSync?.subscribe ? crossZoneSync.subscribe(syncData) : () => {};
     return () => {
+      active = false;
       if (typeof unsubscribe === 'function') unsubscribe();
     };
   }, [period]);
@@ -168,18 +179,58 @@ export default function AdminDashboardView({ onNavigateTab }) {
   const handlePeriodChange = (newPeriod) => {
     setPeriod(newPeriod);
     setIsRefreshing(true);
-    setTimeout(() => {
-      setAnalytics(getAdminAnalytics(newPeriod));
+    fetchAdminAnalytics(newPeriod).then((res) => {
+      setAnalytics(res);
       setIsRefreshing(false);
-    }, 200);
+    });
   };
 
   const handleManualRefresh = () => {
     setIsRefreshing(true);
-    setTimeout(() => {
-      setAnalytics(getAdminAnalytics(period));
+    fetchAdminAnalytics(period).then((res) => {
+      setAnalytics(res);
       setIsRefreshing(false);
-    }, 350);
+    });
+  };
+
+  const handleAssignQueue = (queueKey, assignee) => {
+    const next = crossZoneSync.assignTask(queueKey, assignee);
+    setAssignments(next);
+    onAddToast?.({ type: 'success', message: `Đã điều phối hàng đợi cho ${assignee}` });
+  };
+
+  const handleExportOverviewCsv = () => {
+    const label = PERIOD_PRESETS.find((p) => p.id === period)?.label || period;
+    exportToCsv(
+      `aura-admin-overview-${period}.csv`,
+      ['Mốc thời gian', 'Tổng GMV (VND)', 'Hoa hồng Sàn 10% (VND)', 'Công nợ Seller 90% (VND)', 'Số đơn'],
+      analytics.timeSeries.map((t) => [t.label, t.gmv, t.platformRevenue, t.sellerPayout, t.orders])
+    );
+    onAddToast?.({ type: 'success', message: `Đã xuất báo cáo tổng quan sàn (${label}) sang CSV.` });
+  };
+
+  const handleExportOverviewPdf = () => {
+    const label = PERIOD_PRESETS.find((p) => p.id === period)?.label || period;
+    const ok = exportExecutivePdfReport({
+      title: 'Báo Cáo Điều Hành Tổng Quan Sàn — Aura Beauty Mall',
+      subtitle: 'Hội tụ GMV, Hoa hồng Sổ cái kép 10/90, Trung tâm Xử lý Khiếu nại & Hoàn tiền & Hạ tầng 7 Microservices',
+      periodLabel: label,
+      scopeLabel: 'Toàn Sàn Aura Beauty Mall',
+      kpis: [
+        { label: 'Tổng GMV', value: analytics.kpis.gmv.formatted, delta: analytics.kpis.gmv.delta },
+        { label: 'Doanh thu Sàn (10%)', value: analytics.kpis.platformRevenue.formatted, delta: analytics.kpis.platformRevenue.delta },
+        { label: 'Đơn đang xử lý', value: `${analytics.kpis.activeOrders.value} kiện`, delta: analytics.kpis.activeOrders.delta },
+        { label: 'AOV trung bình', value: analytics.kpis.aov.formatted, delta: analytics.kpis.aov.delta }
+      ],
+      tables: [
+        {
+          title: 'Top 5 Gian Hàng Đóng Góp GMV Cao Nhất',
+          headers: ['Hạng', 'Gian hàng', 'Đơn', 'Tổng GMV', 'Hoa hồng 10%', 'Đánh giá'],
+          rows: analytics.topSellers.map((s) => [s.rank, s.name, s.orders, formatCurrency(s.gmv), formatCurrency(s.commissionPaid), `★ ${s.rating}`])
+        }
+      ]
+    });
+    if (!ok) onAddToast?.({ type: 'warning', message: 'Vui lòng cho phép popup trình duyệt để lưu PDF.' });
   };
 
   const kpis = analytics.kpis;
@@ -526,31 +577,66 @@ export default function AdminDashboardView({ onNavigateTab }) {
           </div>
         </div>
 
-        {/* Right Action Bar: State Switcher + Refresh Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          {/* Simulated 4-State UI Switcher */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#F8FAFC', padding: '3px 8px', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#94A3B8' }}>TEST UI:</span>
-            {['data', 'loading', 'empty', 'error'].map((st) => (
-              <button
-                key={st}
-                onClick={() => setSimulatedState(st)}
-                title={`Kiểm thử trạng thái ${st.toUpperCase()}`}
-                style={{
-                  padding: '3px 8px',
-                  borderRadius: '6px',
-                  fontSize: '10.5px',
-                  fontWeight: simulatedState === st ? 800 : 600,
-                  border: simulatedState === st ? '1px solid #E56B85' : '1px solid transparent',
-                  background: simulatedState === st ? '#FCE8EC' : 'transparent',
-                  color: simulatedState === st ? '#E56B85' : '#64748B',
-                  cursor: 'pointer'
-                }}
-              >
-                {st.toUpperCase()}
-              </button>
-            ))}
-          </div>
+        {/* Right Action Bar: Presentation + Export + Broadcast + Diagnostics */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', position: 'relative' }}>
+          <span
+            style={{
+              fontSize: '10.5px',
+              fontWeight: 800,
+              padding: '4px 10px',
+              borderRadius: '9999px',
+              background: analytics.source === 'LIVE_API' ? '#ECFDF5' : '#F8FAFC',
+              color: analytics.source === 'LIVE_API' ? '#059669' : '#64748B',
+              border: analytics.source === 'LIVE_API' ? '1px solid #A7F3D0' : '1px solid #E2E8F0'
+            }}
+          >
+            ● {analytics.source === 'LIVE_API' ? 'Live API' : 'Local Sync'}
+          </span>
+
+          <button
+            onClick={() => onOpenPresentation?.({ period, analytics })}
+            style={{
+              padding: '7px 14px',
+              borderRadius: '10px',
+              fontSize: '12px',
+              fontWeight: 800,
+              border: 'none',
+              background: 'linear-gradient(135deg, #1C1815 0%, #334155 100%)',
+              color: '#fff',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <Presentation size={14} /> Trình Chiếu
+          </button>
+
+          <button
+            onClick={handleExportOverviewCsv}
+            className="btn-pill-soft"
+            style={{ padding: '7px 12px', fontSize: '11.5px', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '5px', background: '#fff', border: '1px solid #F6D8DF', color: '#334155' }}
+          >
+            <Download size={13} /> CSV
+          </button>
+
+          <button
+            onClick={handleExportOverviewPdf}
+            className="btn-pill-soft"
+            style={{ padding: '7px 12px', fontSize: '11.5px', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '5px', background: '#fff', border: '1px solid #F6D8DF', color: '#334155' }}
+          >
+            <FileText size={13} /> PDF
+          </button>
+
+          {onOpenBroadcast && (
+            <button
+              onClick={onOpenBroadcast}
+              className="btn-pill-soft"
+              style={{ padding: '7px 12px', fontSize: '11.5px', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '5px', background: '#FCE8EC', border: '1px solid #F6D8DF', color: '#E56B85' }}
+            >
+              <Megaphone size={13} /> Phát Thông Báo
+            </button>
+          )}
 
           {/* Sync / Refresh Button */}
           <button
@@ -558,20 +644,80 @@ export default function AdminDashboardView({ onNavigateTab }) {
             disabled={isRefreshing}
             className="btn-pill-soft"
             style={{
-              padding: '8px 14px',
-              fontSize: '12px',
+              padding: '7px 12px',
+              fontSize: '11.5px',
               fontWeight: 700,
               display: 'flex',
               alignItems: 'center',
-              gap: '6px',
+              gap: '5px',
               background: '#fff',
               border: '1px solid #F6D8DF',
               color: '#1C1815'
             }}
           >
             <RefreshCw size={13} className={isRefreshing ? 'animate-spin text-[#E56B85]' : 'text-[#64748B]'} />
-            <span>Làm mới sàn</span>
+            <span>Làm mới</span>
           </button>
+
+          {/* Collapsible UI State Diagnostics (Hidden from main executive bar) */}
+          <button
+            onClick={() => setShowDiagnostics((v) => !v)}
+            title="Chẩn đoán 4 trạng thái UI"
+            style={{
+              padding: '7px',
+              borderRadius: '10px',
+              border: '1px solid #E2E8F0',
+              background: showDiagnostics ? '#FCE8EC' : '#F8FAFC',
+              color: showDiagnostics ? '#E56B85' : '#64748B',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center'
+            }}
+          >
+            <Sliders size={14} />
+          </button>
+
+          {showDiagnostics && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: '42px',
+                zIndex: 40,
+                background: '#fff',
+                border: '1px solid #E2E8F0',
+                borderRadius: '12px',
+                padding: '8px 10px',
+                boxShadow: '0 10px 25px rgba(15,23,42,0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#94A3B8' }}>CHẨN ĐOÁN UI:</span>
+              {['data', 'loading', 'empty', 'error'].map((st) => (
+                <button
+                  key={st}
+                  onClick={() => {
+                    setSimulatedState(st);
+                    setShowDiagnostics(false);
+                  }}
+                  style={{
+                    padding: '3px 8px',
+                    borderRadius: '6px',
+                    fontSize: '10.5px',
+                    fontWeight: simulatedState === st ? 800 : 600,
+                    border: simulatedState === st ? '1px solid #E56B85' : '1px solid #E2E8F0',
+                    background: simulatedState === st ? '#FCE8EC' : '#fff',
+                    color: simulatedState === st ? '#E56B85' : '#64748B',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {st.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -682,7 +828,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
             </div>
           </div>
 
-          {/* Card 5: Pending Disputes (Arbitration) */}
+          {/* Card 5: Pending Claims & Refunds */}
           <div
             onClick={() => onNavigateTab && onNavigateTab('disputes')}
             className="aura-glass-panel"
@@ -697,15 +843,15 @@ export default function AdminDashboardView({ onNavigateTab }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '12px', fontWeight: 700, color: kpis.pendingDisputes.value > 0 ? '#991B1B' : '#64748B' }}>
-                TRANH CHẤP CHỜ TRỌNG TÀI
+                KHIẾU NẠI &amp; HOÀN TIỀN CHỜ XỬ LÝ
               </span>
-              <Scale size={14} style={{ color: kpis.pendingDisputes.value > 0 ? '#DC2626' : '#64748B' }} />
+              <RotateCcw size={14} style={{ color: kpis.pendingDisputes.value > 0 ? '#DC2626' : '#64748B' }} />
             </div>
             <div style={{ fontSize: '22px', fontWeight: 850, color: kpis.pendingDisputes.value > 0 ? '#DC2626' : '#1C1815' }}>
-              <NumberTicker value={kpis.pendingDisputes.value} /> <span style={{ fontSize: '14px', fontWeight: 600 }}>vụ việc</span>
+              <NumberTicker value={kpis.pendingDisputes.value} /> <span style={{ fontSize: '14px', fontWeight: 600 }}>yêu cầu</span>
             </div>
             <div style={{ fontSize: '11px', color: kpis.pendingDisputes.value > 0 ? '#B91C1C' : '#94A3B8', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Clock size={11} /> SLA xử lý: &lt; {kpis.pendingDisputes.urgentSlaHours}h (Click để phán quyết)
+              <Clock size={11} /> SLA xử lý: &lt; {kpis.pendingDisputes.urgentSlaHours}h (Bấm để xử lý ngay)
             </div>
           </div>
 
@@ -1190,7 +1336,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
             
-            {/* Triage 1: Trọng tài tranh chấp */}
+            {/* Triage 1: Xử lý khiếu nại & hoàn tiền */}
             <div
               style={{
                 padding: '14px 16px',
@@ -1205,14 +1351,26 @@ export default function AdminDashboardView({ onNavigateTab }) {
             >
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 750, color: '#991B1B' }}>TRỌNG TÀI TRANH CHẤP</span>
+                  <span style={{ fontSize: '12px', fontWeight: 750, color: '#991B1B' }}>XỬ LÝ KHIẾU NẠI &amp; HOÀN TIỀN</span>
                   <span style={{ fontSize: '11px', background: '#DC2626', color: '#fff', padding: '2px 7px', borderRadius: '9999px', fontWeight: 800 }}>
                     {analytics.triageCounts.disputes} chờ xử lý
                   </span>
                 </div>
                 <p style={{ fontSize: '11.5px', color: '#7F1D1D', margin: '6px 0 0 0', lineHeight: 1.5 }}>
-                  Khiếu nại đổi trả / hàng giả giữa Buyer & Seller cần phán quyết hoàn tiền Escrow.
+                  Yêu cầu trả hàng, hoàn tiền và khiếu nại đơn hàng giữa Người mua &amp; Gian hàng cần xử lý.
                 </p>
+                <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', color: '#991B1B' }}>
+                  <span>Phụ trách:</span>
+                  <select
+                    value={assignments.disputes || 'ROLE_ADMIN (Tổng Quản Trị)'}
+                    onChange={(e) => handleAssignQueue('disputes', e.target.value)}
+                    style={{ flex: 1, fontSize: '10.5px', padding: '3px 6px', borderRadius: '6px', border: '1px solid #FCA5A5', background: '#fff', color: '#1E293B', fontWeight: 700 }}
+                  >
+                    <option value="ROLE_ADMIN (Tổng Quản Trị)">ROLE_ADMIN (Tổng Quản Trị)</option>
+                    <option value="Lê Thanh (STAFF_AUDITOR)">Lê Thanh (STAFF_AUDITOR)</option>
+                    <option value="Hoàng Minh (STAFF_ACCOUNTANT)">Hoàng Minh (STAFF_ACCOUNTANT)</option>
+                  </select>
+                </div>
               </div>
               <button
                 onClick={() => onNavigateTab && onNavigateTab('disputes')}
@@ -1232,7 +1390,7 @@ export default function AdminDashboardView({ onNavigateTab }) {
                   gap: '6px'
                 }}
               >
-                Vào Tòa Trọng Tài &rarr;
+                Vào Trung Tâm Khiếu Nại &rarr;
               </button>
             </div>
 

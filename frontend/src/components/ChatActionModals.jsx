@@ -263,7 +263,7 @@ export function RefundModal({ isOpen, onClose, onAddToast, prefillReason = 'ALLE
             </h4>
             <p style={{ fontSize: '13px', color: '#64748b', lineHeight: 1.5, marginBottom: '20px' }}>
               Khoản tiền của đơn <strong>{code}</strong> đã được khóa tại tài khoản <strong>Escrow Holding</strong>.
-              Đội ngũ Trọng Tài Sàn Aura Mall sẽ đối soát và giải ngân hoàn 100% về ví của bạn trong vòng 24 giờ.
+              Bộ phận Xử lý Khiếu nại &amp; Hoàn tiền Aura Mall sẽ đối soát và giải ngân hoàn 100% về ví của bạn trong vòng 24 giờ.
             </p>
             <button
               onClick={onClose}
