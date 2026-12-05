@@ -178,6 +178,7 @@ export default function CatalogView({
   const [gridCols, setGridCols] = useState(4); // 4 | 3 | 1 (list)
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [quickActiveFilter, setQuickActiveFilter] = useState('all');
+  const [activeScopeGlobal, setActiveScopeGlobal] = useState(false);
   const [inciModalProduct, setInciModalProduct] = useState(null);
 
   // Helper trích xuất hoạt chất khoa học cho Apothecary Lab mode
@@ -312,6 +313,8 @@ export default function CatalogView({
     setMinRating(0);
     setOnlyInStock(false);
     setOnlyDiscount(false);
+    setQuickActiveFilter('all');
+    setActiveScopeGlobal(false);
     setBrandSearch('');
     setCurrentPage(1);
   }, [initialCategory, initialSearch, initialBrand]);
@@ -364,9 +367,37 @@ export default function CatalogView({
     return amount.toLocaleString('vi-VN') + '\u00A0đ';
   };
 
-  // Multi-facet filtering logic dựa trên categoryPool
+  const baseActiveKeyMap = useMemo(() => {
+    const map = new Map();
+    baseCatalog.forEach((p) => {
+      const profile = analyzeProductInci(p);
+      map.set(p.id, new Set(profile.actives.map((a) => a.key)));
+    });
+    return map;
+  }, [baseCatalog]);
+
+  const { categoryActiveCounts, globalActiveCounts } = useMemo(() => {
+    const catCounts = { all: categoryPool.length };
+    const glbCounts = { all: baseCatalog.length };
+    QUICK_ACTIVE_FILTERS.forEach((af) => {
+      if (af.id === 'all') return;
+      catCounts[af.id] = categoryPool.filter((p) => baseActiveKeyMap.get(p.id)?.has(af.id)).length;
+      glbCounts[af.id] = baseCatalog.filter((p) => baseActiveKeyMap.get(p.id)?.has(af.id)).length;
+    });
+    return { categoryActiveCounts: catCounts, globalActiveCounts: glbCounts };
+  }, [categoryPool, baseCatalog, baseActiveKeyMap]);
+
+  const shouldUseGlobalActivePool = useMemo(() => {
+    if (curationMode !== 'apothecary' || quickActiveFilter === 'all') return false;
+    const catCount = categoryActiveCounts[quickActiveFilter] || 0;
+    const glbCount = globalActiveCounts[quickActiveFilter] || 0;
+    return activeScopeGlobal || (catCount === 0 && glbCount > 0);
+  }, [curationMode, quickActiveFilter, activeScopeGlobal, categoryActiveCounts, globalActiveCounts]);
+
+  // Multi-facet filtering logic dựa trên categoryPool (hoặc toàn sàn khi soi hoạt chất không có trong danh mục hiện tại)
   const filteredProducts = useMemo(() => {
-    return categoryPool.filter((p) => {
+    const sourcePool = shouldUseGlobalActivePool ? baseCatalog : categoryPool;
+    return sourcePool.filter((p) => {
       // Brand Filter
       if (selectedBrands.length > 0 && !selectedBrands.some((sb) => isSameBrand(sb, p.brand))) {
         return false;
@@ -432,12 +463,9 @@ export default function CatalogView({
       }
 
       // Quick Active Filter (Chế độ Soi hoạt chất)
-      if (curationMode === 'apothecary') {
-        const profile = analyzeProductInci(p);
-        if (!profile.hasVerifiedIngredientEvidence) {
-          return false;
-        }
-        if (quickActiveFilter !== 'all' && !profile.actives.some((a) => a.key === quickActiveFilter)) {
+      if (curationMode === 'apothecary' && quickActiveFilter !== 'all') {
+        const keySet = baseActiveKeyMap.get(p.id);
+        if (!keySet || !keySet.has(quickActiveFilter)) {
           return false;
         }
       }
@@ -458,7 +486,8 @@ export default function CatalogView({
       return 0; // Default popular
     });
   }, [
-    categoryPool, selectedBrands, selectedPriceRange,
+    categoryPool, baseCatalog, baseActiveKeyMap, shouldUseGlobalActivePool,
+    selectedBrands, selectedPriceRange,
     selectedSkinTypes, selectedConcerns, selectedOrigins,
     selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating,
     onlyInStock, onlyDiscount, sortBy, curationMode, quickActiveFilter
@@ -467,7 +496,7 @@ export default function CatalogView({
   // Reset page to 1 when filters change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [initialCategory, initialSearch, selectedBrands, selectedPriceRange, selectedSkinTypes, selectedConcerns, selectedOrigins, selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating, onlyInStock, onlyDiscount, sortBy, activeSubChip, quickActiveFilter]);
+  }, [initialCategory, initialSearch, selectedBrands, selectedPriceRange, selectedSkinTypes, selectedConcerns, selectedOrigins, selectedActiveGroups, selectedSafetyBadges, selectedTextures, minRating, onlyInStock, onlyDiscount, sortBy, activeSubChip, quickActiveFilter, activeScopeGlobal]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const paginatedProducts = useMemo(() => {
@@ -488,6 +517,8 @@ export default function CatalogView({
     (onlyInStock ? 1 : 0) +
     (onlyDiscount ? 1 : 0);
 
+  const hasAnyDetailedFilter = activeFiltersCount > 0 || brandSearch.trim().length > 0;
+
   const handleClearAllFilters = () => {
     setSelectedBrands([]);
     setSelectedPriceRange(QUICK_PRICES[0]);
@@ -501,6 +532,9 @@ export default function CatalogView({
     setOnlyInStock(false);
     setOnlyDiscount(false);
     setQuickActiveFilter('all');
+    setActiveScopeGlobal(false);
+    setBrandSearch('');
+    setCurrentPage(1);
   };
 
   return (
@@ -542,17 +576,17 @@ export default function CatalogView({
         </nav>
       </div>
 
-      {/* 3.1.2 Category Banner with SEO Expander */}
+      {/* 3.1.2 Category Banner */}
       <div
         className="squircle-card"
         style={{
-          padding: '24px 28px',
+          padding: '18px 24px',
           background: 'var(--canvas-soft)',
           marginBottom: '20px',
           position: 'relative'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 0, flexWrap: 'wrap' }}>
           <h2 style={{ fontSize: '26px', fontWeight: 750, letterSpacing: '-0.01em', margin: 0 }}>
             {currentSubmenuMeta?.banner?.title || (initialSearch ? `Kết quả tìm kiếm cho "${initialSearch}"` : initialCategory || 'Danh Mục Mỹ Phẩm & Chăm Sóc Da')}
           </h2>
@@ -914,15 +948,35 @@ export default function CatalogView({
           className="desktop-filter-sidebar custom-scrollbar"
         >
           <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline-soft)', borderRadius: 'var(--radius-md)', padding: '20px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-              <h4 style={{ fontSize: '15px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', gap: '8px' }}>
+              <h4 style={{ fontSize: '15px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', margin: 0 }}>
                 <Filter size={16} /> Bộ Lọc Chi Tiết
               </h4>
-              {activeFiltersCount > 0 && (
-                <button onClick={handleClearAllFilters} style={{ fontSize: '11px', color: 'var(--text-muted)', textDecoration: 'underline' }}>
-                  Đặt lại
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={handleClearAllFilters}
+                disabled={!hasAnyDetailedFilter}
+                title="Xóa tất cả thuộc tính đã chọn trên bộ lọc chi tiết"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '4px 10px',
+                  borderRadius: '9999px',
+                  fontSize: '11px',
+                  fontWeight: hasAnyDetailedFilter ? 700 : 600,
+                  border: hasAnyDetailedFilter ? '1px solid #FECACA' : '1px solid var(--hairline-soft)',
+                  background: hasAnyDetailedFilter ? '#FEF2F2' : 'var(--canvas-soft)',
+                  color: hasAnyDetailedFilter ? '#DC2626' : 'var(--text-muted)',
+                  opacity: hasAnyDetailedFilter ? 1 : 0.45,
+                  cursor: hasAnyDetailedFilter ? 'pointer' : 'not-allowed',
+                  transition: 'all 150ms ease',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <RotateCcw size={12} />
+                <span>{activeFiltersCount > 0 ? `Xóa tất cả (${activeFiltersCount})` : 'Xóa tất cả'}</span>
+              </button>
             </div>
 
             {/* Filter Group: Thương hiệu */}
@@ -1121,6 +1175,45 @@ export default function CatalogView({
                 </label>
               </div>
             </div>
+
+            {/* Sticky Bottom Clear-All Action */}
+            <div
+              style={{
+                position: 'sticky',
+                bottom: '-20px',
+                background: 'var(--canvas)',
+                borderTop: '1px solid var(--hairline-soft)',
+                paddingTop: '12px',
+                paddingBottom: '4px',
+                marginTop: '18px'
+              }}
+            >
+              <button
+                type="button"
+                onClick={handleClearAllFilters}
+                disabled={!hasAnyDetailedFilter}
+                style={{
+                  width: '100%',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  padding: '9px 14px',
+                  borderRadius: '9999px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  border: hasAnyDetailedFilter ? '1px solid #FECACA' : '1px solid var(--hairline-soft)',
+                  background: hasAnyDetailedFilter ? '#FEF2F2' : 'var(--canvas-soft)',
+                  color: hasAnyDetailedFilter ? '#DC2626' : 'var(--text-muted)',
+                  opacity: hasAnyDetailedFilter ? 1 : 0.5,
+                  cursor: hasAnyDetailedFilter ? 'pointer' : 'not-allowed',
+                  transition: 'all 150ms ease'
+                }}
+              >
+                <RotateCcw size={13} />
+                <span>{activeFiltersCount > 0 ? `Xóa tất cả bộ lọc (${activeFiltersCount})` : 'Xóa tất cả bộ lọc'}</span>
+              </button>
+            </div>
           </div>
         </aside>
 
@@ -1128,45 +1221,123 @@ export default function CatalogView({
         <div style={{ flex: 1, minWidth: 0 }}>
           {/* Thanh Lọc Nhanh Theo Hoạt Chất (chỉ hiện trong chế độ Soi hoạt chất) */}
           {curationMode === 'apothecary' && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexWrap: 'wrap',
-                padding: '10px 14px',
-                marginBottom: '16px',
-                background: '#F0FDFA',
-                border: '1px solid #99F6E4',
-                borderRadius: '14px'
-              }}
-            >
-              <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#0F766E', display: 'inline-flex', alignItems: 'center', gap: '5px', marginRight: '4px' }}>
-                <FlaskConical size={13} /> Lọc hoạt chất:
-              </span>
-              {QUICK_ACTIVE_FILTERS.map((af) => {
-                const isAct = quickActiveFilter === af.id;
-                return (
+            <div style={{ marginBottom: '16px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  flexWrap: 'wrap',
+                  padding: '10px 14px',
+                  background: '#F0FDFA',
+                  border: '1px solid #99F6E4',
+                  borderRadius: '14px'
+                }}
+              >
+                <span style={{ fontSize: '11.5px', fontWeight: 750, color: '#0F766E', display: 'inline-flex', alignItems: 'center', gap: '5px', marginRight: '4px' }}>
+                  <FlaskConical size={13} /> Lọc hoạt chất:
+                </span>
+                {QUICK_ACTIVE_FILTERS.map((af) => {
+                  const isAct = quickActiveFilter === af.id;
+                  const catCount = categoryActiveCounts[af.id] || 0;
+                  const glbCount = globalActiveCounts[af.id] || 0;
+                  const displayCount = af.id === 'all'
+                    ? (activeScopeGlobal ? baseCatalog.length : categoryPool.length)
+                    : (activeScopeGlobal || catCount === 0 ? glbCount : catCount);
+                  return (
+                    <button
+                      key={af.id}
+                      type="button"
+                      onClick={() => {
+                        setQuickActiveFilter(af.id);
+                        if (af.id === 'all') setActiveScopeGlobal(false);
+                      }}
+                      style={{
+                        padding: '4px 11px',
+                        borderRadius: '9999px',
+                        fontSize: '11.5px',
+                        fontWeight: isAct ? 700 : 550,
+                        border: isAct ? '1px solid #0F766E' : '1px solid #CCFBF1',
+                        background: isAct ? '#0F766E' : '#ffffff',
+                        color: isAct ? '#ffffff' : '#0F766E',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        transition: 'all 150ms ease'
+                      }}
+                    >
+                      <span>{af.label}</span>
+                      <span style={{ fontSize: '10.5px', opacity: isAct ? 0.9 : 0.72 }}>({displayCount})</span>
+                    </button>
+                  );
+                })}
+                {quickActiveFilter !== 'all' && (globalActiveCounts[quickActiveFilter] || 0) > (categoryActiveCounts[quickActiveFilter] || 0) && (categoryActiveCounts[quickActiveFilter] || 0) > 0 && (
                   <button
-                    key={af.id}
                     type="button"
-                    onClick={() => setQuickActiveFilter(af.id)}
+                    onClick={() => setActiveScopeGlobal((prev) => !prev)}
                     style={{
-                      padding: '4px 11px',
+                      marginLeft: 'auto',
+                      padding: '4px 10px',
                       borderRadius: '9999px',
-                      fontSize: '11.5px',
-                      fontWeight: isAct ? 700 : 550,
-                      border: isAct ? '1px solid #0F766E' : '1px solid #CCFBF1',
-                      background: isAct ? '#0F766E' : '#ffffff',
-                      color: isAct ? '#ffffff' : '#0F766E',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      border: '1px dashed #0F766E',
+                      background: activeScopeGlobal ? '#CCFBF1' : '#ffffff',
+                      color: '#0F766E',
                       cursor: 'pointer',
-                      transition: 'all 150ms ease'
+                      whiteSpace: 'nowrap'
                     }}
                   >
-                    {af.label}
+                    {activeScopeGlobal
+                      ? `Thu gọn về danh mục (${categoryActiveCounts[quickActiveFilter]})`
+                      : `Xem tất cả ${globalActiveCounts[quickActiveFilter]} sản phẩm toàn sàn →`}
                   </button>
-                );
-              })}
+                )}
+              </div>
+
+              {quickActiveFilter !== 'all' && shouldUseGlobalActivePool && !activeScopeGlobal && (
+                <div
+                  style={{
+                    marginTop: '8px',
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    background: '#FFFBEB',
+                    border: '1px solid #FDE68A',
+                    fontSize: '12px',
+                    color: '#92400E',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    flexWrap: 'wrap'
+                  }}
+                >
+                  <span>
+                    Danh mục hiện tại không có sản phẩm chứa{' '}
+                    <strong>{QUICK_ACTIVE_FILTERS.find((x) => x.id === quickActiveFilter)?.label}</strong>{' '}
+                    — đang hiển thị <strong>{globalActiveCounts[quickActiveFilter]}</strong> sản phẩm chính hãng trên toàn sàn có thành phần này.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuickActiveFilter('all');
+                      setActiveScopeGlobal(false);
+                    }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#0F766E',
+                      fontWeight: 700,
+                      fontSize: '11.5px',
+                      cursor: 'pointer',
+                      textDecoration: 'underline'
+                    }}
+                  >
+                    Quay lại tất cả
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -1448,7 +1619,20 @@ export default function CatalogView({
 
                         {/* Ingredient names only; no inferred safety or benefit claims */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '12px' }}>
-                          {inciProfile.topActives.map((act, actIdx) => (
+                          {inciProfile.topActives.length === 0 ? (
+                            <div
+                              style={{
+                                background: '#F8FAFC',
+                                border: '1px solid #E2E8F0',
+                                borderRadius: '7px',
+                                padding: '6px 8px',
+                                fontSize: '11px',
+                                color: '#64748B'
+                              }}
+                            >
+                              {inciProfile.emptyNote || 'Chưa công bố hoạt chất chi tiết'}
+                            </div>
+                          ) : inciProfile.topActives.map((act, actIdx) => (
                             <div
                               key={actIdx}
                               style={{
@@ -1773,7 +1957,15 @@ export default function CatalogView({
             </div>
 
             <div style={{ padding: '14px 20px', borderTop: '1px solid var(--hairline)', display: 'flex', gap: '10px' }}>
-              <button onClick={handleClearAllFilters} className="btn-pill-outline" style={{ flex: 1 }}>Xóa lọc</button>
+              <button
+                type="button"
+                onClick={handleClearAllFilters}
+                disabled={!hasAnyDetailedFilter}
+                className="btn-pill-outline"
+                style={{ flex: 1, opacity: hasAnyDetailedFilter ? 1 : 0.5, cursor: hasAnyDetailedFilter ? 'pointer' : 'not-allowed' }}
+              >
+                {activeFiltersCount > 0 ? `Xóa tất cả (${activeFiltersCount})` : 'Xóa tất cả'}
+              </button>
               <button onClick={() => setIsMobileFilterOpen(false)} className="btn-pill-primary" style={{ flex: 1 }}>
                 Xem {filteredProducts.length} sản phẩm
               </button>

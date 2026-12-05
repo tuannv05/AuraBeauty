@@ -769,12 +769,12 @@ input[type="number"] {
   display: inline-flex;
   align-items: center;
   height: 100%;
-  padding: 0 6px;
+  padding: 0 4px;
   background: none;
   border: none;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.085em;
+  letter-spacing: 0.06em;
   color: #26201B;
   cursor: pointer;
   white-space: nowrap;
@@ -784,8 +784,8 @@ input[type="number"] {
 .aura-nav-item::after {
   content: '';
   position: absolute;
-  left: 6px;
-  right: 6px;
+  left: 4px;
+  right: 4px;
   bottom: 0;
   height: 1.5px;
   background: var(--ink);

@@ -12,21 +12,20 @@ export default function QuickViewModal({
   onNextProduct,
   onAddToast
 }) {
-  if (!product) return null;
-
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState(
-    () => product.variants?.[0] || {
-      skuCode: `${product.id}-STD`,
-      name: product.name,
-      price: product.price || 0,
-      originalPrice: product.originalPrice || null,
-      onHand: product.inStock === false ? 0 : 120
+    () => product?.variants?.[0] || {
+      skuCode: `${product?.id || 'ITEM'}-STD`,
+      name: product?.name || '',
+      price: product?.price || 0,
+      originalPrice: product?.originalPrice || null,
+      onHand: product?.inStock === false ? 0 : 120
     }
   );
   const [quantity, setQuantity] = useState(1);
 
   React.useEffect(() => {
+    if (!product) return;
     setActiveImgIdx(0);
     setSelectedVariant(
       product.variants?.[0] || {
@@ -39,6 +38,8 @@ export default function QuickViewModal({
     );
     setQuantity(1);
   }, [product?.id]);
+
+  if (!product) return null;
 
   const images = product.images || [
     'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&auto=format&fit=crop&q=80'

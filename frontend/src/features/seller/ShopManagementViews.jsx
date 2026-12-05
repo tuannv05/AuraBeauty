@@ -247,7 +247,7 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
               Quản Lý Kháng Cáo &amp; Tranh Chấp Sàn ({disputes.length})
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Theo dõi kết quả phán quyết của Tòa Trọng Tài Sàn (Admin Disputes) đối với các đơn hàng bị khiếu nại.
+              Theo dõi tiến độ và kết quả xử lý các yêu cầu khiếu nại, trả hàng hoàn tiền từ Bộ phận Hỗ trợ Sàn.
             </p>
           </div>
         </div>
@@ -263,7 +263,13 @@ export function ShopManagementViews({ subTab = 'profile', currentShop, onAddToas
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-bold text-pink-600">{d.disputeId} • Đơn {d.subOrderId}</span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${d.status === 'ARBITRATION_PENDING' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                    {d.status === 'ARBITRATION_PENDING' ? 'Đang chờ Admin phán quyết' : d.status}
+                    {d.status === 'ARBITRATION_PENDING'
+                      ? 'Đang chờ Sàn xử lý'
+                      : d.status === 'REFUNDED_TO_BUYER'
+                      ? 'Đã hoàn tiền Khách'
+                      : d.status === 'SETTLED_TO_SELLER'
+                      ? 'Đã giải ngân Shop'
+                      : d.status}
                   </span>
                 </div>
                 <div>Khách khiếu nại: <strong>{d.buyerName}</strong> ({d.amount?.toLocaleString('vi-VN')}₫)</div>

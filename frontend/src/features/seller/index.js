@@ -1,3 +1,4 @@
+export { SellerOverviewView } from './SellerOverviewView';
 export { OrderManagementViews } from './OrderManagementViews';
 export { ProductManagementViews } from './ProductManagementViews';
 export { MarketingViews } from './MarketingViews';

@@ -1,4 +1,5 @@
 import { getProductMainCategory } from './searchEngine.js';
+import { resolveVerifiedInciIngredients } from './verifiedInciRegistry.js';
 
 // =========================================================================
 // SMART SUBMENU MAPPER & CURATED DATA ENRICHER
@@ -4384,6 +4385,21 @@ export function getEnrichedCatalog(allProducts = []) {
   });
   const catalog = [...allProducts, ...newNiche];
   catalog.forEach((p) => {
+    p.inciIngredients = resolveVerifiedInciIngredients(p);
+    if (!p.description || p.description.trim().length < 10) {
+      const brandLabel = p.brand ? ` từ thương hiệu ${p.brand}` : '';
+      const catLabel = p.subCategory || p.category || 'chăm sóc sắc đẹp';
+      const verifiedHighlights = Array.isArray(p.inciIngredients)
+        ? p.inciIngredients
+            .map((i) => (typeof i === 'string' ? i : i?.inciName || i?.name || ''))
+            .filter((n) => n && !/^(aqua|water|glycerin)$/i.test(n.trim()))
+            .slice(0, 3)
+        : [];
+      const activeSentence = verifiedHighlights.length > 0
+        ? ` Thành phần tiêu biểu: ${verifiedHighlights.join(', ')}.`
+        : '';
+      p.description = `${p.name}${brandLabel} thuộc dòng ${catLabel} chính hãng tại Aura Beauty Mall.${activeSentence} Phù hợp bổ sung vào chu trình chăm sóc da và cơ thể hằng ngày theo hướng dẫn của nhà sản xuất.`;
+    }
     if (!p.variants || !Array.isArray(p.variants) || p.variants.length === 0) {
       p.variants = [
         {

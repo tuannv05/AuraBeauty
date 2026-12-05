@@ -43,12 +43,18 @@ jobs:
         run: npm --prefix frontend ci
       - name: Frontend API regression tests
         run: npm --prefix frontend test
+      - name: Frontend integrity and INCI audit
+        run: npm --prefix frontend run verify
+      - name: AI Pharmacist conversational benchmark
+        run: npm --prefix frontend run verify:ai
+      - name: AI VTO Studio and Skin Scanner benchmark
+        run: npm --prefix frontend run verify:vto
       - name: Frontend production build
         run: npm --prefix frontend run build
       - name: Bundle service runtimes
         run: |
           mkdir -p infra/test-output
-          tar -cf infra/test-output/runtimes.tar backend/{account-service,catalog-service,inventory-service,order-service,payment-service,api-gateway}/target/quarkus-app
+          tar -cf infra/test-output/runtimes.tar BE-Microservices/{account-service,catalog-service,inventory-service,order-service,payment-service,api-gateway}/target/quarkus-app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: service-runtimes
@@ -60,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: java-test-reports
-          path: backend/**/target/surefire-reports/
+          path: BE-Microservices/**/target/surefire-reports/
           retention-days: 7
 
   roles:

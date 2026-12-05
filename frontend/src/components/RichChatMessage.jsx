@@ -144,8 +144,7 @@ export default function RichChatMessage({
               }}
               title="Đã đối chiếu kiến thức da liễu chuyên môn"
             >
-              <CheckCircle2 size={10} />{' '}
-              Chuẩn Chuyên Môn
+              <CheckCircle2 size={10} /> Đã kiểm chứng INCI
             </span>
           </div>
 

@@ -78,6 +78,7 @@ export default function BuyerZone({
 
   // Beauty-Tech Modals
   const [internalTryOnOpen, setInternalTryOnOpen] = useState(false);
+  const [tryOnVariant, setTryOnVariant] = useState(null);
   const isTryOnOpen = propTryOnOpen !== undefined ? propTryOnOpen : internalTryOnOpen;
   const setIsTryOnOpen = propSetTryOnOpen || setInternalTryOnOpen;
 
@@ -507,6 +508,7 @@ export default function BuyerZone({
               onAddToast({ type: 'warning', message: 'Vui lòng đăng nhập để trải nghiệm thử màu son.' });
               return;
             }
+            setTryOnVariant(v || null);
             if (openModal) openModal('try-on', { product: selectedProduct });
             else setIsTryOnOpen(true);
           }}
@@ -789,11 +791,16 @@ export default function BuyerZone({
       {/* Virtual Try-On AR Modal */}
       <VirtualTryOnModal
         isOpen={isTryOnOpen}
-        onClose={closeModal || (() => setIsTryOnOpen(false))}
+        onClose={() => {
+          setTryOnVariant(null);
+          if (closeModal) closeModal();
+          else setIsTryOnOpen(false);
+        }}
         initialProduct={selectedProduct}
+        initialVariant={tryOnVariant}
         onAddToCart={(item) => {
           handleAddToCart(
-            { id: item.id, name: item.name, shopId: item.shopId, images: [item.image] },
+            { id: item.id, name: item.name, brand: item.brand, shopId: item.shopId, images: [item.image], image: item.image },
             { skuCode: item.variantSku || item.skuCode, sku: item.variantSku, title: item.variantTitle, price: item.price },
             item.quantity
           );

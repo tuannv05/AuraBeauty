@@ -17,12 +17,18 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { MOCK_PRODUCTS } from '../api';
+import { getEnrichedCatalog } from '../lib/submenuCatalogMapper';
+import { buildVerifiedSkincareRoutine, buildDynamicScanReport } from '../lib/skinScannerEngine';
 import { PRESET_MODELS } from '../features/vto/VirtualTryOnModal';
+import { detectFaceInImage, computeCoverCrop } from '../features/vto/engine/faceLandmarkerService';
+import { analyzeFacialSkinZones } from '../features/vto/engine/skinToneDetector';
+
+const ENRICHED_SCANNER_CATALOG = getEnrichedCatalog(MOCK_PRODUCTS);
 
 // Clinical VISIA-Grade Dermatological Diagnostic Profiles for the 3 Standard Studio Models
 const MODEL_DIAGNOSTIC_PROFILES = {
   'model-1-warm': {
-    profileKey: 'oily',
+    profileKey: 'OILY',
     skinScore: 78,
     skinAge: 23,
     skinType: 'Da Hỗn Hợp Thiên Dầu (Oily-Dehydrated)',
@@ -42,14 +48,10 @@ const MODEL_DIAGNOSTIC_PROFILES = {
       { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 74, level: 'Thâm đỏ mới mờ', status: 'warning' },
       { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 92, level: 'Săn chắc tối ưu', status: 'good' }
     ],
-    prescribedRoutine: [
-      { stepLabel: 'Bước 1 • Thanh lọc', product: MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 2 • Đặc trị', product: MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 3 • Phục hồi', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0] }
-    ]
+    prescribedRoutine: buildVerifiedSkincareRoutine('OILY', ENRICHED_SCANNER_CATALOG)
   },
   'model-2-fair': {
-    profileKey: 'sensitive',
+    profileKey: 'SENSITIVE',
     skinScore: 85,
     skinType: 'Da Nhạy Cảm Sáng Màu (Sensitive & Fair)',
     skinAge: 21,
@@ -69,14 +71,10 @@ const MODEL_DIAGNOSTIC_PROFILES = {
       { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 90, level: 'Sáng hồng đều màu', status: 'good' },
       { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 94, level: 'Căng mịn xuất sắc', status: 'good' }
     ],
-    prescribedRoutine: [
-      { stepLabel: 'Bước 1 • Làm dịu', product: MOCK_PRODUCTS[2] || MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 2 • Củng cố B5', product: MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 3 • Khóa ẩm', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[1] }
-    ]
+    prescribedRoutine: buildVerifiedSkincareRoutine('SENSITIVE', ENRICHED_SCANNER_CATALOG)
   },
   'model-3-medium': {
-    profileKey: 'normal',
+    profileKey: 'NORMAL',
     skinScore: 89,
     skinAge: 20,
     summary: 'Cấu trúc hàng rào lipid vững chắc, tỷ lệ dầu-nước lý tưởng. Ưu tiên chống oxy hóa và chống nắng phổ rộng.',
@@ -95,11 +93,7 @@ const MODEL_DIAGNOSTIC_PROFILES = {
       { short: 'Sắc tố', name: 'Sắc tố Melanin', score: 84, level: 'Đều màu sáng khỏe', status: 'good' },
       { short: 'Đàn hồi', name: 'Độ đàn hồi & Collagen', score: 91, level: 'Căng bóng tự nhiên', status: 'good' }
     ],
-    prescribedRoutine: [
-      { stepLabel: 'Bước 1 • Chống oxy hóa', product: MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 2 • Dưỡng sáng', product: MOCK_PRODUCTS[3] || MOCK_PRODUCTS[0] },
-      { stepLabel: 'Bước 3 • Bảo vệ UV', product: MOCK_PRODUCTS[1] || MOCK_PRODUCTS[0] }
-    ]
+    prescribedRoutine: buildVerifiedSkincareRoutine('NORMAL', ENRICHED_SCANNER_CATALOG)
   }
 };
 
@@ -344,26 +338,58 @@ export default function SkinScannerModal({
     setIsCameraActive(false);
   };
 
+  const analyzeCanvasPixelsAndStart = async (offCanvas, offCtx, fallbackProfileKey = 'COMBINATION') => {
+    const faceRes = await detectFaceInImage(offCanvas);
+    const zoneMetrics = analyzeFacialSkinZones(
+      offCtx,
+      faceRes.ok ? faceRes.landmarks : null,
+      offCanvas.width,
+      offCanvas.height
+    );
+    const report = buildDynamicScanReport(
+      zoneMetrics || { profileKey: fallbackProfileKey },
+      ENRICHED_SCANNER_CATALOG
+    );
+    startAnalysis(report);
+  };
+
   const capturePhotoFromVideo = () => {
     if (!videoRef.current) return;
+    const vid = videoRef.current;
+    const vw = vid.videoWidth || 640;
+    const vh = vid.videoHeight || 640;
+    const crop = computeCoverCrop(vw, vh, 560, 560);
     const canvas = document.createElement('canvas');
-    canvas.width = 640;
-    canvas.height = 640;
+    canvas.width = 560;
+    canvas.height = 560;
     const ctx = canvas.getContext('2d');
-    ctx.drawImage(videoRef.current, 0, 0, 640, 640);
+    ctx.drawImage(vid, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, 560, 560);
     setCapturedImage(canvas.toDataURL('image/jpeg'));
     stopCamera();
-    startAnalysis(MODEL_DIAGNOSTIC_PROFILES['model-1-warm']);
+    analyzeCanvasPixelsAndStart(canvas, ctx, 'COMBINATION');
   };
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const url = URL.createObjectURL(file);
-      setCapturedImage(url);
-      stopCamera();
-      startAnalysis(MODEL_DIAGNOSTIC_PROFILES['model-2-fair']);
-    }
+    if (e.target) e.target.value = '';
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setCapturedImage(url);
+    stopCamera();
+
+    const img = new Image();
+    img.onload = () => {
+      const natW = img.naturalWidth || 560;
+      const natH = img.naturalHeight || 560;
+      const crop = computeCoverCrop(natW, natH, 560, 560);
+      const canvas = document.createElement('canvas');
+      canvas.width = 560;
+      canvas.height = 560;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, 560, 560);
+      analyzeCanvasPixelsAndStart(canvas, ctx, 'SENSITIVE');
+    };
+    img.src = url;
   };
 
   const handleSelectModel = (model) => {
@@ -410,11 +436,18 @@ export default function SkinScannerModal({
 
   const handleApplyToSkinProfile = () => {
     if (onUpdateSkinProfile && analysisResult) {
+      const normKey = String(analysisResult.profileKey || 'OILY').toUpperCase();
       onUpdateSkinProfile({
-        skinType: analysisResult.profileKey || 'oily',
+        skinType: normKey,
         concerns: analysisResult.skinConcerns || [],
-        sensitivity: analysisResult.profileKey === 'sensitive' ? 'high' : 'medium',
-        skinScore: analysisResult.skinScore
+        sensitivity: normKey === 'SENSITIVE' ? 'high' : 'medium',
+        skinScore: analysisResult.skinScore,
+        ...(analysisResult.detectedSkin?.hexColor
+          ? {
+              skinToneHex: analysisResult.detectedSkin.hexColor,
+              skinUndertone: analysisResult.detectedSkin.undertone
+            }
+          : {})
       });
     }
     onAddToast?.({

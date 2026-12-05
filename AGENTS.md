@@ -6,8 +6,8 @@
 ---
 
 ## 1. KỶ LUẬT THÉP CLEAN ROOT & ÁNH XẠ THƯ MỤC SPEC KIT (ZERO-BREAKAGE)
-1. **White-list tại Root**: Chỉ chấp nhận `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `pom.xml` (Maven Aggregator bắt buộc), `.gitignore`, `.antigravity/`, và thư mục ẩn `.specify/`.
-2. **CẤM TUYỆT ĐỐI**: Không để file code, file chạy thử (`test.js`, `temp.py`), log, script rác hoặc `.md` lẻ tại root. `README.md` lưu tại `docs/README.md`.
+1. **White-list tại Root**: Chỉ chấp nhận `README.md`, `BACKEND_GUIDE.md`, `.env.example`, `.github/`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `pom.xml` (Maven Aggregator bắt buộc), `.gitignore`, `.antigravity/`, và thư mục ẩn `.specify/`.
+2. **CẤM TUYỆT ĐỐI**: Không để file code, file chạy thử (`test.js`, `temp.py`), log, script rác hoặc `.md` lẻ tại root. Chỉ mục tài liệu nội bộ lưu tại `docs/README.md`.
 3. **Cấu trúc vùng trách nhiệm**:
    - `docs/`: **Trung tâm tài liệu duy nhất** (tuyệt đối không viết code thực thi ở đây):
      - `docs/flows/`: Quy trình nghiệp vụ chuẩn (`QT-<nn>-<slug>.md`, `_phieu-yeu-cau.md`) và đặc tả SDD của Spec Kit (`spec.md`, `plan.md`, `tasks.md`). (Đồng bộ song song `.specify/specs/<slug>/`).
@@ -16,8 +16,8 @@
      - `docs/modules/`: Tài liệu theo tính năng, hồ sơ sửa lỗi (`docs/modules/bugs/<slug>/`) và đánh giá ý tưởng (`docs/modules/assessments/<slug>/`).
      - `docs/evidence/`: Toàn bộ minh chứng 14 tuần (`week-1` -> `week-14`).
    - `frontend/`: Giao diện React 18 + Vite 5 (Port 3000), Tailwind CSS, Animate UI, AR Virtual Try-On (@mediapipe 478 điểm 3D + Canvas/WebGL 60 FPS), Variant Selector chuẩn Shopee Mall, Browser History Sync.
-   - `backend/` (hoặc `services/`): 7 Microservices Quarkus 3.15 Mutiny Reactive (Port 8080-8086) và các thư viện dùng chung (common-web, common-events, common-outbox).
-   - `infra/`: Hạ tầng Docker Compose (`infra/docker/docker-compose.yml`), DB init, script vận hành, k6 test.
+   - `BE-Microservices/`: 7 Microservices Quarkus 3.15 Mutiny Reactive (Port 8080-8086) và các thư viện dùng chung (`common-web`, `common-events`, `common-outbox`).
+   - `infra/`: Hạ tầng Docker Compose (`infra/docker-compose.yml`), DB init, script vận hành (`infra/scripts/`), k6 test.
    - `ai/`: Cosmetics Crawler, INCI dataset, Prompts, RAG embeddings.
    - `agents/`: Các mini-rules chuyên sâu cho từng phân hệ (`backend-hexagonal.md`, `frontend.md`, `ledger.md`, `saga-outbox.md`, `ai-rag.md`, `windows-safety.md`).
 
@@ -33,8 +33,8 @@
 ---
 
 ## 3. VÙNG BẤT KHẢ XÂM PHẠM (ZERO-BREAKAGE)
-1. **pom.xml gốc**: Giữ nguyên danh sách `<modules>` trỏ vào `backend/`.
-2. **infra/docker/docker-compose.yml**: Không sửa (hash SHA-256 trước/sau phải trùng). Bảng cổng bất biến: Gateway 8080, Account 8081, Catalog 8082, Inventory 8083, Order 8084, Payment 8085, AI 8086, Frontend 3000, Postgres 5432, Mongo 27017, Kafka 9092, Kafka-UI 8090.
+1. **pom.xml gốc**: Giữ nguyên danh sách `<modules>` trỏ vào `BE-Microservices/`.
+2. **infra/docker-compose.yml**: Không sửa (hash SHA-256 trước/sau phải trùng). Bảng cổng bất biến: Gateway 8080, Account 8081, Catalog 8082, Inventory 8083, Order 8084, Payment 8085, AI 8086, Frontend 3000, Postgres 5432, Mongo 27017, Kafka 9092, Kafka-UI 8090.
 3. Không đổi mã Java, cấu trúc Hexagonal Package, dependencies. Mọi refactor di chuyển file phải cập nhật đầy đủ import/alias.
 
 ---
@@ -69,7 +69,7 @@
 - **`/speckit-tasks`**: Chia nhỏ `plan.md` thành danh sách công việc tuần tự trong `tasks.md`, mỗi task kèm lệnh `Verify: [Lệnh cụ thể]`.
 - **`/speckit-implement`**: Viết code tuần tự theo `tasks.md` theo nguyên tắc *Simplicity First* & *Surgical Changes*, đủ 4 trạng thái UI, giữ Clean Root.
 - **`/speckit-converge`**: Chạy bộ kiểm thử tự động toàn diện đối chiếu code thực tế với `spec.md`:
-  - Backend: `mvn clean test-compile`, `mvn test -pl backend/account-service,backend/catalog-service -Dtest=HexagonalArchitectureTest`, `mvn test -pl backend/inventory-service -Dtest=AtomicStockConcurrencyTest`.
+  - Backend: `mvn clean test-compile`, `mvn test -pl BE-Microservices/account-service,BE-Microservices/catalog-service -Dtest=HexagonalArchitectureTest`, `mvn test -pl BE-Microservices/inventory-service -Dtest=AtomicStockConcurrencyTest`.
   - Frontend: `npm --prefix frontend run build`.
   - Clean Root: Kiểm tra root chỉ có file trong whitelist.
   - Xuất báo cáo hội tụ: **`Converged`** (đạt 100%) hoặc chỉ rõ điểm lệch cần chạy lại `/speckit-implement`.

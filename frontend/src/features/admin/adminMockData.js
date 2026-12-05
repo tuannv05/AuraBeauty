@@ -292,7 +292,7 @@ export function getAdminAnalytics(period = '7d') {
       pendingDisputes: {
         value: realPendingDisputes,
         urgentSlaHours: 18,
-        note: 'Cần trọng tài phán quyết'
+        note: 'Yêu cầu đổi trả/hoàn tiền chờ xử lý'
       },
       sellerApprovals: {
         value: 1, // 'Some By Mi' pending approval
