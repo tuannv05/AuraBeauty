@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  LayoutDashboard, Package, Scale, Store, ShieldAlert, DollarSign,
-  Users, Tag, ShieldCheck, TrendingUp, Home, RefreshCw, AlertTriangle
+  LayoutDashboard, Package, RotateCcw, Store, ShieldAlert, DollarSign,
+  Users, Tag, ShieldCheck, TrendingUp, Home, RefreshCw, AlertTriangle,
+  Presentation, Megaphone, X
 } from 'lucide-react';
 import {
   AdminDashboardView,
+  AdminBiAnalyticsView,
+  AdminRbacUsersView,
+  AdminCampaignsView,
   AdminOrderDisputeViews,
   AdminSellerLedgerViews,
   AdminCatalogModerationViews,
@@ -14,7 +18,9 @@ import {
 import { crossZoneSync } from '../lib/crossZoneSync';
 import { useManagementQuery } from '../features/catalog/managementApi';
 import { ORDER_CHANGE_EVENT } from '../features/orders/operationsApi';
+import { buildLocalAdminBiAnalytics } from '../lib/analyticsService';
 import { AuraBrandLogo2D } from './ui';
+import DashboardPresentationModal from './ui/DashboardPresentationModal';
 
 export default function AdminZone({ user, onNavigateHome, activeTab: propTab, onTabChange, onAddToast }) {
   const [internalTab, setInternalTab] = useState('overview');
@@ -58,30 +64,41 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
     };
   }, []);
 
-  // Users & Roles state
-  const [usersList, setUsersList] = useState([
-    { id: 'usr-1', email: 'lananh.beauty@gmail.com', name: 'Nguyễn Lan Anh', role: 'BUYER', rank: 'Hạng Kim Cương', status: 'ACTIVE', spent: '18.400.000₫' },
-    { id: 'usr-2', email: 'spammer99@junk.com', name: 'Trần Văn Bom Hàng', role: 'BUYER', rank: 'Hạng Chuẩn', status: 'LOCKED', spent: '0₫' },
-    { id: 'usr-3', email: 'staff.audit@cosmetics.com', name: 'Lê Thanh (Kiểm Duyệt Viên)', role: 'STAFF_AUDITOR', rank: 'Nhân viên sàn', status: 'ACTIVE', spent: 'N/A' },
-    { id: 'usr-4', email: 'staff.finance@cosmetics.com', name: 'Hoàng Minh (Kế Toán Đối Soát)', role: 'STAFF_ACCOUNTANT', rank: 'Nhân viên sàn', status: 'ACTIVE', spent: 'N/A' }
-  ]);
+  // Presentation Mode & Platform Broadcast Modal state
+  const [presentationContext, setPresentationContext] = useState(null);
+  const [showBroadcastModal, setShowBroadcastModal] = useState(false);
+  const [broadcastForm, setBroadcastForm] = useState({
+    title: '',
+    message: '',
+    severity: 'INFO'
+  });
 
-  // Campaigns state
-  const [platformVouchers, setPlatformVouchers] = useState([
-    { code: 'BEAUTYFEST50K', title: 'Siêu Sale Toàn Sàn Giảm 50k', minSpend: 399000, discount: 50000, type: 'PLATFORM' },
-    { code: 'FREESHIPMAX', title: 'Freeship Toàn Quốc Không Giới Hạn', minSpend: 149000, discount: 30000, type: 'FREESHIP' }
-  ]);
-
-  const [flashSaleSlots, setFlashSaleSlots] = useState([
-    { time: '00:00 - 02:00', title: 'Deal Nửa Đêm (Midnight Flash Sale)', itemsCount: 45, status: 'ENDED' },
-    { time: '12:00 - 14:00', title: 'Khung Giờ Vàng Nghỉ Trưa', itemsCount: 88, status: 'ACTIVE' },
-    { time: '20:00 - 22:00', title: 'Đêm Hội Săn Sale Mỹ Phẩm', itemsCount: 120, status: 'UPCOMING' }
-  ]);
+  const handlePublishBroadcast = (e) => {
+    e.preventDefault();
+    if (!broadcastForm.title.trim() || !broadcastForm.message.trim()) {
+      onAddToast?.({ type: 'error', message: 'Vui lòng nhập tiêu đề và nội dung thông báo.' });
+      return;
+    }
+    crossZoneSync.publishBroadcast({
+      title: broadcastForm.title.trim(),
+      message: broadcastForm.message.trim(),
+      severity: broadcastForm.severity,
+      targetRole: 'SELLER',
+      sender: 'Tổng Quản Trị Sàn Aura'
+    });
+    onAddToast?.({
+      type: 'success',
+      title: 'Đã phát thông báo toàn sàn',
+      message: 'Thông báo đã đồng bộ tức thì đến tất cả gian hàng trong Seller Center.'
+    });
+    setBroadcastForm({ title: '', message: '', severity: 'INFO' });
+    setShowBroadcastModal(false);
+  };
 
   const navigationItems = [
     { id: 'overview', label: '0. Bàn Điều Hành (Overview)', icon: LayoutDashboard },
     { id: 'orders', label: '1. Vận Đơn Toàn Sàn', icon: Package },
-    { id: 'disputes', label: '2. Xử Lý Tranh Chấp', icon: Scale, badge: pendingDisputes },
+    { id: 'disputes', label: '2. Xử Lý Tranh Chấp', icon: RotateCcw, badge: pendingDisputes },
     { id: 'merchants', label: '3. Thẩm Định Mall & CBMP', icon: Store, badge: 1 },
     { id: 'products', label: '4. Kiểm duyệt sản phẩm', icon: ShieldAlert },
     { id: 'finance', label: '5. Tài Chính & Quyết Toán', icon: DollarSign, badge: badgeCounts.pendingPayouts },
@@ -129,11 +146,41 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ textAlign: 'right', display: 'none', md: { display: 'block' } }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '12.5px', fontWeight: 800, color: '#1C1815' }}>Tổng Quản Trị Viên (Admin)</div>
             <div style={{ fontSize: '11px', color: '#059669', fontWeight: 650 }}>● Hệ thống đang hoạt động ổn định</div>
           </div>
+          <button
+            onClick={() =>
+              setPresentationContext({
+                period: '30d',
+                analytics: buildLocalAdminBiAnalytics('30d')
+              })
+            }
+            style={{
+              padding: '8px 14px',
+              fontSize: '12px',
+              fontWeight: 800,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              background: 'linear-gradient(135deg, #1C1815 0%, #334155 100%)',
+              color: '#fff',
+              borderRadius: '9999px',
+              border: 'none',
+              cursor: 'pointer'
+            }}
+          >
+            <Presentation size={14} /> Trình Chiếu Sàn
+          </button>
+          <button
+            onClick={() => setShowBroadcastModal(true)}
+            className="btn-pill-soft"
+            style={{ padding: '8px 14px', fontSize: '12px', fontWeight: 750, display: 'flex', alignItems: 'center', gap: '6px', background: '#FCE8EC', color: '#E56B85', border: '1px solid #F6D8DF' }}
+          >
+            <Megaphone size={14} /> Phát Thông Báo
+          </button>
           {onNavigateHome && (
             <button
               onClick={onNavigateHome}
@@ -233,7 +280,12 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
             >
               {/* TAB 0: OVERVIEW EXECUTIVE DASHBOARD */}
               {activeTab === 'overview' && (
-                <AdminDashboardView onNavigateTab={setActiveTab} />
+                <AdminDashboardView
+                  onNavigateTab={setActiveTab}
+                  onOpenPresentation={(ctx) => setPresentationContext(ctx)}
+                  onOpenBroadcast={() => setShowBroadcastModal(true)}
+                  onAddToast={onAddToast}
+                />
               )}
 
               {/* TAB 1: CROSS-SHOP ORDERS */}
@@ -263,145 +315,12 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
 
               {/* TAB 6: USERS & RBAC */}
               {activeTab === 'users' && (
-                <div className="aura-glass-panel" style={{ padding: '24px', borderRadius: '20px', background: '#fff', border: '1px solid #F6D8DF' }}>
-                  <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#1C1815', margin: '0 0 4px 0' }}>
-                    Quản Lý Tài Khoản Toàn Sàn &amp; Phân Quyền Vận Hành (RBAC)
-                  </h3>
-                  <p style={{ fontSize: '12px', color: '#64748B', margin: '0 0 16px 0' }}>
-                    Phân định vai trò: Tổng Quản Trị (ADMIN), Kiểm Duyệt Dược Mỹ Phẩm (STAFF_AUDITOR), Kế Toán Đối Soát (STAFF_ACCOUNTANT)
-                  </p>
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left' }}>
-                      <thead>
-                        <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#64748B', fontWeight: 700 }}>
-                          <th style={{ padding: '10px 12px' }}>Tên &amp; Email</th>
-                          <th style={{ padding: '10px 12px' }}>Vai Trò (Role)</th>
-                          <th style={{ padding: '10px 12px' }}>Cấp Bậc / Quyền Hạn</th>
-                          <th style={{ padding: '10px 12px' }}>Chi Tiêu</th>
-                          <th style={{ padding: '10px 12px' }}>Trạng Thái</th>
-                          <th style={{ padding: '10px 12px', textAlign: 'center' }}>Thao Tác</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {usersList.map(u => (
-                          <tr key={u.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                            <td style={{ padding: '12px' }}>
-                              <div style={{ fontWeight: 700, color: '#1C1815' }}>{u.name}</div>
-                              <div style={{ fontSize: '11.5px', color: '#64748B' }}>{u.email}</div>
-                            </td>
-                            <td style={{ padding: '12px' }}>
-                              <code style={{ fontSize: '11.5px', fontWeight: 750, background: '#F1F5F9', color: '#1E293B', padding: '3px 8px', borderRadius: '4px' }}>
-                                {u.role}
-                              </code>
-                            </td>
-                            <td style={{ padding: '12px', fontWeight: 650, color: '#334155' }}>{u.rank}</td>
-                            <td style={{ padding: '12px', fontWeight: 750, color: '#E56B85' }}>{u.spent}</td>
-                            <td style={{ padding: '12px' }}>
-                              <span style={{
-                                background: u.status === 'ACTIVE' ? '#ECFDF5' : '#FEE2E2',
-                                color: u.status === 'ACTIVE' ? '#059669' : '#DC2626',
-                                fontSize: '11px',
-                                fontWeight: 800,
-                                padding: '3px 9px',
-                                borderRadius: '9999px'
-                              }}>
-                                {u.status}
-                              </span>
-                            </td>
-                            <td style={{ padding: '12px', textAlign: 'center' }}>
-                              <button
-                                onClick={() => {
-                                  setUsersList(prev => prev.map(item => item.id === u.id ? { ...item, status: item.status === 'ACTIVE' ? 'LOCKED' : 'ACTIVE' } : item));
-                                }}
-                                style={{
-                                  background: u.status === 'ACTIVE' ? '#FEF2F2' : '#F0FDF4',
-                                  border: u.status === 'ACTIVE' ? '1px solid #FECACA' : '1px solid #BBF7D0',
-                                  color: u.status === 'ACTIVE' ? '#DC2626' : '#166534',
-                                  padding: '5px 12px',
-                                  borderRadius: '6px',
-                                  fontSize: '11.5px',
-                                  fontWeight: 750,
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                {u.status === 'ACTIVE' ? 'Khóa' : 'Mở'}
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+                <AdminRbacUsersView onAddToast={onAddToast} />
               )}
 
               {/* TAB 7: CAMPAIGNS */}
               {activeTab === 'campaigns' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                  <div className="aura-glass-panel" style={{ padding: '24px', borderRadius: '20px', background: '#fff', border: '1px solid #F6D8DF' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                      <div>
-                        <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#1C1815', margin: 0 }}>
-                          Mã Giảm Giá Toàn Sàn (Platform Vouchers) &amp; Freeship
-                        </h3>
-                        <p style={{ fontSize: '12px', color: '#64748B', margin: '3px 0 0 0' }}>
-                          Chi phí chiết khấu được hạch toán trực tiếp từ ngân sách Marketing của sàn
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          const code = `SALE${Math.floor(Math.random() * 900 + 100)}K`;
-                          setPlatformVouchers(prev => [...prev, { code, title: `Voucher Flash Sale ${code}`, minSpend: 299000, discount: 40000, type: 'PLATFORM' }]);
-                        }}
-                        className="btn-pill-primary"
-                        style={{ fontSize: '12px', padding: '7px 16px' }}
-                      >
-                        + Tạo Voucher Mới
-                      </button>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-                      {platformVouchers.map(v => (
-                        <div key={v.code} style={{ border: '1.5px dashed #F472B6', borderRadius: '12px', padding: '16px', background: '#FDF2F8' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '12px', fontWeight: 800, color: '#BE185D' }}>{v.code}</span>
-                            <span style={{ fontSize: '11px', background: '#1C1815', color: '#fff', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>{v.type}</span>
-                          </div>
-                          <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#1C1815', margin: '6px 0 2px 0' }}>{v.title}</h4>
-                          <p style={{ fontSize: '12px', color: '#64748B', margin: 0 }}>Áp dụng chung cho tất cả các đơn từ {v.minSpend.toLocaleString('vi-VN')}₫</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="aura-glass-panel" style={{ padding: '24px', borderRadius: '20px', background: '#fff', border: '1px solid #F6D8DF' }}>
-                    <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#1C1815', margin: '0 0 14px 0' }}>
-                      Khung Giờ Flash Sale Toàn Sàn
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      {flashSaleSlots.map(f => (
-                        <div key={f.time} style={{ border: '1px solid #E2E8F0', borderRadius: '10px', padding: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F8FAFC' }}>
-                          <div>
-                            <strong style={{ fontSize: '13.5px', color: '#1C1815' }}>{f.time}</strong> — {f.title}
-                            <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
-                              Đã duyệt <strong>{f.itemsCount} sản phẩm</strong> từ các thương hiệu tham gia
-                            </div>
-                          </div>
-                          <span style={{
-                            background: f.status === 'ACTIVE' ? '#ECFDF5' : f.status === 'UPCOMING' ? '#EFF6FF' : '#F1F5F9',
-                            color: f.status === 'ACTIVE' ? '#059669' : f.status === 'UPCOMING' ? '#1D4ED8' : '#64748B',
-                            fontSize: '11.5px',
-                            fontWeight: 800,
-                            padding: '3px 10px',
-                            borderRadius: '9999px'
-                          }}>
-                            {f.status}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <AdminCampaignsView onAddToast={onAddToast} />
               )}
 
               {/* TAB 8: SECURITY & APM */}
@@ -411,12 +330,93 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
 
               {/* TAB 9: ANALYTICS & BI */}
               {activeTab === 'analytics' && (
-                <AdminDashboardView onNavigateTab={setActiveTab} />
+                <AdminBiAnalyticsView
+                  onOpenPresentation={(ctx) => setPresentationContext(ctx)}
+                  onAddToast={onAddToast}
+                />
               )}
             </motion.div>
           </AnimatePresence>
         </main>
       </div>
+
+      {/* PLATFORM BROADCAST ANNOUNCEMENT MODAL */}
+      {showBroadcastModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <form
+            onSubmit={handlePublishBroadcast}
+            className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#F6D8DF] space-y-4 text-xs"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <Megaphone size={16} className="text-[#E56B85]" />
+                Phát Thông Báo Điều Hành Toàn Sàn (Broadcast)
+              </h3>
+              <button type="button" onClick={() => setShowBroadcastModal(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={18} />
+              </button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Tiêu đề thông báo</label>
+                <input
+                  type="text"
+                  value={broadcastForm.title}
+                  onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
+                  placeholder="VD: Mở cổng đăng ký Flash Sale 12.12 — Kiểm tra tồn kho CAS"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-rose-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Nội dung chỉ đạo vận hành</label>
+                <textarea
+                  rows={3}
+                  value={broadcastForm.message}
+                  onChange={(e) => setBroadcastForm({ ...broadcastForm, message: e.target.value })}
+                  placeholder="Nhập hướng dẫn SLA, thời hạn duyệt sản phẩm hoặc thông báo bảo trì..."
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-rose-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-700 mb-1">Mức độ ưu tiên</label>
+                <select
+                  value={broadcastForm.severity}
+                  onChange={(e) => setBroadcastForm({ ...broadcastForm, severity: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none"
+                >
+                  <option value="INFO">Thông tin chiến dịch (INFO)</option>
+                  <option value="WARNING">Cảnh báo SLA / Kiểm duyệt (WARNING)</option>
+                  <option value="URGENT">Khẩn cấp toàn sàn (URGENT)</option>
+                </select>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowBroadcastModal(false)}
+                className="px-4 py-2 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl font-extrabold text-white bg-[#E56B85] hover:bg-rose-600"
+              >
+                Phát tới toàn bộ Seller ngay
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* BOARDROOM PRESENTATION MODE (ADMIN DECK) */}
+      <DashboardPresentationModal
+        isOpen={Boolean(presentationContext)}
+        role="ADMIN"
+        initialPeriod={presentationContext?.period || '30d'}
+        onClose={() => setPresentationContext(null)}
+        onAddToast={onAddToast}
+      />
 
     </div>
   );

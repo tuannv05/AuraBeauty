@@ -18,10 +18,18 @@ import {
   ShieldCheck,
   Star,
   Scale,
-  Network,
-  Calendar
+  Calendar,
+  Maximize2,
+  Minimize2,
+  AlertTriangle,
+  ClipboardList,
+  ImagePlus,
+  Square,
+  Plus,
+  History
 } from 'lucide-react';
 import { streamAdvisorChat, getMatchedProductsForQuery, MOCK_PRODUCTS } from '../api';
+import { extractConsultationMemory } from '../lib/aiDermatologistEngine';
 import ProductChatCard from './ProductChatCard.jsx';
 import { extractProductsFromMessage } from '../utils/productExtractor.js';
 import {
@@ -72,10 +80,12 @@ export function cleanChatText(text) {
     .replace(/→\s{2,}/g, '→ ');
 }
 
-function formatMessageContent(rawText, isAi) {
+function formatMessageContent(rawText, isAi, expanded = false) {
   if (!rawText) return null;
   const cleanedText = cleanChatText(rawText);
   const lines = cleanedText.split('\n');
+  const bodySize = expanded ? '14.5px' : '13px';
+  const bodyLineHeight = expanded ? 1.65 : 1.55;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', wordBreak: 'break-word' }}>
@@ -115,12 +125,12 @@ function formatMessageContent(rawText, isAi) {
         });
 
         // 3. Tiêu đề mục lớn: ví dụ "1. 🩺...", "### ...", "☀️ Buổi Sáng", "🌙 Buổi Tối", "🔬 Hoạt chất"
-        if (/^\s*(\d+\.\s*[🔬🩺🛍️📦⚡🎁🔄💯⚖️🏪📋🚀💰🌿💧✨🌟💳🏧🎟️💡]|###|☀️|🌙|🔬|⏰|🛡️)/.test(trimmed)) {
+        if (/^\s*(\d+\.\s*[🔬🩺🛍️📦⚡🎁🔄💯⚖️🏪📋🚀💰🌿💧✨🌟💳🏧🎟️💡🔎]|###|☀️|🌙|🔬|⏰|🛡️)/.test(trimmed)) {
           return (
             <div
               key={lIdx}
               style={{
-                fontSize: '13.5px',
+                fontSize: expanded ? '15px' : '13.5px',
                 fontWeight: 800,
                 color: isAi ? '#be185d' : '#ffffff',
                 marginTop: '10px',
@@ -148,8 +158,8 @@ function formatMessageContent(rawText, isAi) {
                 background: trimmed.startsWith('⚠️') ? '#fff1f2' : trimmed.startsWith('💡') ? '#fefce8' : '#f0fdf4',
                 border: trimmed.startsWith('⚠️') ? '1px solid #fecdd3' : trimmed.startsWith('💡') ? '1px solid #fef08a' : '1px solid #bbf7d0',
                 borderRadius: '10px',
-                fontSize: '12.5px',
-                lineHeight: 1.55,
+                fontSize: expanded ? '13.5px' : '12.5px',
+                lineHeight: bodyLineHeight,
                 color: '#334155'
               }}
             >
@@ -169,8 +179,8 @@ function formatMessageContent(rawText, isAi) {
                 gap: '8px',
                 paddingLeft: '6px',
                 marginBottom: '3px',
-                fontSize: '13px',
-                lineHeight: 1.55
+                fontSize: bodySize,
+                lineHeight: bodyLineHeight
               }}
             >
               <span
@@ -196,8 +206,8 @@ function formatMessageContent(rawText, isAi) {
               style={{
                 paddingLeft: '8px',
                 marginBottom: '3px',
-                fontSize: '13px',
-                lineHeight: 1.55
+                fontSize: bodySize,
+                lineHeight: bodyLineHeight
               }}
             >
               {formattedParts}
@@ -210,8 +220,8 @@ function formatMessageContent(rawText, isAi) {
           <div
             key={lIdx}
             style={{
-              fontSize: '13px',
-              lineHeight: 1.55,
+              fontSize: bodySize,
+              lineHeight: bodyLineHeight,
               color: isAi ? '#1e293b' : '#ffffff',
               marginBottom: '2px'
             }}
@@ -324,8 +334,74 @@ function getFollowUpChips(aiText) {
   ];
 }
 
+const SKIN_QUICK_OPTIONS = [
+  { id: 'OILY', label: 'Da dầu' },
+  { id: 'COMBINATION', label: 'Hỗn hợp' },
+  { id: 'DRY', label: 'Da khô' },
+  { id: 'SENSITIVE', label: 'Nhạy cảm' },
+  { id: 'NORMAL', label: 'Da thường' }
+];
+
+const ALLERGY_QUICK_OPTIONS = ['Cồn', 'Hương liệu', 'Paraben', 'Silicone', 'Retinol'];
+const SESSIONS_STORAGE_KEY = 'aura_ai_sessions_v2';
+
+function createWelcomeMessage(user) {
+  return {
+    id: 'msg-welcome',
+    sender: 'ai',
+    time: 'Vừa xong',
+    text: `✨ **Chào ${user?.name ? user.name : 'bạn'}!** Mình là **Dược Sĩ AI của Aura Beauty Mall**.
+
+Bạn cứ hỏi thẳng bất kỳ vấn đề nào — từ **tình trạng da, hoạt chất skincare, nước hoa, tóc, trang điểm** đến **kiểm tra sản phẩm hay đơn hàng**, mình sẽ trả lời đúng trọng tâm ngay nhé!`,
+    recommendedProducts: []
+  };
+}
+
+function loadChatSessions() {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = localStorage.getItem(SESSIONS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.slice(0, 10) : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistChatSession(convId, msgs, user) {
+  try {
+    if (typeof localStorage === 'undefined' || !Array.isArray(msgs) || msgs.length <= 1) return;
+    const firstUser = msgs.find((m) => m.sender === 'user');
+    if (!firstUser) return;
+    const compactMsgs = msgs.slice(-20).map((m) => ({
+      id: m.id,
+      sender: m.sender,
+      time: m.time,
+      text: (m.text || '').slice(0, 3500),
+      recommendedProducts: Array.isArray(m.recommendedProducts) ? m.recommendedProducts.slice(0, 4) : [],
+      actionCards: Array.isArray(m.actionCards) ? m.actionCards : [],
+      metaPayload: m.metaPayload || null,
+      intentMeta: m.intentMeta || null
+    }));
+    const sessionObj = {
+      id: convId,
+      userId: user?.id || 'guest',
+      title: (firstUser.text || 'Tư vấn làm đẹp').slice(0, 44),
+      updatedAt: Date.now(),
+      messages: compactMsgs
+    };
+    const existing = loadChatSessions().filter((s) => s.id !== convId);
+    const next = [sessionObj, ...existing].slice(0, 10);
+    localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export default function SupportChat({
   skinProfile,
+  onUpdateSkinProfile = null,
+  activeProduct = null,
   user,
   onSelectProduct,
   onNavigateOrderTracking,
@@ -339,11 +415,39 @@ export default function SupportChat({
   hideFloatingTrigger = false
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [conversationId, setConversationId] = useState(() =>
+    typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'conv-' + Date.now()
+  );
   const [unreadCount, setUnreadCount] = useState(1);
   const [showPreview, setShowPreview] = useState(true);
   const [inputMessage, setInputMessage] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [activeCategory, setActiveCategory] = useState('popular');
+  const [dismissedProductId, setDismissedProductId] = useState(null);
+  const [attachedImage, setAttachedImage] = useState(null);
+  const [savedSessions, setSavedSessions] = useState(() => loadChatSessions());
+  const [showSessionsMenu, setShowSessionsMenu] = useState(false);
+
+  const fileInputRef = useRef(null);
+  const abortControllerRef = useRef(null);
+
+  // ESC để thu nhỏ khung chat từ chế độ phóng to về góc phải
+  useEffect(() => {
+    if (!isOpen || !isExpanded) return;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setIsExpanded(false);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [isOpen, isExpanded]);
+
+  // Reset dismissed active product chip when user navigates to another product
+  useEffect(() => {
+    if (activeProduct?.id && activeProduct.id !== dismissedProductId) {
+      setDismissedProductId(null);
+    }
+  }, [activeProduct?.id]);
 
   // Listen to global open events
   useEffect(() => {
@@ -354,7 +458,6 @@ export default function SupportChat({
     const handleGlobalOpenAdvisor = () => {
       setIsOpen(true);
       setShowPreview(false);
-      setActiveTab('advisor');
     };
     window.addEventListener('aura:open-chat', handleGlobalOpen);
     window.addEventListener('aura:open-ai-advisor', handleGlobalOpenAdvisor);
@@ -371,42 +474,32 @@ export default function SupportChat({
   const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [fallbackModalData, setFallbackModalData] = useState(null);
 
-  // Initial welcome greeting with preloaded bestsellers
-  const initialGreeting = {
-    id: 'msg-welcome',
-    sender: 'ai',
-    time: 'Vừa xong',
-    text: `✨ **Xin chào ${user?.name ? user.name : 'bạn'}!** Tôi là **Chuyên Gia Da Liễu & CSKH của Aura Beauty Mall**.
-
-Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y khoa:
-• **Bắt bệnh & xây dựng Routine**: Chẩn đoán theo loại da và thành phần INCI an toàn.
-• **Gợi ý mỹ phẩm chính hãng**: Sản phẩm có Số công bố mỹ phẩm (CBMP) từ Bộ Y Tế.
-• **Chính sách đổi trả 7 ngày**: Hoàn tiền 100%, đền bù 200% nếu phát hiện hàng giả.
-• **Vận chuyển & Phí ship**: Giao hỏa tốc 2h, Freeship đơn từ 299k.
-• **Kênh Người Bán (Seller)**: Hướng dẫn đăng ký gian hàng và cấp tick Official Mall.
-
-👉 *Dưới đây là một số dòng sản phẩm được bác sĩ da liễu khuyên dùng nhiều nhất trên sàn:*`,
-    recommendedProducts: getMatchedProductsForQuery('best sellers')
-  };
-
-  const [messages, setMessages] = useState([initialGreeting]);
+  const [messages, setMessages] = useState(() => [createWelcomeMessage(user)]);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    const checkCartOrCheckout = () => {
-      const qs = typeof window !== 'undefined' ? window.location.search : '';
-      if (qs.includes('view=cart') || qs.includes('view=checkout')) {
-        setShowPreview(false);
-      }
-    };
-    checkCartOrCheckout();
-    window.addEventListener('popstate', checkCartOrCheckout);
-    return () => window.removeEventListener('popstate', checkCartOrCheckout);
-  }, []);
+    setMessages((prev) =>
+      prev.length === 1 && prev[0]?.id === 'msg-welcome'
+        ? [createWelcomeMessage(user)]
+        : prev
+    );
+  }, [user?.id, user?.name]);
+
+  const liveMemory = React.useMemo(
+    () => extractConsultationMemory(messages, skinProfile),
+    [messages, skinProfile]
+  );
+
+  // Persist sessions automatically once replies settle
+  useEffect(() => {
+    if (isStreaming || messages.length <= 1) return;
+    persistChatSession(conversationId, messages, user);
+    setSavedSessions(loadChatSessions());
+  }, [messages, isStreaming, conversationId, user]);
 
   useEffect(() => {
     if (showPreview) {
-      const timer = setTimeout(() => setShowPreview(false), 5000);
+      const timer = setTimeout(() => setShowPreview(false), 9000);
       return () => clearTimeout(timer);
     }
   }, [showPreview]);
@@ -421,7 +514,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
       if (onAddToast) {
         onAddToast({
           type: 'warning',
-          message: 'Vui lòng đăng nhập tài khoản Aura để trò chuyện và tư vấn cùng Chuyên Gia Da Liễu.'
+          message: 'Vui lòng đăng nhập tài khoản Aura để trò chuyện và chẩn đoán da cùng Dược Sĩ Da Liễu AI.'
         });
       }
       return;
@@ -431,16 +524,83 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
     setShowPreview(false);
   };
 
+  const handleStopStreaming = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    setIsStreaming(false);
+  };
+
   const handleResetChat = () => {
     if (isStreaming) return;
+    setAttachedImage(null);
+    setShowSessionsMenu(false);
+    setConversationId(
+      typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'conv-' + Date.now()
+    );
     setMessages([
       {
         id: 'msg-welcome-' + Date.now(),
         sender: 'ai',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        text: `Đã làm mới phiên tư vấn! Tôi có thể hỗ trợ thông tin gì thêm cho ${user?.name ? user.name : 'bạn'}?`
+        text: `Đã mở phiên tư vấn mới! Hôm nay ${user?.name ? user.name : 'bạn'} muốn hỏi về tình trạng da, hoạt chất, sản phẩm hay đơn hàng nào?`
       }
     ]);
+  };
+
+  const handleLoadSession = (session) => {
+    if (!session || isStreaming) return;
+    setConversationId(session.id);
+    setMessages(session.messages && session.messages.length > 0 ? session.messages : [createWelcomeMessage(user)]);
+    setShowSessionsMenu(false);
+  };
+
+  const handleQuickSkinChange = (nextSkinType) => {
+    if (!onUpdateSkinProfile) return;
+    onUpdateSkinProfile((prev) => ({
+      ...(prev || {}),
+      skinType: nextSkinType
+    }));
+  };
+
+  const handleQuickAllergyToggle = (allergen) => {
+    if (!onUpdateSkinProfile) return;
+    onUpdateSkinProfile((prev) => {
+      const current = Array.isArray(prev?.allergies) ? prev.allergies : [];
+      const exists = current.includes(allergen);
+      return {
+        ...(prev || {}),
+        allergies: exists ? current.filter((a) => a !== allergen) : [...current, allergen]
+      };
+    });
+  };
+
+  const handleImageSelected = (e) => {
+    const file = e.target.files?.[0];
+    if (e.target) e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      onAddToast?.({ type: 'warning', message: 'Vui lòng chọn tệp hình ảnh (JPG, PNG, WEBP).' });
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      onAddToast?.({ type: 'warning', message: 'Ảnh tối đa 4MB để đảm bảo tốc độ phân tích nhanh.' });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const commaIdx = dataUrl.indexOf(',');
+      const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
+      setAttachedImage({
+        dataUrl,
+        base64,
+        mimeType: file.type || 'image/jpeg',
+        name: file.name
+      });
+    };
+    reader.readAsDataURL(file);
   };
 
   // Safe Interactive Action Handler (Zero Blank-Screen Guarantee)
@@ -486,7 +646,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
           if (onAddToast) {
             onAddToast({
               type: 'info',
-              message: `Đang mở gương thử màu son cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
+              message: `Đang khởi động camera AR Thử màu son 60 FPS cho sản phẩm ${prod?.name || 'Romand Blur Fudge Tint'}!`
             });
           }
         }
@@ -531,19 +691,30 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
   };
 
   const handleSendMessage = (textToSend) => {
-    const text = textToSend || inputMessage;
-    if (!text.trim() || isStreaming) return;
+    const rawText = textToSend ?? inputMessage;
+    const hasImg = Boolean(!textToSend && attachedImage);
+    const text = (rawText || '').trim() || (hasImg ? 'Hãy đọc bảng thành phần trong ảnh này và đánh giá giúp mình nhé.' : '');
+    if (!text || isStreaming) return;
 
+    const currentImg = !textToSend ? attachedImage : null;
     const userMsg = {
       id: 'msg-' + Date.now(),
       sender: 'user',
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      text: text
+      text,
+      imageUrl: currentImg?.dataUrl || null
     };
 
+    const priorHistory = messages;
     setMessages((prev) => [...prev, userMsg]);
-    setInputMessage('');
+    if (!textToSend) {
+      setInputMessage('');
+      setAttachedImage(null);
+    }
     setIsStreaming(true);
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     const aiMsgId = 'ai-' + (Date.now() + 1);
     setMessages((prev) => [
@@ -551,12 +722,14 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
       {
         id: aiMsgId,
         sender: 'ai',
-        time: 'Đang suy nghĩ...',
+        time: 'Đang phân tích...',
         text: '',
         recommendedProducts: [],
         actionCards: []
       }
     ]);
+
+    const viewingProduct = activeProduct && activeProduct.id !== dismissedProductId ? activeProduct : null;
 
     streamAdvisorChat(
       text,
@@ -571,6 +744,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
         );
       },
       (fullText, matchedProducts, actionCards, metaPayload) => {
+        abortControllerRef.current = null;
         setIsStreaming(false);
         setMessages((prev) =>
           prev.map((m) =>
@@ -588,10 +762,19 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
           )
         );
       },
-      (err) => {
+      () => {
+        abortControllerRef.current = null;
         setIsStreaming(false);
       },
-      user
+      user,
+      priorHistory,
+      conversationId,
+      {
+        activeProduct: viewingProduct,
+        imageBase64: currentImg?.base64 || null,
+        imageMimeType: currentImg?.mimeType || null,
+        signal: controller.signal
+      }
     );
   };
 
@@ -621,7 +804,6 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
       {/* Floating Chat Trigger Button */}
       {!hideFloatingTrigger && !isOpen && (
         <div
-          className="aura-support-chat-fab"
           style={{
             position: 'fixed',
             bottom: '24px',
@@ -636,12 +818,11 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
           {/* Message Preview Toast */}
           {showPreview && !isOpen && (
             <div
-              className="aura-support-chat-preview"
               onClick={handleOpenChat}
               style={{
                 background: '#0f172a',
                 color: '#ffffff',
-                padding: '11px 32px 11px 16px',
+                padding: '11px 16px',
                 borderRadius: '16px',
                 fontSize: '13px',
                 boxShadow: '0 12px 28px -5px rgba(0, 0, 0, 0.35)',
@@ -650,52 +831,19 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                position: 'relative',
                 border: '1px solid rgba(255,255,255,0.15)',
                 animation: 'scaleUp 200ms ease'
               }}
             >
-              <button
-                type="button"
-                aria-label="Đóng gợi ý tư vấn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowPreview(false);
-                }}
-                style={{
-                  position: 'absolute',
-                  top: '6px',
-                  right: '8px',
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#94a3b8',
-                  cursor: 'pointer',
-                  padding: '2px',
-                  lineHeight: 1
-                }}
-              >
-                <X size={13} />
-              </button>
               <div style={{ background: '#ec4899', padding: '6px', borderRadius: '50%', flexShrink: 0, display: 'flex' }}>
                 <Sparkles size={14} style={{ color: '#ffffff' }} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '12px', color: '#f472b6' }}>Chuyên Gia Đang Trực Tuyến</div>
+                <div style={{ fontWeight: 700, fontSize: '12px', color: '#f472b6' }}>Dược Sĩ AI Đang Trực Tuyến</div>
                 <div style={{ fontSize: '12px', color: '#cbd5e1' }}>Cần tư vấn routine chuẩn y khoa hay tra cứu đơn không bạn?</div>
               </div>
             </div>
           )}
-          <style>{`
-            @media (max-width: 768px) {
-              .aura-support-chat-fab {
-                bottom: 76px !important;
-                right: 14px !important;
-              }
-              .aura-support-chat-preview {
-                display: none !important;
-              }
-            }
-          `}</style>
 
           <button
             onClick={handleOpenChat}
@@ -714,8 +862,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               border: 'none',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease'
             }}
-            aria-label="Mở Chuyên Gia Tư Vấn"
-            title="Tư vấn Chuyên Gia Da Liễu & CSKH Aura Beauty Mall"
+            title="Tư vấn Dược Sĩ AI & CSKH Aura Beauty Mall"
             onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.08)')}
             onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
           >
@@ -759,25 +906,52 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
         </div>
       )}
 
+      {/* Backdrop mờ khi đang Phóng to giữa màn hình */}
+      {isOpen && isExpanded && (
+        <div
+          onClick={() => setIsExpanded(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.45)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            zIndex: 1090
+          }}
+        />
+      )}
+
       {/* Expandable Chat Window */}
       {isOpen && (
         <div
           style={{
             position: 'fixed',
-            bottom: '24px',
-            right: '24px',
-            width: '490px',
-            maxWidth: 'calc(100vw - 32px)',
-            height: '640px',
-            maxHeight: 'calc(100vh - 48px)',
+            ...(isExpanded
+              ? {
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: 'min(1040px, 94vw)',
+                  height: 'min(86vh, 840px)',
+                  maxWidth: '94vw',
+                  maxHeight: '90vh'
+                }
+              : {
+                  bottom: '24px',
+                  right: '24px',
+                  width: '490px',
+                  maxWidth: 'calc(100vw - 32px)',
+                  height: '640px',
+                  maxHeight: 'calc(100vh - 48px)'
+                }),
             background: '#ffffff',
-            borderRadius: '22px',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0,0,0,0.08)',
+            borderRadius: isExpanded ? '24px' : '22px',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(0,0,0,0.08)',
             zIndex: 1100,
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            animation: 'scaleUp 200ms ease'
+            transition: 'width 220ms ease, height 220ms ease, border-radius 220ms ease'
           }}
         >
           {/* Chat Header */}
@@ -789,7 +963,8 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
+              boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
+              flexShrink: 0
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -809,19 +984,65 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               </div>
               <div>
                 <h4 style={{ fontSize: '15px', fontWeight: 750, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  Chuyên Gia Da Liễu Aura
+                  Dược Sĩ AI Aura Beauty Mall
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
                 </h4>
-                <p style={{ fontSize: '11px', color: '#94a3b8', margin: '2px 0 0 0' }}>
-                  Tư Vấn Da Liễu & CSKH Toàn Sàn 24/7
+                <p style={{ fontSize: '11px', color: '#cbd5e1', margin: '2px 0 0 0' }}>
+                  Chuyên Gia Tư Vấn Da Liễu &amp; Chăm Sóc Sắc Đẹp 24/7
                 </p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', position: 'relative' }}>
+              {savedSessions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowSessionsMenu((prev) => !prev)}
+                  title="Lịch sử các phiên tư vấn"
+                  style={{
+                    background: showSessionsMenu ? 'rgba(236, 72, 153, 0.25)' : 'rgba(255,255,255,0.1)',
+                    border: '1px solid rgba(255,255,255,0.15)',
+                    color: '#e2e8f0',
+                    borderRadius: '50%',
+                    width: '32px',
+                    height: '32px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <History size={15} />
+                </button>
+              )}
               <button
+                type="button"
+                onClick={() => setIsExpanded((prev) => !prev)}
+                title={isExpanded ? 'Thu nhỏ về góc phải (ESC)' : 'Phóng to ra giữa màn hình'}
+                style={{
+                  background: isExpanded ? 'rgba(236, 72, 153, 0.25)' : 'rgba(255,255,255,0.12)',
+                  border: isExpanded ? '1px solid rgba(244, 114, 182, 0.55)' : '1px solid rgba(255,255,255,0.15)',
+                  color: '#ffffff',
+                  borderRadius: '9999px',
+                  height: '32px',
+                  padding: '0 11px',
+                  fontSize: '11.5px',
+                  fontWeight: 650,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  transition: 'all 150ms ease'
+                }}
+              >
+                {isExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                <span>{isExpanded ? 'Thu nhỏ' : 'Phóng to'}</span>
+              </button>
+              <button
+                type="button"
                 onClick={handleResetChat}
-                title="Làm mới hội thoại"
+                title="Cuộc trò chuyện mới"
                 disabled={isStreaming}
                 style={{
                   background: 'rgba(255,255,255,0.1)',
@@ -836,10 +1057,14 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                   cursor: isStreaming ? 'not-allowed' : 'pointer'
                 }}
               >
-                <RotateCcw size={15} />
+                <Plus size={16} />
               </button>
               <button
-                onClick={() => setIsOpen(false)}
+                type="button"
+                onClick={() => {
+                  setIsExpanded(false);
+                  setIsOpen(false);
+                }}
                 title="Đóng chat"
                 style={{
                   background: 'rgba(255,255,255,0.1)',
@@ -856,6 +1081,55 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               >
                 <X size={18} />
               </button>
+
+              {showSessionsMenu && savedSessions.length > 0 && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '40px',
+                    right: 0,
+                    width: '270px',
+                    maxHeight: '280px',
+                    overflowY: 'auto',
+                    background: '#ffffff',
+                    color: '#0f172a',
+                    borderRadius: '14px',
+                    boxShadow: '0 16px 36px rgba(15, 23, 42, 0.25)',
+                    border: '1px solid #e2e8f0',
+                    padding: '8px',
+                    zIndex: 50
+                  }}
+                >
+                  <div style={{ fontSize: '11px', fontWeight: 750, color: '#64748b', padding: '4px 8px 6px 8px', borderBottom: '1px solid #f1f5f9' }}>
+                    Các phiên tư vấn gần đây
+                  </div>
+                  {savedSessions.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => handleLoadSession(s)}
+                      style={{
+                        width: '100%',
+                        textAlign: 'left',
+                        background: s.id === conversationId ? '#fdf2f8' : 'transparent',
+                        border: 'none',
+                        borderRadius: '8px',
+                        padding: '7px 8px',
+                        cursor: 'pointer',
+                        display: 'block',
+                        marginTop: '3px'
+                      }}
+                    >
+                      <div style={{ fontSize: '12px', fontWeight: 650, color: s.id === conversationId ? '#be185d' : '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {s.title}
+                      </div>
+                      <div style={{ fontSize: '10px', color: '#94a3b8' }}>
+                        {s.messages?.length || 0} tin nhắn
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -943,18 +1217,21 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
             </div>
           </div>
 
-          {/* Messages Body */}
-          <div
-            style={{
-              flex: 1,
-              padding: '16px',
-              overflowY: 'auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              background: '#f8fafc'
-            }}
-          >
+          {/* Main Body: Cột chat + Cột Hồ sơ phiên tư vấn (khi phóng to) */}
+          <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden', background: '#f8fafc' }}>
+            {/* Messages Body */}
+            <div
+              style={{
+                flex: 1,
+                minWidth: 0,
+                padding: isExpanded ? '20px 24px' : '16px',
+                overflowY: 'auto',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                background: '#f8fafc'
+              }}
+            >
             {messages.map((m) => {
               const isAi = m.sender === 'ai';
               return (
@@ -984,16 +1261,16 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                     {isAi ? <Bot size={18} /> : <User size={18} />}
                   </div>
 
-                  <div style={{ maxWidth: '88%', width: isAi ? '88%' : 'auto' }}>
+                  <div style={{ maxWidth: isExpanded ? '92%' : '88%', width: isAi ? (isExpanded ? '92%' : '88%') : 'auto' }}>
                     <div
                       style={{
-                        padding: '14px 18px',
+                        padding: isExpanded ? '16px 20px' : '14px 18px',
                         borderRadius: '18px',
                         borderTopLeftRadius: isAi ? '4px' : '18px',
                         borderTopRightRadius: !isAi ? '4px' : '18px',
                         background: isAi ? '#ffffff' : '#0f172a',
                         color: isAi ? '#1f2937' : '#ffffff',
-                        fontSize: '13px',
+                        fontSize: isExpanded ? '14.5px' : '13px',
                         boxShadow: isAi ? '0 3px 12px rgba(0,0,0,0.05), 0 0 0 1px #e2e8f0' : 'none'
                       }}
                     >
@@ -1002,15 +1279,14 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                         m.text,
                         m.recommendedProducts || []
                       );
-                      // CRITICAL GUARDRAIL: Only display products if blueprint explicitly permits it
+                      // Chỉ hiển thị sản phẩm khi câu trả lời thực sự có đề xuất sản phẩm
                       const shouldShowProducts = m.metaPayload?.intentMeta?.blueprint?.shouldShowProducts ?? (m.recommendedProducts && m.recommendedProducts.length > 0);
                       const resolvedProducts = shouldShowProducts ? extractedProds : [];
                       const modeInfo = m.metaPayload?.intentMeta || m.intentMeta;
 
                       return (
                         <>
-                          {/* Nội dung câu trả lời được format rõ ràng */}
-                          {/* 1. AI Adaptive Cognitive Mode Pill */}
+                          {/* 1. Nhãn chủ đề tư vấn */}
                           {isAi && modeInfo && (
                             <div
                               style={{
@@ -1032,7 +1308,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                             </div>
                           )}
 
-                          {/* 2. AI Thinking Indicator during stream */}
+                          {/* 2. Trạng thái Dược sĩ đang phân tích */}
                           {isAi && isStreaming && m.id === messages[messages.length - 1]?.id && (!m.text || m.text.length < 50) && (
                             <div
                               style={{
@@ -1050,43 +1326,62 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                                   gap: '8px',
                                   color: '#ec4899',
                                   fontSize: '12px',
-                                  fontWeight: 700,
-                                  marginBottom: '6px'
+                                  fontWeight: 700
                                 }}
                               >
                                 <RefreshCw size={13} className="animate-spin" />
-                                <span>Chuyên gia đang tổng hợp gợi ý phù hợp cho bạn...</span>
-                              </div>
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                                {(modeInfo?.blueprint?.thinkingSteps || ['Nhận diện ý định hội thoại...', 'Tra cứu đồ thị tri thức INCI...', 'Kiểm định an toàn da liễu...']).map((step, sIdx) => (
-                                  <div
-                                    key={sIdx}
-                                    style={{
-                                      display: 'flex',
-                                      alignItems: 'center',
-                                      gap: '6px',
-                                      color: '#64748b',
-                                      fontSize: '11px',
-                                      paddingLeft: '18px'
-                                    }}
-                                  >
-                                    <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#ec4899' }} />
-                                    <span>{step}</span>
-                                  </div>
-                                ))}
+                                <span>Dược Sĩ AI đang phân tích hồ sơ da &amp; đối chiếu thành phần...</span>
                               </div>
                             </div>
                           )}
 
-                          {/* 3. Nội dung câu trả lời được format rõ ràng */}
-                          {formatMessageContent(cleanedText, isAi) || (isStreaming ? (
+                          {/* 3. Ảnh khách đính kèm (nếu có) & Nội dung câu trả lời */}
+                          {!isAi && m.imageUrl && (
+                            <div style={{ marginBottom: '8px' }}>
+                              <img
+                                src={m.imageUrl}
+                                alt="Ảnh bảng thành phần đính kèm"
+                                style={{
+                                  maxWidth: '220px',
+                                  maxHeight: '160px',
+                                  borderRadius: '10px',
+                                  objectFit: 'cover',
+                                  border: '1px solid rgba(255,255,255,0.25)'
+                                }}
+                              />
+                            </div>
+                          )}
+                          {formatMessageContent(cleanedText, isAi, isExpanded) || (isStreaming ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', padding: '6px 0' }}>
                               <RefreshCw size={14} className="animate-spin" />
-                              <span>Chuyên gia đang phân tích và tìm giải pháp phù hợp...</span>
+                              <span>Dược sĩ AI đang tổng hợp phương án phù hợp nhất...</span>
                             </div>
                           ) : null)}
 
-                          {/* 4. BẢNG SO SÁNH SẢN PHẨM TRỰC QUAN (PRODUCT COMPARISON MATRIX) */}
+                          {/* 4. LƯU Ý AN TOÀN TỪ DƯỢC SĨ (Tiếng Việt tự nhiên, không đồ thị kỹ thuật) */}
+                          {isAi && m.metaPayload?.safetyCallout && (
+                            <div
+                              style={{
+                                marginTop: '12px',
+                                marginBottom: '8px',
+                                padding: '11px 14px',
+                                borderRadius: '12px',
+                                background: m.metaPayload.safetyCallout.level === 'danger' ? '#fef2f2' : '#fffbeb',
+                                border: m.metaPayload.safetyCallout.level === 'danger' ? '1px solid #fecaca' : '1px solid #fde68a',
+                                color: m.metaPayload.safetyCallout.level === 'danger' ? '#991b1b' : '#92400e'
+                              }}
+                            >
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 800, marginBottom: '4px' }}>
+                                <AlertTriangle size={14} />
+                                <span>{m.metaPayload.safetyCallout.title}</span>
+                              </div>
+                              <p style={{ margin: 0, fontSize: isExpanded ? '13px' : '12px', lineHeight: 1.5, whiteSpace: 'pre-line' }}>
+                                {m.metaPayload.safetyCallout.detail}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* 5. BẢNG SO SÁNH SẢN PHẨM TRỰC QUAN (PRODUCT COMPARISON MATRIX) */}
                           {isAi && m.metaPayload?.comparisonMatrix && (
                             <div
                               style={{
@@ -1112,10 +1407,10 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                                 }}
                               >
                                 <Scale size={13} style={{ color: '#ec4899' }} />
-                                <span>Bảng Thẩm Định So Sánh Lâm Sàng Chuẩn CBMP</span>
+                                <span>Bảng Đối Chiếu Hai Sản Phẩm</span>
                               </div>
                               <div style={{ overflowX: 'auto' }}>
-                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5px', textAlign: 'left' }}>
+                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: isExpanded ? '12.5px' : '11.5px', textAlign: 'left' }}>
                                   <thead>
                                     <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
                                       {(m.metaPayload.comparisonMatrix.columns || []).map((col, cIdx) => (
@@ -1137,51 +1432,6 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                             </div>
                           )}
 
-                          {/* 5. ĐỒ THỊ TRI THỨC HOẠT CHẤT (GRAPHIFY INCI INSIGHT) */}
-                          {isAi && m.metaPayload?.graphInsight && (
-                            <div
-                              style={{
-                                marginTop: '14px',
-                                marginBottom: '10px',
-                                borderRadius: '12px',
-                                padding: '12px',
-                                background: '#f8fafc',
-                                border: '1px solid #e2e8f0'
-                              }}
-                            >
-                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 750, color: '#0f172a' }}>
-                                  <Network size={14} style={{ color: '#ec4899' }} />
-                                  <span>Phân Tích Tương Tác Hoạt Chất INCI</span>
-                                </div>
-                                <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#10b981', background: '#ecfdf5', padding: '2px 6px', borderRadius: '8px', border: '1px solid #a7f3d0' }}>
-                                  Đã kiểm định an toàn
-                                </span>
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
-                                {(m.metaPayload.graphInsight.nodes || []).map((node, nIdx) => (
-                                  <span key={nIdx} style={{ fontSize: '11px', fontWeight: 600, padding: '3px 8px', borderRadius: '12px', background: '#ffffff', color: '#334155', border: '1px solid #cbd5e1', boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
-                                    🧪 {node.label || node.id}
-                                  </span>
-                                ))}
-                              </div>
-                              {(m.metaPayload.graphInsight.edges || []).length > 0 && (
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: '#64748b' }}>
-                                  {m.metaPayload.graphInsight.edges.map((edge, eIdx) => {
-                                    const isConflict = edge.relationship === 'CONFLICTS_WITH';
-                                    return (
-                                      <div key={eIdx} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 8px', borderRadius: '6px', background: isConflict ? '#fef2f2' : '#f0fdf4', border: isConflict ? '1px solid #fecaca' : '1px solid #bbf7d0', color: isConflict ? '#b91c1c' : '#15803d' }}>
-                                        <span>{isConflict ? '⚠️' : '✅'}</span>
-                                        <span style={{ fontWeight: 600 }}>{edge.relationship}:</span>
-                                        <span>{edge.description}</span>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </div>
-                          )}
-
                           {/* 6. LỘ TRÌNH SKIN CYCLING 28 NGÀY */}
                           {isAi && m.metaPayload?.routine28Days && (
                             <div
@@ -1196,17 +1446,17 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 800, color: '#9d174d', marginBottom: '6px' }}>
                                 <Calendar size={14} style={{ color: '#ec4899' }} />
-                                <span>Lịch Trình Skin Cycling 4 Đêm & Tái Tạo Biểu Bì 28 Ngày</span>
+                                <span>Lịch Trình Luân Phiên 4 Đêm (Chu Kỳ 28 Ngày)</span>
                               </div>
                               <p style={{ fontSize: '11.5px', color: '#475569', margin: '0 0 8px 0', lineHeight: 1.4 }}>
-                                {m.metaPayload.routine28Days.scheduleSummary || 'Chu trình 4 đêm luân phiên khoa học giúp tối ưu hiệu năng và bảo vệ hàng rào ẩm sinh học.'}
+                                {m.metaPayload.routine28Days.scheduleSummary || 'Chu trình 4 đêm luân phiên khoa học giúp tối ưu hiệu năng và bảo vệ hàng rào ẩm.'}
                               </p>
                               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px', fontSize: '11px' }}>
                                 <div style={{ padding: '6px 8px', background: '#ffffff', borderRadius: '8px', border: '1px solid #fce7f3' }}>
                                   <strong style={{ color: '#db2777' }}>Đêm 1:</strong> Tẩy tế bào chết (BHA/AHA)
                                 </div>
                                 <div style={{ padding: '6px 8px', background: '#ffffff', borderRadius: '8px', border: '1px solid #fce7f3' }}>
-                                  <strong style={{ color: '#db2777' }}>Đêm 2:</strong> Retinoid kích thích tăng sinh
+                                  <strong style={{ color: '#db2777' }}>Đêm 2:</strong> Retinoid tái tạo bề mặt
                                 </div>
                                 <div style={{ padding: '6px 8px', background: '#ffffff', borderRadius: '8px', border: '1px solid #fce7f3' }}>
                                   <strong style={{ color: '#10b981' }}>Đêm 3:</strong> Phục hồi màng ẩm B5
@@ -1218,7 +1468,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                             </div>
                           )}
 
-                          {/* 7. KHỐI ĐỀ XUẤT SẢN PHẨM CHÍNH HÃNG (CHỈ KHI BLUEPRINT CHO PHÉP) */}
+                          {/* 7. KHỐI ĐỀ XUẤT SẢN PHẨM CHÍNH HÃNG */}
                           {isAi && shouldShowProducts && resolvedProducts && resolvedProducts.length > 0 && (
                             <div
                               style={{
@@ -1229,7 +1479,7 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                             >
                               <div
                                 style={{
-                                  fontSize: '12px',
+                                  fontSize: isExpanded ? '13px' : '12px',
                                   fontWeight: 800,
                                   color: '#0f172a',
                                   marginBottom: '10px',
@@ -1247,11 +1497,26 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
                                 </span>
                               </div>
 
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                              <div
+                                style={
+                                  isExpanded
+                                    ? {
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                                        gap: '12px'
+                                      }
+                                    : {
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '10px'
+                                      }
+                                }
+                              >
                                 {resolvedProducts.map((prod) => (
                                   <ProductChatCard
                                     key={prod.id}
                                     product={prod}
+                                    expanded={isExpanded}
                                     onSelectProduct={handleViewProduct}
                                     onOpenTryOn={onOpenTryOn}
                                     onAddToCart={handleAddToCart}
@@ -1347,7 +1612,240 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               );
             })}
             <div ref={messagesEndRef} />
+            </div>
+
+            {/* Cột Hồ Sơ Phiên Tư Vấn (Chỉ hiển thị khi Phóng to ra giữa màn hình) */}
+            {isExpanded && (
+              <aside
+                className="support-chat-memory-panel"
+                style={{
+                  width: '280px',
+                  flexShrink: 0,
+                  borderLeft: '1px solid #e2e8f0',
+                  background: '#ffffff',
+                  padding: '16px',
+                  overflowY: 'auto',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
+                  <ClipboardList size={16} style={{ color: '#ec4899' }} />
+                  <h5 style={{ margin: 0, fontSize: '13px', fontWeight: 800, color: '#0f172a' }}>
+                    Hồ Sơ Phiên Tư Vấn
+                  </h5>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
+                  <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
+                      Nền da ghi nhận (chạm để đổi nhanh)
+                    </span>
+                    <strong style={{ color: '#0f172a', fontSize: '13px', display: 'block', marginBottom: '6px' }}>
+                      {liveMemory.skinTypeLabel}
+                      {liveMemory.oilZone ? ` · ${liveMemory.oilZone}` : ''}
+                    </strong>
+                    {onUpdateSkinProfile && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                        {SKIN_QUICK_OPTIONS.map((opt) => {
+                          const active = (skinProfile?.skinType || liveMemory.skinType) === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => handleQuickSkinChange(opt.id)}
+                              style={{
+                                fontSize: '10.5px',
+                                fontWeight: active ? 700 : 500,
+                                padding: '2px 7px',
+                                borderRadius: '9999px',
+                                border: active ? '1px solid #db2777' : '1px solid #cbd5e1',
+                                background: active ? '#fdf2f8' : '#ffffff',
+                                color: active ? '#be185d' : '#475569',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {onUpdateSkinProfile && (
+                    <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
+                        Kiêng / Dị ứng thành phần
+                      </span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                        {ALLERGY_QUICK_OPTIONS.map((alg) => {
+                          const active = (skinProfile?.allergies || []).includes(alg);
+                          return (
+                            <button
+                              key={alg}
+                              type="button"
+                              onClick={() => handleQuickAllergyToggle(alg)}
+                              style={{
+                                fontSize: '10.5px',
+                                fontWeight: active ? 700 : 500,
+                                padding: '2px 7px',
+                                borderRadius: '9999px',
+                                border: active ? '1px solid #dc2626' : '1px solid #cbd5e1',
+                                background: active ? '#fef2f2' : '#ffffff',
+                                color: active ? '#b91c1c' : '#475569',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              {active ? `✕ ${alg}` : `+ ${alg}`}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>
+                      Vấn đề đang theo dõi
+                    </span>
+                    {liveMemory.concerns.length > 0 ? (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        {liveMemory.concerns.map((c, idx) => (
+                          <span key={idx} style={{ background: '#fdf2f8', color: '#be185d', border: '1px solid #fbcfe8', padding: '2px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 650 }}>
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span style={{ color: '#94a3b8' }}>Chưa nêu triệu chứng cụ thể</span>
+                    )}
+                  </div>
+
+                  {liveMemory.habits.length > 0 && (
+                    <div style={{ background: '#fffbeb', padding: '10px 12px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#92400e', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>
+                        Điểm Dược sĩ lưu ý
+                      </span>
+                      <ul style={{ margin: 0, paddingLeft: '16px', color: '#78350f', fontSize: '11.5px', lineHeight: 1.45 }}>
+                        {liveMemory.habits.map((h, idx) => (
+                          <li key={idx}>{h.label}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {liveMemory.currentActives.length > 0 && (
+                    <div style={{ background: '#f0fdf4', padding: '10px 12px', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                      <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#166534', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>
+                        Hoạt chất đã đề cập
+                      </span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        {liveMemory.currentActives.map((a, idx) => (
+                          <span key={idx} style={{ background: '#ffffff', color: '#15803d', border: '1px solid #86efac', padding: '2px 8px', borderRadius: '9999px', fontSize: '11px', fontWeight: 650 }}>
+                            {a}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                    <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '3px' }}>
+                      Ngân sách mục tiêu
+                    </span>
+                    <strong style={{ color: '#0f172a', fontSize: '12.5px' }}>
+                      {liveMemory.budget?.label || 'Chưa giới hạn (có thể hỏi theo tầm giá)'}
+                    </strong>
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px dashed #e2e8f0', fontSize: '11px', color: '#64748b', lineHeight: 1.45 }}>
+                  Bấm <strong>Thu nhỏ</strong> hoặc phím <strong>ESC</strong> để thu gọn khung chat về góc phải bất kỳ lúc nào.
+                </div>
+              </aside>
+            )}
           </div>
+
+          {/* Page-Aware Active Product Context Bar & Attached Image Preview */}
+          {(activeProduct && activeProduct.id !== dismissedProductId) && (
+            <div
+              style={{
+                padding: '7px 14px',
+                background: '#fdf2f8',
+                borderTop: '1px solid #fbcfe8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                fontSize: '12px'
+              }}
+            >
+              <span style={{ color: '#9d174d', fontWeight: 650, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                Đang xem: <strong>{activeProduct.name}</strong>
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                <button
+                  type="button"
+                  disabled={isStreaming}
+                  onClick={() => handleSendMessage(`Sản phẩm ${activeProduct.name} có hợp với hồ sơ của mình không? Đánh giá nhanh ưu nhược điểm giúp mình.`)}
+                  style={{
+                    background: '#db2777',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '9999px',
+                    padding: '4px 10px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    cursor: isStreaming ? 'not-allowed' : 'pointer'
+                  }}
+                >
+                  Hỏi về SP này
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDismissedProductId(activeProduct.id)}
+                  title="Ẩn ngữ cảnh sản phẩm"
+                  style={{ background: 'transparent', border: 'none', color: '#9d174d', cursor: 'pointer', padding: '2px' }}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {attachedImage && (
+            <div
+              style={{
+                padding: '8px 14px',
+                background: '#f8fafc',
+                borderTop: '1px solid #e2e8f0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}
+            >
+              <img
+                src={attachedImage.dataUrl}
+                alt={attachedImage.name}
+                style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #cbd5e1' }}
+              />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: '12px', fontWeight: 650, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {attachedImage.name}
+                </div>
+                <div style={{ fontSize: '11px', color: '#64748b' }}>Ảnh đính kèm để soi thành phần / sản phẩm</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAttachedImage(null)}
+                style={{ background: '#e2e8f0', border: 'none', borderRadius: '50%', width: '24px', height: '24px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <X size={13} />
+              </button>
+            </div>
+          )}
 
           {/* Chat Input Bar */}
           <form
@@ -1360,20 +1858,48 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               borderTop: '1px solid #e2e8f0',
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
+              gap: '8px',
               background: '#ffffff'
             }}
           >
             <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageSelected}
+              style={{ display: 'none' }}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isStreaming}
+              title="Đính kèm ảnh sản phẩm / bảng thành phần INCI"
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                border: '1px solid #e2e8f0',
+                background: '#f8fafc',
+                color: '#475569',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                cursor: isStreaming ? 'not-allowed' : 'pointer'
+              }}
+            >
+              <ImagePlus size={18} />
+            </button>
+            <input
               type="text"
-              placeholder="Nhập câu hỏi (routine mụn, BHA, đơn hàng, son môi...)"
+              placeholder="Hỏi bất kỳ điều gì (da mụn, nước hoa, tóc, đơn hàng...)"
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               disabled={isStreaming}
               style={{
                 flex: 1,
                 borderRadius: '24px',
-                padding: '10px 18px',
+                padding: '10px 16px',
                 fontSize: '13px',
                 border: '1px solid #cbd5e1',
                 outline: 'none',
@@ -1383,27 +1909,51 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
               onFocus={(e) => (e.target.style.borderColor = '#ec4899')}
               onBlur={(e) => (e.target.style.borderColor = '#cbd5e1')}
             />
-            <button
-              type="submit"
-              disabled={!inputMessage.trim() || isStreaming}
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '50%',
-                background: !inputMessage.trim() || isStreaming ? '#cbd5e1' : 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-                color: '#ffffff',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                cursor: !inputMessage.trim() || isStreaming ? 'not-allowed' : 'pointer',
-                boxShadow: !inputMessage.trim() || isStreaming ? 'none' : '0 4px 12px rgba(236, 72, 153, 0.4)',
-                transition: 'all 0.2s ease'
-              }}
-            >
-              {isStreaming ? <RefreshCw size={18} className="animate-spin" /> : <Send size={18} />}
-            </button>
+            {isStreaming ? (
+              <button
+                type="button"
+                onClick={handleStopStreaming}
+                title="Dừng phản hồi"
+                style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '50%',
+                  background: '#ef4444',
+                  color: '#ffffff',
+                  border: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(239, 68, 68, 0.35)'
+                }}
+              >
+                <Square size={15} fill="currentColor" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={!inputMessage.trim() && !attachedImage}
+                style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '50%',
+                  background: !inputMessage.trim() && !attachedImage ? '#cbd5e1' : 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
+                  color: '#ffffff',
+                  border: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  cursor: !inputMessage.trim() && !attachedImage ? 'not-allowed' : 'pointer',
+                  boxShadow: !inputMessage.trim() && !attachedImage ? 'none' : '0 4px 12px rgba(236, 72, 153, 0.4)',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                <Send size={18} />
+              </button>
+            )}
           </form>
         </div>
       )}
@@ -1433,6 +1983,14 @@ Tôi sẵn sàng hỗ trợ bạn chu đáo 24/7 với dữ liệu chuẩn y kho
         onClose={() => setFallbackModalData(null)}
         actionData={fallbackModalData}
       />
+
+      <style>{`
+        @media (max-width: 880px) {
+          .support-chat-memory-panel {
+            display: none !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

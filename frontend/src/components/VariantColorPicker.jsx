@@ -17,16 +17,15 @@ export default function VariantColorPicker({
   compact = false,
   className = ''
 }) {
-  if (!product) return null;
-
-  const variants = product.variants || [];
-  const vtoShades = product.vtoConfig?.shades || [];
-  const isVtoSupported = !!(product.vtoConfig?.supported || vtoShades.length > 0);
+  const variants = product?.variants || [];
+  const vtoShades = product?.vtoConfig?.shades || [];
+  const isVtoSupported = !!(product?.vtoConfig?.supported || vtoShades.length > 0);
 
   // Normalize variants with their shade metadata
-  const isProductInStock = product.inStock !== false;
+  const isProductInStock = product?.inStock !== false;
 
   const normalizedVariants = useMemo(() => {
+    if (!product) return [];
     if (variants.length === 0) {
       // Fallback single variant from product
       return [
@@ -90,16 +89,17 @@ export default function VariantColorPicker({
       const stockCount = (isProductInStock && v.inStock !== false) ? (v.onHand ?? v.stock ?? 120) : 0;
       const isAvailable = stockCount > 0;
 
-      // Thumbnail image resolution
+      // Thumbnail image resolution without optimistic 404 requests
       let thumbImg = v.image || v.imageUrl || null;
-      if (!thumbImg && sku) {
-        thumbImg = `/products/${sku}.jpg`;
+      if (!thumbImg && sku && Array.isArray(product?.images)) {
+        const skuMatch = product.images.find((img) => img === `/products/${sku}.jpg` || img.includes(sku));
+        if (skuMatch) thumbImg = skuMatch;
       }
-      if (!thumbImg && product.images?.[idx]) {
+      if (!thumbImg && product?.images?.[idx]) {
         thumbImg = product.images[idx];
       }
       if (!thumbImg) {
-        thumbImg = product.images?.[0] || product.image || null;
+        thumbImg = product?.images?.[0] || product?.image || null;
       }
 
       return {
@@ -123,6 +123,7 @@ export default function VariantColorPicker({
   const hasColors = normalizedVariants.some((v) => !!v.hexColor);
 
   const axisLabel = useMemo(() => {
+    if (!product) return 'Phân Loại Sản Phẩm';
     if (product.variantAxisName) return product.variantAxisName;
     const catLow = (product.category || '').toLowerCase();
     if (hasColors || catLow.includes('lipstick') || catLow.includes('son') || catLow.includes('blush') || catLow.includes('cushion') || catLow.includes('foundation') || catLow.includes('eyeshadow')) {
@@ -151,7 +152,7 @@ export default function VariantColorPicker({
     }
   };
 
-  if (normalizedVariants.length === 0) return null;
+  if (!product || normalizedVariants.length === 0) return null;
 
   return (
     <div className={cn('aura-jewelry-variant-selector', className)} style={{ marginBottom: '20px' }}>

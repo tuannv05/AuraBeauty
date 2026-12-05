@@ -24,9 +24,8 @@ import {
 import { AUTHORIZED_PARTNERS } from '../lib/brandUtils';
 import { getEnrichedCatalog } from '../lib/submenuCatalogMapper';
 import AuraSignatureShowcase from './AuraSignatureShowcase';
+import { HeroProductShowcaseSection } from '../features/hero3d';
 import ErrorBoundary from './ErrorBoundary';
-
-const HeroProductShowcaseSection = React.lazy(() => import('../features/hero3d/HeroProductShowcaseSection'));
 
 const HERO_SLIDES = [
   {
@@ -880,6 +879,17 @@ export default function HomeView({
         />
       </ErrorBoundary>
 
+      {/* =========================================================================
+          ACT I.8: TRÌNH CHIẾU KIỆT TÁC YSL LIBRE (CHỤP THỰC TẾ + SOI CẬN CHI TIẾT)
+         ========================================================================= */}
+      <ErrorBoundary>
+        <HeroProductShowcaseSection
+          onAddToCart={onAddToCart}
+          onSelectProduct={onSelectProduct}
+          onAddToast={onAddToast}
+        />
+      </ErrorBoundary>
+
       {/* VÙNG B: DẢI CAM KẾT (USP BAR) */}
       <section style={{ marginBottom: '40px' }}>
         <StaggerContainer
@@ -927,24 +937,6 @@ export default function HomeView({
         </StaggerContainer>
       </section>
       </PresentationStage>
-
-      {/* Lazy-loaded 3D PBR Lipstick Procedural Showcase */}
-      <ErrorBoundary>
-        <React.Suspense
-          fallback={
-            <div
-              className="aura-shimmer-skeleton rounded-[28px] mb-12"
-              style={{ minHeight: '500px', background: '#FAF8F5', border: '1px solid rgba(197, 160, 89, 0.22)' }}
-            />
-          }
-        >
-          <HeroProductShowcaseSection
-            onAddToCart={onAddToCart}
-            onOpenTryOn={onOpenTryOn}
-            onAddToast={onAddToast}
-          />
-        </React.Suspense>
-      </ErrorBoundary>
 
       <PresentationStage
         id="act-02"

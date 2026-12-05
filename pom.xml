@@ -18,16 +18,16 @@
     <name>Cosmetics Platform Multi-Module</name>
 
     <modules>
-        <module>backend/common-web</module>
-        <module>backend/common-events</module>
-        <module>backend/common-outbox</module>
-        <module>backend/account-service</module>
-        <module>backend/catalog-service</module>
-        <module>backend/inventory-service</module>
-        <module>backend/order-service</module>
-        <module>backend/payment-service</module>
-        <module>backend/ai-advisor-service</module>
-        <module>backend/api-gateway</module>
+        <module>BE-Microservices/common-web</module>
+        <module>BE-Microservices/common-events</module>
+        <module>BE-Microservices/common-outbox</module>
+        <module>BE-Microservices/account-service</module>
+        <module>BE-Microservices/catalog-service</module>
+        <module>BE-Microservices/inventory-service</module>
+        <module>BE-Microservices/order-service</module>
+        <module>BE-Microservices/payment-service</module>
+        <module>BE-Microservices/ai-advisor-service</module>
+        <module>BE-Microservices/api-gateway</module>
     </modules>
 
     <properties>
