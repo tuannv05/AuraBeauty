@@ -16,24 +16,28 @@ if (-not (Test-Path "README.md") -or -not (Test-Path "BACKEND_GUIDE.md")) {
     throw "Missing root documentation (README.md / BACKEND_GUIDE.md)"
 }
 
-Write-Host "`n[1/3] Running Backend Maven Test Suite (11 modules)..." -ForegroundColor Yellow
+Write-Host "`n[1/6] Running Backend Maven Test Suite (11 modules)..." -ForegroundColor Yellow
 $env:MAVEN_OPTS = "-Xmx1g"
-mvn -T 1 test
+mvn -T 1 -B -ntp test
 if ($LASTEXITCODE -ne 0) { throw "Maven tests failed" }
 
-Write-Host "`n[2/4] Running Frontend Automated Integrity Audit..." -ForegroundColor Yellow
+Write-Host "`n[2/6] Running Frontend API Regression Tests..." -ForegroundColor Yellow
+npm --prefix frontend test
+if ($LASTEXITCODE -ne 0) { throw "Frontend API tests failed" }
+
+Write-Host "`n[3/6] Running Frontend Automated Integrity Audit..." -ForegroundColor Yellow
 npm --prefix frontend run verify
 if ($LASTEXITCODE -ne 0) { throw "Frontend verify failed" }
 
-Write-Host "`n[3/5] Running 20-Scenario AI Pharmacist Conversational Benchmark..." -ForegroundColor Yellow
+Write-Host "`n[4/6] Running 20-Scenario AI Pharmacist Conversational Benchmark..." -ForegroundColor Yellow
 npm --prefix frontend run verify:ai
 if ($LASTEXITCODE -ne 0) { throw "AI Pharmacist benchmark failed" }
 
-Write-Host "`n[4/5] Running AI VTO Studio & VISIA Skin Scanner Benchmark..." -ForegroundColor Yellow
+Write-Host "`n[5/6] Running AI VTO Studio & VISIA Skin Scanner Benchmark..." -ForegroundColor Yellow
 npm --prefix frontend run verify:vto
 if ($LASTEXITCODE -ne 0) { throw "AI VTO benchmark failed" }
 
-Write-Host "`n[5/5] Running Frontend Vite Production Build..." -ForegroundColor Yellow
+Write-Host "`n[6/6] Running Frontend Vite Production Build..." -ForegroundColor Yellow
 $env:NODE_OPTIONS = "--max-old-space-size=1024"
 npm --prefix frontend run build
 if ($LASTEXITCODE -ne 0) { throw "Frontend build failed" }

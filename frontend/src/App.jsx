@@ -29,7 +29,7 @@ export default function App() {
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get('intro') === '1') return true;
-      return !sessionStorage.getItem('aura_cinema_intro_v15');
+      return !sessionStorage.getItem('aura_cinema_intro_v16');
     } catch (e) {
       return true;
     }
@@ -347,7 +347,7 @@ export default function App() {
         onComplete={() => {
           setShowIntro(false);
           try {
-            sessionStorage.setItem('aura_cinema_intro_v15', 'true');
+            sessionStorage.setItem('aura_cinema_intro_v16', 'true');
           } catch (e) {}
         }}
       />
@@ -636,8 +636,8 @@ export default function App() {
         onClose={closeModal}
         cart={cart}
         setCart={setCart}
-        onOpenFullCart={() => navigateTo({ view: 'cart' })}
-        onCheckout={() => navigateTo({ view: 'checkout' })}
+        onOpenFullCart={() => navigateTo({ view: 'cart' }, { replace: isCartOpen })}
+        onCheckout={() => navigateTo({ view: 'checkout' }, { replace: isCartOpen })}
         onAddToast={addToast}
         onSelectProduct={(p) => navigateTo({ view: 'product-detail', productId: p.id, product: p })}
       />

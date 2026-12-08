@@ -136,7 +136,7 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
               <h1 style={{ fontSize: '18px', fontWeight: 850, color: '#1C1815', margin: 0, letterSpacing: '-0.3px' }}>
                 Aura Beauty Mall — Kênh Quản Trị Vận Hành Sàn
               </h1>
-              <span style={{ fontSize: '11px', background: '#FCE8EC', color: '#E56B85', padding: '2px 8px', borderRadius: '9999px', fontWeight: 800 }}>
+              <span style={{ fontSize: '11px', background: '#FCE8EC', color: '#E56B85', padding: '2px 8px', borderRadius: '9999px', fontWeight: 800, whiteSpace: 'nowrap', flexShrink: 0 }}>
                 ADMIN COMMAND CENTER
               </span>
             </div>
@@ -269,7 +269,7 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
         </aside>
 
         {/* Main Admin Workspace */}
-        <main style={{ minWidth: 0 }}>
+        <section style={{ minWidth: 0 }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -337,7 +337,7 @@ export default function AdminZone({ user, onNavigateHome, activeTab: propTab, on
               )}
             </motion.div>
           </AnimatePresence>
-        </main>
+        </section>
       </div>
 
       {/* PLATFORM BROADCAST ANNOUNCEMENT MODAL */}

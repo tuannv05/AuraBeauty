@@ -586,13 +586,22 @@ export default function BuyerZone({
       )}
 
       {/* VIEW: 3-STEP CHECKOUT */}
-      {activeView === 'checkout' && (
+      {activeView === 'checkout' && (() => {
+        const effectiveCheckoutData = checkoutData?.selectedItems?.length
+          ? checkoutData
+          : {
+              selectedItems: cart,
+              subtotal: cart.reduce((s, i) => s + (i.price || 0) * (i.quantity || 1), 0),
+              voucherDiscount: 0,
+              fromCart: true
+            };
+        return (
         <CheckoutView
-          checkoutData={checkoutData}
+          checkoutData={effectiveCheckoutData}
           user={user}
           onOrderSuccess={(order) => {
             setCreatedOrder(order);
-            if (checkoutData?.fromCart) {
+            if (!checkoutData?.selectedItems?.length || checkoutData?.fromCart) {
               const purchased = new Map(order.items.map(item => [item.variantSku || item.skuCode, item.quantity]));
               setCart(prev => prev.map(item => ({
                 ...item, quantity: item.quantity - (purchased.get(item.variantSku || item.skuCode) || 0)
@@ -613,7 +622,8 @@ export default function BuyerZone({
           }}
           onAddToast={onAddToast}
         />
-      )}
+        );
+      })()}
 
       {/* VIEW: ORDER RESULT */}
       {activeView === 'order-result' && (
