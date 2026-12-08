@@ -76,7 +76,7 @@ async function healthy(name) {
 }
 
 function start(name, sandbox = false) {
-  const jar = resolve(root, 'backend', name, 'target/quarkus-app/quarkus-run.jar');
+  const jar = resolve(root, 'BE-Microservices', name, 'target/quarkus-app/quarkus-run.jar');
   assert.ok(existsSync(jar), `Missing ${jar}; run Maven package first.`);
   const fd = openSync(resolve(output, `${name}${sandbox ? '-sandbox' : ''}.log`), 'a');
   try {

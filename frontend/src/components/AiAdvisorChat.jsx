@@ -197,7 +197,7 @@ export default function AiAdvisorChat({
           }}
           onClick={() => setIsOpen(true)}
         >
-          <span>✨ Chuyên Gia Tư Vấn Mỹ Phẩm</span>
+          <span>✨ Dược Sĩ AI Aura Beauty</span>
         </button>
       )}
 

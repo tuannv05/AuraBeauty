@@ -24,12 +24,14 @@ import { AuraIntroOverlay, GlobalWallpaper, MicroservicesStatusIndicator, Scroll
 import FloatingSideBanners from './components/FloatingSideBanners';
 
 export default function App() {
-  // Luxury Editorial Intro state: CHỈ xuất hiện đúng 1 lần duy nhất khi vừa mới vào web
+  // Luxury Editorial Intro state: Xuất hiện khi mở phiên mới (hoặc ép hiện lại với ?intro=1)
   const [showIntro, setShowIntro] = useState(() => {
     try {
-      return !sessionStorage.getItem('aura_cinema_intro_v15');
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('intro') === '1') return true;
+      return !sessionStorage.getItem('aura_cinema_intro_v16');
     } catch (e) {
-      return false;
+      return true;
     }
   });
 
@@ -243,6 +245,9 @@ export default function App() {
     setCurrentUser(userObj);
     try {
       localStorage.setItem('aura_current_user', JSON.stringify(userObj));
+      if (userObj?.accessToken) {
+        localStorage.setItem('aura_access_token', userObj.accessToken);
+      }
     } catch (e) {}
 
     const roleName = userObj.role === 'ADMIN' ? 'Quản Trị Viên' : userObj.role === 'SELLER' ? 'Người Bán (Shop)' : 'Khách Mua';
@@ -285,8 +290,7 @@ export default function App() {
         } else if (intent.type === 'openModal' && intent.modalName) {
           openModal(intent.modalName, intent.meta);
         } else if (intent.type === 'openAiChat') {
-          const chatBtn = document.querySelector('[aria-label="Mở Chuyên Gia Tư Vấn"]');
-          if (chatBtn) chatBtn.click();
+          window.dispatchEvent(new CustomEvent('aura:open-chat'));
         } else if (intent.type === 'navigate' && intent.view) {
           navigateTo({ view: intent.view });
         }
@@ -315,6 +319,7 @@ export default function App() {
     setAuthContextMessage(null);
     try {
       localStorage.removeItem('aura_current_user');
+      localStorage.removeItem('aura_access_token');
       localStorage.removeItem('cosmepoly_current_user');
       localStorage.removeItem('aura_cart');
       localStorage.removeItem('aura_wishlist');
@@ -342,7 +347,7 @@ export default function App() {
         onComplete={() => {
           setShowIntro(false);
           try {
-            sessionStorage.setItem('aura_cinema_intro_v15', 'true');
+            sessionStorage.setItem('aura_cinema_intro_v16', 'true');
           } catch (e) {}
         }}
       />
@@ -631,8 +636,8 @@ export default function App() {
         onClose={closeModal}
         cart={cart}
         setCart={setCart}
-        onOpenFullCart={() => navigateTo({ view: 'cart' })}
-        onCheckout={() => navigateTo({ view: 'checkout' })}
+        onOpenFullCart={() => navigateTo({ view: 'cart' }, { replace: isCartOpen })}
+        onCheckout={() => navigateTo({ view: 'checkout' }, { replace: isCartOpen })}
         onAddToast={addToast}
         onSelectProduct={(p) => navigateTo({ view: 'product-detail', productId: p.id, product: p })}
       />
@@ -698,14 +703,15 @@ export default function App() {
             addToast({ type: 'warning', message: 'Vui lòng đăng nhập để trò chuyện cùng Chuyên Gia Da Liễu.' });
             return;
           }
-          const chatBtn = document.querySelector('[aria-label="Mở Chuyên Gia Tư Vấn"]');
-          if (chatBtn) chatBtn.click();
+          window.dispatchEvent(new CustomEvent('aura:open-chat'));
         }}
       />
 
       {/* 6. Global Support Chat & AI Advisor (Hoạt động toàn sàn cho mọi người dùng) */}
       <SupportChat
         skinProfile={skinProfile}
+        onUpdateSkinProfile={setSkinProfile}
+        activeProduct={activeView === 'product-detail' ? selectedProduct : null}
         user={currentUser}
         hideFloatingTrigger={activeView === 'seller' || activeView === 'admin'}
         onSelectProduct={(product) => {

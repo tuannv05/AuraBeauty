@@ -43,6 +43,13 @@ export default function AuthModal({
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
+  React.useEffect(() => {
+    if (isOpen) {
+      setErrorMsg('');
+      setSuccessMsg('');
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   // Password strength calculation
@@ -526,24 +533,24 @@ export default function AuthModal({
                 {isLoading ? 'Đang xác thực...' : 'Đăng Nhập'}
               </button>
 
-              {/* Gợi ý thông tin tài khoản mẫu kiểm thử hệ thống (Mật khẩu: 123456) */}
+              {/* Gợi ý thông tin tài khoản mẫu kiểm thử hệ thống */}
               <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '14px', marginTop: '6px' }}>
                 <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px 14px' }}>
                   <p style={{ fontSize: '11px', fontWeight: 700, color: '#334155', margin: '0 0 6px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span>💡</span> Tài khoản mẫu hệ thống (Mật khẩu chung: <code style={{ color: '#ec4899', background: '#fdf2f8', padding: '1px 5px', borderRadius: '4px' }}>123456</code>):
+                    <span>💡</span> Tài khoản mẫu hệ thống (Offline hỗ trợ thêm <code style={{ color: '#ec4899', background: '#fdf2f8', padding: '1px 5px', borderRadius: '4px' }}>123456</code>):
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                       <span>🛍️ Khách Mua: <strong style={{ color: '#1d4ed8' }}>buyer@cosmetics.com</strong></span>
-                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Mua sắm &amp; Tư vấn)</span>
+                      <code style={{ fontSize: '10px', color: '#334155', background: '#e2e8f0', padding: '1px 6px', borderRadius: '4px' }}>buyer123456</code>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                       <span>🏪 Chủ Shop: <strong style={{ color: '#be185d' }}>seller@cosmetics.com</strong></span>
-                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Kênh Người Bán)</span>
+                      <code style={{ fontSize: '10px', color: '#334155', background: '#e2e8f0', padding: '1px 6px', borderRadius: '4px' }}>seller123456</code>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                       <span>🛡️ Quản Trị: <strong style={{ color: '#b45309' }}>admin@cosmetics.com</strong></span>
-                      <span style={{ fontSize: '10px', color: '#64748b' }}>(Kênh Admin)</span>
+                      <code style={{ fontSize: '10px', color: '#334155', background: '#e2e8f0', padding: '1px 6px', borderRadius: '4px' }}>admin123456</code>
                     </div>
                   </div>
                 </div>

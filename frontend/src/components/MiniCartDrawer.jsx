@@ -488,14 +488,14 @@ export default function MiniCartDrawer({
 
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
-                onClick={() => { onClose(); onOpenFullCart(); }}
+                onClick={() => onOpenFullCart()}
                 className="btn-pill-outline"
                 style={{ flex: 1, fontSize: '13px', padding: '10px 14px' }}
               >
                 Xem giỏ hàng
               </button>
               <button
-                onClick={() => { onClose(); onCheckout(); }}
+                onClick={() => onCheckout()}
                 className="btn-pill-primary"
                 style={{ flex: 1, fontSize: '13px', padding: '10px 14px' }}
               >

@@ -8,6 +8,8 @@ import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, Legend
 } from 'recharts';
 import { crossZoneSync } from '../../lib/crossZoneSync';
+import { buildLocalSellerAnalytics, PERIOD_PRESETS, formatCurrency } from '../../lib/analyticsService';
+import { exportToCsv, exportExecutivePdfReport } from '../../lib/reportExporter';
 import { NumberTicker, AnimatedBadge, SpringButton } from '../../components/ui';
 
 const REVENUE_TREND_DATA = [
@@ -22,6 +24,8 @@ const REVENUE_TREND_DATA = [
 
 export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNavigateSubTab }) {
   const [finance, setFinance] = useState(() => crossZoneSync.getFinance());
+  const [period, setPeriod] = useState('7d');
+  const [shopOrders, setShopOrders] = useState(() => crossZoneSync.getOrders(currentShop?.id) || []);
   const [revenueTab, setRevenueTab] = useState('UNSETTLED'); // 'UNSETTLED' | 'SETTLED'
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
@@ -29,10 +33,63 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
 
   // Sync with cross-zone
   React.useEffect(() => {
+    setShopOrders(crossZoneSync.getOrders(currentShop?.id) || []);
     return crossZoneSync.subscribe(() => {
       setFinance(crossZoneSync.getFinance());
+      setShopOrders(crossZoneSync.getOrders(currentShop?.id) || []);
     });
-  }, []);
+  }, [currentShop?.id]);
+
+  const sellerAnalytics = React.useMemo(
+    () => buildLocalSellerAnalytics(currentShop, period),
+    [currentShop?.id, period, shopOrders.length]
+  );
+
+  const unsettledOrders = shopOrders.filter((o) =>
+    ['PENDING_CONFIRMATION', 'PROCESSING', 'SHIPPING', 'RETURN_REQUESTED'].includes(o.status)
+  );
+  const settledOrders = shopOrders.filter((o) => ['DELIVERED', 'COMPLETED'].includes(o.status));
+  const activeLedgerOrders = revenueTab === 'UNSETTLED' ? unsettledOrders : settledOrders;
+
+  const handleExportFinanceCsv = () => {
+    exportToCsv(
+      `aura-sao-ke-shop-${currentShop?.slug || 'shop'}-${period}.csv`,
+      ['Mã đơn con', 'Ngày phát sinh', 'Tổng thanh toán (VND)', 'Phí sàn 10% (VND)', 'Thực nhận Shop 90% (VND)', 'Trạng thái'],
+      activeLedgerOrders.map((o) => {
+        const fee = o.commissionAmount ?? Math.round((o.totalAmount || 0) * 0.1);
+        const net = o.sellerAmount ?? ((o.totalAmount || 0) - fee);
+        return [o.subOrderId, o.createdAt || '', o.totalAmount || 0, fee, net, o.status];
+      })
+    );
+    onAddToast?.({ type: 'success', message: `Đã tải sao kê quyết toán CSV (${activeLedgerOrders.length} giao dịch).` });
+  };
+
+  const handleExportFinancePdf = () => {
+    const ok = exportExecutivePdfReport({
+      title: `Sao Kê Quyết Toán Sổ Cái Kép — ${currentShop?.name || 'Shop'}`,
+      subtitle: 'Hạch toán minh bạch Double-Entry: 100% GMV = 10% Phí sàn + 90% Công nợ Shop',
+      periodLabel: PERIOD_PRESETS.find((p) => p.id === period)?.label || '7 ngày qua',
+      scopeLabel: currentShop?.name || 'Gian hàng',
+      kpis: [
+        { label: 'Ký quỹ Escrow', value: formatCurrency(finance.escrowHolding) },
+        { label: 'Doanh thu thực nhận (90%)', value: formatCurrency(sellerAnalytics.kpis.sellerNet) },
+        { label: 'Hoa hồng sàn (10%)', value: formatCurrency(sellerAnalytics.kpis.platformFee) },
+        { label: 'Số dư khả dụng', value: formatCurrency(finance.sellerPayableBalance) }
+      ],
+      tables: [
+        {
+          title: revenueTab === 'UNSETTLED' ? 'Danh Sách Đơn Đang Giữ Tại Escrow' : 'Danh Sách Đơn Đã Quyết Toán',
+          headers: ['Mã đơn con', 'Ngày phát sinh', 'Tổng thanh toán', 'Phí sàn (10%)', 'Thực nhận (90%)', 'Trạng thái'],
+          rows: activeLedgerOrders.map((o) => {
+            const fee = o.commissionAmount ?? Math.round((o.totalAmount || 0) * 0.1);
+            const net = o.sellerAmount ?? ((o.totalAmount || 0) - fee);
+            return [o.subOrderId, o.createdAt || '-', formatCurrency(o.totalAmount), formatCurrency(fee), formatCurrency(net), o.status];
+          })
+        }
+      ]
+    });
+    if (!ok) onAddToast?.({ type: 'warning', message: 'Vui lòng cho phép popup trình duyệt để in/lưu PDF.' });
+  };
 
   const [bankAccounts, setBankAccounts] = useState([
     {
@@ -96,12 +153,33 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
               Hạch toán tự động: Tổng tiền đơn hàng (100%) = Phí hoa hồng sàn (10%) + Thực nhận của Shop (90%).
             </p>
           </div>
-          <button
-            onClick={() => onAddToast?.({ type: 'info', message: 'Đang trích xuất sao kê kế toán định dạng CSV/Excel...' })}
-            className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5"
-          >
-            <Download size={15} /> Xuất Báo Cáo Quyết Toán
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center bg-slate-100 p-1 rounded-xl gap-0.5">
+              {PERIOD_PRESETS.slice(0, 4).map((p) => (
+                <button
+                  key={p.id}
+                  onClick={() => setPeriod(p.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                    period === p.id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={handleExportFinanceCsv}
+              className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5"
+            >
+              <Download size={14} /> Xuất CSV
+            </button>
+            <button
+              onClick={handleExportFinancePdf}
+              className="px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition flex items-center gap-1.5"
+            >
+              <FileText size={14} /> In PDF
+            </button>
+          </div>
         </div>
 
         {/* 3 KPI Thống Kê Kế Toán */}
@@ -157,7 +235,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
 
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={REVENUE_TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <AreaChart data={sellerAnalytics.timeSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="sellerPayoutGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
@@ -169,7 +247,7 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={{ stroke: '#e2e8f0' }} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={{ stroke: '#e2e8f0' }} />
                 <YAxis
                   tick={{ fontSize: 11, fill: '#64748b' }}
                   axisLine={false}
@@ -242,48 +320,36 @@ export function FinanceViews({ subTab = 'revenue', currentShop, onAddToast, onNa
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {revenueTab === 'UNSETTLED' ? (
-                  <>
-                    <tr className="hover:bg-slate-50/80">
-                      <td className="p-3 font-mono font-bold text-pink-600">SUB-ORD-882341-S01</td>
-                      <td className="p-3 text-slate-500">11/11/2026</td>
-                      <td className="p-3 font-bold text-slate-900">620.000₫</td>
-                      <td className="p-3 text-slate-500">62.000₫</td>
-                      <td className="p-3 font-extrabold text-emerald-600">558.000₫</td>
-                      <td className="p-3 text-right">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                          Chờ lấy hàng
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-slate-50/80">
-                      <td className="p-3 font-mono font-bold text-pink-600">SUB-ORD-882342-S01</td>
-                      <td className="p-3 text-slate-500">11/11/2026</td>
-                      <td className="p-3 font-bold text-slate-900">960.000₫</td>
-                      <td className="p-3 text-slate-500">96.000₫</td>
-                      <td className="p-3 font-extrabold text-emerald-600">864.000₫</td>
-                      <td className="p-3 text-right">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
-                          Đang giao
-                        </span>
-                      </td>
-                    </tr>
-                  </>
+                {activeLedgerOrders.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="p-6 text-center text-slate-400">
+                      Chưa có giao dịch nào trong mục {revenueTab === 'UNSETTLED' ? 'Chưa Quyết Toán' : 'Đã Quyết Toán'} của gian hàng này.
+                    </td>
+                  </tr>
                 ) : (
-                  <>
-                    <tr className="hover:bg-slate-50/80">
-                      <td className="p-3 font-mono font-bold text-pink-600">SUB-ORD-882340-S01</td>
-                      <td className="p-3 text-slate-500">08/11/2026</td>
-                      <td className="p-3 font-bold text-slate-900">620.000₫</td>
-                      <td className="p-3 text-slate-500">62.000₫</td>
-                      <td className="p-3 font-extrabold text-emerald-600">558.000₫</td>
-                      <td className="p-3 text-right">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                          ✓ Đã quyết toán
-                        </span>
-                      </td>
-                    </tr>
-                  </>
+                  activeLedgerOrders.map((o) => {
+                    const fee = o.commissionAmount ?? Math.round((o.totalAmount || 0) * 0.1);
+                    const net = o.sellerAmount ?? ((o.totalAmount || 0) - fee);
+                    const isSettled = ['DELIVERED', 'COMPLETED'].includes(o.status);
+                    return (
+                      <tr key={o.subOrderId} className="hover:bg-slate-50/80">
+                        <td className="p-3 font-mono font-bold text-pink-600">{o.subOrderId}</td>
+                        <td className="p-3 text-slate-500">{o.createdAt || 'Hôm nay'}</td>
+                        <td className="p-3 font-bold text-slate-900">{formatCurrency(o.totalAmount)}</td>
+                        <td className="p-3 text-slate-500">{formatCurrency(fee)}</td>
+                        <td className="p-3 font-extrabold text-emerald-600">{formatCurrency(net)}</td>
+                        <td className="p-3 text-right">
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              isSettled ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {isSettled ? '✓ Đã quyết toán' : o.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>

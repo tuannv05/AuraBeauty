@@ -5,11 +5,16 @@ import {
   Sparkles, ShieldCheck, Tag, Zap, TrendingUp, Users, Video, Gift,
   MessageSquare, Bot, Star, DollarSign, Wallet, Landmark, BarChart2,
   Award, Store, Palette, Moon, ShieldAlert, ChevronDown, ChevronRight,
-  Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle, Search
+  Download, Grid, BookOpen, Bell, ArrowRight, X, ExternalLink, HelpCircle, Search,
+  LayoutDashboard, Presentation, Megaphone
 } from 'lucide-react';
 import { useManagementQuery } from '../features/catalog/managementApi';
 import { ORDER_CHANGE_EVENT } from '../features/orders/operationsApi';
+import { crossZoneSync } from '../lib/crossZoneSync';
+import { buildLocalSellerAnalytics } from '../lib/analyticsService';
+import { exportToCsv } from '../lib/reportExporter';
 import {
+  SellerOverviewView,
   OrderManagementViews,
   ProductManagementViews,
   MarketingViews,
@@ -20,11 +25,20 @@ import {
 } from '../features/seller';
 import WholesaleDashboard from './WholesaleDashboard';
 import { NumberTicker, AnimatedBadge, SpringButton, AuraBrandLogo, AuraBrandLogo3D } from './ui';
+import DashboardPresentationModal from './ui/DashboardPresentationModal';
 
 // ============================================================================
 // 7 PHÂN HỆ & 32 SUB-MENUS KÊNH NGƯỜI BÁN AURA (AURA SELLER CENTER)
 // ============================================================================
 const SELLER_NAVIGATION = [
+  {
+    id: 'dashboard',
+    title: '0. Bàn Điều Hành Shop',
+    icon: LayoutDashboard,
+    submenus: [
+      { id: 'dashboard/overview', label: 'Tổng quan Kinh doanh & SLA', highlight: true }
+    ]
+  },
   {
     id: 'orders',
     title: '1. Quản Lý Đơn Hàng',
@@ -111,7 +125,7 @@ const SELLER_NAVIGATION = [
 
 // BACKWARD COMPATIBLE ALIAS MAP (9 Old Keys)
 const ALIAS_MAP = {
-  overview: 'data/sales-analytics',
+  overview: 'dashboard/overview',
   products: 'products/all',
   inventory: 'products/all',
   orders: 'orders/all',
@@ -124,13 +138,13 @@ const ALIAS_MAP = {
 };
 
 export default function SellerZone({ user, onNavigateHome, activeTab: propTab, onTabChange, onAddToast }) {
-  const [internalTab, setInternalTab] = useState('orders/all');
+  const [internalTab, setInternalTab] = useState('dashboard/overview');
   const rawTab = propTab !== undefined ? propTab : internalTab;
 
   // Resolve alias
   const activeRouteKey = useMemo(() => {
     if (ALIAS_MAP[rawTab]) return ALIAS_MAP[rawTab];
-    return rawTab || 'orders/all';
+    return rawTab || 'dashboard/overview';
   }, [rawTab]);
 
   const setActiveRouteKey = (key) => {
@@ -151,14 +165,44 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
 
   // Accordion open state for sidebar
   const [expandedSections, setExpandedSections] = useState({
+    dashboard: true,
     orders: true,
-    products: true,
+    products: false,
     marketing: false,
     cs: false,
     finance: false,
-    data: false,
+    data: true,
     shop: false
   });
+
+  // Header Quick Search + Presentation Mode state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [presentationContext, setPresentationContext] = useState(null);
+  const [broadcasts, setBroadcasts] = useState(() => crossZoneSync.getBroadcasts());
+
+  const quickSearchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const results = [];
+    for (const sec of SELLER_NAVIGATION) {
+      for (const sub of sec.submenus) {
+        if (sub.label.toLowerCase().includes(q) || sec.title.toLowerCase().includes(q)) {
+          results.push({ type: 'MENU', title: sub.label, subtitle: sec.title, route: sub.id });
+        }
+      }
+    }
+    const orders = currentShop?.id ? (crossZoneSync.getOrders(currentShop.id) || []) : [];
+    orders.forEach((o) => {
+      if (
+        (o.subOrderId || '').toLowerCase().includes(q) ||
+        (o.buyerName || '').toLowerCase().includes(q)
+      ) {
+        results.push({ type: 'ORDER', title: o.subOrderId, subtitle: `${o.buyerName} • ${o.status}`, route: 'orders/all' });
+      }
+    });
+    return results.slice(0, 7);
+  }, [searchQuery, currentShop?.id]);
 
   // Modal drawers
   const [showExportDrawer, setShowExportDrawer] = useState(false);
@@ -180,7 +224,13 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
   useEffect(() => {
     const refresh = () => { badgeOrders.reload(); badgeDisputes.reload(); };
     window.addEventListener(ORDER_CHANGE_EVENT, refresh);
-    return () => window.removeEventListener(ORDER_CHANGE_EVENT, refresh);
+    const unsub = crossZoneSync.subscribe(() => {
+      setBroadcasts(crossZoneSync.getBroadcasts());
+    });
+    return () => {
+      window.removeEventListener(ORDER_CHANGE_EVENT, refresh);
+      if (typeof unsub === 'function') unsub();
+    };
   }, [currentShop?.id, user?.accessToken]);
 
   // Derive active section & sub-menu label for Dynamic Breadcrumb
@@ -261,19 +311,70 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             <span className="text-rose-600 font-bold">{currentSubmenuLabel}</span>
           </div>
 
-          {/* Search Pill */}
-          <div className="hidden xl:flex items-center bg-[#FAF9F8] border border-[#F3E8EB] rounded-full px-3.5 py-1.5 w-60 text-xs">
-            <Search size={13} className="text-slate-400 mr-2 shrink-0" />
-            <input
-              type="text"
-              placeholder="Tìm nhanh đơn, SKU, tính năng..."
-              className="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400"
-            />
+          {/* Search Pill with Instant Dropdown */}
+          <div className="relative hidden xl:block">
+            <div className="flex items-center bg-[#FAF9F8] border border-[#F3E8EB] rounded-full px-3.5 py-1.5 w-64 text-xs focus-within:border-rose-400">
+              <Search size={13} className="text-slate-400 mr-2 shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setShowSearchDropdown(true);
+                }}
+                onFocus={() => setShowSearchDropdown(true)}
+                onBlur={() => setTimeout(() => setShowSearchDropdown(false), 180)}
+                placeholder="Tìm nhanh đơn, SKU, tính năng..."
+                className="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400"
+              />
+              {searchQuery && (
+                <button onClick={() => setSearchQuery('')} className="text-slate-400 hover:text-slate-600">
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+            {showSearchDropdown && quickSearchResults.length > 0 && (
+              <div className="absolute left-0 mt-2 w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 z-50 text-xs">
+                {quickSearchResults.map((item, idx) => (
+                  <button
+                    key={idx}
+                    onMouseDown={() => {
+                      setActiveRouteKey(item.route);
+                      setSearchQuery('');
+                      setShowSearchDropdown(false);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-50 flex items-center justify-between gap-2 transition"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-900 truncate">{item.title}</div>
+                      <div className="text-[10px] text-slate-400 truncate">{item.subtitle}</div>
+                    </div>
+                    <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">
+                      {item.type}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Right: Actions, App Grid, Academy & Shop Profile Switcher */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          {/* Boardroom Presentation Mode Trigger */}
+          <button
+            onClick={() =>
+              setPresentationContext({
+                period: '30d',
+                analytics: buildLocalSellerAnalytics(currentShop, '30d')
+              })
+            }
+            className="px-3 py-1.5 text-white bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 rounded-xl transition flex items-center gap-1.5 text-xs font-extrabold shadow-sm"
+            title="Chế Độ Trình Chiếu Báo Cáo (Boardroom Mode)"
+          >
+            <Presentation size={15} />
+            <span className="hidden lg:inline">Trình Chiếu</span>
+          </button>
           {/* Export Drawer Button */}
           <button
             onClick={() => setShowExportDrawer(true)}
@@ -502,6 +603,16 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
         {/* RIGHT CONTENT WORKSPACE */}
         <main className="flex-1 min-w-0 p-4 lg:p-8 overflow-x-hidden min-h-[calc(100vh-57px)]">
           {/* RENDER VIEW THEO ACTIVE ROUTE KEY */}
+          {secPrefix === 'dashboard' && (
+            <SellerOverviewView
+              currentShop={currentShop}
+              user={user}
+              onNavigateRoute={(route) => setActiveRouteKey(route)}
+              onOpenPresentation={(ctx) => setPresentationContext(ctx)}
+              onAddToast={onAddToast}
+            />
+          )}
+
           {secPrefix === 'orders' && (
             <OrderManagementViews
               user={user}
@@ -554,6 +665,8 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
             <DataAnalyticsViews
               subTab={subPart}
               currentShop={currentShop}
+              user={user}
+              onOpenPresentation={(ctx) => setPresentationContext(ctx)}
               onAddToast={onAddToast}
             />
           )}
@@ -667,7 +780,27 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
                       </div>
                       <button
                         onClick={() => {
-                          onAddToast?.({ type: 'success', message: `Đang tải xuống: ${rep.title}` });
+                          const data = buildLocalSellerAnalytics(currentShop, '30d');
+                          if (i === 0) {
+                            exportToCsv(
+                              `aura-doanh-thu-${currentShop.slug}.csv`,
+                              ['Mốc', 'GMV (VND)', 'Thực nhận 90% (VND)', 'Phí sàn 10% (VND)', 'Số đơn'],
+                              data.timeSeries.map((r) => [r.label, r.gmv, r.sellerPayout, r.platformFee, r.orders])
+                            );
+                          } else if (i === 1) {
+                            exportToCsv(
+                              `aura-ton-kho-fefo-${currentShop.slug}.csv`,
+                              ['SKU', 'Sản phẩm', 'Tồn kho', 'Đang giữ CAS', 'Khả dụng', 'Hạn dùng FEFO', 'Cảnh báo'],
+                              data.topSkus.map((s) => [s.sku, s.name, s.onHand, s.reserved, s.onHand - s.reserved, s.expDate, s.fefoRisk])
+                            );
+                          } else {
+                            exportToCsv(
+                              `aura-ar-vto-funnel-${currentShop.slug}.csv`,
+                              ['Giai đoạn', 'Số lượng', 'Tỷ lệ'],
+                              data.funnel.map((f) => [f.stage, f.count, f.rate])
+                            );
+                          }
+                          onAddToast?.({ type: 'success', message: `Đã tải xuống CSV: ${rep.title}` });
                           setShowExportDrawer(false);
                         }}
                         className="px-3.5 py-1.5 text-xs font-bold text-pink-600 bg-pink-50 hover:bg-pink-100 rounded-lg whitespace-nowrap ml-2 border border-pink-200"
@@ -865,6 +998,15 @@ export default function SellerZone({ user, onNavigateHome, activeTab: propTab, o
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Boardroom Presentation Mode (Seller Deck) */}
+      <DashboardPresentationModal
+        isOpen={Boolean(presentationContext)}
+        role="SELLER"
+        shop={currentShop}
+        initialPeriod={presentationContext?.period || '30d'}
+        onClose={() => setPresentationContext(null)}
+        onAddToast={onAddToast}
+      />
     </div>
   );
 }
