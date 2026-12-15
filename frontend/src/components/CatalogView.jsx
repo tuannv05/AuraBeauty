@@ -639,7 +639,7 @@ export default function CatalogView({
       </div>
 
       {/* Live Catalog Status / Error Recovery Banner (QA-FE-02) */}
-      {catalogError && (
+      {catalogError && baseCatalog.length === 0 && (
         <ErrorRecoveryCard
           compact
           title="Chế độ xem dự phòng đang bật"
